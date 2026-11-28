@@ -990,3 +990,20 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   Single leak: the Strider Mechsuit itself is official from
   Kuro's November 20 gameplay reveal; only the upgrade and
   skin system is claimed here. No second source.
+
+- 2026-11-28: Two beta items added to /leaks File 03 at
+  Tom's "Approve all". (1) The "Oath of Tomorrow" Echo set
+  name in the paired-effect claim completed to "Oath of
+  Tomorrow's Promise", per Seele's 4.0 beta overview update
+  relayed by the WuWa News Telegram aggregator, November 28,
+  2026 09:43 ET — https://t.me/waves_wuthering/13699. The
+  same update's "Path of Bloodthorn's Ambition" matches the
+  full name already on the page from November 22, so no
+  change there. Its other new names (Phantom Echoes
+  "Lamenting Lady" and "Lost Machine"; Endstate Matrix
+  Season 3) ride with the still-pending beta overview claim.
+  (2) New claim: the 4.0 beta is live — WuWa Universe,
+  "BETA 4.0 IS OUT", X, November 28, 2026 ~09:23 ET —
+  https://x.com/WuWa_Verse1/status/2126683030995472884 —
+  corroborated by Seele's test-server content the same
+  morning. Tagged Repeated leak.

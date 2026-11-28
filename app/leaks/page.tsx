@@ -382,7 +382,9 @@ export default function LeaksPage() {
               character — the healing points readers at Lucielle, but that is
               inference, not the post&rsquo;s claim. Unofficial translation, one
               source chain. The November 22 follow-up names its Echo set:
-              &ldquo;Oath of Tomorrow.&rdquo;
+              &ldquo;Oath of Tomorrow&rdquo; — and Seele&rsquo;s November 28 beta
+              overview gives the fuller name, &ldquo;Oath of Tomorrow&rsquo;s
+              Promise.&rdquo;
             </Claim>
             <Claim tag="Single leak">
               <strong>A named 4-cost Echo: &ldquo;Lost Beast.&rdquo;</strong> A Team
@@ -431,6 +433,14 @@ export default function LeaksPage() {
               itself is official from the November 20 gameplay reveal — the
               upgrade and skin system is not. The poster flags it himself:
               take with a grain of salt, all subject to change.
+            </Claim>
+            <Claim tag="Repeated leak">
+              <strong>The 4.0 beta is live.</strong> WuWa Universe announced
+              &ldquo;BETA 4.0 IS OUT&rdquo; on X (November 28), and Seele&rsquo;s
+              test-server content started landing the same morning — the new
+              names now circulating come from that beta. Everything in it is
+              a test build: names, numbers and content can all change before
+              the December 22 launch.
             </Claim>
             <Claim tag="Single leak">
               <strong>One rerun name: Qingxiao</strong>, the Aero Sword main DPS from Version 3.6,
