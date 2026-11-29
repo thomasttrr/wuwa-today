@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { hashId } from "@/lib/hash";
-import { getCharacter } from "@/lib/characters";
+import { getCharacter, getCharacterByName } from "@/lib/characters";
+import { banners } from "@/lib/data";
 import { getPrefarmGuide, prefarmGuides, prefarmHref } from "@/lib/prefarm";
 
 describe("hashId", () => {
@@ -40,5 +41,16 @@ describe("prefarmHref", () => {
   it("falls back to the plain character page for a slug with no guide", () => {
     expect(getPrefarmGuide("no-such-character")).toBeUndefined();
     expect(prefarmHref("no-such-character")).toBe("/characters/no-such-character");
+  });
+});
+
+describe("banner names resolve to characters", () => {
+  // The pull planner's phase track draws a portrait per 5-star (audit M8).
+  it("every 5-star on a banner maps to a character record", () => {
+    for (const b of banners) {
+      for (const c of b.characters.filter((x) => x.rarity === 5)) {
+        expect(getCharacterByName(c.name), `${b.id}: ${c.name}`).toBeDefined();
+      }
+    }
   });
 });

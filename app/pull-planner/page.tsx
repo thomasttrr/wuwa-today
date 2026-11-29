@@ -7,7 +7,7 @@ import PhaseTrack, { type PhaseNode } from "../../components/PhaseTrack";
 import PlannerAccounts, { type AccountPlan } from "../../components/PlannerAccounts";
 import UpdatedStamp from "../../components/UpdatedStamp";
 import { banners, bannerMeta, nextVersion, BUILD_NOW } from "../../lib/data";
-import { characters, getCharacter } from "../../lib/characters";
+import { getCharacter, getCharacterByName } from "../../lib/characters";
 import { elementColor } from "../../lib/elements";
 import { getPrefarmGuide, prefarmHref } from "../../lib/prefarm";
 import { tierFor } from "../../lib/tiers";
@@ -32,7 +32,6 @@ const PLANS_OUT_OF_DATE = bannerMeta.version !== PLAN_VERSION;
 const FIVE_STARS = ["lily", "sigrika", "qiuyuan", "yangyang-xuanling", "suisui", "hiyuki"] as const;
 type FiveStarSlug = (typeof FIVE_STARS)[number];
 
-const slugByName = new Map(characters.map((c) => [c.name, c.slug]));
 const bannerById = new Map(banners.map((b) => [b.id, b]));
 
 function info(slug: FiveStarSlug) {
@@ -82,7 +81,8 @@ export default function PullPlannerPage() {
       stars: b.characters
         .filter((c) => c.rarity === 5)
         .map((c) => {
-          const slug = slugByName.get(c.name);
+          // Banner names can carry a prefix ("Yangyang: Xuanling"); the loose lookup resolves them.
+          const slug = getCharacterByName(c.name)?.slug;
           return {
             name: c.name,
             thumb: slug ? thumbFor(slug, getCharacter(slug)?.profile.portrait_url) : null,
