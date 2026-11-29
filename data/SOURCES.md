@@ -1078,3 +1078,27 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   written record only. The timeline node for the beta was
   updated to November 28 (beta live), and File 05's check
   date moved to November 28.
+
+## 2026-11-29 — overnight beta finds (Tom approved all, Nov 29 07:32 ET)
+- Anna's Crown as a paid accessory + second-form render: SLL via
+  @wuwaguy X 2126863723323392011 (Nov 28 21:20 ET); Solon via
+  @WuWa_Verse1 X 2126866441966096760 (21:30) and the second-form
+  Crown render X 2126884337769386143 + Reddit 1y84u0h (22:42).
+- Anna timing-based attacks in her second form + her Tune Break:
+  Sleepy via @WuWa_Verse1 X 2126867632418689143 (21:35, 24s) and
+  X 2126885988366774294 + Reddit 1y84siw (22:46).
+- Lucielle accessory preview: Solon Leaks, Reddit 1y858v6 +
+  @WuWa_Verse1 X 2126891863345115263 (Nov 28 23:10).
+- Idle animations: Anna (Sleepy, @WuWa_Verse1 X
+  2126890451412423043, 23:06, 2:13) and Lucielle (Sleepy, X
+  2126890271224852943, 23:05, 1:18).
+- Whimpering Wastes "Tune Concord: Shifting" token: Seele,
+  Reddit 1y85jhf (Nov 28 23:26).
+- Further Sleepy gameplay clips: WuWa News aggregator
+  t.me/waves_wuthering/13789 (Anna, 0:55) and /13790 (Lucielle,
+  0:50), Nov 29 01:11 ET.
+- Aemeath / Anna / Lucielle "V1 standard rotation" showcase:
+  u/Pigeonfps, Reddit 1y87vhg (Nov 29 01:34).
+- All Single leak. No images or video hosted — written record
+  only, per the November 23 rule. Sweep date moved to
+  November 29.

@@ -110,7 +110,7 @@ export default function LeaksPage() {
         ← Home
       </Link>
 
-      <PageHero kicker="Version 4.0 and later · Leaks and rumors · Last sweep Nov 28, 2026" title="4.0+ leaks"
+      <PageHero kicker="Version 4.0 and later · Leaks and rumors · Last sweep Nov 29, 2026" title="4.0+ leaks"
         meta={<><UpdatedStamp /><RevealAllSpoilers /></>}
       >
         Version 4.0 skips 3.9 entirely and opens a whole new region — the New Federation —
@@ -291,6 +291,32 @@ export default function LeaksPage() {
               stats or effects; a corrected repost the same afternoon kept Anna&rsquo;s
               half unchanged.
             </Claim>
+            <Claim tag="Single leak">
+              <strong>The Crown is a paid accessory — and her second form wears it.</strong>{" "}
+              Posts via SLL (@wuwaguy, November 28) picture the Crown itself and describe
+              it as a paid item; a render via Solon the same night shows Anna&rsquo;s
+              second form wearing it. Neither image is hosted here.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Her second form&rsquo;s attacks turn on timing.</strong> A video via
+              Sleepy (@WuWa_Verse1, November 28) shows Anna in her second form landing
+              different attacks based on timing inputs. A 24-second clip; video only.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Her Tune Break, on video.</strong> Footage via Sleepy (Reddit and
+              @WuWa_Verse1, November 28) shows Anna performing her Tune Break — the
+              mechanic her whole kit turns on. Video only.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Her idle animations, on video.</strong> A video via Sleepy
+              (@WuWa_Verse1, November 28) runs two minutes of Anna&rsquo;s idle
+              animations in the beta. Video only.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>More gameplay footage.</strong> A further clip via Sleepy (WuWa News
+              aggregator, November 29) — 55 seconds, separate from the Seele and
+              Fractured Shores gameplay above. Video only.
+            </Claim>
           </div>
         </Reveal>
         <div style={{ height: "0.9rem" }} />
@@ -422,6 +448,22 @@ export default function LeaksPage() {
               version&rsquo;s image was wrong, and a corrected repost the same afternoon
               is the one this rests on. Readers take it for a sleeping mask; the post
               itself just names it. No stats or effects came with it.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Her accessory, pictured at last.</strong> A preview via Solon Leaks
+              (Reddit and @WuWa_Verse1, November 28) shows Lucielle&rsquo;s accessory up
+              close — the item the Seele post named an eyepatch. No price or effect
+              details came with it; the image is not hosted here.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Her idle animations, on video.</strong> A video via Sleepy
+              (@WuWa_Verse1, November 28) runs just over a minute of Lucielle&rsquo;s
+              idle animations in the beta. Video only.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>More gameplay footage.</strong> A further clip via Sleepy (WuWa News
+              aggregator, November 29) — 50 seconds, separate from the gameplay above.
+              Video only.
             </Claim>
           </div>
         </Reveal>
@@ -915,6 +957,19 @@ export default function LeaksPage() {
               <strong>The Journey Log gets a new face.</strong> A post to X (November 28)
               shows the Journey Log screen redesigned in the beta. One post, screenshot
               only.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>A Wastes token built for Tune Concord.</strong> A Seele post
+              (Reddit, November 28) shows a Whimpering Wastes token — &ldquo;Tune
+              Concord: Shifting&rdquo; — for the Sea Ruins of the Dirge stage: +30% final
+              damage and +30% to the team for 15 seconds, up to 2 uses. The first Wastes
+              token aimed squarely at Anna&rsquo;s mechanic.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Anna and Lucielle, in a real team rotation.</strong> A showcase post
+              (u/Pigeonfps, Reddit, November 29) runs a &ldquo;V1 standard rotation&rdquo;
+              of Aemeath, Anna and Lucielle together — the first footage of the pair in
+              an actual rotation rather than solo clips. Video only.
             </Claim>
           </div>
         </Reveal>
