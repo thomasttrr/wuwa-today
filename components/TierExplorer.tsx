@@ -14,6 +14,7 @@ import type { Placement, SourceKey, TierChar, TierModel, TierRole } from "@/lib/
 import { CharMedal, CharPoster } from "./CharThumb";
 import { ELEMENT_COLORS } from "@/lib/elements";
 import { bestPlacement, byTier, PRYDWEN_TIERS } from "@/lib/tier-rank";
+import useRoster from "./useRoster";
 
 const ROLES: ("All" | TierRole)[] = ["All", "DPS", "Hybrid", "Support"];
 const ROLE_LABEL: Record<string, string> = { All: "All roles", DPS: "DPS", Hybrid: "Hybrid", Support: "Support" };
@@ -29,7 +30,6 @@ const MODE_SHORT: Record<string, string> = {
   "Whimpering Wastes": "WhiWa",
   Overall: "Overall",
 };
-const ROSTER_KEY = "wuwa-today:roster";
 
 interface Placed {
   char: TierChar;
@@ -52,7 +52,7 @@ export default function TierExplorer({ model }: { model: TierModel }) {
   const [role, setRole] = useState<"All" | TierRole>("All");
   const [elements, setElements] = useState<Set<string>>(new Set());
   const [query, setQuery] = useState("");
-  const [owned, setOwned] = useState<Set<string>>(new Set());
+  const [owned, toggleOwned] = useRoster();
   const [rosterOnly, setRosterOnly] = useState(false);
   const [editRoster, setEditRoster] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
@@ -85,29 +85,6 @@ export default function TierExplorer({ model }: { model: TierModel }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(ROSTER_KEY);
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- post-hydration restore of the visitor's saved roster; the server render never reads localStorage.
-      if (raw) setOwned(new Set(JSON.parse(raw) as string[]));
-    } catch {
-      // storage unavailable: roster stays session-only
-    }
-  }, []);
-
-  const toggleOwned = (slug: string) => {
-    setOwned((prev) => {
-      const next = new Set(prev);
-      if (next.has(slug)) next.delete(slug);
-      else next.add(slug);
-      try {
-        window.localStorage.setItem(ROSTER_KEY, JSON.stringify([...next]));
-      } catch {
-        // storage unavailable: roster stays session-only
-      }
-      return next;
-    });
-  };
 
   /** Re-tiering changes go through a React transition so <ViewTransition>
    * slides each portrait from its old tier row to its new one. */

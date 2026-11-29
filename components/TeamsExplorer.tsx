@@ -9,10 +9,8 @@ import { elementColor } from "@/lib/elements";
 import type { Team, TeamMember, TeamsModel } from "@/lib/teams";
 import { unpackTeams, type PackedTeamsModel } from "@/lib/teams-wire";
 import { hashId } from "@/lib/hash";
+import useRoster from "./useRoster";
 
-/* Shared with the Tier List: marking a Resonator as owned on either page
-   carries over to the other. */
-const ROSTER_KEY = "wuwa-today:roster";
 
 const ELEMENT_ORDER = ["Fusion", "Glacio", "Aero", "Electro", "Havoc", "Spectro"];
 
@@ -89,20 +87,11 @@ export default function TeamsExplorer({ data }: { data: PackedTeamsModel }) {
     return () => window.removeEventListener("hashchange", openHashedTeam);
   }, []);
   const [focus, setFocus] = useState<string | null>(null);
-  const [owned, setOwned] = useState<Set<string>>(() => new Set());
+  // Shared with the Tier List: marking a Resonator as owned on either page carries over.
+  const [owned, toggleOwned] = useRoster();
   const [fieldable, setFieldable] = useState(false);
   const [editRoster, setEditRoster] = useState(false);
   const [active, setActive] = useState<string>(SECTIONS[0].id);
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(ROSTER_KEY);
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- post-hydration restore of the visitor's saved roster; the server render never reads localStorage.
-      if (saved) setOwned(new Set(JSON.parse(saved) as string[]));
-    } catch {
-      // storage unavailable: roster stays session-only
-    }
-  }, []);
 
   // Highlight the section currently in view in the jump bar.
   useEffect(() => {
@@ -120,19 +109,6 @@ export default function TeamsExplorer({ data }: { data: PackedTeamsModel }) {
     return () => io.disconnect();
   }, []);
 
-  const toggleOwned = (slug: string) => {
-    setOwned((prev) => {
-      const next = new Set(prev);
-      if (next.has(slug)) next.delete(slug);
-      else next.add(slug);
-      try {
-        window.localStorage.setItem(ROSTER_KEY, JSON.stringify([...next]));
-      } catch {
-        // storage unavailable: roster stays session-only
-      }
-      return next;
-    });
-  };
 
   const filter: Filter = { focus, fieldable, owned };
   const filtering = focus !== null || fieldable;
