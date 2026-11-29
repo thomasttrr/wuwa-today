@@ -11,14 +11,7 @@ import { DESKTOP_PRIMARY, MOBILE_PRIMARY, NAV_ITEMS, SEARCH_EVENT, isActiveHref 
 const CommandPalette = dynamic(() => import("./CommandPalette"));
 const MoreSheet = dynamic(() => import("./MoreSheet"));
 
-export interface SearchItem {
-  kind: "page" | "character" | "action";
-  label: string;
-  href: string;
-  hint: string;
-  color?: string;
-  image?: string;
-}
+export type { SearchItem } from "@/lib/search";
 
 /* Shortcut hint: ⌘K on Apple devices, Ctrl K everywhere else. Read through
    useSyncExternalStore so the static HTML (and hydration) uses "Ctrl K" and
