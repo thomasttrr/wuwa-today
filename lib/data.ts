@@ -5,6 +5,7 @@ import outfitsRaw from "../data/outfits.json";
 import versionNotesRaw from "../data/version-notes.json";
 import launchRaw from "../data/launch.json";
 import { formatServerDate } from "./dates";
+import { codesLiveAt, liveNewestFirst, parseBuildNow, statusAt } from "./status";
 
 export type BannerStatus = "active" | "upcoming" | "ended";
 export type CharacterStatus = "new" | "rerun" | "rate-up";
@@ -165,9 +166,6 @@ export interface SelectorConvene {
 export const selectors: SelectorConvene[] =
   (bannersRaw as { selectors?: SelectorConvene[] }).selectors ?? [];
 
-export const activeCodes = allActiveCodes.filter(
-  (c) => !c.expiresAt || Number.isNaN(Date.parse(c.expiresAt)) || Date.parse(c.expiresAt) > Date.now(),
-);
 export const codesMeta = (codesRaw as { _meta: { updatedAt: string } })._meta;
 
 export const events = (eventsRaw as { events: GameEvent[] }).events;
@@ -197,18 +195,19 @@ export const outfitsMeta = (outfitsRaw as { _meta: { updatedAt: string } })._met
 // stored value is the fallback only when a record has no usable dates.
 /* Set WUWA_BUILD_NOW (any ISO date) to preview how the site reads on another
    day, e.g. WUWA_BUILD_NOW=2026-12-22T12:00:00Z npm run build. Unset in
-   production, where the real build time is used. */
-export const BUILD_NOW = process.env.WUWA_BUILD_NOW ? Date.parse(process.env.WUWA_BUILD_NOW) : Date.now();
+   production, where the real build time is used. A value that doesn't parse
+   fails the build (lib/status.ts). */
+export const BUILD_NOW = parseBuildNow(process.env.WUWA_BUILD_NOW, Date.now());
 export function statusFromDates<T extends { startsAt: string; endsAt: string | null; status: string }>(x: T): string {
-  const s = Date.parse(x.startsAt);
-  const e = x.endsAt ? Date.parse(x.endsAt) : null;
-  if (Number.isNaN(s)) return x.status;
-  if (BUILD_NOW < s) return "upcoming";
-  if (e === null) return "active";
-  return BUILD_NOW < e ? "active" : "ended";
+  return statusAt(x, BUILD_NOW);
 }
 
-export const activeBanners = banners.filter((b) => statusFromDates(b) === "active");
+// Same build instant as every other status on the page (not Date.now()), so
+// a WUWA_BUILD_NOW preview drops the codes that would have expired by then.
+export const activeCodes = codesLiveAt(allActiveCodes, BUILD_NOW);
+
+/** Live banners, the most recently started first: [0] is the one to lead with. */
+export const activeBanners = liveNewestFirst(banners, BUILD_NOW);
 if (activeBanners.length === 0) {
   // The home hero, banners page and accent color are decided at build time.
   // See UPDATE_PLAYBOOK.md ("Scheduled redeploys") — rebuild at each phase boundary.
