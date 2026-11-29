@@ -26,6 +26,7 @@ import {
 import { characters, getCharacterByName } from "../../lib/characters";
 import { elementColor } from "../../lib/elements";
 import { tierFor } from "../../lib/tiers";
+import { sourceHost } from "../../lib/url";
 import { thumbFor } from "../../lib/renders";
 import { CharMedal, CharPoster } from "../../components/CharThumb";
 import "./banners.css";
@@ -399,7 +400,7 @@ export default function BannersPage() {
                   {live.sources.map((s) => (
                     <li key={s}>
                       <a href={s} target="_blank" rel="noopener noreferrer">
-                        {new URL(s).hostname.replace(/^www\./, "")}
+                        {sourceHost(s)}
                       </a>
                     </li>
                   ))}

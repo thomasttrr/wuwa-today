@@ -333,7 +333,9 @@ export default async function CharacterPage({
   const tier = char.tier_badge;
   const { prev, next } = prevNextCharacter(slug);
   const tiers = tierFor(slug);
-  const render = (rendersData.renders as Record<string, RenderEntry>)[slug] ?? null;
+  // An entry with no sizes has nothing to draw: use the portrait hero instead.
+  const entry = (rendersData.renders as Record<string, RenderEntry>)[slug];
+  const render = entry && entry.sizes.length > 0 ? entry : null;
 
   const visibleWeapons = build.ranked_weapons.slice(0, 4);
   const extraWeapons = build.ranked_weapons.slice(4);

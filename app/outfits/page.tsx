@@ -5,6 +5,7 @@ import PageHero from "@/components/PageHero";
 import { outfits, outfitsMeta, formatServerDate } from "../../lib/data";
 import { getCharacter } from "../../lib/characters";
 import Wardrobe from "./Wardrobe";
+import { sourceHost } from "@/lib/url";
 import type { Cosmetic, Shelf, ShelfKey } from "./types";
 import "./outfits.css";
 
@@ -50,13 +51,7 @@ const isPlainVersion = (v: string) => /^\d+\.\d+$/.test(v);
 const versionNum = (v: string) => (isPlainVersion(v) ? parseFloat(v) : -1);
 const NEWEST = Math.max(...outfits.map((o) => versionNum(o.version)));
 
-function host(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return url;
-  }
-}
+const host = sourceHost;
 
 /** A generated "-w480" sibling, when scripts/make-outfit-thumbs.mjs made one. */
 function thumbOf(image: string | null): string | null {
