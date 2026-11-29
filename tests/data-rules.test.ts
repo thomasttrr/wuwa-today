@@ -1,0 +1,308 @@
+import { describe, expect, it } from "vitest";
+import {
+  checkBannerOverlaps,
+  checkBanners,
+  checkCharacters,
+  checkCodes,
+  checkEventByIdCalls,
+  checkEvents,
+  checkPrydwenTiers,
+  checkRedirects,
+  checkRenders,
+  checkTierList,
+  createReport,
+  isDate,
+  isHttpUrl,
+  notDate,
+} from "../scripts/data-rules.mjs";
+import { collect } from "../scripts/check-data.mjs";
+
+const allFiles = { publicFile: () => true };
+const noFiles = { publicFile: () => false };
+
+const banner = (over: Record<string, unknown> = {}) => ({
+  id: "3.8-phase-1",
+  startsAt: "2026-11-12T10:00:00+08:00",
+  endsAt: "2026-12-03T09:59:00+08:00",
+  characters: [{ name: "Lily" }],
+  sources: ["https://example.com/notice"],
+  ...over,
+});
+
+describe("dates", () => {
+  it("accepts ISO timestamps with an offset or Z only", () => {
+    expect(isDate("2026-12-03T03:59:00+08:00")).toBe(true);
+    expect(isDate("2026-12-03T03:59Z")).toBe(true);
+    expect(isDate("2026-12-03T03:59:00")).toBe(false);
+    expect(isDate("2026-12-3")).toBe(false);
+    expect(isDate(null)).toBe(false);
+  });
+  it("explains a missing offset", () => {
+    expect(notDate("2026-12-03T03:59:00")).toMatch(/needs a UTC offset/);
+    expect(notDate("soon")).toBe("soon");
+  });
+  it("isHttpUrl rejects junk and non-web schemes", () => {
+    expect(isHttpUrl("https://www.youtube.com/watch?v=1")).toBe(true);
+    expect(isHttpUrl("youtube.com/watch")).toBe(false);
+    expect(isHttpUrl("javascript:alert(1)")).toBe(false);
+    expect(isHttpUrl(undefined)).toBe(false);
+  });
+});
+
+describe("checkBanners", () => {
+  it("passes a clean file and collects ids, history and selectors", () => {
+    const r = createReport();
+    const { bannerIds, selectorIds } = checkBanners(
+      {
+        _meta: { version: "3.8" },
+        banners: [banner()],
+        history: [{ id: "3.7-phase-2" }],
+        selectors: [{ id: "starpath-ii", startsAt: "2026-11-12T10:00:00+08:00", endsAt: "2026-12-21T10:00:00+08:00" }],
+      },
+      allFiles,
+      r,
+    );
+    expect(r.errors).toEqual([]);
+    expect([...bannerIds]).toEqual(["3.8-phase-1", "3.7-phase-2"]);
+    expect([...selectorIds]).toEqual(["starpath-ii"]);
+  });
+
+  it("reports duplicates, bad dates, empty casts, missing art and bad sources", () => {
+    const r = createReport();
+    checkBanners(
+      {
+        _meta: {},
+        banners: [
+          banner(),
+          banner({ startsAt: "2026-12-03T04:00:00", endsAt: "2026-12-01T00:00:00+08:00", characters: [], image: "/x.webp", sources: ["not a url"] }),
+        ],
+      },
+      noFiles,
+      r,
+    );
+    const all = r.errors.join("\n");
+    expect(all).toMatch(/duplicate id/);
+    expect(all).toMatch(/startsAt is not a date: 2026-12-03T04:00:00 \(needs a UTC offset/);
+    expect(all).toMatch(/no characters/);
+    expect(all).toMatch(/image not found in public\/: \/x.webp/);
+    expect(all).toMatch(/source is not an http\(s\) URL: not a url/);
+    expect(all).toMatch(/_meta: missing version/);
+  });
+
+  it("checks nextVersion dates", () => {
+    const r = createReport();
+    checkBanners({ _meta: { version: "3.8" }, banners: [], nextVersion: { launchAt: "2026-12-22" } }, allFiles, r);
+    expect(r.errors.join()).toMatch(/nextVersion: launchAt is not a date/);
+  });
+
+  it("warns (does not fail) when phases overlap, naming the one the site leads with", () => {
+    const r = createReport();
+    checkBannerOverlaps(
+      [banner(), banner({ id: "3.8-phase-2", startsAt: "2026-12-03T04:00:00+08:00", endsAt: "2026-12-21T11:59:00+08:00" })],
+      r,
+    );
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toHaveLength(1);
+    expect(r.warnings[0]).toMatch(/3.8-phase-2: starts 6 h before 3.8-phase-1 ends.*leads with 3.8-phase-2/);
+  });
+
+  it("does not warn for back-to-back phases", () => {
+    const r = createReport();
+    checkBannerOverlaps([banner(), banner({ id: "b", startsAt: "2026-12-03T09:59:00+08:00", endsAt: "2026-12-21T11:59:00+08:00" })], r);
+    expect(r.warnings).toEqual([]);
+  });
+});
+
+describe("checkEvents", () => {
+  const ctx = (files: string[]) => ({ publicFile: (u: string) => files.includes(u), appRoutes: new Set(["/", "/events", "/whimpering-wastes"]) });
+  const ev = (over: Record<string, unknown> = {}) => ({ id: "tower", name: "Tower", startsAt: "2026-11-12T10:00:00+08:00", endsAt: null, ...over });
+
+  it("allows open-ended events and links to real pages", () => {
+    const r = createReport();
+    checkEvents({ events: [ev({ href: "/whimpering-wastes#rewards" })] }, ctx([]), r);
+    expect(r.errors).toEqual([]);
+  });
+
+  it("reports a link to a page that doesn't exist", () => {
+    const r = createReport();
+    checkEvents({ events: [ev({ href: "/no-such-page" })] }, ctx([]), r);
+    expect(r.errors.join()).toMatch(/href points at a page that doesn't exist: \/no-such-page/);
+  });
+
+  it("requires the thumbnail for event art and says how to make it", () => {
+    const r = createReport();
+    checkEvents({ events: [ev({ image: "/images/events/tower.webp" })] }, ctx(["/images/events/tower.webp"]), r);
+    expect(r.errors).toEqual(["events.json tower: thumbnail missing: /images/events/thumbs/tower.webp — run npm run thumbs:events"]);
+    const ok = createReport();
+    checkEvents({ events: [ev({ image: "/images/events/tower.webp" })] }, ctx(["/images/events/tower.webp", "/images/events/thumbs/tower.webp"]), ok);
+    expect(ok.errors).toEqual([]);
+  });
+
+  it("checks eventById() calls against the event ids", () => {
+    const r = createReport();
+    checkEventByIdCalls([{ path: "app/x/page.tsx", text: 'eventById("tower"); eventById( "gone" )' }], new Set(["tower"]), r);
+    expect(r.errors).toEqual(['app/x/page.tsx: eventById("gone") — no such event in data/events.json']);
+  });
+});
+
+describe("checkCharacters and checkTierList", () => {
+  const launched = (slug: string, over: Record<string, unknown> = {}) => ({
+    slug,
+    name: slug,
+    game_version: "3.8",
+    profile: { element: "Spectro", rarity: 5, portrait_url: `/images/chars/${slug}.webp` },
+    pull_verdict: { verdict: "Pull", verdict_label: "Pull", banner_id: "3.8-phase-1", published_at: "2026-11-06" },
+    build: { ranked_weapons: [{ name: "Lullaby" }], echo_sets: [{ name: "Set" }] },
+    teams: [],
+    teams_meta: {},
+    sources: [],
+    tier_badge: { tier: "S" },
+    ...over,
+  });
+  const pre = (slug: string) =>
+    launched(slug, {
+      profile: { element: "Fusion", rarity: 5, portrait_url: `/images/chars/${slug}.webp`, uncertain_or_prerelease: true },
+      pull_verdict: { verdict: "Wait", verdict_label: "Wait", banner_id: "3.8-phase-1", published_at: "2026-11-20", uncertain_or_prerelease: true },
+      build: { uncertain_or_prerelease: true },
+      teams_meta: { uncertain_or_prerelease: true },
+      tier_badge: { tier: "UNKNOWN", uncertain_or_prerelease: true },
+    });
+  const ctx = (loader: string) => ({ publicFile: () => true, loaderSource: loader, bannerIds: new Set(["3.8-phase-1"]), selectorIds: new Set<string>() });
+
+  it("passes launched and fully pre-release characters, and exempts pre-release from the tier list", () => {
+    const r = createReport();
+    const chars = checkCharacters(
+      [
+        { name: "lily.json", data: launched("lily") },
+        { name: "anna.json", data: pre("anna") },
+      ],
+      ctx("@/data/characters/lily.json @/data/characters/anna.json"),
+      r,
+    );
+    expect(r.errors).toEqual([]);
+    expect([...chars.preReleaseSlugs]).toEqual(["anna"]);
+    checkTierList({ tiers: [{ tier: "S", members: [{ slug: "lily" }] }] }, chars, r);
+    expect(r.errors).toEqual([]);
+  });
+
+  it("rejects a half-flagged pre-release file", () => {
+    const r = createReport();
+    const half = pre("anna");
+    (half.build as Record<string, unknown>).uncertain_or_prerelease = false;
+    checkCharacters([{ name: "anna.json", data: half }], ctx("@/data/characters/anna.json"), r);
+    expect(r.errors.join()).toMatch(/half-flagged pre-release state/);
+  });
+
+  it("reports bad JSON, a slug mismatch, a missing import and an unknown banner id", () => {
+    const r = createReport();
+    checkCharacters(
+      [
+        { name: "broken.json", error: "Unexpected token" },
+        { name: "lily.json", data: launched("lilly", { pull_verdict: { verdict: "x", verdict_label: "x", banner_id: "9.9-phase-1", published_at: "2026-11-06" } }) },
+      ],
+      ctx(""),
+      r,
+    );
+    const all = r.errors.join("\n");
+    expect(all).toMatch(/broken.json: invalid JSON/);
+    expect(all).toMatch(/slug "lilly" doesn't match the file name/);
+    expect(all).toMatch(/not imported in lib\/characters.ts/);
+    expect(all).toMatch(/banner_id "9.9-phase-1" is not a banner/);
+  });
+
+  it("tier list: unplaced, double-placed, unknown slug and badge mismatch", () => {
+    const r = createReport();
+    const chars = checkCharacters(
+      [
+        { name: "lily.json", data: launched("lily") },
+        { name: "hsin.json", data: launched("hsin", { tier_badge: { tier: "A" } }) },
+        { name: "zani.json", data: launched("zani") },
+      ],
+      ctx("@/data/characters/lily.json @/data/characters/hsin.json @/data/characters/zani.json"),
+      r,
+    );
+    checkTierList(
+      {
+        tiers: [
+          { tier: "S", members: [{ slug: "lily" }, { slug: "hsin" }, { slug: "ghost" }] },
+          { tier: "A", members: [{ slug: "lily" }, { name: "No Slug" }] },
+        ],
+      },
+      chars,
+      r,
+    );
+    const all = r.errors.join("\n");
+    expect(all).toMatch(/lily: placed twice \(S and A\)/);
+    expect(all).toMatch(/ghost: no character file/);
+    expect(all).toMatch(/No Slug: member has no slug/);
+    expect(all).toMatch(/zani.json: has a character file but no tier placement/);
+    expect(all).toMatch(/hsin.json: tier_badge.tier is "A" but data\/tier-list.json places them in "S"/);
+  });
+});
+
+describe("checkPrydwenTiers", () => {
+  it("rejects tier keys the explorer has no row for", () => {
+    const r = createReport();
+    checkPrydwenTiers({ modes: { Overall: { DPS: { T0: ["Hsin"], T5: ["Calcharo"] } } } }, ["T0", "T1"], r);
+    expect(r.errors).toEqual(['tier-list-prydwen.json modes.Overall.DPS: unknown tier "T5" — use one of T0, T1']);
+  });
+});
+
+describe("checkCodes", () => {
+  it("rejects an active code on the dead list (any case) and warns on missing sources", () => {
+    const r = createReport();
+    checkCodes({ active: [{ code: "WUWA2026", expiresAt: null }, { code: "live1", expiresAt: "2026-12-01", verifiedBy: ["a"] }] }, { expired: [{ code: "wuwa2026" }] }, r);
+    expect(r.errors).toEqual(["codes.json WUWA2026: is active but also listed in codes-excluded.json", "codes.json live1: expiresAt is not a date: 2026-12-01 (needs a UTC offset, e.g. +08:00)"]);
+    expect(r.warnings).toEqual(["codes.json WUWA2026: no verifiedBy sources"]);
+  });
+});
+
+describe("checkRenders", () => {
+  it("requires sizes with real files and dimensions", () => {
+    const r = createReport();
+    checkRenders(
+      {
+        renders: {
+          lily: { sizes: [{ file: "/r/lily-600.webp", w: 600, h: 1200 }] },
+          hsin: { sizes: [] },
+          zani: { sizes: [{ file: "/r/zani.webp", w: 0, h: 10 }] },
+        },
+      },
+      { publicFile: (u: string) => u !== "/r/zani.webp" },
+      r,
+    );
+    expect(r.errors).toEqual([
+      "renders.json hsin: no sizes — add at least one { file, w, h }",
+      "renders.json zani: size /r/zani.webp needs positive w and h",
+      "renders.json zani: file not found in public/: /r/zani.webp",
+    ]);
+  });
+});
+
+describe("checkRedirects", () => {
+  it("compares both lists, including the permanent flag", () => {
+    const r = createReport();
+    checkRedirects(
+      [
+        { source: "/codes", destination: "/", permanent: true },
+        { source: "/guides", destination: "/characters", permanent: true },
+      ],
+      [
+        { source: "/codes", destination: "/", permanent: true },
+        { source: "/guides", destination: "/characters", permanent: false },
+      ],
+      r,
+    );
+    expect(r.errors).toEqual([
+      "vercel.json: missing redirect from next.config.js: /guides -> /characters (308)",
+      "next.config.js: missing redirect from vercel.json: /guides -> /characters (307)",
+    ]);
+  });
+});
+
+describe("the real data", () => {
+  it("passes every rule (same as npm run check)", async () => {
+    const { errors } = await collect();
+    expect(errors).toEqual([]);
+  });
+});
