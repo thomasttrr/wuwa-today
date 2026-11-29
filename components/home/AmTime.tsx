@@ -2,20 +2,16 @@
 
 import useNow from "../useNow";
 import CdBoot from "../CdBoot";
+import { relSpan } from "@/lib/dates";
+
+// The span formatter lives in lib/dates.ts (pure, tested); re-exported so
+// home components keep importing it from here.
+export { relSpan };
 
 const D = 86_400_000;
 const H = 3_600_000;
 const M = 60_000;
 const pad = (n: number) => String(n).padStart(2, "0");
-
-/** "14d 6h", "5h 12m", "38m": the site's short relative span. */
-export function relSpan(ms: number): string {
-  const v = Math.max(0, ms);
-  const d = Math.floor(v / D);
-  const h = Math.floor((v % D) / H);
-  const m = Math.floor((v % H) / M);
-  return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`;
-}
 
 /**
  * AmCountdown — the hero's four-cell countdown in display serif numerals.
