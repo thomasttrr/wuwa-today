@@ -1138,3 +1138,26 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   unidentified; may duplicate items above.
 - All Single leak. No images or video hosted — written
   record only, per the November 23 rule.
+
+## 2026-11-29 — morning finds, two batches (Tom approved all, Nov 29 10:30 ET)
+- New player support / trial characters: Seele via Reddit
+  1y8fqxk (09:18) — title-level only.
+- 21GUNS: Seele via aggregator t.me/waves_wuthering/13832
+  (09:26) — in-game view; 4-star Broadblade; the name is
+  flagged unofficial in the post itself.
+- Lucielle fixed gameplay: FS via @WuWa_Verse1 X
+  2127048253086765526 (09:33).
+- 4.0 bosses in-game: Seele / Hiragara via aggregator
+  t.me/waves_wuthering/13833 (09:35) + Reddit 1y8g52x
+  (09:37).
+- Lucielle photo collections Vol.1 + Vol.2: Pero Waves via
+  aggregator t.me/waves_wuthering/13848 + /13855 and
+  @WuWa_Verse1 X 2127051314890723828 (09:45-09:46).
+- Mosasaurus boss moveset showcase (2:57): Sleepy via
+  aggregator t.me/waves_wuthering/13865 (09:51).
+- Additional Matrix buff (+45% end damage, Singularity
+  Expansion only): Seele via Reddit 1y8ghkl (09:52).
+- New boss intro animation: Sleep via Reddit 1y8goxt
+  (10:01) — boss not named in the title.
+- All Single leak. No images or video hosted — written
+  record only, per the November 23 rule.

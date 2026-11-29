@@ -511,6 +511,17 @@ export default function LeaksPage() {
               name is itself still leak-grade — she is not in the beta data — so the
               chart is shape, not verdicts.
             </Claim>
+            <Claim tag="Single leak">
+              <strong>Her gameplay, fixed cut.</strong> A corrected gameplay video via
+              FS (@WuWa_Verse1, November 29) — a fixed version of her earlier footage.
+              Video only.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Photo collections.</strong> Photo sets via Pero Waves (aggregator
+              and @WuWa_Verse1, November 29) gather Lucielle shots from the beta across
+              two volumes — the match to Anna&rsquo;s photo set in File 01. Images
+              only; not hosted here.
+            </Claim>
           </div>
         </Reveal>
       </div>
@@ -1047,6 +1058,38 @@ export default function LeaksPage() {
               screenshot set (aggregator, November 29, ten images) circulated without a
               legible caption. It could not be matched to the items above or told apart
               from them, so it is recorded here as unidentified rather than guessed at.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Support characters for new players, title only.</strong> A post
+              via Seele (Reddit, November 29) covers 4.0&rsquo;s new-player support /
+              trial characters. Only the title is verified — which characters, and how
+              the support works, goes unrecorded until the post is read in full.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>A broadblade called 21GUNS.</strong> An in-game view via Seele
+              (aggregator, November 29) shows a 4-star Broadblade carrying the name
+              &ldquo;21GUNS&rdquo; — the post itself flags that as an unofficial name,
+              so the release name may differ.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>The bosses, in-game.</strong> Posts via Seele and Hiragara
+              (aggregator and Reddit, November 29) show the 4.0 bosses inside the game,
+              beyond the model shots recorded above. Images only; not hosted here.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>The Mosasaurus, fighting.</strong> A moveset showcase via Sleepy
+              (aggregator, November 29) runs just under three minutes of the shark-like
+              boss in combat. Video only.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>A boss intro animation.</strong> A video via Sleep (Reddit,
+              November 29) shows a new boss&rsquo;s intro animation. The title
+              doesn&rsquo;t say which boss, so that goes unrecorded here.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>One more Matrix buff.</strong> A post via Seele (Reddit, November
+              29) adds a buff the full list above doesn&rsquo;t carry: +45% end damage,
+              usable only in Singularity Expansion.
             </Claim>
           </div>
         </Reveal>
