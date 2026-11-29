@@ -54,3 +54,15 @@ describe("banner names resolve to characters", () => {
     }
   });
 });
+
+describe("home 4.0 takeover gate", () => {
+  it("shows only for a pending, dated 4.0", async () => {
+    const { hasV4Takeover, V4_VERSION } = await import("@/lib/v4-cast");
+    expect(V4_VERSION).toBe("4.0");
+    expect(hasV4Takeover({ version: "4.0", launchLabel: "Dec 22, 2026" }, true)).toBe(true);
+    expect(hasV4Takeover({ version: "4.0", launchLabel: "Dec 22, 2026" }, false)).toBe(false);
+    expect(hasV4Takeover({ version: "4.0" }, true)).toBe(false);
+    expect(hasV4Takeover({ version: "4.1", launchLabel: "Feb 2, 2027" }, true)).toBe(false);
+    expect(hasV4Takeover(null, true)).toBe(false);
+  });
+});

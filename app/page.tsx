@@ -19,7 +19,7 @@ import { getCharacterByName } from "../lib/characters";
 import { elementColor } from "../lib/elements";
 import { fullRender, thumbFor } from "../lib/renders";
 import { prefarmGuides, prefarmHref } from "../lib/prefarm";
-import { V4_CAST, V4_LAUNCH_DAY, V4_TITLE, V4_TRAILER } from "../lib/v4-cast";
+import { hasV4Takeover, V4_CAST, V4_LAUNCH_DAY, V4_TITLE, V4_TRAILER } from "../lib/v4-cast";
 import { ARCHIVE_FILE, ARCHIVE_OPEN_QUESTION, ARCHIVE_RECORDS, ARCHIVE_TITLE } from "../lib/archive";
 import "./home.css";
 
@@ -190,10 +190,13 @@ export default function HomePage() {
   /* The next-version takeover shows once it is revealed with a launch date,
      until its real banners are entered in banners.json. */
   const showNext = !!nextVersion?.launchLabel && nextVersionPending;
+  // The 4.0 hero slide and Federation band use lib/v4-cast.ts, so they show
+  // only while the pending version is 4.0 (the generic "arrives" lines stay).
+  const takeover = hasV4Takeover(nextVersion, nextVersionPending);
   const launchShort = nextVersion?.launchLabel?.replace(/,\s*\d{4}$/, "") ?? "";
 
   const heroNext =
-    showNext && nextVersion
+    takeover && nextVersion
       ? {
           version: nextVersion.version,
           title: V4_TITLE,
@@ -490,7 +493,7 @@ export default function HomePage() {
         </section>
       )}
 
-      {showNext && nextVersion && (
+      {takeover && nextVersion && (
         <section className="am-blk am-wrap am-fed" id="fed" aria-labelledby="am-h-fed">
           <SectionHead
             id="am-h-fed"
