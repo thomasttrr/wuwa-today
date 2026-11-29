@@ -1007,3 +1007,74 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   https://x.com/WuWa_Verse1/status/2126683030995472884 —
   corroborated by Seele's test-server content the same
   morning. Tagged Repeated leak.
+
+- 2026-11-28: The 4.0 beta-day sweep published to /leaks at
+  Tom's approval ("Approve all buckets" plus per-report
+  approvals, November 28, 2026 ~21:47 ET). ~45 claims added
+  across Files 01–03, all from November 28 beta sources:
+  (1) Nanako CC cards via the WuWa News Telegram aggregator —
+  Anna's and Lucielle's full Resonance Chains (S1–S6, names
+  and headline effects), the signature weapon cards
+  "Nightmare's Desire" (Rectifier, ATK 588 / Crit Rate
+  24.3%; a Seele weapon-menu screenshot the same morning read
+  ATK 587 — the discrepancy is printed in the claim) and
+  "Meow" (Pistols, ATK 413 / ER 77.04%), Calcharo's 4-star
+  "Old Fang" (Broadblade, ATK 463 / Crit Rate 12.15%, Lawless
+  Zone +100% Crit DMG), and the full 2pc/5pc text of the two
+  Echo sets under their short titles "Thorns of Ambition"
+  (#13777) and "Vow for Tomorrow" (#13778) —
+  https://t.me/waves_wuthering/13777 and
+  https://t.me/waves_wuthering/13778. (2) Nanoka's published
+  4.0.0 beta kits (nanoka.cc) and the 4.0 banner post —
+  Phase 1 Anna + Aemeath/Mornye reruns, Phase 2 Lucielle +
+  Qingxiao/Denia reruns, 4-stars Chixia/Mortefi/Lumi and
+  Aalto/Yangyang/Buling; the Lucy/Rebecca Phase 1 slots were
+  dropped in a later version of the post, and GameData Leaks'
+  "4.0 rerun addition info" post (Reddit 1y7pwgt, November 28
+  11:21 ET, flaired Reliable; read in full for this entry)
+  says the pair are "new role, not collab roles return" —
+  wording readers dispute (角色 reads as both "character" and
+  "role"); the claim prints the dispute rather than a side.
+  (3) Encore.moe's Endstate Matrix all-buffs datamine via the
+  aggregator (#13765, full text read for this entry) —
+  https://t.me/waves_wuthering/13765. Publishing it closes
+  the Team Gemberry78 Matrix buffs claim reported November 23
+  as covered (the datamined general list supersedes the
+  character-specific single leak). (4) Seele's beta overview
+  (Reddit 1y7mjt4), loading screen (1y7o6zi), Matrix update
+  detail (1y7omlh), Rebecca's extra Vigor (1y7pmee), the
+  "sus" rewards bar (1y7pvpf), More Matrix Stuffs (1y7qzqq),
+  Story Journal (1y7qblc), Lucielle-with-her-dog (1y7qfg8),
+  new Hologram (1y7rbzi), Character Encounters (1y7rb7t),
+  new map location (1y7qx33), Federation map material
+  (1y7r0bg), new region climate (1y7qjwd), QoL tutorial
+  switch (1y7owfe), Tune Concord (1y7tgon), and the
+  accessories post as corrected (1y7s67l; Anna Crown,
+  Lucielle eyepatch). (5) FS posts: weapon-menu stats
+  (1y7p5s8), boss models (1y7ozd1), Sonata set icons
+  (1y7ot0s), weather switches (X 2126702780677058917),
+  Lucielle's 2 Matrix Vigors (X 2126693221333918040), Mecha
+  modules (1y7t5d3), Tune Concord follow-up (1y7tucj),
+  better-quality gameplay clips (1y7w7m7, 1y7w9nz), Lucielle
+  menu animations (1y7xifn), Anna menu animations (1y7zmbc),
+  login background day variant (1y7tq1n) and the four
+  time-of-day loading-screen variants (X
+  2126820931513008299). (6) Hiragara: Forte bars (1y7pajp),
+  skill icons (t.me/waves_wuthering/13705), Lucielle stickers
+  (#13710), shark elite/Echo render (X 2126702997447270403),
+  new glider (1y7uipk — title only; the image was not opened,
+  and the claim says so). (7) GameData: boss size comparison
+  (1y7rcyf), Lucielle's dragon size render (1y7srf7).
+  (8) Anna/Lucielle gameplay videos and early kit summaries
+  (@wuwaguy X 2126719725271236690, 2126716545934217622; Seele
+  1y7qj8n), menu animations pair video (Seele 1y7q2tj),
+  dragon riding (FS 1y7qkut), map demo video (FS X
+  2126727375547437393), Journey Log UI (X
+  2126781049908683208), Lynae-vs-Anna comparison (Mawla STC),
+  another new boss (WuWa Land, t.me/waves_wuthering/13751 —
+  title only), and the beta image batch
+  (t.me/waves_wuthering/13711–13747). No leaked images were
+  hosted — per the November 23 rule the page carries the
+  written record only. The timeline node for the beta was
+  updated to November 28 (beta live), and File 05's check
+  date moved to November 28.

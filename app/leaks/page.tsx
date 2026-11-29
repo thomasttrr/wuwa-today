@@ -96,7 +96,7 @@ function FileHead({ file, title, blurb }: { file: string; title: string; blurb: 
 
 const TIMELINE: { when: string; what: string; hot?: boolean }[] = [
   { when: "Nov 17, 2026", what: "Kuro reveals 4.0 — the trailer and all seven character drips land in one evening" },
-  { when: "Late Nov – early Dec", what: "4.0 closed beta runs; kit details usually leak here" },
+  { when: "Nov 28, 2026", what: "The 4.0 closed beta opens — the datamine flood follows the same morning" },
   { when: "Dec 21, 2026", what: "Version 3.8 ends — the last patch of the 3.X arc" },
   { when: "Dec 22, 2026", what: "Version 4.0 launches (UTC+8): New Federation", hot: true },
   { when: "Mid-January 2027", what: "Phase 2 — Lucielle's projected banner window" },
@@ -246,6 +246,51 @@ export default function LeaksPage() {
               months before her own banner. No screenshots came with the claim, so for now it
               is one text post; players finishing the 3.8 story will settle it either way.
             </Claim>
+            <Claim tag="Single leak">
+              <strong>Her Resonance Chain is out, S1 to S6.</strong> Nanako&rsquo;s beta
+              cards (November 28) name them: Scarlet Verdict, New Moon Eclipsed, Full Moon
+              Crowned, Beyond the Sun, Within the Shade, Flawed Justice, and May My Reverie
+              Never End. The headline numbers: her fourth chain raises her ATK by 20%, and
+              the chain works through her Bloodthirst stacks and her two Resonance Modes —
+              Tune Rupture and Tune Concord. Beta text; names and numbers can change before
+              launch.
+            </Claim>
+            <Claim tag="Datamined">
+              <strong>Her signature weapon: &ldquo;Nightmare&rsquo;s Desire.&rdquo;</strong>{" "}
+              The beta weapon card (Nanako, November 28) shows a 5-star Rectifier at Attack
+              588 and 24.3% Crit Rate — a weapon-menu screenshot from the same morning read
+              the Attack as 587, so one digit is unsettled. Its effect pays out Fusion DMG
+              Bonus and a team damage buff when the wielder inflicts Tune Concord –
+              Shifting or Tune Rupture – Shifting — Anna&rsquo;s two modes, which is what
+              marks it as hers.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Beta gameplay is out — and an early kit summary with it.</strong>{" "}
+              Gameplay videos of Anna in the beta landed on November 28 (Seele; @wuwaguy),
+              with cleaner copies following the same afternoon (FS). An early kit summary
+              from @wuwaguy reads her as a Fusion Rectifier sub-DPS built on Bloodthirst
+              stacks, switching between her Tune Rupture and Tune Concord modes — matching
+              the chain and weapon text above. Early reads of a test build: the shape looks
+              likely, the numbers are soft.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Her menu animations, in full.</strong> An FS video (November 28,
+              1 minute 37) cycles Anna&rsquo;s three idle animations in the character menu,
+              shows her Lv. 90 stats panel and a face close-up with her clawed gauntlet —
+              and a red, hatless second form. Video only; nothing from it is hosted here.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>A first numbers comparison: Anna vs Lynae.</strong> A
+              subject-to-change comparison (Mawla, November 28) lines Anna&rsquo;s beta
+              numbers up against Lynae&rsquo;s. One poster&rsquo;s math on a test build —
+              useful for shape, not for verdicts.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Her accessory: a Crown.</strong> A Seele post (November 28) names the
+              4.0 accessories — Anna&rsquo;s is a Crown. The post is a text graphic with no
+              stats or effects; a corrected repost the same afternoon kept Anna&rsquo;s
+              half unchanged.
+            </Claim>
           </div>
         </Reveal>
         <div style={{ height: "0.9rem" }} />
@@ -306,6 +351,77 @@ export default function LeaksPage() {
               the 4.0 trailer is Lucielle&rsquo;s grandfather, and that he appears as a
               boss. Nothing backs either part yet beyond the trailer still itself — no
               render, no second source.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Her Resonance Chain is out, S1 to S6.</strong> Nanako&rsquo;s beta
+              cards (November 28) name them: Quick-Draw Duel, Mind and Heart, A Watch at
+              Storm&rsquo;s End, Beyond the Sunset, Unspoken Understanding, and What I
+              Believe In. The headline: her sixth chain raises her Resonance
+              Liberation&rsquo;s damage multiplier by 40% and scales its Crit DMG with her
+              Energy Regen — and her third chain has her lose HP in bursts, the cost her
+              healing kit runs on. Beta text; subject to change.
+            </Claim>
+            <Claim tag="Datamined">
+              <strong>Her signature weapon: &ldquo;Meow.&rdquo;</strong> The beta weapon
+              card (Nanako, November 28) shows 5-star Pistols at Attack 413 and 77.04%
+              Energy Regen — the same stat line as Lily&rsquo;s Lullaby. Its effect rewards
+              exactly her kit: it raises Max HP, refunds Concerto Energy off her
+              Liberation, and stacks &ldquo;Final Blaze&rdquo; whenever she consumes her
+              own HP, paying out a team ATK buff at three stacks.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Beta gameplay is out — and an early kit summary with it.</strong>{" "}
+              Lucielle gameplay videos landed on November 28 (Seele; @wuwaguy), with
+              cleaner copies following (FS — the poster notes that copy is partly
+              glitched). @wuwaguy&rsquo;s early kit summary reads her as the Spectro
+              Pistols healer her role tags promised, healing off her own HP through her
+              Heartforge mechanic. Early reads of a test build.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Her menu animations, in a longer solo cut.</strong> An FS video
+              (November 28, 2 minutes 16) shows Lucielle&rsquo;s menu animations on their
+              own — a fuller cut than the paired Anna-and-Lucielle video from the same
+              morning. Video only; nothing hosted here.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>She rides her dragon in the open world.</strong> An FS post
+              (November 28) shows Lucielle riding the dragon outside combat — which would
+              make it a real exploration mount, not just a skill animation. That cuts
+              against the November 20 vehicles claim in File 03, which had her dragon
+              working like Augusta&rsquo;s griffon; the two posts disagree, and the beta
+              will settle it.
+            </Claim>
+            <Claim tag="Datamined">
+              <strong>The dragon is enormous.</strong> A GameData Leak render (November 28)
+              sets the dragon&rsquo;s head beside a character for scale — the head alone
+              dwarfs her. A render from the beta files, not a downloadable model; nothing
+              is hosted here.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Her stickers are in the beta files.</strong> A set of Lucielle chibi
+              stickers circulated on November 28 (Hiragara, via the news channel) — the
+              kind the game uses for its photo and chat features. Images only; none are
+              hosted here.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Lucielle, with her dog.</strong> A Seele image (November 28) shows
+              Lucielle with a small dog — and her own kit text names him: her third
+              Resonance Chain speaks of restoring &ldquo;Moby Jr.&rsquo;s Watch,&rdquo; so
+              the dog is Moby Jr. The image circulates with the leak posts; it is not
+              hosted here.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>She carries two Vigors in Endstate Matrix.</strong> An FS post
+              (November 28, via @WuWa_Verse1) says Lucielle has 2 Matrix Vigors — the same
+              double-Vigor treatment supports and healers get in the live game, which fits
+              her kit. One post; the Matrix season itself is detailed in File 03.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Her accessory: an eyepatch.</strong> The same Seele accessories post
+              (November 28) names Lucielle&rsquo;s accessory as an eyepatch — the first
+              version&rsquo;s image was wrong, and a corrected repost the same afternoon
+              is the one this rests on. Readers take it for a sleeping mask; the post
+              itself just names it. No stats or effects came with it.
             </Claim>
           </div>
         </Reveal>
@@ -600,6 +716,206 @@ export default function LeaksPage() {
               timing and the theme rest on one newer post (DNIA, November 13), so the new
               parts grade as a single leak.
             </Claim>
+            <Claim tag="Single leak">
+              <strong>Seele&rsquo;s beta overview names the version&rsquo;s new
+              content.</strong> Posted the morning the beta opened (November 28, flaired
+              Reliable): relics named Shadaris, Sunken Ship Saint and Lost Ship Shark;
+              events called &ldquo;Pioneer Server Test Event&rdquo; and &ldquo;Block
+              Battle: Fate&rsquo;s Gambit&rdquo;; a hologram, &ldquo;Thousand Puppets,
+              Towering Heights&rdquo;; a Matrix season update; and two Phantom Echoes,
+              &ldquo;Lamenting Lady&rdquo; and &ldquo;Lost Machine,&rdquo; with Endstate
+              Matrix reaching Season 3. One overview post — the claims below fill in the
+              pieces one by one.
+            </Claim>
+            <Claim tag="Datamined">
+              <strong>The 4.0 loading screen — in four versions.</strong> The beta&rsquo;s
+              loading/login screen leaked on November 28 (Seele), and by the evening four
+              versions of the same scene were circulating (FS, via @WuWa_Verse1): night,
+              dawn, bright day and dusk — so the screen appears to follow the time of day.
+              Images only; none are hosted here.
+            </Claim>
+            <Claim tag="Repeated leak">
+              <strong>The 4.0 banners, per Nanoka.</strong> Phase 1: Anna, with Aemeath and
+              Mornye rerunning. Phase 2: Lucielle, with Qingxiao and Denia rerunning. The
+              four-stars: Chixia, Mortefi and Lumi in Phase 1; Aalto, Yangyang and Buling
+              in Phase 2. One part is disputed in plain sight: an early version of the post
+              also slotted the Cyberpunk pair Lucy and Rebecca into Phase 1; a later
+              version dropped them, and GameData Leaks (November 28) says the pair are
+              &ldquo;new roles, not collab roles return&rdquo; — a line readers argue over,
+              since the wording can also be read as new characters rather than returning
+              ones. Kuro has announced none of this; the banner order stays leak-grade
+              until it does.
+            </Claim>
+            <Claim tag="Datamined">
+              <strong>The Matrix season update, in detail.</strong> Seele&rsquo;s beta post
+              (November 28) names an &ldquo;Amplification Circuit,&rdquo; three more
+              Resonators added to the mode, a fatigue reset, a target score of 18,000
+              points, and five waves after round 2. Datamined from the test build — the
+              live mode&rsquo;s next season, not the current one.
+            </Claim>
+            <Claim tag="Datamined">
+              <strong>The full Matrix buffs list.</strong> Encore.moe&rsquo;s beta data
+              (relayed November 28) prints the season&rsquo;s buffs in four groups.
+              General: enemies take 20% more total damage, and 20% more Resonance Skill
+              damage. Negative Status: a target carrying one takes 25% more total damage
+              for 30 seconds, and enemies take 80% more Fusion Burst damage. Basic DMG:
+              gaining a shield pays 25% more total damage for 2 seconds, Echo Skill damage
+              rises 65%, and a Unison Response pays 25% more for 30 seconds. Tune Break:
+              each Shifting state — Tunability, Tune Concord, and Tune Rupture with Hack —
+              pays the team or the Resonator 20–30% more total damage for 30 seconds.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>The two new Echo sets, in full.</strong> Nanako&rsquo;s cards
+              (November 28) print both sets under short titles. &ldquo;Thorns of
+              Ambition&rdquo; — the set this page already carries as Path of
+              Bloodthorn&rsquo;s Ambition: 2-piece Fusion DMG +10%; the 5-piece ties
+              inflicting Tune Concord – Shifting to an ATK buff for the Resonator who
+              enters after an Outro Skill. &ldquo;Vow for Tomorrow&rdquo; — carried above
+              as Oath of Tomorrow&rsquo;s Promise: 2-piece Healing +10%; the 5-piece
+              builds &ldquo;Dusk&rdquo; by healing and &ldquo;Dawn&rdquo; by spending the
+              healer&rsquo;s own HP, and holding both pays the whole team an All-Attribute
+              DMG Bonus that scales with the healer&rsquo;s Energy Regen, up to 25% for 30
+              seconds. Relayed translation — the exact wording is unsettled, and the short
+              titles may not be the final names.
+            </Claim>
+            <Claim tag="Datamined">
+              <strong>A 4-star signature for Calcharo: &ldquo;Old Fang.&rdquo;</strong> The
+              beta weapon card (Nanako, November 28) shows a 4-star Broadblade at Attack
+              463 and 12.15% Crit Rate, granting Resonance Liberation DMG Bonus — and, when
+              Calcharo wields it, +100% Crit DMG while he is in the Lawless Zone, his home
+              turf. A bespoke weapon for a launch character is a first for the game if it
+              holds.
+            </Claim>
+            <Claim tag="Datamined">
+              <strong>Both full kits are readable.</strong> Nanoka&rsquo;s database
+              published the complete 4.0.0 beta kits for Anna and Lucielle on November 28 —
+              every skill, Forte and chain node. The chain names and weapon cards in Files
+              01 and 02 come straight from that data. It is a test build: Kuro can and
+              does retune kits between beta and launch.
+            </Claim>
+            <Claim tag="Datamined">
+              <strong>The beta art is out — arts, icons and a render batch.</strong>{" "}
+              November 28 brought Anna and Lucielle&rsquo;s beta character art and icons
+              (Seele; Team Gemberry78), Forte bars and skill icons for both — the
+              Mechsuit&rsquo;s icons included (Hiragara) — two Sonata set icons (FS), and a
+              large batch of beta renders through the news channel. Under this page&rsquo;s
+              standing rule, none of the leaked character images are hosted here; the
+              written record is what stays.
+            </Claim>
+            <Claim tag="Datamined">
+              <strong>New boss models — and a size comparison.</strong> Two new boss models
+              surfaced from the beta on November 28 (FS), and a GameData render lines the
+              beta&rsquo;s bosses up by size. Renders only; nothing is hosted here. A
+              further boss post (WuWa Land, same day) is title-only so far — no model, no
+              name this page can print with confidence.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>The Mecha&rsquo;s module list.</strong> An FS post (November 28,
+              flaired Reliable) names five modules for the Mech-Suite: Heavy Strike
+              Enhancement, Pursuit, Bombardment, Rapid-Drive and Block Enhancement. Names
+              only — what each module does is not in the post. It sits beside the
+              upgrade-and-skins claim above: modules are how those upgrades are likely
+              spent.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>The new Tune mechanic has a name: Tune Concord.</strong>{" "}
+              Seele&rsquo;s post (November 28, flaired Reliable) explains it: some
+              characters apply &ldquo;Tune Concord – Shifting&rdquo;; a Tune Break hit
+              removes it and applies &ldquo;Tune Concord – Interference&rdquo; instead, up
+              to 5 stacks for 30 seconds, and matching characters deal special effects to
+              targets carrying it. An FS follow-up the same afternoon adds that a Resonator
+              in Tune Concord mode answers Interference with damage over time that ignores
+              the target&rsquo;s DEF. This is the third Tune branch the reworked-Tune-Break
+              claim above pointed at — Anna and Lucielle both run on it, per their weapon
+              and chain text.
+            </Claim>
+            <Claim tag="Datamined">
+              <strong>A shark elite, and its Echo.</strong> A Hiragara render (November 28,
+              via @wuwaguy) shows a shark-like elite enemy and its Echo form — the same
+              shark the beta overview&rsquo;s relic names (&ldquo;Lost Ship Shark&rdquo;)
+              point at. Render only; not hosted here.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>A small QoL change: tutorial stages can be switched.</strong> A Seele
+              post (November 28) says the beta lets players switch tutorial stages — a
+              minor settings addition, shown in one post.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Weather switches.</strong> An FS post (November 28, via @WuWa_Verse1)
+              shows the beta&rsquo;s weather set to sun, rain and storm on demand — whether
+              that is a player setting, a photo-mode tool or a debug leftover, the post
+              does not say.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Rebecca also carries an extra Matrix Vigor.</strong> A Seele post
+              (November 28) gives the Cyberpunk character Rebecca a bonus Vigor in Endstate
+              Matrix, like Lucielle&rsquo;s two in File 02. One post, no detail beyond the
+              count.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>A Matrix rewards bar that raised eyebrows.</strong> A screenshot post
+              (November 28) shows an Endstate Matrix rewards bar readers are calling
+              suspect — the post itself offers no explanation, and nothing else carries
+              it. Recorded as-is; it may be a bug in the test build rather than a feature.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>More Matrix details, in a second Seele post.</strong> A follow-up post
+              (November 28) adds further Endstate Matrix season details beyond the update
+              claim above — one source, and partly overlapping it, so the specifics stay
+              with the post until a second source repeats them.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>The Story Journal gets an update.</strong> A Seele post (November 28)
+              shows the journal feature revised in the beta — what changed in it is visible
+              only in the post&rsquo;s screenshots.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>A new Hologram fight.</strong> A Seele post (November 28) shows a new
+              Tactical Hologram boss in the beta. It may be the &ldquo;Thousand Puppets,
+              Towering Heights&rdquo; named in the overview above — the posts do not
+              confirm they are the same fight.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>&ldquo;Character Encounters,&rdquo; explained.</strong> A Seele post
+              (November 28) walks through a beta feature called Character Encounters — from
+              the post, a way of meeting the new cast in the world. The explanation is one
+              post&rsquo;s screenshots; the feature&rsquo;s final shape is unconfirmed.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>A new map location, shown.</strong> A Seele post (November 28) shows a
+              location from the New Federation map that the place-name list above did not
+              cover. Image post; the image is not hosted here.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>More of the Federation map — and a size update.</strong> Further Seele
+              material (November 28) shows more of the 4.0 map than the first posts did.
+              It updates the &ldquo;roughly 3.0-sized&rdquo; claim above: the region reads
+              bigger in the fuller material than the first estimate suggested. No
+              measurements come with it — the claim stays a read, not a number.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>The map, in motion.</strong> A demonstration video (FS, via @wuwaguy,
+              November 28) tours the beta&rsquo;s new region — the first moving look at the
+              Federation&rsquo;s streets. Video only; not hosted here.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>The new region has its own climate.</strong> A Seele post (November
+              28) describes the Federation&rsquo;s weather and atmosphere as its own
+              system, distinct from Jinzhou&rsquo;s and Ragunna&rsquo;s. One post; the
+              weather-switch claim above may be the same system seen from the settings
+              side.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>A new glider.</strong> A Hiragara post (November 28, flaired Reliable)
+              is titled simply &ldquo;4.0 New Glider.&rdquo; Only the title is verified —
+              the image has not been opened yet, so the design goes unrecorded here until
+              it can be seen.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>The Journey Log gets a new face.</strong> A post to X (November 28)
+              shows the Journey Log screen redesigned in the beta. One post, screenshot
+              only.
+            </Claim>
           </div>
         </Reveal>
       </div>
@@ -776,7 +1092,7 @@ export default function LeaksPage() {
         <FileHead
           file="File 05 · Chain of custody"
           title="Sources and how this page is kept"
-          blurb="Checked November 23, 2026 — the leaked Anna and Lucielle images were retired once both designs were official. Re-checked again when the beta opens."
+          blurb="Checked November 28, 2026 — the beta opened that morning, and the claims above were swept against the datamine the same day."
         />
         <Reveal>
           <div className="og-notice" role="note">
@@ -796,7 +1112,10 @@ export default function LeaksPage() {
               has leaked. Roundups consulted:
               GamsGo&rsquo;s 4.0 banner guide and Anna profile (updated November 11, 2026),
               LDShop&rsquo;s banner schedule (November 2), TopUpLive&rsquo;s 4.0–4.2 leak
-              summary, and BitTopup&rsquo;s 3.8/4.0 coverage.
+              summary, and BitTopup&rsquo;s 3.8/4.0 coverage. The November 28 beta sweep
+              added the claims tagged that day — Nanoka and Nanako&rsquo;s beta data,
+              Encore.moe&rsquo;s Matrix datamine, and the day&rsquo;s Seele, FS, Hiragara
+              and GameData posts — and each claim names its own source in its text.
               Where the trackers disagree — Lucielle&rsquo;s element above all — this page says
               so instead of picking a winner. The seven character
               cards are Kuro&rsquo;s official art from the November 17 drip posts —
