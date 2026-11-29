@@ -37,6 +37,7 @@ import {
   checkBanners,
   checkCharacters,
   checkCodes,
+  checkConveneRules,
   checkEventByIdCalls,
   checkEvents,
   checkPrydwenTiers,
@@ -96,6 +97,7 @@ export async function collect(root = DEFAULT_ROOT) {
   checkTierList(readJson("data/tier-list.json"), chars, r);
   checkPrydwenTiers(readJson("data/tier-list-prydwen.json"), readJson("data/tier-order.json").prydwen, r);
   checkRenders(readJson("data/renders.json"), { publicFile }, r);
+  checkConveneRules(readJson("data/convene-rules.json"), r);
 
   const codes = readJson("data/codes.json");
   checkCodes(codes, readJson("data/codes-excluded.json"), r);

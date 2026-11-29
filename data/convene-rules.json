@@ -1,0 +1,28 @@
+{
+  "_meta": {
+    "note": "Convene (gacha) rules used by the pull calculator on /pull-planner. Published ceilings only: no soft-pity numbers, because Kuro does not publish where the rate starts rising. Same rules as the table on /save-for-40.",
+    "checked": "2026-11-29",
+    "sources": [
+      "https://www.prydwen.gg/wuthering-waves/guides/gacha",
+      "https://huntervault.app/blog/wuthering-waves-pity-system/",
+      "https://shattered.io/wuthering-waves-weapon-character-pity-2026/"
+    ]
+  },
+  "astritePerPull": 160,
+  "resonator": {
+    "label": "Featured Resonator Convene",
+    "tide": "Radiant Tide",
+    "hardPity": 80,
+    "featuredChance": 0.5,
+    "guaranteeAfterLoss": true,
+    "baseRate": 0.008,
+    "consolidatedRate": 0.018
+  },
+  "weapon": {
+    "label": "Featured Weapon Convene",
+    "tide": "Forging Tide",
+    "hardPity": 80,
+    "featuredChance": 1,
+    "guaranteeAfterLoss": false
+  }
+}

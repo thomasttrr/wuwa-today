@@ -1161,3 +1161,7 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   (10:01) — boss not named in the title.
 - All Single leak. No images or video hosted — written
   record only, per the November 23 rule.
+
+## Convene rules for the pull calculator (added 2026-11-29)
+
+`convene-rules.json` holds the published ceilings the `/pull-planner` calculator plans on: 160 Astrite per pull; featured Resonator 5-star within 80 pulls, a 50/50 for the featured one, and a guaranteed featured 5-star after a loss; featured weapon 5-star within 80 pulls and always the featured weapon (no 50/50); 0.8% base rate, 1.8% consolidated. These are the same rules the `/save-for-40` table states (Kuro's Convene Details, cross-checked Nov 19). Re-checked 2026-11-29 against Prydwen's gacha guide (https://www.prydwen.gg/wuthering-waves/guides/gacha), HunterVault's pity explainer (https://huntervault.app/blog/wuthering-waves-pity-system/) and Shattered's weapon/character pity guide (https://shattered.io/wuthering-waves-weapon-character-pity-2026/). Soft pity is deliberately absent: Kuro doesn't publish where the rate starts rising, so the calculator only answers with the worst case. `npm run check` validates the file (two sources, whole-number pity, and no 50/50 without a guarantee).

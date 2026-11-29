@@ -277,3 +277,29 @@ export function checkRedirects(fromNext, fromVercel, r) {
   for (const k of a) if (!b.has(k)) r.err("vercel.json", `missing redirect from next.config.js: ${k}`);
   for (const k of b) if (!a.has(k)) r.err("next.config.js", `missing redirect from vercel.json: ${k}`);
 }
+
+// ---------- convene rules: the pull calculator's ceilings ----------
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+export function checkConveneRules(file, r) {
+  const f = "convene-rules.json";
+  const meta = file?._meta ?? {};
+  const sources = Array.isArray(meta.sources) ? meta.sources : [];
+  if (sources.filter(isHttpUrl).length < 2) r.err(f, "_meta.sources needs at least two http(s) URLs (two-source rule)");
+  for (const s of sources) if (!isHttpUrl(s)) r.err(f, `_meta.sources has a bad URL: ${s}`);
+  if (!DAY.test(meta.checked ?? "") || Number.isNaN(Date.parse(meta.checked))) r.err(f, `_meta.checked must be a YYYY-MM-DD date, got ${meta.checked}`);
+  const posInt = (v) => Number.isInteger(v) && v > 0;
+  if (!posInt(file?.astritePerPull)) r.err(f, `astritePerPull must be a positive whole number, got ${file?.astritePerPull}`);
+  for (const key of ["resonator", "weapon"]) {
+    const b = file?.[key];
+    if (!b || typeof b !== "object") {
+      r.err(f, `${key}: missing`);
+      continue;
+    }
+    if (!posInt(b.hardPity)) r.err(f, `${key}.hardPity must be a positive whole number, got ${b.hardPity}`);
+    if (typeof b.featuredChance !== "number" || !(b.featuredChance > 0 && b.featuredChance <= 1)) r.err(f, `${key}.featuredChance must be in (0, 1], got ${b.featuredChance}`);
+    if (typeof b.guaranteeAfterLoss !== "boolean") r.err(f, `${key}.guaranteeAfterLoss must be true or false`);
+    // Without a guarantee a 50/50 has no ceiling, and the calculator plans on ceilings only.
+    if (b.featuredChance < 1 && b.guaranteeAfterLoss !== true) r.err(f, `${key}: a featured chance below 1 needs guaranteeAfterLoss, or there's no worst case to plan on`);
+    if (typeof b.tide !== "string" || !b.tide) r.err(f, `${key}.tide must name the Tide that pays for it`);
+  }
+}

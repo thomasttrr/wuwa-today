@@ -4,6 +4,7 @@ import {
   checkBanners,
   checkCharacters,
   checkCodes,
+  checkConveneRules,
   checkEventByIdCalls,
   checkEvents,
   checkPrydwenTiers,
@@ -296,6 +297,49 @@ describe("checkRedirects", () => {
     expect(r.errors).toEqual([
       "vercel.json: missing redirect from next.config.js: /guides -> /characters (308)",
       "next.config.js: missing redirect from vercel.json: /guides -> /characters (307)",
+    ]);
+  });
+});
+
+describe("checkConveneRules", () => {
+  const good = () => ({
+    _meta: { checked: "2026-11-29", sources: ["https://a.example/pity", "https://b.example/gacha"] },
+    astritePerPull: 160,
+    resonator: { tide: "Radiant Tide", hardPity: 80, featuredChance: 0.5, guaranteeAfterLoss: true },
+    weapon: { tide: "Forging Tide", hardPity: 80, featuredChance: 1, guaranteeAfterLoss: false },
+  });
+  const run = (file: unknown) => {
+    const r = createReport();
+    checkConveneRules(file, r);
+    return r.errors;
+  };
+  it("passes well-formed rules", () => {
+    expect(run(good())).toEqual([]);
+  });
+  it("needs two sources and a checked date", () => {
+    const f = good();
+    f._meta = { checked: "Nov 29", sources: ["https://a.example/pity"] };
+    expect(run(f)).toEqual([
+      "convene-rules.json: _meta.sources needs at least two http(s) URLs (two-source rule)",
+      "convene-rules.json: _meta.checked must be a YYYY-MM-DD date, got Nov 29",
+    ]);
+  });
+  it("rejects numbers the calculator can't plan on", () => {
+    const f = good();
+    f.astritePerPull = 0;
+    f.weapon.hardPity = 79.5;
+    f.resonator.featuredChance = 1.5;
+    expect(run(f)).toEqual([
+      "convene-rules.json: astritePerPull must be a positive whole number, got 0",
+      "convene-rules.json: resonator.featuredChance must be in (0, 1], got 1.5",
+      "convene-rules.json: weapon.hardPity must be a positive whole number, got 79.5",
+    ]);
+  });
+  it("rejects a 50/50 with no guarantee (no worst case exists)", () => {
+    const f = good();
+    f.resonator.guaranteeAfterLoss = false;
+    expect(run(f)).toEqual([
+      "convene-rules.json: resonator: a featured chance below 1 needs guaranteeAfterLoss, or there's no worst case to plan on",
     ]);
   });
 });

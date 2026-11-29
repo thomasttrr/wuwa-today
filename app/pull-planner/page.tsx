@@ -5,6 +5,7 @@ import Link from "next/link";
 import Availability from "../../components/Availability";
 import PhaseTrack, { type PhaseNode } from "../../components/PhaseTrack";
 import PlannerAccounts, { type AccountPlan } from "../../components/PlannerAccounts";
+import PullCalculator from "../../components/PullCalculator";
 import UpdatedStamp from "../../components/UpdatedStamp";
 import { banners, bannerMeta, nextVersion, BUILD_NOW } from "../../lib/data";
 import { getCharacter, getCharacterByName } from "../../lib/characters";
@@ -18,7 +19,7 @@ import "./planner.css";
 export const metadata: Metadata = {
   title: "Pull planner — who to pull in version 3.8",
   description:
-    "Version 3.8 pull planner: Lily's Phase 1 value, the Sigrika and Qiuyuan reruns, picks by account type, and whether to save for Phase 2.",
+    "Version 3.8 pull planner: Lily's Phase 1 value, the Sigrika and Qiuyuan reruns, picks by account type, whether to save for Phase 2, and a worst-case pull calculator.",
   alternates: { canonical: "/pull-planner" },
 };
 
@@ -139,6 +140,15 @@ export default function PullPlannerPage() {
           </p>
         )}
         <PlannerAccounts plans={plans} builtAt={BUILT_AT} />
+      </section>
+
+      <section className="pp-section" id="calculator" aria-labelledby="pp-calc-h">
+        <h2 id="pp-calc-h" className="pp-h">Can you afford it?</h2>
+        <p className="pp-sub">
+          Enter what you have and what you want. The answer is the worst
+          case, so &ldquo;covered&rdquo; means certain, not hopeful.
+        </p>
+        <PullCalculator />
       </section>
 
       <section className="pp-section" aria-labelledby="pp-q-h">
