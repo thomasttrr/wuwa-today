@@ -25,7 +25,7 @@ import {
 } from "../../lib/data";
 import { characters, getCharacterByName } from "../../lib/characters";
 import { elementColor } from "../../lib/elements";
-import { buildTierModel, PRYDWEN_TIERS } from "../../lib/tiers";
+import { tierFor } from "../../lib/tiers";
 import { thumbFor } from "../../lib/renders";
 import { CharMedal, CharPoster } from "../../components/CharThumb";
 import "./banners.css";
@@ -45,17 +45,6 @@ const bySlug = new Map(characters.map((c) => [c.slug, c]));
 /* Banner data writes "Yangyang: Xuanling"; the character record says
    "Yangyang Xuanling" — resolve through the loose name lookup. */
 const slugByName = { get: (name: string) => getCharacterByName(name)?.slug };
-const tiers = new Map(buildTierModel().chars.map((c) => [c.slug, c]));
-
-
-/** Best Prydwen Tower of Adversity placement, for the lineup cards. */
-function communityTier(slug: string | undefined): string | null {
-  const t = slug ? tiers.get(slug) : undefined;
-  const ps = t?.prydwen["Tower of Adversity"] ?? [];
-  if (ps.length === 0) return null;
-  const best = ps.reduce((a, b) => (PRYDWEN_TIERS.indexOf(b.tier) < PRYDWEN_TIERS.indexOf(a.tier) ? b : a));
-  return `${best.tier} ${best.role}`;
-}
 
 const STATUS_LABEL: Record<string, string> = { new: "New", rerun: "Rerun", "rate-up": "Rate-up" };
 
@@ -78,8 +67,9 @@ function LineupCard({ c, banner, lead }: { c: GameCharacter; banner: Banner; lea
   const weapon = banner.weapons.find((w) => w.featuredFor === c.name);
   const wslug = weapon ? weapon.name.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-") : null;
   const splashPos = wslug ? WEAPON_SPLASH[wslug] : undefined;
-  const ours = slug ? tiers.get(slug)?.ours : null;
-  const community = communityTier(slug);
+  const placed = slug ? tierFor(slug) : null;
+  const ours = placed?.ours ?? null;
+  const community = placed?.community ?? null;
   const body = (
     <>
       <div className="bn-card-face">
