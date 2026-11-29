@@ -317,6 +317,34 @@ export default function LeaksPage() {
               aggregator, November 29) — 55 seconds, separate from the Seele and
               Fractured Shores gameplay above. Video only.
             </Claim>
+            <Claim tag="Single leak">
+              <strong>Her full showcase.</strong> A full-showcase video (@wuwaguy,
+              November 29) runs three and a half minutes of Anna in the beta — the
+              longest single Anna video yet. Video only.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>An environmental effect, title only.</strong> A post via FS (Reddit,
+              November 29, flaired Reliable) is titled &ldquo;Anna Environmental
+              Effect.&rdquo; Only the title is verified — the post itself has not been
+              opened, so what the effect is goes unrecorded here.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>A photo set.</strong> A 13-image gallery via Pero Waves (Reddit,
+              November 29) collects Anna shots from the beta. Images only; not hosted
+              here.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>The pair, posed.</strong> An image via Pero (@wuwaguy, November 29)
+              shows Anna and Lucielle in posed shots together. Image only; not hosted
+              here.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>An S6 title template for both chains.</strong> An image via Seele
+              (Reddit, November 29) shows the Sequence 6 title template for Anna&rsquo;s
+              and Lucielle&rsquo;s chains. The chains themselves are recorded from
+              Nanako&rsquo;s cards; the template&rsquo;s details are unverified beyond
+              its title. Image only; not hosted here.
+            </Claim>
           </div>
         </Reveal>
         <div style={{ height: "0.9rem" }} />
@@ -464,6 +492,24 @@ export default function LeaksPage() {
               <strong>More gameplay footage.</strong> A further clip via Sleepy (WuWa News
               aggregator, November 29) — 50 seconds, separate from the gameplay above.
               Video only.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>Her full showcase.</strong> A full-showcase video (@wuwaguy,
+              November 29) runs just under two minutes of Lucielle in the beta. Video
+              only.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>An exploration mechanism, shown not described.</strong> An
+              18-second video (@wuwaguy, November 29) shows Lucielle using an
+              exploration mechanic of her own. The clip carries no text description, so
+              what it does goes unrecorded here until it is described somewhere.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>A numbers comparison: Lucielle vs Mornye.</strong> A
+              subject-to-change comparison (Mawla, via @wuwaguy, November 29) lines
+              Lucielle&rsquo;s beta numbers up against Mornye&rsquo;s. Mornye&rsquo;s
+              name is itself still leak-grade — she is not in the beta data — so the
+              chart is shape, not verdicts.
             </Claim>
           </div>
         </Reveal>
@@ -970,6 +1016,37 @@ export default function LeaksPage() {
               (u/Pigeonfps, Reddit, November 29) runs a &ldquo;V1 standard rotation&rdquo;
               of Aemeath, Anna and Lucielle together — the first footage of the pair in
               an actual rotation rather than solo clips. Video only.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>New Echoes, pictured.</strong> Images via Seele (WuWa News
+              aggregator, November 29) show a grid of new Echoes and large Echo enemies;
+              a Reddit reshare of the same image calls them &ldquo;New Enemies.&rdquo;
+              Images only; not hosted here.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>The new Hologram, in gameplay.</strong> A gameplay video via Seele
+              (aggregator, November 29) runs four and a half minutes of the new Hologram
+              boss recorded above, in motion. The video itself was not played for this
+              record — this rests on the post&rsquo;s title and length.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>The leisure event&rsquo;s screen.</strong> Screenshots via Seele
+              (Reddit, November 29) show the interface for &ldquo;Block Battle:
+              Fate&rsquo;s Gambit&rdquo; — the event named in the beta overview above —
+              with its rewards and a 0/30 progress counter. Images only; not hosted
+              here.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>The team menu, pictured.</strong> Six images via Reversed Room
+              (aggregator, November 29) show the beta&rsquo;s character and team-menu
+              screens for Anna and Lucielle — stills, distinct from the menu-animation
+              videos in Files 01 and 02. Images only; not hosted here.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>One set that stays unidentified.</strong> A further Seele
+              screenshot set (aggregator, November 29, ten images) circulated without a
+              legible caption. It could not be matched to the items above or told apart
+              from them, so it is recorded here as unidentified rather than guessed at.
             </Claim>
           </div>
         </Reveal>

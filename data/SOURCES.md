@@ -1102,3 +1102,39 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
 - All Single leak. No images or video hosted — written record
   only, per the November 23 rule. Sweep date moved to
   November 29.
+
+## 2026-11-29 — overnight queued finds (Tom approved all 13, Nov 29 09:54 ET)
+- Mornye/Lucielle comparison: Mawla via @wuwaguy X
+  2126940625711059441 (02:25 ET). Mornye is not in the beta
+  data (encore.moe lists Anna + Lucielle only) — name stays
+  leak-grade.
+- Anna + Lucielle pose image: Pero via @wuwaguy X
+  2126960564517884376 (03:44).
+- S6 title template: Seele via Reddit 1y8a354 (03:50,
+  u/Shirasaki-, Reliable flair); details beyond title
+  unverified.
+- Lucielle full showcase (1:58): @wuwaguy X
+  2126968980988719206 (04:18). Anna photos, 13 images: Pero
+  Waves via Reddit 1y8aish (04:18, u/PriscentSnow).
+- Anna full showcase (3:29): @wuwaguy X 2126973521469559266
+  (04:36). Lucielle exploration mechanism (0:18, mechanic
+  not described in text): @wuwaguy X 2126977222032654705
+  (04:51).
+- New Echoes images: Seele via aggregator
+  t.me/waves_wuthering/13794 + /13801 (05:02-05:03); Reddit
+  reshare 1y8bgqx ("New Enemies", same source).
+- Anna environmental effect: FS via Reddit 1p5v8p5 (06:04,
+  u/Shirasaki-, Reliable flair) — title only, post not
+  opened.
+- New Hologram gameplay (4:31): Seele via aggregator
+  t.me/waves_wuthering/13811 (06:48); video not played.
+- UI / team menu images (6): Reversed Room via aggregator
+  t.me/waves_wuthering/13812 (07:19).
+- New leisure event UI ("Block Battle: Fate's Gambit"):
+  Seele via Reddit 1y8dgnr (07:22, u/Delumenum) +
+  aggregator t.me/waves_wuthering/13818 (07:44).
+- Unidentified Seele screenshot set (10 images): aggregator
+  t.me/waves_wuthering/13822 (07:46) — recorded as
+  unidentified; may duplicate items above.
+- All Single leak. No images or video hosted — written
+  record only, per the November 23 rule.
