@@ -1226,3 +1226,23 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   2127240270114615506, Nov 29 22:16 ET; follow-up
   2127240298980049138): animated namecards and avatars in
   the 4.0 beta. Single leak; images not hosted.
+
+## 2026-11-30 — Five approved finds published (Tom approved all, Nov 30 10:17 ET)
+- Special Circuit interface: Seele via Reddit 1y93imq
+  (Nov 30 04:04 ET, Reliable) — Amplification loop UI,
+  Normal/Special loop, "Enemies take 45% more damage at
+  the end", support-role pick, 2 uses remaining. Folded
+  into the Matrix loose-ends claim.
+- Tunnel armor: Seele via Reddit 1y93l99 (Nov 30 04:08
+  ET, Reliable) — movement modes, 5 abilities, 5 parts,
+  dyeing, Lv.90 upgrades. Folded into the Mech-Suite
+  claim.
+- Tower of Adversity S44 + S45 buffs: Nanako CC via the
+  WuWa News channel #13869/#13870 and #13872/#13873
+  (Nov 30 09:10 ET). New claim in File 03.
+- Lucielle early profile: Seele via the news channel
+  #13875 (Nov 30 09:54 ET) — Gold Prospectors member,
+  occultist/alchemist, probability ability, mechanical
+  heart via a Prometheus deal; post body spoiler-blurred,
+  noted on the page. New claim in File 02.
+- All Single leak; no images hosted.
