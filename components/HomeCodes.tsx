@@ -48,8 +48,8 @@ export default function HomeCodes({
         Verified{" "}
         <time dateTime={updatedAt} title={clock ? formatLocalDateTime(updatedAt) : undefined}>
           {clock ? `${formatSpan(now - Date.parse(updatedAt))} ago (${formatLocalDate(updatedAt)})` : formatServerDate(updatedAt)}
-        </time>{" "}
-        · two sources or official
+        </time>
+        , from two sources or an official post.
       </p>
       {live.length === 0 ? (
         <p className="rs-muted">{emptyText}</p>
@@ -70,8 +70,8 @@ export default function HomeCodes({
                       <>
                         {soon && <span className="rs-soon-tag">Expires soon</span>}
                         <span>
-                          {soon ? "In" : "Expires in"} {formatSpan(left)} ·{" "}
-                          <time dateTime={c.expiresAt}>{formatLocalDateTime(c.expiresAt)}</time>
+                          {soon ? "In" : "Expires in"} {formatSpan(left)} (
+                          <time dateTime={c.expiresAt}>{formatLocalDateTime(c.expiresAt)}</time>)
                         </span>
                       </>
                     ) : (

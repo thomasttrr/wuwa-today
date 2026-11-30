@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { contours, hashSeed, inside } from "@/lib/contours";
 import { buildVersionScale, serverMidnights } from "@/lib/version-scale";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { characters } from "@/lib/characters";
+import { FEATURE_OK, LOOKBOOK_PICKS, lookbook, outfitPrice } from "@/lib/lookbook";
 import type { Banner } from "@/lib/data";
 
 describe("contours", () => {
@@ -81,5 +84,35 @@ describe("version scale", () => {
     expect(buildVersionScale(list, "3.8", null, next)!.next).toEqual({ version: "4.0", launchAt: next.launchAt, launchLabel: next.launchLabel });
     expect(buildVersionScale(list, "3.8", null, { ...next, version: "3.8" })!.next).toBeNull();
     expect(buildVersionScale(list, "9.9", null, null)).toBeNull();
+  });
+});
+
+describe("lookbook", () => {
+  it("features every pick: official art of an allowed Resonator, on disk", () => {
+    const items = lookbook();
+    expect(items.map((i) => i.id)).toEqual(LOOKBOOK_PICKS.map((p) => p.id));
+    for (const i of items) {
+      expect(FEATURE_OK.has(i.slug), i.id).toBe(true);
+      expect(existsSync(join("public", i.image)), i.image).toBe(true);
+      expect(i.alt.length, i.id).toBeGreaterThan(10);
+    }
+  });
+
+  it("keeps every crop centred on the art and zoomed in, never out", () => {
+    for (const p of LOOKBOOK_PICKS) {
+      for (const v of [p.fx, p.fy]) expect(v >= 0 && v <= 1, p.id).toBe(true);
+      expect(p.z >= 1 && p.z <= 2.5, p.id).toBe(true);
+    }
+  });
+
+  it("only allows Resonators that exist", () => {
+    const slugs = new Set(characters.map((c) => c.slug));
+    for (const s of FEATURE_OK) expect(slugs.has(s), s).toBe(true);
+  });
+
+  it("reads the store price, or says nothing", () => {
+    expect(outfitPrice("Outfit Store (permanent) — 2,480 Lunite; 1,980 during Version 3.8")).toBe("2,480 Lunite");
+    expect(outfitPrice("Free with the Version 3.0 login event")).toBe("Free");
+    expect(outfitPrice("Old Man and the Whale event (wiki)")).toBeNull();
   });
 });

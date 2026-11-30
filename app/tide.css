@@ -199,6 +199,25 @@ body.rs .og-char-kicker {
 }
 .rs-btn-solid:hover { background: color-mix(in oklch, var(--el) 86%, white); }
 
+/* Legacy .og-btn (CopyButton and friends): the same plain control. */
+.og-btn {
+  font-family: var(--f-ui);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+  border-radius: var(--r-ctl);
+}
+.og-btn-glass {
+  overflow: visible;
+  background: var(--shoal);
+  border: 1px solid var(--isobath);
+  color: var(--ink);
+  box-shadow: none;
+}
+.og-btn-glass::before { content: none; }
+.og-btn-glass:hover { background: var(--shelf); border-color: var(--isobath-hi); }
+.og-btn-sm { font-size: 0.875rem; padding: 0 0.9rem; }
+
 .rs-tile {
   background: var(--shoal);
   border: 1px solid var(--isobath-soft);
@@ -384,4 +403,55 @@ html[data-theme="dark"] body.rs [style*="--el"] {
   body.rs { transition: none; }
   .rs-btn:active,
   .rs-filter:active { transform: none; }
+}
+
+/* ----------------------------------------------------- contours (.ct) -- */
+/* Isobaths behind a figure (components/Contours.tsx). Lines stay 1px at any
+   scale; every fifth is an index contour. They draw in once, inside out. */
+.ct {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ct path {
+  fill: none;
+  stroke: var(--c, var(--el));
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.36;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.ct path.ct-i { stroke-width: 1.8; opacity: 0.72; }
+@media (prefers-reduced-motion: no-preference) {
+  .ct path { animation: ct-draw var(--t-draw) var(--ease) both; animation-delay: calc(var(--i) * 55ms); }
+}
+@keyframes ct-draw {
+  from { stroke-dashoffset: 1; }
+}
+
+/* Live mark: a small red disc, no pulse. */
+.tc-live {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--now);
+  vertical-align: 0.05em;
+}
+
+/* Visually hidden, still read aloud. */
+.am-sr,
+.tc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }

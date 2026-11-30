@@ -107,7 +107,7 @@ Desktop (≥ 1024px)                       Phone and small tablet (< 1024px)
 | Piece | Where | Notes |
 |---|---|---|
 | **Version scale** | `components/VersionScale.tsx`, `lib/version-scale.ts` | One segment per server day, alternating ink and water like a chart's neatline. Taller ticks at phase starts, red today mark placed after hydration (no layout shift). Links to the version overview. |
-| **Contours** | `components/Contours.tsx`, `lib/contours.ts` | Deterministic isobaths seeded by a Resonator's slug, in their element colour, every fifth line an index contour. Real dates run along the outer line as contour labels (`aria-hidden`; the same facts are in text). Draws in once on load. |
+| **Contours** | `components/Contours.tsx`, `lib/contours.ts` | Deterministic isobaths seeded by a Resonator's slug, in their element colour, every fifth line an index contour. Unlabelled: the figure stands over the middle, so labels would be hidden. Draws in once on load (off under reduced motion). |
 | **Chart title** | `components/PageHero.tsx` | Kicker as a plain line, Castoro Italic title, lede, a thin rule with the freshness stamp. |
 | **Rail and dock** | `components/ChartNav.tsx`, `components/ChartIndex.tsx` | Replace the old capsule nav and More sheet. |
 | **Search** | `components/CommandPalette.tsx` | ⌘K / Ctrl K / `/`. Grouped results, restyled as a chart index. |

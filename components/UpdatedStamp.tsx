@@ -14,14 +14,13 @@ export default function UpdatedStamp() {
   const codes = formatServerDate(codesIso);
   return (
     <p className="og-updated">
-      Banners &amp; events verified <LocalDate iso={mainIso} fallback={main} />
+      Banners and events verified <LocalDate iso={mainIso} fallback={main} />
       {codes !== main ? (
         <>
-          {" "}
-          · codes verified <LocalDate iso={codesIso} fallback={codes} />
+          , codes <LocalDate iso={codesIso} fallback={codes} />
         </>
       ) : null}
-      . Dates marked estimated come from community trackers — confirm in-game.
+      . Dates marked estimated come from community trackers, so check them in game.
     </p>
   );
 }
