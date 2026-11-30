@@ -1220,3 +1220,9 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   and all seven official character cards as a strip in
   File 04. The VFX-skins fan illustration stays behind
   its spoiler cover. No leaked images restored.
+
+## 2026-11-30 — Animated namecards & avatars (Tom approved, Nov 30 07:46 ET)
+- Seele via WuWa Universe (@WuWa_Verse1 X
+  2127240270114615506, Nov 29 22:16 ET; follow-up
+  2127240298980049138): animated namecards and avatars in
+  the 4.0 beta. Single leak; images not hosted.

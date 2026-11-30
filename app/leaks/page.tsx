@@ -732,6 +732,12 @@ export default function LeaksPage() {
               shape is unconfirmed).
             </Claim>
             <Claim tag="Single leak">
+              <strong>Animated namecards and avatars.</strong> Posts via Seele (WuWa
+              Universe, @WuWa_Verse1, November 29) show animated namecards and avatars
+              from the beta — profile cosmetics, animated for the first time. Images
+              only; none are hosted here.
+            </Claim>
+            <Claim tag="Single leak">
               <strong>A new Hologram fight.</strong> A Seele post (November 28) shows a
               new Tactical Hologram boss in the beta — it may be the &ldquo;Thousand
               Puppets, Towering Heights&rdquo; named in the overview above; the posts
