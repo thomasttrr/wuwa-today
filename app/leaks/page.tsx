@@ -240,6 +240,14 @@ export default function LeaksPage() {
               they read as a fan-made recreation of the leaked design, not a rip.
               They are recorded here, not hosted: model files are not hosted here.
             </Claim>
+            <Claim tag="Datamined">
+              <strong>Her model is downloadable from the beta database.</strong>{" "}
+              encore.moe — the database that mirrors the 4.0 beta client — offers a
+              &ldquo;3D Model Download&rdquo; for Anna: a .zip of about 30 MB described
+              as mesh, textures, materials, animations and props. The format inside
+              the zip is not labelled on the page. It is recorded here, not hosted:
+              model files are not hosted here.
+            </Claim>
             <Claim tag="Single leak">
               <strong>She may already be in the game.</strong> A Seele text graphic
               (November 9) says Anna — and Amethyst — appear in the Version 3.8 storyline,
@@ -366,6 +374,14 @@ export default function LeaksPage() {
         />
         <Reveal>
           <div className="lk-claims">
+            <Claim tag="Datamined">
+              <strong>Her model is downloadable from the beta database.</strong>{" "}
+              encore.moe — the database that mirrors the 4.0 beta client — offers a
+              &ldquo;3D Model Download&rdquo; for Lucielle too: a .zip of about 30 MB
+              described as mesh, textures, materials, animations and props. The format
+              inside the zip is not labelled on the page. It is recorded here, not
+              hosted: model files are not hosted here.
+            </Claim>
             <Claim tag="Single leak">
               <strong>A leaked bust portrait</strong> made the rounds from October 29
               (via StepLeaks): green eyes, twin braids, a red outfit, and a black

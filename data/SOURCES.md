@@ -1194,3 +1194,13 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
 - 4.0 global map: Seele via Reddit 1y8iy2o (11:37 ET,
   u/Gitthepro).
 - Leaks all Single leak; no images hosted.
+
+## 2026-11-29 — encore.moe model downloads (Tom approved, Nov 29 20:43 ET)
+- encore.moe's character pages for Anna (/character/1213)
+  and Lucielle (/character/1513) offer a "3D Model
+  Download" .zip, about 30 MB, described as mesh,
+  textures, materials, animations and props; the format
+  inside the zip is not labelled. First downloadable
+  model files for either character. Graded Datamined
+  (beta-client data). Link only — nothing downloaded or
+  hosted, per the no-model-files rule.
