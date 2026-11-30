@@ -52,7 +52,9 @@ export default function CharactersPage() {
   return (
     <>
       <header className="ch-hero">
-        <p className="rs-kicker">Version {versionNow().version} · {chars.length} Resonators</p>
+        <p className="rs-kicker">
+          {chars.length} Resonators as of Version {versionNow().version}
+        </p>
         <h1 className="ch-hero-title">Characters</h1>
         <div className="ch-hero-row">
           <p className="ch-hero-lede">
@@ -62,7 +64,7 @@ export default function CharactersPage() {
         {live.length > 0 && (
           <div className="ch-live" aria-label="On the live banner">
             <p className="ch-live-h">
-              <span className="rs-live-dot" aria-hidden="true" /> On banner now
+              <span className="rs-live-dot" aria-hidden="true" /> On the banner now
             </p>
             <ul>
               {live.map((c) => (

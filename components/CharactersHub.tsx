@@ -250,7 +250,9 @@ export default function CharactersHub({
                       {c.onBanner && <span className="cp-flag">On banner</span>}
                       {!c.onBanner && c.preRelease && <span className="cp-flag cp-flag-soon">Upcoming</span>}
                       <span className="cp-name">{c.name}</span>
-                      <span className="cp-meta">{c.role} · {c.weapon}</span>
+                      <span className="cp-meta">
+                        {c.role}, {c.weapon}
+                      </span>
                     </span>
                     <span className={`cp-rar r${c.rarity}`} aria-hidden="true" />
                   </Link>

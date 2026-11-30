@@ -1,38 +1,141 @@
 /* ==========================================================================
-   Character detail hero — Resonance
+   Character hero — Tide chart. The Resonator stands full height on their own
+   contour lines (components/Contours), in their element colour; the
+   readouts the page is opened for sit on the left. Phones stack: the figure,
+   head to thighs, then the readouts. Tokens: app/tide.css.
    ========================================================================== */
 
 .cx-hero {
+  container: cxh / inline-size;
   position: relative;
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
-  gap: 2.5rem;
-  align-items: center;
-  margin: 0.5rem 0 1.5rem;
-  padding: 1.75rem;
-  border-radius: var(--rs-r-tile);
+  margin: 0.75rem 0 1.5rem;
+  border: 1px solid var(--isobath);
+  background: var(--shoal);
   overflow: hidden;
   isolation: isolate;
-  background:
-    radial-gradient(60% 90% at 12% 30%, color-mix(in oklch, var(--el) 26%, transparent), transparent 70%),
-    radial-gradient(50% 60% at 100% 0%, color-mix(in oklch, var(--el) 10%, transparent), transparent 70%),
-    var(--rs-surface);
-  border: 1px solid color-mix(in oklch, var(--el) 22%, transparent);
 }
 
-/* Portrait: cropped to hide the file's baked-in name label + rarity bar;
-   a clean rarity bar is redrawn under it. 300px from a 500px source. */
+/* ----------------------------------------------------------- figure -- */
+
+.cx-stage {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-bottom: 1px solid var(--isobath-soft);
+}
+.cx-render { position: absolute; inset: 0; }
+.cx-render img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: calc(var(--fx, 0.5) * 100%) 0;
+}
+.cx-credit {
+  position: absolute;
+  z-index: 2;
+  right: 0.75rem;
+  bottom: 0.6rem;
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+/* -------------------------------------------------------- readouts -- */
+
+.cx-main {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+  min-width: 0;
+  padding: 1.25rem 1.1rem 1.4rem;
+  container-type: inline-size;
+}
+body.rs .cx-name {
+  margin: 0;
+  font-weight: 400;
+  /* Fits the longest word to the column; breaks only at spaces. */
+  font-size: min(clamp(3rem, 2rem + 6cqi, 5.5rem), calc(100cqi / (var(--len, 8) * 0.5)));
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  overflow-wrap: normal;
+}
+.cx-verdict { margin: 0; font: 600 1.125rem/1.3 var(--f-ui); color: var(--el); }
+.cx-note { margin: 0; max-width: 56ch; color: var(--ink-2); line-height: 1.55; }
+
+.cx-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.25rem;
+  margin: 0.2rem 0 0;
+  border-top: 1px solid var(--isobath-soft);
+}
+.cx-stats > div {
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0.65rem 0 0.7rem;
+  border-bottom: 1px solid var(--isobath-soft);
+}
+.cx-stats dt { font-size: 0.75rem; font-stretch: 88%; color: var(--ink-3); }
+.cx-stats dd {
+  margin: 0;
+  font: 500 1.375rem/1.1 var(--f-ui);
+  font-stretch: 80%;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.cx-stats small { font-size: 0.75rem; color: var(--ink-2); }
+.cx-stat-tier dd { font-family: var(--f-name); font-style: italic; font-weight: 400; font-size: 2.25rem; line-height: 1; font-stretch: normal; }
+.cx-stars { letter-spacing: 0.06em; }
+.cx-stars.cx-r5 { color: #e9c46a; }
+.cx-stars.cx-r4 { color: #b7a3e8; }
+
+.cx-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.2rem; }
+/* Copy build is the primary action. */
+.cx-actions .og-btn {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid var(--el);
+  background: var(--el);
+  color: var(--rs-on-el);
+  font-size: 0.9375rem;
+}
+.cx-actions .og-btn:hover { background: color-mix(in oklch, var(--el) 86%, white); }
+
+/* ------------------------------------------------- wide: side by side -- */
+
+@container cxh (min-width: 600px) {
+  .cx-stage { position: absolute; inset: 0; aspect-ratio: auto; border: 0; }
+  /* The crop's inner edge feathers out instead of cutting hair and props
+     in a hard line; the outer edge is the frame. */
+  .cx-render {
+    inset: 4% 0 0 44%;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%);
+    mask-image: linear-gradient(90deg, transparent, #000 16%);
+  }
+  .cx-main { width: 54%; min-height: 560px; align-content: center; padding: 2rem 0 2rem 2rem; }
+}
+@container cxh (min-width: 980px) {
+  .cx-render { inset: 4% 0 0 42%; }
+  .cx-main { width: 48%; min-height: 640px; padding-left: 2.75rem; }
+  .cx-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* --------------------------------------- no render yet: the portrait -- */
+
 .cx-art {
   position: relative;
-  width: 300px;
+  width: min(240px, 64%);
+  margin: 1.25rem auto 0;
   aspect-ratio: 1 / 0.92;
-  border-radius: var(--rs-r-tile);
   overflow: hidden;
-  background: var(--rs-surface-2);
-  box-shadow:
-    0 0 0 2px color-mix(in oklch, var(--el) 60%, transparent),
-    0 0 0 8px color-mix(in oklch, var(--el) 10%, transparent),
-    0 30px 80px color-mix(in oklch, var(--el) 26%, transparent);
+  border: 1px solid var(--isobath);
+  background: var(--shelf);
 }
 .cx-art img {
   display: block;
@@ -41,280 +144,43 @@
   transform: scale(1.38);
   transform-origin: 50% 6%; /* skip the file's dark top frame edge */
 }
-.cx-rarity { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; }
-.cx-rarity.cx-r5 { background: #f0c75e; }
-.cx-rarity.cx-r4 { background: #b28cf6; }
-
-.cx-main { display: grid; gap: 0.7rem; min-width: 0; width: 100%; container-type: inline-size; }
-.cx-name {
-  margin: 0;
-  font-weight: 800;
-  text-transform: uppercase;
-  /* Fit the longest word to the column (a wide uppercase letter is about
-     0.82em), never past the design maximum. Breaks only at spaces. */
-  font-size: min(clamp(2.8rem, 7vw, 5.6rem), calc(100cqw / (var(--len, 8) * 0.82)));
-  line-height: 0.86;
-  letter-spacing: -0.035em;
-  overflow-wrap: normal;
-  word-break: normal;
-}
-.cx-verdict { margin: 0.2rem 0 0; font-family: var(--rs-display); font-weight: 700; font-size: var(--fs-7); color: var(--el); }
-.cx-note { margin: 0; max-width: 56ch; color: var(--rs-ink-2); line-height: 1.55; }
-
-.cx-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin: 0.5rem 0 0;
-}
-.cx-stats > div {
-  display: grid;
-  align-content: start;
-  gap: 0.2rem;
-  padding: 0.7rem 0.85rem;
-  border-radius: var(--rs-r-card);
-  background: rgb(255 255 255 / 0.04);
-  border: 1px solid rgb(255 255 255 / 0.07);
-  min-width: 0;
-}
-.cx-stats dt { font-size: var(--fs-1); color: var(--rs-ink-3); }
-.cx-stats dd { margin: 0; font-family: var(--rs-mono); font-weight: 700; font-size: var(--fs-5); color: var(--rs-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cx-stats small { font-size: var(--fs-1); color: var(--rs-ink-2); }
-.cx-stat-tier { background: color-mix(in oklch, var(--el) 14%, transparent) !important; border-color: color-mix(in oklch, var(--el) 35%, transparent) !important; }
-.cx-stat-tier dd { font-family: var(--rs-display); font-weight: 800; font-size: var(--fs-8); line-height: 1; color: var(--el); }
-.cx-stars.cx-r5 { color: #f0c75e; letter-spacing: 0.1em; }
-.cx-stars.cx-r4 { color: #b28cf6; letter-spacing: 0.1em; }
-
-.cx-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
-/* Copy build becomes the primary action. */
-.cx-actions .og-btn {
-  min-height: 44px;
-  padding: 0 1.2rem;
-  border-radius: var(--rs-r-ctl);
-  border: 0;
-  background: var(--el);
-  color: var(--rs-on-el);
-  font-weight: 650;
-  font-size: var(--fs-5);
-  box-shadow: none;
-  transition: transform var(--rs-d2) var(--rs-spring), background-color var(--rs-d1) ease;
-}
-.cx-actions .og-btn::before, .cx-actions .og-btn::after { display: none; }
-.cx-actions .og-btn:hover { background: color-mix(in oklch, var(--el) 88%, white); }
-.cx-actions .og-btn:active { transform: scale(0.95); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .cx-name { animation: rs-rise var(--rs-d3) var(--rs-spring) 60ms both; }
-  .cx-verdict, .cx-note, .cx-stats, .cx-actions { animation: rs-rise var(--rs-d3) var(--rs-ease) 160ms both; }
-}
-
-@media (max-width: 860px) {
-  .cx-hero { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.1rem; border-radius: var(--rs-r-tile); overflow-x: clip; }
-  .cx-art { width: min(260px, 70%); justify-self: center; }
-  .cx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cx-rarity { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; }
+.cx-rarity.cx-r5 { background: #e9c46a; }
+.cx-rarity.cx-r4 { background: #b7a3e8; }
+@container cxh (min-width: 600px) {
+  .cx-hero:not(.cx-hero-render) { grid-template-columns: 260px minmax(0, 1fr); align-items: center; gap: 2rem; padding: 1.75rem; }
+  .cx-hero:not(.cx-hero-render) .cx-art { width: 100%; margin: 0; }
+  .cx-hero:not(.cx-hero-render) .cx-main { padding: 0; }
 }
 
 /* ==========================================================================
-   Render stage: the full-body render stands right, readouts stay sharp on
-   the left. Layers (back to front):
-   panel wash -> resonance rings -> render -> scrim -> content.
+   At a glance — the first answers, before the long read
    ========================================================================== */
-
-.cx-hero-render {
-  container-type: inline-size; /* cqw units size the name (.cx-name) */
-  grid-template-columns: minmax(0, 1fr);
-  min-height: clamp(560px, 72vh, 700px);
-  padding: 2.25rem 2rem;
-  align-items: center;
-  background:
-    radial-gradient(55% 80% at 74% 38%, color-mix(in oklch, var(--el) 30%, transparent), transparent 70%),
-    radial-gradient(40% 50% at 0% 100%, color-mix(in oklch, var(--el) 10%, transparent), transparent 70%),
-    var(--rs-surface);
-}
-
-/* Giant outlined name, behind the figure. */
-
-/* Faint concentric "resonance" rings centred on the figure. */
-.cx-rings {
-  position: absolute;
-  z-index: 0;
-  right: 8%;
-  top: 50%;
-  width: min(760px, 70%);
-  aspect-ratio: 1;
-  translate: 0 -50%;
-  border-radius: 50%;
-  pointer-events: none;
-  background: repeating-radial-gradient(circle, transparent 0 46px, color-mix(in oklch, var(--el) 14%, transparent) 46px 47px);
-  -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 68%);
-  mask-image: radial-gradient(circle, #000 20%, transparent 68%);
-}
-
-/* The render. Height never exceeds half the source (display cap), and the
-   lower legs fade out so it reads as framed, not floating. */
-.cx-render {
-  position: absolute;
-  z-index: 1;
-  right: clamp(0px, 4vw, 64px);
-  /* Tall renders start near the top and bleed off the bottom; short ones
-     (small sources, capped at half size) sit centred in the stage. */
-  top: max(4%, calc((100% - min(var(--cap), 118%)) / 2));
-  height: min(var(--cap), 118%);
-  aspect-ratio: var(--ar);
-  max-width: 58%;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(#000 62%, transparent 92%);
-  mask-image: linear-gradient(#000 62%, transparent 92%);
-}
-.cx-render img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: 50% 0;
-  filter: drop-shadow(0 24px 50px rgb(0 0 0 / 0.5));
-}
-
-/* Scrim so left-side content always reads over the art. */
-.cx-hero-render::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(90deg, var(--rs-surface) 14%, color-mix(in oklch, var(--rs-surface) 72%, transparent) 38%, transparent 58%);
-}
-.cx-hero-render .cx-main { position: relative; z-index: 3; max-width: 540px; }
-.cx-hero-render .cx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 1100px) { .cx-hero-render .cx-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-
-.cx-credit {
-  position: absolute;
-  z-index: 3;
-  right: 1.1rem;
-  bottom: 0.9rem;
-  font-family: var(--rs-mono);
-  font-size: var(--fs-1);
-  letter-spacing: 0.06em;
-  color: var(--rs-ink-3);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .cx-render { animation: cx-render-in 1100ms var(--rs-ease) 60ms both; }
-  @supports (animation-timeline: view()) {
-    .cx-render {
-      animation: cx-render-in 1100ms var(--rs-ease) 60ms both, cx-drift linear both;
-      animation-timeline: auto, view();
-      animation-range: normal, exit 0% exit 100%;
-    }
-  }
-}
-@keyframes cx-render-in { from { opacity: 0; translate: 0 28px; filter: blur(10px); } }
-@keyframes cx-drift { to { transform: translateY(-14%); } }
-
-/* Phones / narrow: render on top, content card overlaps its faded legs. */
-@media (max-width: 860px) {
-  .cx-hero-render { min-height: 0; padding: 0 1.1rem 1.25rem; display: flex; flex-direction: column; }
-  .cx-hero-render::after {
-    background: linear-gradient(0deg, var(--rs-surface) 40%, color-mix(in oklch, var(--rs-surface) 60%, transparent) 56%, transparent 72%);
-  }
-  .cx-render {
-    position: relative;
-    right: auto;
-    top: auto;
-    align-self: center;
-    /* Height follows the art's own aspect ratio (capped), so wide/landscape
-       renders (e.g. Lily) aren't left in a tall empty box with a hard
-       bottom edge — the fade mask then lands on the art itself. */
-    width: 100%;
-    height: auto;
-    max-height: min(var(--cap), 520px);
-    max-width: 100%;
-    margin: 0.5rem 0 -170px;
-  }
-  /* A landscape render is short, so the content card overlaps only its
-     lower quarter instead of the fixed 170px that suits tall sprites. */
-  .cx-render-wide { margin-bottom: calc(-28% / var(--arn, 1.15)); }
-  .cx-rings { top: 210px; right: 50%; translate: 50% -50%; width: 120%; }
-  .cx-hero-render .cx-main { max-width: none; }
-  /* Bottom corner, clear of the figure (it used to sit over the art's top). */
-  .cx-credit { top: auto; bottom: 0.4rem; right: 1.1rem; }
-}
-
-/* Arriving by morph (see the view-transition rules in resonance.css and
-   components/CharMorph.tsx): from a hub tile or banner card the whole panel
-   is morphing in ("hero"); from the home hero only the render is ("fig").
-   Whatever is morphing skips its own entrance. One motion, not two. The
-   scroll drift on the render is kept. */
-html[data-vt="hero"] .cx-name,
-html[data-vt="hero"] .cx-verdict,
-html[data-vt="hero"] .cx-note,
-html[data-vt="hero"] .cx-stats,
-html[data-vt="hero"] .cx-actions { animation: none; }
-html[data-vt] .cx-render { animation: none; }
-@supports (animation-timeline: view()) {
-  html[data-vt] .cx-render {
-    animation: cx-drift linear both;
-    animation-timeline: view();
-    animation-range: exit 0% exit 100%;
-  }
-}
-
-/* ==========================================================================
-   Landscape renders (e.g. Lily): they are short and wide, so they get their
-   own sizing instead of the tall-sprite rules above.
-   ========================================================================== */
-
-
-@media (min-width: 861px) {
-  /* Text and art share the row without overlapping: copy takes the left
-     half, the art the right ~44%, vertically centred, sized by its own
-     aspect ratio (no empty box, no art sliding under the text). */
-  .cx-hero-render:has(.cx-render-wide) .cx-main { max-width: min(540px, 50%); }
-  .cx-render-wide {
-    right: clamp(0px, 2vw, 24px);
-    top: 50%;
-    translate: 0 -50%;
-    width: 44%;
-    max-width: 44%;
-    height: auto;
-  }
-  .cx-render-wide img { height: auto; }
-  /* Name centred on the (narrower) wide-art box. */
-}
-
-/* ==========================================================================
-   At a glance — the first answers, before the long read (plan P5-2)
-   ========================================================================== */
-.cx-glance {
-  margin: 0 0 1.5rem;
-  padding: 1rem 1.15rem;
-  border-radius: var(--rs-r-tile);
-  background: var(--rs-surface);
-  border: 1px solid var(--rs-line-soft);
-}
-.cx-glance-h {
-  margin: 0 0 0.6rem !important;
-  font-size: var(--fs-3) !important;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--am-gold-hi, var(--rs-ink-3));
-}
-.cx-glance dl { margin: 0; display: grid; gap: 0.6rem 1.5rem; grid-template-columns: minmax(0, 1fr); }
-.cx-glance dl > div { min-width: 0; }
-.cx-glance dt { font-size: var(--fs-2); color: var(--rs-ink-3); }
-.cx-glance dd { margin: 0.1rem 0 0; font-weight: 650; font-size: var(--fs-5); color: var(--rs-ink); overflow-wrap: anywhere; }
-.cx-glance dd a { color: inherit; text-decoration: underline; text-decoration-color: var(--rs-el-line); text-underline-offset: 3px; }
-.cx-glance-sub { font-weight: 500; color: var(--rs-ink-3); font-family: var(--rs-mono); font-size: var(--fs-2); }
-.cx-glance-more { font-weight: 500; font-size: var(--fs-3); white-space: nowrap; }
+.cx-glance { margin: 0 0 1.75rem; border-top: 2px solid var(--ink); }
+body.rs .cx-glance-h { margin: 0.7rem 0 0.5rem; font: 600 0.8125rem/1.2 var(--f-ui); font-stretch: 88%; color: var(--ink-3); }
+.cx-glance dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2rem; }
+.cx-glance dl > div { min-width: 0; padding: 0.6rem 0 0.65rem; border-bottom: 1px solid var(--isobath-soft); }
+.cx-glance dt { font-size: 0.75rem; font-stretch: 88%; color: var(--ink-3); }
+.cx-glance dd { margin: 0.1rem 0 0; font-weight: 600; font-size: 1rem; color: var(--ink); overflow-wrap: anywhere; }
+.cx-glance dd a { color: inherit; text-decoration: underline; text-decoration-color: var(--isobath-hi); text-underline-offset: 3px; }
+.cx-glance dd a:hover { text-decoration-color: currentColor; }
+.cx-glance-sub { font-weight: 500; font-size: 0.8125rem; color: var(--ink-3); }
+.cx-glance-more { font-weight: 500; font-size: 0.8125rem; white-space: nowrap; }
 @media (min-width: 640px) {
   .cx-glance dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Echo cost tiles — the "Cost layout" code as five slot tiles, one per
-   echo. Decorative next to the code line, which stays the source of
-   truth (and what screen readers get). */
-.cx-cost-tiles { display: flex; flex-wrap: wrap; gap: 8px; margin: 0.6rem 0 0; padding: 0; list-style: none; }
-.cx-cost-tile { display: grid; justify-items: center; gap: 0.15rem; min-width: 52px; padding: 0.55rem 0.4rem 0.5rem; border-radius: var(--rs-r-tile); background: var(--rs-surface); border: 1px solid var(--rs-line-soft); }
-.cx-cost-num { font-family: var(--rs-display); font-size: 1.5rem; font-weight: 700; line-height: 1; color: var(--el); }
-.cx-cost-word { font-size: var(--fs-2); text-transform: uppercase; letter-spacing: 0.08em; color: var(--rs-ink-3); }
+/* Echo cost tiles: the "Cost layout" code as five slots, one per Echo.
+   Decorative next to the code line, which stays the source of truth. */
+.cx-cost-tiles { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.6rem 0 0; padding: 0; list-style: none; }
+.cx-cost-tile {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  min-width: 52px;
+  padding: 0.5rem 0.4rem 0.45rem;
+  border: 1px solid var(--isobath-soft);
+  background: var(--shoal);
+}
+.cx-cost-num { font: 500 1.75rem/1 var(--f-ui); font-stretch: 74%; color: var(--el); }
+.cx-cost-word { font-size: 0.75rem; color: var(--ink-3); }

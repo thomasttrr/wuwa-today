@@ -1,5 +1,6 @@
 import { ViewTransition, type CSSProperties, type ReactNode } from "react";
 import ElementTheme from "@/components/ElementTheme";
+import Contours from "@/components/Contours";
 import { MorphLanding } from "@/components/CharMorph";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -36,6 +37,8 @@ interface RenderEntry {
   width: number;
   height: number;
   sizes: { file: string; w: number; h: number }[];
+  /** Head x position, 0..1. */
+  focusX?: number;
 }
 
 export function generateStaticParams() {
@@ -362,37 +365,26 @@ export default async function CharacterPage({
         <ElementTheme color={el} />
         <MorphLanding />
         {render ? (
-          <>
-            <span className="cx-rings" aria-hidden="true" />
-            {/* Pairs with the home hero art: the render glides into place. */}
+          <div className="cx-stage">
+            <Contours seed={slug} cx={0.66} cy={0.42} />
+            {/* Pairs with the home cover art: the render glides into place. */}
             <ViewTransition name={`fig-${slug}`} share="vt-fig" default="none">
-            <div
-              className={render.width > render.height ? "cx-render cx-render-wide" : "cx-render"}
-              style={
-                {
-                  "--cap": `${Math.round(render.height / 2)}px`,
-                  "--ar": `${render.width} / ${render.height}`,
-                  "--arn": (render.width / render.height).toFixed(3),
-                } as CSSProperties
-              }
-            >
-              <>
+              <div className="cx-render" style={{ "--fx": (entry?.focusX ?? 0.5).toFixed(3) } as CSSProperties}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- trimmed full-body render; srcset of true downscales, static export is unoptimized. */}
                 <img
                   src={render.sizes[render.sizes.length - 1].file}
                   srcSet={render.sizes.map((z) => `${z.file} ${z.w}w`).join(", ")}
-                  sizes="(max-width: 860px) 80vw, 560px"
+                  sizes="(max-width: 700px) 100vw, 640px"
                   width={render.width}
                   height={render.height}
                   alt={`Official full-body art of ${char.name}`}
                   fetchPriority="high"
                   decoding="async"
                 />
-              </>
-            </div>
+              </div>
             </ViewTransition>
             <span className="cx-credit">Art: Kuro Games</span>
-          </>
+          </div>
         ) : (
           <div className="cx-art">
             <Image
@@ -408,7 +400,7 @@ export default async function CharacterPage({
         )}
         <div className="cx-main">
           <p className="rs-kicker">
-            {p.element} · {p.weapon_type} · {p.rarity}★
+            {p.rarity}★ {p.element}, {p.weapon_type}
           </p>
           <h1
             className="cx-name"
@@ -425,7 +417,7 @@ export default async function CharacterPage({
               {tiers.ours && <small>{tiers.ours.label}</small>}
             </div>
             <div>
-              <dt>Community · ToA</dt>
+              <dt>Community (ToA)</dt>
               <dd>{tiers.community ? tiers.community.split(" ")[0] : "Not ranked"}</dd>
               {tiers.community && <small>{tiers.community.split(" ").slice(1).join(" ")}</small>}
             </div>
