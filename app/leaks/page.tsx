@@ -656,6 +656,19 @@ export default function LeaksPage() {
               are hosted here.
             </Claim>
             <Claim tag="Single leak">
+              <strong>Mount Promeus and Buffalo&rsquo;s Scar: the region&rsquo;s
+              history.</strong> A Seele lore post (via the news channel, November 30;
+              translated from Chinese, and it carries a spoiler warning) sets the scene
+              about 150 years after the Resonator War and the fall of the Old
+              Federation: the Gold Prospectors&rsquo; underground city and the Lawless
+              Zone, a New Federation operation some 20 years ago that fired a giant
+              cannon, and Calcharo forming his mercenary group to preserve the
+              underground city. It names Mount Promeus as the hometown of Calcharo and
+              Lynae, and explains Buffalo&rsquo;s Scar: an Overclocked Resonator split
+              the Buffalo Mountains, was pierced by an Anti-Phase Tacetite spear, and
+              was neutralised into Tacetite in the cliff.
+            </Claim>
+            <Claim tag="Single leak">
               <strong>Old Eden, and the sunken city under her.</strong> The name and the
               title are official: Kuro&rsquo;s November 18 archive post calls Anna
               &ldquo;Mistress of Old Eden. A figure of grey who walks between black and

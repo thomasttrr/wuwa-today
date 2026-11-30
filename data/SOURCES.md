@@ -1246,3 +1246,12 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   heart via a Prometheus deal; post body spoiler-blurred,
   noted on the page. New claim in File 02.
 - All Single leak; no images hosted.
+
+## 2026-11-30 — Mount Promeus lore published (Tom approved, Nov 30 11:07 ET)
+- Mount Promeus / Buffalo's Scar region history: Seele
+  via the WuWa News channel #13876 (Nov 30 10:24 ET) —
+  ~150 years after the Resonator War, Gold Prospectors'
+  underground city, New Federation cannon ~20 years ago,
+  Calcharo's mercenary group, Buffalo's Scar origin,
+  Promeus as Calcharo's and Lynae's hometown. Translated
+  from CN. Single leak; new claim in File 03.
