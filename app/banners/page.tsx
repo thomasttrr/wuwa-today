@@ -2,12 +2,11 @@ import type { CSSProperties } from "react";
 import { CardMorph } from "../../components/CharMorph";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Reveal from "../../components/Reveal";
 import RollingCountdown from "../../components/RollingCountdown";
 import NextVersionNote from "../../components/NextVersionNote";
 import SelectorCards from "../../components/SelectorCards";
 import UpdatedStamp from "../../components/UpdatedStamp";
-import WaveProgress from "../../components/WaveProgress";
+import Contours from "../../components/Contours";
 import {
   activeBanners,
   upcomingBanners,
@@ -79,7 +78,7 @@ function LineupCard({ c, banner, lead }: { c: GameCharacter; banner: Banner; lea
       <div className="bn-card-main">
         <p className="bn-card-kicker">
           <span className={`bn-status bn-status-${c.status}`}>{STATUS_LABEL[c.status]}</span>
-          {c.element} · {c.weaponType}
+          {c.element}, {c.weaponType}
         </p>
         <h3 className="bn-card-name">{c.name}</h3>
         {weapon && (
@@ -93,12 +92,12 @@ function LineupCard({ c, banner, lead }: { c: GameCharacter; banner: Banner; lea
             <dd>{ours ? ours.tier : <span className="bn-unranked">Not ranked</span>}</dd>
           </div>
           <div>
-            <dt>Community · ToA</dt>
+            <dt>Community (ToA)</dt>
             <dd>{community ?? <span className="bn-unranked">Not ranked</span>}</dd>
           </div>
         </dl>
         {ours?.note && <p className="bn-card-note">{ours.note}</p>}
-        {rec && <span className="bn-card-cta">Build, teams and pull verdict →</span>}
+        {rec && <span className="bn-card-cta">Build, teams and pull verdict</span>}
       </div>
       {weapon && splashPos && (
         <div className="bn-card-splash" aria-hidden="true">
@@ -196,25 +195,27 @@ export default function BannersPage() {
   return (
     <>
       {live && lead ? (
-        <section className="bn-stage" aria-labelledby="bn-title">
-          {art && (
-            // eslint-disable-next-line @next/next/no-img-element -- stage art layer; static export is unoptimized.
-            <img
-              className="bn-stage-art"
-              src={art}
-              srcSet={srcSetFor(art)}
-              sizes="(max-width: 760px) 100vw, 760px"
-              width={1920}
-              height={1674}
-              alt={live.imageAlt ?? `Official key art for the ${live.version} ${live.phase} banner`}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-            />
-          )}
+        <section className="bn-stage" aria-labelledby="bn-title" style={{ "--c": elementColor(lead.element) } as CSSProperties}>
+          <div className="bn-stage-art">
+            <Contours seed={slugByName.get(lead.name) ?? lead.name} cx={0.64} cy={0.46} />
+            {art && (
+              // eslint-disable-next-line @next/next/no-img-element -- stage key art; static export is unoptimized.
+              <img
+                src={art}
+                srcSet={srcSetFor(art)}
+                sizes="(max-width: 760px) 100vw, 720px"
+                width={1920}
+                height={1674}
+                alt={live.imageAlt ?? `Official key art for the ${live.version} ${live.phase} banner`}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+            )}
+          </div>
           <div className="bn-stage-body">
             <p className="rs-kicker">
-              <span className="rs-live-dot" aria-hidden="true" /> Live now · Version {live.version} · {live.phase}
+              <span className="rs-live-dot" aria-hidden="true" /> Live now, Version {live.version} {live.phase}
             </p>
             <h1 id="bn-title" className="bn-stage-title">
               {lead.name}
@@ -228,10 +229,9 @@ export default function BannersPage() {
                 : `New 5★ ${lead.element} ${lead.weaponType}.`}
             </p>
             <RollingCountdown target={live.endsAt} label="Banner ends in" />
-            <WaveProgress start={live.startsAt} end={live.endsAt} label="Phase time left" />
             <p className="bn-stage-dates">
-              {formatServerDate(live.startsAt)} → {formatServerDate(live.endsAt)} · server time (UTC+8)
-              {live.uncertainFields?.length ? " · some dates estimated" : ""}
+              {formatServerDate(live.startsAt)} to {formatServerDate(live.endsAt)}, server time (UTC+8).
+              {live.uncertainFields?.length ? " Some dates are estimated." : ""}
             </p>
           </div>
         </section>
@@ -259,9 +259,7 @@ export default function BannersPage() {
           </header>
           <div className="bn-lineup">
             {fiveStars.map((c, i) => (
-              <Reveal key={c.name} delay={i * 70}>
-                <LineupCard c={c} banner={live} lead={i === 0} />
-              </Reveal>
+              <LineupCard key={c.name} c={c} banner={live} lead={i === 0} />
             ))}
           </div>
           {fourStars.length > 0 && (
@@ -349,11 +347,11 @@ export default function BannersPage() {
                   rarity={5}
                 />
                 <span className="bn-node-ver">
-                  {n.version} · {n.phase}
+                  {n.version} {n.phase}
                 </span>
                 <span className="bn-node-name">{n.headliner ?? "TBA"}</span>
                 <span className="bn-node-date">
-                  {formatServerDate(n.startsAt)} – {formatServerDate(n.endsAt)}
+                  {formatServerDate(n.startsAt)} to {formatServerDate(n.endsAt)}
                 </span>
                 {n.state === "now" && <span className="bn-node-here">Now</span>}
               </>

@@ -5,7 +5,6 @@ import { getCharacterByName } from "../lib/characters";
 import { elementColor } from "../lib/elements";
 import { thumbFor } from "../lib/renders";
 import { CharPoster } from "./CharThumb";
-import Reveal from "./Reveal";
 
 /*
  * The Reverb selector convenes (data/banners.json → selectors). Kept out of
@@ -25,7 +24,7 @@ function ResonatorCard({ s }: { s: SelectorConvene }) {
         </p>
         <h3 className="bn-sel-name">{s.name}</h3>
         <p className="bn-sel-dates">
-          {formatServerDate(s.startsAt)} → {formatServerDate(s.endsAt)} · runs all of {bannerMeta.version} · server time (UTC+8)
+          {formatServerDate(s.startsAt)} to {formatServerDate(s.endsAt)}, all of {bannerMeta.version}, server time (UTC+8)
         </p>
       </header>
       <ul className="bn-sel-pool">
@@ -35,7 +34,7 @@ function ResonatorCard({ s }: { s: SelectorConvene }) {
             <>
               <CharPoster thumb={rec ? thumbFor(rec.slug, rec.profile.portrait_url) : null} name={p.name} rarity={5} hideName />
               <span className="bn-sel-pool-name">{p.name}</span>
-              {rec && <span className="bn-sel-pool-meta">{rec.profile.element} · {rec.profile.role}</span>}
+              {rec && <span className="bn-sel-pool-meta">{rec.profile.element}, {rec.profile.role}</span>}
             </>
           );
           return (
@@ -79,7 +78,7 @@ function WeaponCard({ s }: { s: SelectorConvene }) {
         </p>
         <h3 className="bn-sel-name">{s.name}</h3>
         <p className="bn-sel-dates">
-          {formatServerDate(s.startsAt)} → {formatServerDate(s.endsAt)} · runs all of {bannerMeta.version} · server time (UTC+8)
+          {formatServerDate(s.startsAt)} to {formatServerDate(s.endsAt)}, all of {bannerMeta.version}, server time (UTC+8)
         </p>
       </header>
       {s.rule && <p className="bn-sel-rule">{s.rule}</p>}
@@ -106,7 +105,7 @@ function WeaponCard({ s }: { s: SelectorConvene }) {
                 <span className="bn-sel-weapon-name">{p.name}</span>
                 {p.forCharacter && (
                   <span className="bn-sel-weapon-for">
-                    {p.forCharacter}&apos;s signature{rec ? " →" : ""}
+                    {p.forCharacter}&apos;s signature
                   </span>
                 )}
                 {p.note && <span className="bn-sel-weapon-note">{p.note}</span>}
@@ -159,18 +158,14 @@ export default function SelectorCards() {
   return (
     <section className="bn-section" aria-labelledby="bn-sel-h">
       <header className="bn-section-head">
-        <h2 id="bn-sel-h">Selector convenes — all of {bannerMeta.version}</h2>
+        <h2 id="bn-sel-h">Selector convenes, all of {bannerMeta.version}</h2>
         <p>
           Two Reverb convenes run the whole version. You pick the rate-up yourself, and you can
           change your pick at any time. Here is who is worth choosing.
         </p>
       </header>
       <div className="bn-sel-grid">
-        {live.map((s, i) => (
-          <Reveal key={s.id} delay={i * 70}>
-            {s.kind === "resonator" ? <ResonatorCard s={s} /> : <WeaponCard s={s} />}
-          </Reveal>
-        ))}
+        {live.map((s) => (s.kind === "resonator" ? <ResonatorCard key={s.id} s={s} /> : <WeaponCard key={s.id} s={s} />))}
       </div>
     </section>
   );

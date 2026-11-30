@@ -199,6 +199,23 @@ body.rs .og-char-kicker {
 }
 .rs-btn-solid:hover { background: color-mix(in oklch, var(--el) 86%, white); }
 
+/* Countdowns (components/RollingCountdown): condensed figures that change
+   in place. No digit roll, no separators: the labels do that work. */
+.rs-cd { gap: 0.4rem; }
+.rs-cd-label { font-size: 0.8125rem; font-stretch: 88%; color: var(--ink-3); }
+.rs-cd-row { gap: 1.1rem; }
+.rs-cd-unit { padding-right: 0; }
+.rs-cd-digits { font-weight: 380; font-stretch: 72%; color: var(--ink); }
+.rs-cd-col { transition: none; }
+.rs-cd-sep { display: none; }
+.rs-cd-u { margin-top: 0.3rem; font-size: 0.75rem; letter-spacing: 0; text-transform: none; color: var(--ink-3); }
+.rs-cd-lg .rs-cd-digits { font-size: clamp(2.3rem, 1.8rem + 2vw, 3.4rem); }
+.rs-cd-lg .rs-cd-unit:first-child .rs-cd-digits { color: var(--ink); }
+.rs-cd-lg .rs-cd-unit:last-child .rs-cd-digits,
+.rs-cd-md .rs-cd-unit:last-child .rs-cd-digits { color: var(--ink-3); }
+.rs-cd-md .rs-cd-digits { font-size: 2rem; }
+.rs-cd-ended { font-family: var(--f-ui); color: var(--ink-3); }
+
 /* Legacy .og-btn (CopyButton and friends): the same plain control. */
 .og-btn {
   font-family: var(--f-ui);
