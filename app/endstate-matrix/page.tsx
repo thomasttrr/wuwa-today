@@ -54,59 +54,57 @@ const SINGULARITY: [string, string][] = [
 ];
 
 const BOARD: [string, string, string, string][] = [
-  ["1", "Inferno Rider", "Fusion", "Burning damage over time on its hits — halved while your health is above 50% or you are shielded. From Round 2, standing on the ground burns too."],
-  ["2", "Forbidden Bastion", "Glacio", "Dodge Counters restore 10 Resonance Energy and cut 20% of its Max Vibration Strength. From Round 2 its attack rises 30% for good."],
-  ["3", "Crownless", "Havoc", "Takes 40% more total damage for 30s from whoever triggers a Unison Response on it. From Round 2 its Vibration Strength falls 20% slower."],
-  ["4", "Calamity Effigy", "Aero", "Dodge Counters grant Unstoppable (up to 2 stacks, lose 1 when hit). From Round 2 its attack rises 40%, cancelled while it carries Electro Flare."],
-  ["5", "Matrix Mimic", "None — equal to all", "Singularity Expansion only. Damage to it scores 1.1× points, beating it pays +1,000 points in Round 2 and up, and a kill makes your team immune to damage and interruption for 15s."],
+  ["1", "Feilian Beringal", "Aero", "Takes 20% less damage overall, but every Tune Break landed on it makes it take 12.5% more damage for the rest of the fight, stacking 4 times. Beating any boss on this board makes your team immune to damage and interruption for 15s."],
+  ["2", "Denia", "Fusion", "Takes 25% more total damage from every Negative Status — Glacio Chafe most of all — and 30% more for 15s after Frostbind lands on her."],
+  ["3", "Crownless", "Havoc", "Takes 40% more total damage for 30s from whoever triggers a Unison Response on it."],
+  ["4", "Sigillum", "Spectro", "Takes 25% less damage overall. Echo Skill hits stack Off Course on it — 10% more damage taken per stack, 5 stacks max, plus another 30% at full stacks. Same-name Echoes only count once."],
+  ["5", "Matrix Mimic", "None — equal to all", "Singularity Expansion only. Damage to it scores 1.1× points, beating it pays +1,000 points, and a kill makes your team immune to damage and interruption for 15s."],
 ];
 
 const CIRCUIT_TEAMS: { circuit: string; teams: string[] }[] = [
   {
     circuit: "General Enhancement",
     teams: [
-      "Luuk Herssen · Denia · Mornye",
-      "Cartethyia · Ciaccona · Chisa",
-      "Camellya · Roccia · Shorekeeper",
+      "Iuno · Lynae · Shorekeeper",
+      "Xiangli Yao · Yinlin · Shorekeeper",
+      "Calcharo · Yinlin · Shorekeeper",
       "Carlotta · Zhezhi · Buling",
       "Jinhsi · Zhezhi · Shorekeeper",
       "Changli · Brant · Lupa",
-      "Xiangli Yao · Yinlin · Shorekeeper",
-      "Calcharo · Yinlin · Shorekeeper",
       "Lingyang · Zhezhi · Shorekeeper",
+      "Camellya · Roccia · Shorekeeper",
     ],
   },
   {
     circuit: "Enhancement: Negative Status",
     teams: [
-      "Hsin · Electro Rover · Suisui — Game8's premier pick, built for Electro Flare",
-      "Hiyuki · Lucilla · Chisa",
+      "Hiyuki · Lucilla · Chisa — Game8's premier pick, built for Glacio Chafe",
+      "Hsin · Electro Rover · Suisui — built for Electro Flare",
       "Yangyang: Xuanling · Chisa · Suisui",
       "Aemeath · Denia · Chisa",
       "Zani · Phoebe · Shorekeeper",
       "Phoebe · Spectro Rover · Shorekeeper",
       "Cartethyia · Ciaccona · Chisa",
-      "Xiangli Yao · Yinlin · Buling",
-      "Calcharo · Yinlin · Buling",
     ],
   },
   {
     circuit: "Basic DMG Enhancement",
     teams: [
-      "Hsin · Jinhsi · Shorekeeper",
+      "Hsin · Suoming · Lily — the Unison team",
       "Jingran · Iuno · Shorekeeper",
       "Augusta · Iuno · Shorekeeper",
-      "Sigrika · Qiuyuan · Shorekeeper",
+      "Sigrika · Qiuyuan · Lily",
       "Phrolova · Cantarella · Qiuyuan",
-      "Galbrena · Qiuyuan · Shorekeeper",
+      "Galbrena · Qiuyuan · Lily",
     ],
   },
   {
     circuit: "Enhancement: Tune Break",
     teams: [
-      "Lucy · Rebecca · Mornye — the only team that fully uses Tune Hack",
+      "Aemeath · Lynae · Mornye — Game8's pick for Tune Rupture",
       "Qingxiao · Denia · Mornye",
-      "Aemeath · Lynae · Mornye",
+      "Luuk Herssen · Denia · Mornye",
+      "Lucy · Rebecca · Mornye",
     ],
   },
 ];
@@ -129,7 +127,7 @@ export default function EndstateMatrixPage() {
             : STATE === "active"
               ? `its final phase is live until ${END_FULL}`
               : `it ended ${END_FULL}`
-        } — with the full reward table, the stage buffs, and the teams that cleared last phase.`}
+        } — with the full reward table, the stage buffs, and the teams rated for this phase.`}
       </PageHero>
 
       <ObsidianToolbar label="Jump to" items={SECTIONS} />
@@ -297,7 +295,7 @@ export default function EndstateMatrixPage() {
         <Reveal>
           <p className="mx-note" style={{ margin: "0 0 1rem" }}>
             Counted with the other endgame modes, a version&apos;s endgame pays{" "}
-            <strong>2,800 Astrite</strong>: Tower of Adversity 800, Whimpering Wastes 1,600,
+            <strong>2,000 Astrite</strong>: Tower of Adversity 800, Whimpering Wastes 800,
             and the Matrix&apos;s 400.
           </p>
         </Reveal>
@@ -367,10 +365,10 @@ export default function EndstateMatrixPage() {
           <p className="mx-note" style={{ margin: "0 0 1rem" }}>
             {OPEN ? (
               <>
-                Phase IV&apos;s circuits went live in-game on {START_DAY} and have not been
-                re-checked here yet. The four below are <strong>last phase&apos;s verified
-                set</strong> (Game8); early leaks list the same four names for Phase IV.
-                Check the in-game list before you build teams around them.
+                Phase IV&apos;s circuits, checked against the live phase on November 29,
+                2026 (Game8&apos;s stage guide, updated November 19). The four names match
+                last phase&apos;s — <strong>the effects underneath them changed</strong>,
+                so last phase&apos;s team logic does not carry over cleanly.
               </>
             ) : (
               <>
@@ -388,32 +386,34 @@ export default function EndstateMatrixPage() {
             <li className="gk-card">
               <span className="mx-big">General Enhancement</span>
               <p>
-                Enemies take 20% more total damage, and 20% more total Basic Attack damage.
-                The no-conditions circuit — any strong team works.
+                Enemies take 20% more total damage, and 20% more Resonance Liberation
+                damage. The no-conditions circuit — any strong team works, and
+                Liberation-heavy teams get the most from it.
               </p>
             </li>
             <li className="gk-card">
               <span className="mx-big">Enhancement: Negative Status</span>
               <p>
-                Targets carrying a Negative Status take 25% more total damage, plus another
-                30% more Electro damage for 30s. This rotation&apos;s premier status is
-                Electro Flare.
+                Targets carrying a Negative Status take 25% more total damage for 30s, and
+                Glacio Chafe damage against them rises 80%. This phase&apos;s premier
+                status is Glacio Chafe — Hiyuki&apos;s ground.
               </p>
             </li>
             <li className="gk-card">
               <span className="mx-big">Basic DMG Enhancement</span>
               <p>
-                Total Echo Skill damage +40%. Triggering a Unison Response deals 55% more
-                total damage for 30s, and gaining a Shield adds 11% more damage for 2s,
-                stacking to 5 — cleared when that Resonator switches out.
+                Gaining a Shield raises your total damage by 25% for 2s. Total Echo damage
+                +65%, and triggering a Unison Response deals 55% more total damage for 30s.
+                Three niches in one circuit: Echo teams, Unison teams, and shield teams.
               </p>
             </li>
             <li className="gk-card">
               <span className="mx-big">Enhancement: Tune Break</span>
               <p>
                 Inflicting Tunability–Shifting raises the whole team&apos;s total damage by
-                25% for 30s; inflicting Hack–Shifting raises that Resonator&apos;s total
-                damage by 30% for 30s.
+                25% for 30s; dealing Tune Rupture damage raises that Resonator&apos;s total
+                damage by 30% for 30s. This phase the circuit leans Tune Rupture —
+                Aemeath&apos;s ground.
               </p>
             </li>
           </ul>
@@ -423,11 +423,7 @@ export default function EndstateMatrixPage() {
       <div className="og-section" id="board" style={{ scrollMarginTop: "120px" }}>
         <ObsidianSectionHead
           title="The board"
-          blurb={
-            OPEN
-              ? "Both zones run the same boss sequence. This is last phase's verified board; Phase IV's has not been re-checked here yet."
-              : "Both zones run the same boss sequence. Phase IV's list arrives with the phase — this is last phase's verified board."
-          }
+          blurb="Both zones run the same boss sequence — this is Phase IV's board, checked against the live phase."
         />
         <Reveal>
           <div className="mx-table-wrap">
@@ -454,31 +450,19 @@ export default function EndstateMatrixPage() {
           </div>
         </Reveal>
         <Reveal>
-          <div className="og-notice" role="note">
-            <p>
-              <strong>Leaked, not confirmed:</strong> two posts from the October leak wave
-              name Phase IV&apos;s board as <strong>Feilian Beringal, Denia, Crownless and
-              Sigillum</strong>, plus the Matrix Mimic — and say <strong>Lucilla</strong> is
-              this phase&apos;s Emergency Resonator (+1 Vigor), with phase tasks that include
-              scoring 15,000 Singularity points with a team including Lily and defeating Denia
-              three times. One datamine could sit behind both posts, so treat all of it as a
-              rumour{" "}
-              {OPEN
-                ? "until it is checked against the live phase."
-                : `until the phase opens on ${START_DAY}.`}
-            </p>
-          </div>
+          <p className="mx-note">
+            This board matches what the October leak wave named for Phase IV — Feilian
+            Beringal, Denia, Crownless and Sigillum, plus the Mimic — now confirmed against
+            the live phase. The leak&apos;s phase tasks (15,000 Singularity points with a
+            team including Lily; defeat Denia three times) are part of the same picture.
+          </p>
         </Reveal>
       </div>
 
       <div className="og-section" id="teams" style={{ scrollMarginTop: "120px" }}>
         <ObsidianSectionHead
-          title="Teams that cleared last phase"
-          blurb={
-            OPEN
-              ? "No proven Phase IV teams are listed here yet. These are Phase III's proven teams, and the best starting point for Phase IV."
-              : "No Phase IV teams exist yet — the phase has not opened. These are Phase III's proven teams, and the best starting point for Phase IV planning."
-          }
+          title="Teams for Phase IV"
+          blurb="Game8's rated teams for Phase IV, grouped by the Power Circuit they run. Phase III's lists are gone — the circuits changed too much to carry them over."
         />
         <Reveal>
           <p className="mx-note" style={{ margin: "0 0 1rem" }}>
@@ -510,7 +494,8 @@ export default function EndstateMatrixPage() {
             >
               Watch the clear
             </a>
-            . Phase IV teams will replace this section once real clears exist.
+            . That clear was Phase III&apos;s — the shape (nine teams, healers spread
+            across them) still holds for Phase IV.
           </p>
         </Reveal>
       </div>
@@ -536,8 +521,9 @@ export default function EndstateMatrixPage() {
               <p>
                 The +1 Vigor seat rotates by phase: <strong>Chisa</strong> in Phase I,{" "}
                 <strong>Denia</strong> in Phase II, <strong>Lynae</strong> in Phase III.
-                Phase IV&apos;s is leaked as <strong>Lucilla</strong> —{" "}
-                {OPEN ? "not yet confirmed here." : "unconfirmed until the phase opens."}
+                Phase IV&apos;s is <strong>Lucilla</strong> — her{" "}
+                <strong>Memory Palace</strong> enhancement grants the extra Vigor, and it
+                works this phase only.
               </p>
             </li>
           </ul>
@@ -546,10 +532,9 @@ export default function EndstateMatrixPage() {
           <p className="mx-note">
             Sources: Game8&apos;s Endstate Matrix guides (mode, rewards and stage pages),
             SenseOS&apos;s cycle guide, and Kuro&apos;s official Version 3.8 patch notes for
-            the cycle end date. Checked November 16, 2026.{" "}
-            {OPEN
-              ? `Phase IV's stages, circuits and proven teams have not been re-checked since the phase opened on ${START_FULL}.`
-              : `Phase IV's stages, circuits and proven teams will be farmed and added once the phase opens on ${START_FULL}.`}
+            the cycle end date. Checked November 29, 2026 — Phase IV&apos;s stages, circuits
+            and rated teams re-checked against Game8&apos;s stage guide (updated November
+            19, 2026).
           </p>
         </Reveal>
       </div>

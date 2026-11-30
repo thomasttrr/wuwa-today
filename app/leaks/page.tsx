@@ -323,10 +323,18 @@ export default function LeaksPage() {
               longest single Anna video yet. Video only.
             </Claim>
             <Claim tag="Single leak">
-              <strong>An environmental effect, title only.</strong> A post via FS (Reddit,
-              November 29, flaired Reliable) is titled &ldquo;Anna Environmental
-              Effect.&rdquo; Only the title is verified — the post itself has not been
-              opened, so what the effect is goes unrecorded here.
+              <strong>An environmental effect: the Sun, Moon and the Red Crescent.</strong>
+              The FS post above was titled &ldquo;Anna Environmental Effect&rdquo; with
+              its contents unread; a follow-up post (@wuwaguy, November 29) explains it —
+              an effect that triggers when Augusta, Iuno and Anna all use their
+              Liberations together.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>A second one: Moon Goddess Team.</strong> A further post (@wuwaguy,
+              November 29) names a second team environmental effect, &ldquo;Moon Goddess
+              Team&rdquo; — Hiyuki, Iuno and Anna firing their Liberations together.
+              Anna and Iuno sit in both trios, which suggests a whole family of these
+              effects rather than a one-off.
             </Claim>
             <Claim tag="Single leak">
               <strong>A photo set.</strong> A 13-image gallery via Pero Waves (Reddit,
@@ -1090,6 +1098,17 @@ export default function LeaksPage() {
               <strong>One more Matrix buff.</strong> A post via Seele (Reddit, November
               29) adds a buff the full list above doesn&rsquo;t carry: +45% end damage,
               usable only in Singularity Expansion.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>The mech&rsquo;s passives, described.</strong> A post via Seele
+              (Reddit, November 29) gives the passive descriptions for the Strider mech —
+              the first written detail on what its passives do, beyond the module names
+              recorded above.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>The whole map.</strong> An image via Seele (Reddit, November 29)
+              shows the 4.0 global map — the first full-map view, beyond the place names
+              and single areas recorded so far. Image only; not hosted here.
             </Claim>
           </div>
         </Reveal>

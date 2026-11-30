@@ -1161,3 +1161,36 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   (10:01) — boss not named in the title.
 - All Single leak. No images or video hosted — written
   record only, per the November 23 rule.
+
+## 2026-11-29 — Endstate Matrix Phase IV recheck + 4 leak approvals (Tom approved both, Nov 29 19:11 ET)
+- Matrix guide rechecked first-hand against Game8's
+  Endstate Matrix Stage Guides (game8.co/games/Wuthering-
+  Waves/archives/572519, updated 2026-11-19, read in full
+  Nov 29): Phase IV board is Feilian Beringal (Aero),
+  Denia (Fusion), Crownless (Havoc), Sigillum (Spectro) +
+  Matrix Mimic, with per-boss mechanics as now shown;
+  circuits — General Enhancement: +20% total DMG taken and
+  +20% more Resonance Liberation DMG taken; Negative
+  Status: +25% total DMG taken for 30s and +80% Glacio
+  Chafe DMG; Basic DMG Enhancement: Shield +25% total DMG
+  for 2s, total Echo DMG +65%, Unison Response +55% for
+  30s; Tune Break: Tunability-Shifting team +25% for 30s,
+  Tune Rupture DMG +30% for 30s. Teams replaced with
+  Game8's Phase IV rated teams per circuit. Lucilla is
+  Phase IV's Emergency Resonator — "Memory Palace", +1
+  Vigor, this phase only (Game8's buffs page,
+  archives/572518) — the page's "Leaked, not confirmed"
+  notice is retired; the board matches the October leak.
+- Endgame total corrected: the rewards note counted
+  Whimpering Wastes at 1,600 Astrite; the site's own
+  Wastes figures are 800 per cycle, so the version total
+  is 2,000 (Tower 800 + Wastes 800 + Matrix 400).
+- Environmental effect explained: "The Sun, Moon and the
+  Red Crescent" — Augusta + Iuno + Anna Liberations
+  together (@wuwaguy X 2127084753899900953, 11:58 ET).
+  Second effect "Moon Goddess Team" — Hiyuki + Iuno +
+  Anna (@wuwaguy X 2127103172636463510, 13:11 ET).
+- Mech passive descriptions: Seele via Reddit 1y8ie07.
+- 4.0 global map: Seele via Reddit 1y8iy2o (11:37 ET,
+  u/Gitthepro).
+- Leaks all Single leak; no images hosted.
