@@ -344,6 +344,15 @@ export default function LeaksPage() {
               her a cat-eared Goldrunner from Buffalo Rock — the ears are official.
             </Claim>
             <Claim tag="Single leak">
+              <strong>Her backstory: a Gold Prospector with a mechanical heart.</strong>{" "}
+              An early profile post (Seele, via the news channel, November 30) makes
+              Lucielle a member of the Gold Prospectors — an occultist and alchemist
+              whose ability bends probability — and says her heart is mechanical, gained
+              through a deal with Prometheus, the Federation&rsquo;s Sentinel. One
+              limit, stated plainly: the post&rsquo;s body sits behind a spoiler blur,
+              so some of its sentences are only partly readable.
+            </Claim>
+            <Claim tag="Single leak">
               <strong>A leaked bust portrait</strong> made the rounds from October 29
               (via StepLeaks): green eyes, twin braids, a red outfit, and a black
               choker. The cat ears and cowboy styling from the written descriptions
@@ -568,7 +577,11 @@ export default function LeaksPage() {
               Gemberry via Reddit, November 24, flaired Reliable): spend the stamina of
               three limited five-star characters to gain one &ldquo;Computing
               Support&rdquo; stack — at most two per season — raising the final damage
-              enemies take. Rebecca also carries a bonus Matrix Vigor (Seele, November
+              enemies take. Its interface has since surfaced (Seele, November 30): an
+              Amplification loop screen offering a Normal loop or a Special loop,
+              &ldquo;Enemies take 45% more damage at the end,&rdquo; a support-role
+              pick, and a counter reading &ldquo;Number of uses remaining: 2.&rdquo;
+              Rebecca also carries a bonus Matrix Vigor (Seele, November
               28). A rewards-bar screenshot readers call suspect (November 28) may be a
               test-build bug rather than a feature. And a second Seele detail post the
               same day overlaps the update claim above, so its specifics stay with the
@@ -579,7 +592,14 @@ export default function LeaksPage() {
               (November 28, flaired Reliable) names five modules — Heavy Strike
               Enhancement, Pursuit, Bombardment, Rapid-Drive and Block Enhancement —
               and a Seele post (November 29) gives the passives&rsquo; descriptions, the
-              first written detail on what they do. A Tieba rumor relayed on X
+              first written detail on what they do. A further Seele post (November 30)
+              details the suit&rsquo;s &ldquo;Tunnel armor&rdquo;: three movement modes
+              — sprint, flight and hover — each with its own speed limit and energy
+              cost; five special abilities (level flight, propulsion, climb, dive and
+              water skimming, up to four equipped at once); five parts — head, upper
+              body, lower body, propeller/thruster and weapon — each independently
+              equippable with its own buffs; dyeing, with limits on which parts can be
+              dyed; and upgrades to level 90, fed by daily experience points. A Tieba rumor relayed on X
               (@wuwaguy, November 27) claims the suit works only in certain areas and
               upgrades like the Motorbike — upgrades change its look and unlock
               abilities, and skins are planned; the poster flags it himself as
@@ -764,6 +784,14 @@ export default function LeaksPage() {
               Concord: Shifting&rdquo; — for the Sea Ruins of the Dirge stage: +30%
               final damage and +30% to the team for 15 seconds, up to 2 uses. The first
               Wastes token aimed squarely at Anna&rsquo;s mechanic.
+            </Claim>
+            <Claim tag="Single leak">
+              <strong>The 4.0 Tower seasons&rsquo; buffs are surfacing.</strong> Nanako
+              CC (via the news channel, November 30) posts two seasons of Tower of
+              Adversity buffs from the beta. Season 44 covers the Resonant, Echoing and
+              Hazard Towers — including Havoc RES −10% and Echo Skill damage +6%
+              Attribute DMG. Season 45 brings Electro and Aero RES changes and Crit DMG
+              buffs. Captions and card images only; the full lists stay with the posts.
             </Claim>
             <Claim tag="Single leak">
               <strong>Anna and Lucielle, in a real team rotation.</strong> A showcase
