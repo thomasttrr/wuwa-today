@@ -76,7 +76,7 @@ body.rs a.og-pick-card:active { transform: scale(0.985); }
 body.rs .og-pick-card h3 { font-family: var(--rs-display); font-weight: 750; font-size: var(--fs-7); }
 body.rs .og-pick-desc, body.rs .og-pick-why { color: var(--rs-ink-2); }
 body.rs .og-pick-desc a, body.rs .og-q-links a { color: var(--el); }
-body.rs .og-pick-portrait { border-radius: var(--rs-r-card); box-shadow: 0 0 0 1.5px var(--rs-el-line); }
+body.rs .og-pick-portrait { border-radius: var(--rs-r-card); box-shadow: none; outline: 1px solid var(--isobath-hi); outline-offset: 0; }
 
 /* --- lists: element-colored markers --- */
 body.rs .og-q-list { list-style: none; padding-left: 0; }
@@ -281,7 +281,7 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   margin: 0;
   font-family: var(--rs-display);
   font-weight: 800; /* beats the legacy h1 rule */
-  text-transform: uppercase;
+  text-transform: none;
   font-size: clamp(2.1rem, 10vw, 7rem);
   line-height: 0.86;
   letter-spacing: -0.035em;

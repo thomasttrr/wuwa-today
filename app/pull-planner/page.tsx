@@ -76,7 +76,7 @@ export default function PullPlannerPage() {
     .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
     .map((b) => ({
       id: b.id,
-      label: `${b.version} · ${b.phase}`,
+      label: `${b.version} ${b.phase}`,
       start: b.startsAt,
       end: b.endsAt,
       stars: b.characters
@@ -112,7 +112,7 @@ export default function PullPlannerPage() {
 
   return (
     <>
-      <PageHero kicker={<>Version {bannerMeta.version} · Pull strategy</>} title="Pull planner">
+      <PageHero kicker={<>Pull strategy for Version {bannerMeta.version}</>} title="Pull planner">
         Who to pull, answered per account type. Every pick traces to a
           verified pull verdict on this site, and each one shows whether its
           banner is still running.
@@ -181,7 +181,7 @@ export default function PullPlannerPage() {
                 </li>
               </ul>
               <p className="og-q-links">
-                <Link href="/characters/lily">Lily verdict</Link> ·{" "}
+                <Link href="/characters/lily">Lily verdict</Link>,{" "}
                 <Link href="/characters/yangyang-xuanling">Xuanling verdict</Link>
               </p>
             </div>
@@ -210,7 +210,7 @@ export default function PullPlannerPage() {
                 </li>
               </ul>
               <p className="og-q-links">
-                <Link href="/characters/lily">Lily verdict</Link> ·{" "}
+                <Link href="/characters/lily">Lily verdict</Link>,{" "}
                 <Link href="/characters/sigrika">Sigrika verdict</Link>
               </p>
             </div>
@@ -240,7 +240,7 @@ export default function PullPlannerPage() {
                 </li>
               </ul>
               <p className="og-q-links">
-                <Link href="/characters/sigrika">Sigrika verdict</Link> ·{" "}
+                <Link href="/characters/sigrika">Sigrika verdict</Link>,{" "}
                 <Link href="/characters/qiuyuan">Qiuyuan verdict</Link>
               </p>
             </div>
@@ -304,8 +304,8 @@ export default function PullPlannerPage() {
                 </li>
               </ul>
               <p className="og-q-links">
-                <Link href="/characters/yangyang-xuanling">Xuanling verdict</Link> ·{" "}
-                <Link href="/characters/suisui">Suisui verdict</Link> ·{" "}
+                <Link href="/characters/yangyang-xuanling">Xuanling verdict</Link>,{" "}
+                <Link href="/characters/suisui">Suisui verdict</Link>,{" "}
                 <Link href="/characters/hiyuki">Hiyuki verdict</Link>
               </p>
             </div>
@@ -361,9 +361,9 @@ export default function PullPlannerPage() {
                 </li>
               </ul>
               <p className="og-q-links">
-                <Link href="/banners">Selector cards on Banners</Link> ·{" "}
-                <Link href="/characters/phoebe">Phoebe verdict</Link> ·{" "}
-                <Link href="/characters/brant">Brant verdict</Link> ·{" "}
+                <Link href="/banners">Selector cards on Banners</Link>,{" "}
+                <Link href="/characters/phoebe">Phoebe verdict</Link>,{" "}
+                <Link href="/characters/brant">Brant verdict</Link>,{" "}
                 <Link href="/characters/camellya">Camellya verdict</Link>
               </p>
             </div>
@@ -384,7 +384,7 @@ export default function PullPlannerPage() {
                     <Link href={`/characters/${v.slug}`}>{v.name}</Link>
                   </h3>
                   <p className="pp-v-meta">
-                    {v.element} · {v.role}
+                    {v.element}, {v.role}
                     {v.tier && <span className="pp-v-tier">{v.tier}</span>}
                   </p>
                 </div>
@@ -396,8 +396,8 @@ export default function PullPlannerPage() {
                 {v.prerelease && <span className="pp-avail pp-avail-unknown">Pre-release data</span>}
               </div>
               <p className="pp-v-links">
-                <Link href={`/characters/${v.slug}`}>Full verdict →</Link>
-                {getPrefarmGuide(v.slug) && <Link href={prefarmHref(v.slug)}>Pre-farm →</Link>}
+                <Link href={`/characters/${v.slug}`}>Full verdict</Link>
+                {getPrefarmGuide(v.slug) && <Link href={prefarmHref(v.slug)}>Pre-farm</Link>}
               </p>
             </li>
           ))}

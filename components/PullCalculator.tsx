@@ -118,7 +118,7 @@ export default function PullCalculator() {
                 <option value={0}>None</option>
                 {Array.from({ length: MAX_COPIES }, (_, i) => i + 1).map((c) => (
                   <option key={c} value={c}>
-                    {c} · {sequenceLabel(c)} from scratch
+                    {c} ({sequenceLabel(c)} from scratch)
                   </option>
                 ))}
               </select>
@@ -140,7 +140,7 @@ export default function PullCalculator() {
                 <option value={0}>None</option>
                 {Array.from({ length: MAX_WEAPON_COPIES }, (_, i) => i + 1).map((c) => (
                   <option key={c} value={c}>
-                    {c} · {refineLabel(c)}
+                    {c} ({refineLabel(c)})
                   </option>
                 ))}
               </select>

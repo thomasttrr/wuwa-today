@@ -125,7 +125,7 @@ h3 { font-size: var(--fs-6); margin: 1.25rem 0 0.5rem; font-weight: 700; }
   background: var(--el); flex: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .badge.live::before { animation: live-dot 2s ease-in-out infinite; }
+  .badge.live::before { animation: none; }
 }
 @keyframes live-dot {
   0%, 100% { opacity: 1; transform: scale(1); }
@@ -254,7 +254,7 @@ body.og main {
      re-add text-transform to functional UI. */
   font-family: var(--rs-display);
   font-weight: 700;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: -0.015em;
   line-height: 1.05;
   color: var(--rs-ink);
@@ -933,7 +933,7 @@ body.og { overflow-x: clip; }
   .og-seq-best::before,
   .og-echo-plate-bis::before,
   .og-team-card-first::before {
-    animation: og-beam-spin 10.2s linear infinite;
+    animation: none;
   }
 }
 
@@ -1141,7 +1141,7 @@ body.og { overflow-x: clip; }
   padding: 0.3rem 0.75rem;
   border-radius: var(--rs-r-ctl);
 }
-.og-usage-bis { background: var(--am-gold-hi, #d9c49b); color: #15171d; }
+.og-usage-bis { background: var(--ink); color: var(--deep); }
 .og-usage-alt { border: 1px solid var(--rs-line); color: var(--rs-ink-2); }
 .og-echo-plate p { color: var(--rs-ink-2); font-size: var(--fs-4); line-height: 1.55; margin: 0.45rem 0 0; }
 .og-echo-plate p strong { color: var(--rs-ink); }
@@ -1630,4 +1630,4 @@ body.og { overflow-x: clip; }
 
 /* Glossary terms are search targets (#term-<slug>): clear the nav, mark the hit. */
 .og-gloss-term[id] { scroll-margin-top: calc(var(--nav-h, 64px) + 16px); }
-.og-gloss-term:target { box-shadow: inset 2px 0 0 var(--am-gold, var(--el)); background: rgb(185 155 104 / 0.07); }
+.og-gloss-term:target { box-shadow: inset 2px 0 0 var(--ink-2); background: var(--isobath); }

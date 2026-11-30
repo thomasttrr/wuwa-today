@@ -25,10 +25,10 @@ const ZONES: { label: string; tz: string }[] = [
   { label: "Los Angeles", tz: "America/Los_Angeles" },
   { label: "London", tz: "Europe/London" },
   { label: "Berlin", tz: "Europe/Berlin" },
-  { label: "Shanghai · server", tz: "Asia/Shanghai" },
+  { label: "Shanghai (server)", tz: "Asia/Shanghai" },
 ];
 
-/** "Wed, Nov 11 · 10:00 PM" — the opening wall-clock in the zone. */
+/** "Wed, Nov 11, 10:00 PM": the opening wall-clock in the zone. */
 function openingLabel(tz: string): string {
   return new Intl.DateTimeFormat("en-US", {
     timeZone: tz,
@@ -38,9 +38,7 @@ function openingLabel(tz: string): string {
     hour: "numeric",
     minute: "2-digit",
   })
-    .format(GO_LIVE)
-    .replace(", ", " · ")
-    .replace(", ", " ");
+    .format(GO_LIVE);
 }
 
 /** "UTC−5" / "UTC+8" — the zone's own offset at the go-live instant. */
@@ -89,7 +87,7 @@ export default function LaunchCountdown({
       <div className="lc-top">
         <p className="lc-kicker">
           <span className={live ? "lc-dot lc-dot-live" : "lc-dot"} aria-hidden="true" />
-          {live ? `Version ${launch.version} · Live` : `Version ${launch.version} · Goes live in`}
+          {live ? `Version ${launch.version} is live` : `Version ${launch.version} goes live in`}
         </p>
         {live ? (
           <p className="lc-now">Playable now</p>

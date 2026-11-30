@@ -38,9 +38,10 @@ function stateAt(phases: ClockPhase[], now: number): State {
 
 /**
  * The version's clock: one big countdown to the next thing that happens
- * (launch, current phase end, next phase start) plus a timeline of the
- * phases with a "today" marker. Reads the shared clock, so a static build
- * keeps telling the truth between rebuilds; `builtAt` seeds the HTML.
+ * (launch, current phase end, next phase start) plus the version on one
+ * scale: the elapsed part filled, a tick per phase boundary, today as a red
+ * mark. Reads the shared clock, so a static build keeps telling the truth
+ * between rebuilds; `builtAt` seeds the HTML.
  */
 export default function VersionClock({
   phases,
@@ -67,7 +68,7 @@ export default function VersionClock({
     state.kind === "before"
       ? "Launches in"
       : state.kind === "live"
-        ? `${state.phase.phase} is live · ends in`
+        ? `${state.phase.phase} is live, ends in`
         : state.kind === "gap"
           ? `${state.phase.phase} starts in`
           : "";
@@ -91,6 +92,7 @@ export default function VersionClock({
 
       <div className="vo-tl" role="img" aria-label={timelineLabel(phases, state, now)}>
         <div className="vo-tl-track">
+          {now > start && <span className="vo-tl-fill" style={{ "--x": `${nowPct}%` } as CSSProperties} />}
           {phases.map((p, i) => {
             const w = ((Date.parse(p.endsAt) - Date.parse(p.startsAt)) / span) * 100;
             const done = now >= Date.parse(p.endsAt);
@@ -114,7 +116,7 @@ export default function VersionClock({
                 <span>{p.lead}</span>
                 <span className="vo-tl-dates">
                   {formatServerDay(p.startsAt)} – {formatServerDay(p.endsAt)}
-                  {p.estimated ? " · est." : ""}
+                  {p.estimated ? " (estimated)" : ""}
                 </span>
               </span>
             );

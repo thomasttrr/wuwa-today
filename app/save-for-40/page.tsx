@@ -19,7 +19,7 @@ export default function SaveFor40Page() {
         ← Version overview
       </Link>
 
-      <PageHero kicker="Guide · Saving for 4.0" title="Save for 4.0">
+      <PageHero kicker="Saving guide" title="Save for 4.0">
         What is still on the table in the rest of 3.8, what a guaranteed
         limited Resonator actually costs, and the one choice Phase 2 asks of
         you. This is a plain guide page — no calculator, no planner, nothing
@@ -193,7 +193,7 @@ export default function SaveFor40Page() {
         <div className="grid grid-2" style={{ marginTop: "1rem" }}>
           <Reveal>
             <section className="og-pick-card" aria-label="Pull in Phase 2">
-              <span className="rs-kicker">Our take · editorial</span>
+              <span className="rs-kicker">Our take</span>
               <h3>Pull in Phase 2 if…</h3>
               <ul className="og-q-list">
                 <li>
@@ -215,7 +215,7 @@ export default function SaveFor40Page() {
           </Reveal>
           <Reveal delay={70}>
             <section className="og-pick-card" aria-label="Save for 4.0">
-              <span className="rs-kicker">Our take · editorial</span>
+              <span className="rs-kicker">Our take</span>
               <h3>Save for 4.0 if…</h3>
               <ul className="og-q-list">
                 <li>

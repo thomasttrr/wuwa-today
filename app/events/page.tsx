@@ -17,7 +17,7 @@ const BUILT_AT = BUILD_NOW;
 export default function EventsPage() {
   return (
     <>
-      <PageHero kicker={<>Version {versionNow().version} · {versionNow().title}</>} title="Events">
+      <PageHero kicker={<>Version {versionNow().version}, {versionNow().title}</>} title="Events">
         What&apos;s running, what ends first, and what starts next. Statuses
           update live from each event&apos;s dates, in server time (UTC+8).
       </PageHero>

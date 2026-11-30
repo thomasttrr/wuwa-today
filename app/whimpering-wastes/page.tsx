@@ -57,12 +57,12 @@ const ENEMIES: [string, string, string][] = [
   [
     "1st half",
     "Starts with Concerto Energy restored to 100%.",
-    "Chop Chop · Fusion Warrior · Rage Against the Statue · Snip Snap",
+    "Chop Chop, Fusion Warrior, Rage Against the Statue, Snip Snap",
   ],
   [
     "2nd half",
     "Starts with Resonance Energy restored to 100%.",
-    "Chop Chop · Fusion Warrior · Geospider S4 · Rocksteady Guardian",
+    "Chop Chop, Fusion Warrior, Geospider S4, Rocksteady Guardian",
   ],
 ];
 
@@ -74,7 +74,7 @@ export default function WhimperingWastesPage() {
       </Link>
 
       <PageHero
-        kicker="Endgame mode · Current cycle Nov 23 – Dec 21, 2026"
+        kicker="Endgame mode, current cycle Nov 23 to Dec 21, 2026"
         title="Whimpering Wastes"
         meta={<UpdatedStamp />}
       >
@@ -250,7 +250,7 @@ export default function WhimperingWastesPage() {
                         )}
                         <span className="ww-member-name">{m.name}</span>
                         <span className="ww-member-role">
-                          {m.role} · {m.element}
+                          {m.role}, {m.element}
                         </span>
                       </li>
                     ))}

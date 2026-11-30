@@ -11,14 +11,14 @@ import { formatLocalDate, formatLocalDateTime } from "../lib/dates";
  * render identical to the HTML.
  */
 
-/** " · Tue, Nov 10, 3:00 PM EST your time", rendered only once the clock is known. */
-export function YourTime({ iso, prefix = " · " }: { iso: string; prefix?: string }) {
+/** " (Tue, Nov 10, 3:00 PM EST your time)", rendered only once the clock is known. */
+export function YourTime({ iso, prefix = " (", suffix = ")" }: { iso: string; prefix?: string; suffix?: string }) {
   const now = useNow(60_000);
   if (!now) return null;
   return (
     <>
       {prefix}
-      <time dateTime={iso}>{formatLocalDateTime(iso)}</time> your time
+      <time dateTime={iso}>{formatLocalDateTime(iso)}</time> your time{suffix}
     </>
   );
 }

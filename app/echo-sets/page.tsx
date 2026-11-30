@@ -26,42 +26,42 @@ const NEW_ECHOES: NewEcho[] = [
   {
     name: "Reminiscence: Suhsin the Inevitable",
     icon: "/images/echoes/reminiscence-suhsin-the-inevitable.webp",
-    meta: "4-cost · Vigil / Flash",
+    meta: "4-cost, Vigil / Flash",
     skill:
       "Cast to deal Electro DMG. In the main slot it grants the wearer +10% Electro DMG, plus another +10% for 30s after inflicting Electro Flare, gaining Unison, or triggering Unison Response. The main Echo for both new Electro sets — farm it from the Ordinance of the Inevitable weekly boss.",
   },
   {
     name: "Formrender",
     icon: "/images/echoes/formrender.webp",
-    meta: "3-cost · Vigil / Flower",
+    meta: "3-cost, Vigil / Flower",
     skill:
       "Summons a Formrender dealing Fusion DMG; the wearer gains +10% Energy Regen while it sits in the main slot. CD 20s. The Energy Regen makes it a quiet support pick, and it is one of the two consensus 3-costs for Sworn Vigil builds.",
   },
   {
     name: "Soulfrayer",
     icon: "/images/echoes/soulfrayer.webp",
-    meta: "3-cost · Vigil / Flash",
+    meta: "3-cost, Vigil / Flash",
     skill:
       "Summons a Soulfrayer dealing Electro DMG 3 times. Casting Outro within 15s after summoning grants the incoming Resonator +12% Electro DMG Bonus for 15s. CD 20s. The support main-Echo pick for Electro Flare teams.",
   },
   {
     name: "Skywatch Lancer",
     icon: "/images/echoes/skywatch-lancer.webp",
-    meta: "3-cost · Flash / Flower",
+    meta: "3-cost, Flash / Flower",
     skill:
       "Summons a Skywatch Lancer to attack the target, dealing Aero DMG 6 times. CD 15s. Mostly a set piece for its two Sonatas — and 3.7's new Phantom (shiny) Echo is Skywatch Lancer, for collectors.",
   },
   {
     name: "Jade Nether Serpent",
     icon: "/images/echoes/jade-nether-serpent.webp",
-    meta: "1-cost · Vigil",
+    meta: "1-cost, Vigil",
     skill:
       "Bombards the target with fireballs: five small Fusion DMG hits, then one larger one. CD 8s. A Sworn Vigil 1-cost filler with a fast, cheap skill.",
   },
   {
     name: "Bloomburst Puppet",
     icon: "/images/echoes/bloomburst-puppet.webp",
-    meta: "1-cost · Vigil",
+    meta: "1-cost, Vigil",
     skill:
       "Startles the target with a quick burst of Glacio DMG hits. CD 8s. The other new Sworn Vigil 1-cost; run whichever of the two rolls the better substats.",
   },
@@ -168,7 +168,7 @@ export default function EchoSetsGuide() {
       </Link>
 
       <PageHero
-        kicker="Echo sets · Version 3.8"
+        kicker="Updated for Version 3.8"
         title="The five sets worth farming in 3.8"
         meta={<UpdatedStamp />}
       >

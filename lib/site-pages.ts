@@ -23,8 +23,8 @@ export const GUIDE_PAGES: SitePage[] = [
   { href: "/solaris-endings", label: "Second Coming of Solaris", hint: "All 12 endings and routes", keywords: "unwritten dreams event story" },
   { href: "/lahai-roi-blocks", label: "Lahai-Roi Blocks", hint: "Turnabout scores, tips, rewards", keywords: "event puzzle" },
   { href: "/graphics-settings", label: "Graphics settings", hint: "120 FPS, ray tracing, DLSS, FSR, XeSS", keywords: "pc performance fps" },
-  { href: "/beginner/start-here", label: "Start here", hint: "Beginner · your first week", keywords: "new player" },
-  { href: "/beginner/convene-guide", label: "Beginner Convene guide", hint: "Beginner · which banners to pull", keywords: "new player gacha" },
-  { href: "/beginner/first-teams", label: "Your first teams", hint: "Beginner · F2P starter teams", keywords: "new player" },
-  { href: "/beginner/mistakes", label: "Beginner mistakes", hint: "Beginner · five to avoid", keywords: "new player" },
+  { href: "/beginner/start-here", label: "Start here", hint: "Beginner guide, your first week", keywords: "new player" },
+  { href: "/beginner/convene-guide", label: "Beginner Convene guide", hint: "Beginner guide, which banners to pull", keywords: "new player gacha" },
+  { href: "/beginner/first-teams", label: "Your first teams", hint: "Beginner guide, F2P starter teams", keywords: "new player" },
+  { href: "/beginner/mistakes", label: "Beginner mistakes", hint: "Beginner guide, five to avoid", keywords: "new player" },
 ];

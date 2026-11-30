@@ -179,7 +179,7 @@ export default function GraphicsSettingsPage() {
         <div className="grid grid-2">
           <Reveal>
             <section className="og-pick-card" aria-label="High-end PC">
-              <span className="rs-kicker">Our pick · high-end PC</span>
+              <span className="rs-kicker">Our pick for high-end PCs</span>
               <h3>RTX 50, RTX 4080 and up</h3>
               <ul className="og-q-list">
                 <li>
@@ -201,7 +201,7 @@ export default function GraphicsSettingsPage() {
           </Reveal>
           <Reveal delay={70}>
             <section className="og-pick-card" aria-label="Mid-range PC">
-              <span className="rs-kicker">Our pick · mid-range PC</span>
+              <span className="rs-kicker">Our pick for mid-range PCs</span>
               <h3>RTX 3060–4060, RX 6600 XT–7700 class</h3>
               <ul className="og-q-list">
                 <li>
@@ -224,7 +224,7 @@ export default function GraphicsSettingsPage() {
           </Reveal>
           <Reveal>
             <section className="og-pick-card" aria-label="Older PC and phones">
-              <span className="rs-kicker">Our pick · older PC &amp; phones</span>
+              <span className="rs-kicker">Our pick for older PCs and phones</span>
               <h3>Minimum-spec PC, most phones</h3>
               <ul className="og-q-list">
                 <li>
@@ -248,7 +248,7 @@ export default function GraphicsSettingsPage() {
           </Reveal>
           <Reveal delay={70}>
             <section className="og-pick-card" aria-label="Console">
-              <span className="rs-kicker">Our pick · console</span>
+              <span className="rs-kicker">Our pick for consoles</span>
               <h3>PS5 Pro &amp; Xbox Series X</h3>
               <ul className="og-q-list">
                 <li>

@@ -40,11 +40,11 @@ const CHARS: Phase2Char[] = [
       "/images/xuanling-splash-512.webp 512w, /images/xuanling-splash-1024.webp 1024w, /images/xuanling-splash-1200.webp 1200w, /images/xuanling-splash-1920.webp 1920w",
     released: "First released July 10, 2026",
     kit: "A slow, deliberate Havoc Bane hypercarry. She keeps Havoc Bane stacked on the enemy — up to six stacks, shredding DEF and amplifying Havoc damage — swaps between Azure and Feather stances with her Skill, and cashes out through enormous Heavy Attacks; her own buffs push her Crit DMG past 500%. Her Outro also boosts the next Havoc Bane applier, which today means Chisa.",
-    ratings: "Prydwen (Nov 12): Tower of Adversity T0 · Whimpering Wastes T1.5, main DPS",
+    ratings: "Prydwen (Nov 12): T0 in Tower of Adversity, T1.5 in Whimpering Wastes, main DPS",
     weapon: {
       name: "Azure Oath",
       icon: "/images/weapons/azure-oath.png",
-      stats: "Lv. 90: 587 ATK · 24.3% Crit Rate",
+      stats: "Lv. 90: 587 ATK, 24.3% Crit Rate",
       passive:
         "12% DMG Bonus on every attribute; after inflicting Havoc Bane, her Heavy Attacks gain 36% DMG Amplification and ignore 12% of the target's DEF for 8s.",
     },
@@ -64,7 +64,7 @@ const CHARS: Phase2Char[] = [
     weapon: {
       name: "Firstlight's Herald",
       icon: "/images/weapons/firstlights-herald.png",
-      stats: "Lv. 90: 412 ATK · 77% Energy Regen",
+      stats: "Lv. 90: 412 ATK, 77% Energy Regen",
       passive:
         "+12% Max HP; her Liberation restores 8 Concerto Energy, and while her Chafe and healing marks are both active, nearby teammates gain 20% ATK.",
     },
@@ -82,7 +82,7 @@ const CHARS: Phase2Char[] = [
     weapon: {
       name: "Frostburn",
       icon: "/images/weapons/frostburn.png",
-      stats: "Lv. 90: 587 ATK · 24.3% Crit Rate",
+      stats: "Lv. 90: 587 ATK, 24.3% Crit Rate",
       passive:
         "+12% ATK; applying Glacio Chafe adds 28% Glacio DMG Amplification and makes her Liberation ignore 10% DEF, and while she is on field, Chafe damage around her is amplified by 20%.",
     },
@@ -101,7 +101,7 @@ function CharSection({ c }: { c: Phase2Char }) {
         <div
           style={{
             border: "1px solid var(--line)",
-            borderRadius: "16px",
+            borderRadius: 0,
             overflow: "hidden",
             background: "var(--panel)",
           }}
@@ -128,8 +128,8 @@ function CharSection({ c }: { c: Phase2Char }) {
               <Link href={`/characters/${c.slug}`}>{rec.name}</Link>
             </h3>
             <p style={{ margin: "0 0 0.8rem", opacity: 0.85 }}>
-              {rec.profile.element} · {rec.profile.weapon_type} · {rec.profile.role} ·{" "}
-              <strong>{c.released}</strong> — returning on a rerun banner
+              {rec.profile.element}, {rec.profile.weapon_type}, {rec.profile.role}.{" "}
+              <strong>{c.released}</strong>, returning on a rerun banner
             </p>
             <p style={{ margin: "0 0 0.8rem", lineHeight: 1.65 }}>{c.kit}</p>
             <p style={{ margin: "0 0 0.8rem", opacity: 0.85 }}>{c.ratings}</p>
@@ -140,7 +140,7 @@ function CharSection({ c }: { c: Phase2Char }) {
                 alignItems: "flex-start",
                 padding: "0.7rem 0.8rem",
                 border: "1px solid var(--line)",
-                borderRadius: "12px",
+                borderRadius: 0,
                 marginBottom: "0.8rem",
               }}
             >
@@ -149,7 +149,7 @@ function CharSection({ c }: { c: Phase2Char }) {
                 alt={`${c.weapon.name} icon`}
                 width={52}
                 height={52}
-                style={{ borderRadius: "8px", flexShrink: 0 }}
+                style={{ borderRadius: 0, flexShrink: 0 }}
               />
               <div>
                 <strong>{c.weapon.name}</strong> — her signature weapon, also rerunning.{" "}
@@ -187,7 +187,7 @@ function CharSection({ c }: { c: Phase2Char }) {
             ) : null}
             <p style={{ margin: "1rem 0 0" }}>
               <Link href={`/characters/${c.slug}`}>
-                Full build, sequences, and teams on her character page →
+                Full build, sequences, and teams on her character page
               </Link>
             </p>
           </div>
@@ -205,7 +205,7 @@ export default function Phase2Page() {
       </Link>
 
       <PageHero
-        kicker="Version 3.8 · Phase 2 · Dec 3"
+        kicker="Version 3.8 Phase 2, from Dec 3"
         title="Phase 2 — the returning three"
         meta={<UpdatedStamp />}
       >

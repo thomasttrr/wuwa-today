@@ -37,20 +37,20 @@ const SECTIONS = [
 ];
 
 const STABILITY: [string, string][] = [
-  ["4,800 points", "Astrite ×50 · Premium Resonance Potion ×5 · Shell Credit ×60,000"],
-  ["7,200 points", "Astrite ×50 · Premium Energy Core ×5 · Shell Credit ×80,000"],
-  ["10,000 points", "Astrite ×50 · Premium Sealed Tube ×5 · Shell Credit ×100,000"],
+  ["4,800 points", "Astrite ×50, Premium Resonance Potion ×5, Shell Credit ×60,000"],
+  ["7,200 points", "Astrite ×50, Premium Energy Core ×5, Shell Credit ×80,000"],
+  ["10,000 points", "Astrite ×50, Premium Sealed Tube ×5, Shell Credit ×100,000"],
 ];
 
 const SINGULARITY: [string, string][] = [
-  ["12,000 points", "Astrite ×50 · Premium Resonance Potion ×5 · Shell Credit ×60,000"],
-  ["16,000 points", "Astrite ×50 · Premium Energy Core ×5 · Shell Credit ×80,000"],
-  ["21,000 points", "Astrite ×50 · Echo Modifier ×5 · Shell Credit ×120,000"],
-  ["5,000 points with 3 teams", "Astrite ×50 · Premium Sealed Tube ×15 · Shell Credit ×150,000"],
-  ["5,000 points with 4 teams", "Astrite ×50 · Echo Modifier ×5 · Shell Credit ×150,000"],
-  ["37,000 points", "Premium Tuner ×100 · Premium Sealed Tube ×15"],
-  ["58,000 points", "Timed title “Until We Meet Again” · Rainbow Crown medal"],
-  ["5,000 points with 6 teams", "Morphable Overlord Class Echo ×30 · Premium Enclosure Tank ×20"],
+  ["12,000 points", "Astrite ×50, Premium Resonance Potion ×5, Shell Credit ×60,000"],
+  ["16,000 points", "Astrite ×50, Premium Energy Core ×5, Shell Credit ×80,000"],
+  ["21,000 points", "Astrite ×50, Echo Modifier ×5, Shell Credit ×120,000"],
+  ["5,000 points with 3 teams", "Astrite ×50, Premium Sealed Tube ×15, Shell Credit ×150,000"],
+  ["5,000 points with 4 teams", "Astrite ×50, Echo Modifier ×5, Shell Credit ×150,000"],
+  ["37,000 points", "Premium Tuner ×100, Premium Sealed Tube ×15"],
+  ["58,000 points", "Timed title “Until We Meet Again”, Rainbow Crown medal"],
+  ["5,000 points with 6 teams", "Morphable Overlord Class Echo ×30, Premium Enclosure Tank ×20"],
 ];
 
 const BOARD: [string, string, string, string][] = [
@@ -65,48 +65,48 @@ const CIRCUIT_TEAMS: { circuit: string; teams: string[] }[] = [
   {
     circuit: "General Enhancement",
     teams: [
-      "Luuk Herssen · Denia · Mornye",
-      "Cartethyia · Ciaccona · Chisa",
-      "Camellya · Roccia · Shorekeeper",
-      "Carlotta · Zhezhi · Buling",
-      "Jinhsi · Zhezhi · Shorekeeper",
-      "Changli · Brant · Lupa",
-      "Xiangli Yao · Yinlin · Shorekeeper",
-      "Calcharo · Yinlin · Shorekeeper",
-      "Lingyang · Zhezhi · Shorekeeper",
+      "Luuk Herssen, Denia, Mornye",
+      "Cartethyia, Ciaccona, Chisa",
+      "Camellya, Roccia, Shorekeeper",
+      "Carlotta, Zhezhi, Buling",
+      "Jinhsi, Zhezhi, Shorekeeper",
+      "Changli, Brant, Lupa",
+      "Xiangli Yao, Yinlin, Shorekeeper",
+      "Calcharo, Yinlin, Shorekeeper",
+      "Lingyang, Zhezhi, Shorekeeper",
     ],
   },
   {
     circuit: "Enhancement: Negative Status",
     teams: [
-      "Hsin · Electro Rover · Suisui — Game8's premier pick, built for Electro Flare",
-      "Hiyuki · Lucilla · Chisa",
-      "Yangyang: Xuanling · Chisa · Suisui",
-      "Aemeath · Denia · Chisa",
-      "Zani · Phoebe · Shorekeeper",
-      "Phoebe · Spectro Rover · Shorekeeper",
-      "Cartethyia · Ciaccona · Chisa",
-      "Xiangli Yao · Yinlin · Buling",
-      "Calcharo · Yinlin · Buling",
+      "Hsin, Electro Rover, Suisui (Game8's premier pick, built for Electro Flare)",
+      "Hiyuki, Lucilla, Chisa",
+      "Yangyang: Xuanling, Chisa, Suisui",
+      "Aemeath, Denia, Chisa",
+      "Zani, Phoebe, Shorekeeper",
+      "Phoebe, Spectro Rover, Shorekeeper",
+      "Cartethyia, Ciaccona, Chisa",
+      "Xiangli Yao, Yinlin, Buling",
+      "Calcharo, Yinlin, Buling",
     ],
   },
   {
     circuit: "Basic DMG Enhancement",
     teams: [
-      "Hsin · Jinhsi · Shorekeeper",
-      "Jingran · Iuno · Shorekeeper",
-      "Augusta · Iuno · Shorekeeper",
-      "Sigrika · Qiuyuan · Shorekeeper",
-      "Phrolova · Cantarella · Qiuyuan",
-      "Galbrena · Qiuyuan · Shorekeeper",
+      "Hsin, Jinhsi, Shorekeeper",
+      "Jingran, Iuno, Shorekeeper",
+      "Augusta, Iuno, Shorekeeper",
+      "Sigrika, Qiuyuan, Shorekeeper",
+      "Phrolova, Cantarella, Qiuyuan",
+      "Galbrena, Qiuyuan, Shorekeeper",
     ],
   },
   {
     circuit: "Enhancement: Tune Break",
     teams: [
-      "Lucy · Rebecca · Mornye — the only team that fully uses Tune Hack",
-      "Qingxiao · Denia · Mornye",
-      "Aemeath · Lynae · Mornye",
+      "Lucy, Rebecca, Mornye (the only team that fully uses Tune Hack)",
+      "Qingxiao, Denia, Mornye",
+      "Aemeath, Lynae, Mornye",
     ],
   },
 ];
@@ -119,7 +119,7 @@ export default function EndstateMatrixPage() {
       </Link>
 
       <PageHero
-        kicker="Endstate Matrix · Adversity Vanguard · Endgame"
+        kicker="Endgame mode, also called Adversity Vanguard"
         title="Endstate Matrix"
         meta={<UpdatedStamp />}
       >
@@ -499,10 +499,10 @@ export default function EndstateMatrixPage() {
         <Reveal>
           <p className="mx-note">
             A verified full clear backs the shape of these lists: one recorded run scored{" "}
-            <strong>137,809 points</strong> across 9 teams in Round 3 — Phrolova · Cantarella
-            · Buling; Galbrena · Lupa · Shorekeeper; Hiyuki · Lucilla · Suisui; Luuk · Lynae ·
-            Verina; Jingran · Mortefi · Verina; Aemeath · Lynae · Mornye; Qingxiao · Denia ·
-            Mornye; Yangyang: Xuanling · Chisa · Suisui; Hsin · Suoming · Shorekeeper.{" "}
+            <strong>137,809 points</strong> across 9 teams in Round 3: Phrolova, Cantarella,
+            Buling; Galbrena, Lupa, Shorekeeper; Hiyuki, Lucilla, Suisui; Luuk, Lynae,
+            Verina; Jingran, Mortefi, Verina; Aemeath, Lynae, Mornye; Qingxiao, Denia,
+            Mornye; Yangyang: Xuanling, Chisa, Suisui; Hsin, Suoming, Shorekeeper.{" "}
             <a
               href="https://www.youtube.com/watch?v=RIq__HS370k"
               target="_blank"

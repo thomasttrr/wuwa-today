@@ -31,7 +31,7 @@ export default function SolarisEndingsPage() {
       </Link>
 
       <PageHero
-        kicker="Version 3.8 event · Second Coming of Solaris"
+        kicker="Version 3.8 event, Second Coming of Solaris"
         title="Unwritten Dreams — all 12 endings"
         meta={<UpdatedStamp />}
       >
@@ -147,7 +147,7 @@ export default function SolarisEndingsPage() {
         <Reveal>
           <ul className="so-cards" style={{ marginTop: "1rem" }}>
             <li className="gk-card">
-              <span className="so-tag">Companion · Changli</span>
+              <span className="so-tag">Companion: Changli</span>
               <h3>The Warmth of Fireworks</h3>
               <p>
                 Changli at <strong>Trusted</strong> Intimacy, then choose her companion ending.
@@ -156,7 +156,7 @@ export default function SolarisEndingsPage() {
               </p>
             </li>
             <li className="gk-card">
-              <span className="so-tag">Companion · Cartethyia</span>
+              <span className="so-tag">Companion: Cartethyia</span>
               <h3>A Journey of Freedom</h3>
               <p>
                 Cartethyia at <strong>Trusted</strong> Intimacy, then choose her companion
@@ -172,7 +172,7 @@ export default function SolarisEndingsPage() {
               </p>
             </li>
             <li className="gk-card">
-              <span className="so-tag">Exclusive · 2nd run+</span>
+              <span className="so-tag">Exclusive, 2nd run on</span>
               <h3>The Real World</h3>
               <p>
                 On a repeat run, on <strong>Mar 16</strong>, choose the replay-only line{" "}

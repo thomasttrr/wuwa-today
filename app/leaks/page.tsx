@@ -110,7 +110,7 @@ export default function LeaksPage() {
         ← Home
       </Link>
 
-      <PageHero kicker="Version 4.0 and later · Leaks and rumors · Last sweep Nov 29, 2026" title="4.0+ leaks"
+      <PageHero kicker="Leaks and rumors for Version 4.0 and later, last swept Nov 29, 2026" title="4.0+ leaks"
         meta={<><UpdatedStamp /><RevealAllSpoilers /></>}
       >
         Version 4.0 skips 3.9 entirely and opens a whole new region — the New Federation —
@@ -166,7 +166,7 @@ export default function LeaksPage() {
 
       <div className="og-section" id="anna" style={{ scrollMarginTop: "120px" }}>
         <FileHead
-          file="File 01 · Subject"
+          file="File 01: subject"
           title="Anna — officially revealed, Phase 1 per the leaks"
           blurb="Drip-marketed by Kuro on November 17–18. Her leaked model renders sat in this file until her design became official; what is left here is what Kuro still has not said."
         />
@@ -352,7 +352,7 @@ export default function LeaksPage() {
 
       <div className="og-section" id="lucille" style={{ scrollMarginTop: "120px" }}>
         <FileHead
-          file="File 02 · Subject"
+          file="File 02: subject"
           title="Lucielle — the rumored Phase 2 banner"
           blurb="Officially revealed on November 17 — animal ears and all, with her Spectro Pistols kit announced on November 20. The Phase 2 slot itself is still leak-grade."
         />
@@ -528,7 +528,7 @@ export default function LeaksPage() {
 
       <div className="og-section" id="region" style={{ scrollMarginTop: "120px" }}>
         <FileHead
-          file="File 03 · Theater"
+          file="File 03: theater"
           title="The region and the systems"
           blurb="What 4.0 is expected to add beyond the banners."
         />
@@ -1097,7 +1097,7 @@ export default function LeaksPage() {
 
       <div className="og-section" id="wider-cast" style={{ scrollMarginTop: "120px" }}>
         <FileHead
-          file="File 04 · Roster board"
+          file="File 04: roster board"
           title="The wider 4.x cast"
           blurb="Seven of these characters were officially revealed on November 17 — their cards live on the Version 4.0 page. The rows here are the rumor record: Amethyst, who was not among the seven, and everything still unconfirmed."
         />
@@ -1158,7 +1158,7 @@ export default function LeaksPage() {
                 characters Kuro revealed on November 17, so her 4.1 placement stays a
                 leak claim.
               </p>
-              <span className="lk-ver">4.1 · P1?</span>
+              <span className="lk-ver">4.1, phase 1?</span>
             </div>
             <div className="lk-cast-row">
               <p>
@@ -1241,7 +1241,7 @@ export default function LeaksPage() {
           <div className="lk-view">
             <div className="lk-view-bar">
               <span>VFX skins — the illustration going around</span>
-              <span>Fan art by Ima Dei Tup · Via Riju · Nov 16</span>
+              <span>Fan art by Ima Dei Tup, via Riju, Nov 16</span>
             </div>
             <SpoilerCover label="Fan illustration — VFX skins">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1265,7 +1265,7 @@ export default function LeaksPage() {
 
       <div className="og-section" id="sources" style={{ scrollMarginTop: "120px" }}>
         <FileHead
-          file="File 05 · Chain of custody"
+          file="File 05: chain of custody"
           title="Sources and how this page is kept"
           blurb="Checked November 28, 2026 — the beta opened that morning, and the claims above were swept against the datamine the same day."
         />

@@ -224,7 +224,7 @@ a.ev-cal-bar:focus-visible { outline: 2px solid var(--el); outline-offset: 2px; 
   -webkit-box-orient: vertical;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ev-cal-live { animation: ev-pulse 2.2s ease-in-out infinite; }
+  .ev-cal-live { animation: none; }
   .ev-cal-bar { animation: ev-fade 600ms var(--rs-ease) both; }
 }
 @keyframes ev-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }

@@ -71,7 +71,7 @@ export default function PrefarmIndex() {
                   />
                 </div>
                 <p className="og-char-kicker">
-                  {p.element} · {p.weapon_type} · {"★".repeat(p.rarity)}
+                  {p.rarity}★ {p.element}, {p.weapon_type}
                 </p>
                 <h2 className="og-h2" style={{ margin: "0.25rem 0" }}>
                   {g.character} pre-farm

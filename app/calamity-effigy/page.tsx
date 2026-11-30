@@ -31,7 +31,7 @@ export default function CalamityEffigyPage() {
       </Link>
 
       <PageHero
-        kicker="Tactical Hologram: Sparring · Mengzhou · Permanent"
+        kicker="Permanent Tactical Hologram in Mengzhou"
         title="Calamity Effigy"
         meta={<UpdatedStamp />}
       >
@@ -115,8 +115,8 @@ export default function CalamityEffigyPage() {
             <figcaption className="ef-boss-cap">
               <span className="ef-boss-name">Calamity Effigy</span>
               <span className="ef-boss-sub">
-                Overlord class · Aero · The face on the first-clear icon reward is this same
-                mask — Muyu&apos;s transformed form, fought as a hologram in the Mengzhou
+                Overlord class, Aero. The face on the first-clear icon reward is this same
+                mask: Muyu&apos;s transformed form, fought as a hologram in the Mengzhou
                 simulator.
               </span>
             </figcaption>

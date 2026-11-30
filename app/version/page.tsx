@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { preload } from "react-dom";
 import ElementTheme from "@/components/ElementTheme";
+import Contours from "@/components/Contours";
+import CoverFig from "@/components/home/CoverFig";
+import ObsidianToolbar from "@/components/ObsidianToolbar";
 import HomeCodes from "../../components/HomeCodes";
 import Reveal from "../../components/Reveal";
 import UpdatedStamp from "../../components/UpdatedStamp";
@@ -12,8 +15,7 @@ import { formatServerDay } from "../../lib/dates";
 import { getCharacterByName } from "../../lib/characters";
 import { elementColor } from "../../lib/elements";
 import { getPrefarmGuide, prefarmHref } from "../../lib/prefarm";
-import { thumbFor } from "../../lib/renders";
-import rendersData from "@/data/renders.json";
+import { fullRender, thumbFor } from "../../lib/renders";
 import VersionClock, { type ClockPhase } from "./VersionClock";
 import PhaseStatus from "./PhaseStatus";
 import LaunchChecklist, { launchSectionActive } from "./LaunchChecklist";
@@ -101,50 +103,46 @@ const newcomerWeapon = newcomerBanner?.weapons.find((w) => w.featuredFor === new
 const newcomerGuide = newcomer ? getPrefarmGuide(newcomer.slug) : undefined;
 const newcomerColor = newcomer ? elementColor(newcomer.profile.element) : undefined;
 
-/* Hero art: the newcomer's full render, every size we have. */
-type RenderSizes = Record<string, { sizes: { file: string; w: number }[] }>;
-const heroRender = newcomer ? (rendersData.renders as RenderSizes)[newcomer.slug] : undefined;
-const heroSizes = heroRender ? [...heroRender.sizes].sort((a, b) => a.w - b.w) : [];
-const heroSrc = heroSizes[heroSizes.length - 1]?.file;
-const heroSrcSet = heroSizes.map((s) => `${s.file} ${s.w}w`).join(", ");
-const HERO_SIZES = "(max-width: 760px) 92vw, 560px";
-
-/* Lily petals drifting through the hero: fixed values so the HTML is stable. */
-const PETALS = [
-  [6, 0, 14, 0.9], [18, 5.5, 17, 0.6], [29, 2.2, 15, 1.1], [41, 8.4, 19, 0.7],
-  [53, 1.1, 16, 1], [64, 6.8, 18, 0.8], [76, 3.6, 14, 1.2], [88, 9.6, 20, 0.65],
-  [94, 4.4, 16, 0.85], [12, 11, 18, 0.75], [47, 12.5, 17, 0.95], [70, 13.4, 15, 0.7],
-] as const;
+/* Cover art: the newcomer's full render on their contour lines. */
+const heroArt = newcomer ? fullRender(newcomer.slug) : null;
+const HERO_SIZES = "(max-width: 700px) 92vw, (max-width: 1240px) 50vw, 600px";
 
 const SECTIONS = [
   ...(launchSectionActive(BUILT_AT) ? [{ id: "vo-launch", label: "Launch checklist" }] : []),
   { id: "vo-banners", label: "Banners" },
   ...(newcomer ? [{ id: "vo-new", label: newcomer.name }] : []),
+  ...(versionNotes.length ? [{ id: "vo-changes", label: "Changes" }] : []),
   ...(versionEvents.length ? [{ id: "vo-events", label: "Events" }] : []),
   ...(versionCodes.length ? [{ id: "vo-codes", label: "Codes" }] : []),
   ...(newCosmetics.length ? [{ id: "vo-cosmetics", label: "Cosmetics" }] : []),
 ];
 
 export default function VersionPage() {
-  if (heroSrc) preload(heroSrc, { as: "image", imageSrcSet: heroSrcSet, imageSizes: HERO_SIZES, fetchPriority: "high" });
+  if (heroArt) preload(heroArt.src, { as: "image", imageSrcSet: heroArt.srcSet, imageSizes: HERO_SIZES, fetchPriority: "high" });
 
   return (
     <>
       {newcomerColor && <ElementTheme color={newcomerColor} />}
 
-      {/* ---------------------------------------------------------- hero */}
-      <header className="vo-hero">
-        <div className="vo-petals" aria-hidden="true">
-          {PETALS.map(([x, delay, dur, scale], i) => (
-            <span
-              key={i}
-              style={{ "--x": `${x}%`, "--d": `${delay}s`, "--t": `${dur}s`, "--s": scale } as CSSProperties}
+      {/* --------------------------------------------------------- cover */}
+      <header
+        className={heroArt && newcomer ? "vo-hero" : "vo-hero vo-hero-plain"}
+        style={newcomerColor ? ({ "--c": newcomerColor } as CSSProperties) : undefined}
+      >
+        {heroArt && newcomer && (
+          <div className="vo-hero-art">
+            <Contours seed={newcomer.slug} cx={0.68} cy={0.42} />
+            <CoverFig
+              slug={newcomer.slug}
+              render={heroArt}
+              alt={`${newcomer.name}, the new 5-star Resonator in Version ${bannerMeta.version}`}
+              sizes={HERO_SIZES}
             />
-          ))}
-        </div>
+          </div>
+        )}
 
         <div className="vo-hero-text">
-          <p className="rs-kicker">Version {bannerMeta.version} · overview</p>
+          <p className="rs-kicker">Version {bannerMeta.version} overview</p>
           <h1 className="vo-hero-title">{bannerMeta.versionTitle}</h1>
           <p className="vo-hero-lede">
             The whole patch on one page: {phases.length} banner phases
@@ -157,30 +155,9 @@ export default function VersionPage() {
             after={nextVersion && nextVersionPending && nextVersion.launchLabel ? { version: nextVersion.version, launchAt: nextVersion.launchAt ?? null, label: nextVersion.launchLabel } : null}
           />
         </div>
-
-        {heroSrc && newcomer && (
-          <div className="vo-hero-art">
-            <span className="vo-hero-halo" aria-hidden="true" />
-            {/* eslint-disable-next-line @next/next/no-img-element -- static export; srcset from renders.json. */}
-            <img
-              src={heroSrc}
-              srcSet={heroSrcSet}
-              sizes={HERO_SIZES}
-              alt={`${newcomer.name}, the new 5-star Resonator in Version ${bannerMeta.version}`}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </div>
-        )}
       </header>
 
-      <nav className="vo-jump" aria-label="On this page">
-        {SECTIONS.map((s) => (
-          <a key={s.id} href={`#${s.id}`}>
-            {s.label}
-          </a>
-        ))}
-      </nav>
+      <ObsidianToolbar label="On this page" items={SECTIONS.map((s) => ({ href: `#${s.id}`, label: s.label }))} />
 
       {launchSectionActive(BUILT_AT) && <LaunchCountdown builtAt={BUILT_AT} />}
 
@@ -223,7 +200,7 @@ export default function VersionPage() {
                             {c.isNew && <span className="vo-new-tag">New</span>}
                           </CharPoster>
                           <span className="vo-poster-meta">
-                            {c.element} · {rec?.profile.role ?? c.weaponType}
+                            {c.element}, {rec?.profile.role ?? c.weaponType}
                           </span>
                           {weapon && <span className="vo-poster-weapon">{weapon.name}</span>}
                         </>
@@ -264,8 +241,8 @@ export default function VersionPage() {
           })}
         </div>
         <p className="vo-more">
-          <Link href="/pull-planner">Who to pull — Pull planner →</Link>
-          <Link href="/banners">Full banner schedule →</Link>
+          <Link href="/pull-planner">Who to pull: the pull planner</Link>
+          <Link href="/banners">Full banner schedule</Link>
         </p>
       </section>
 
@@ -275,13 +252,11 @@ export default function VersionPage() {
           <Reveal>
             <article className="vo-spot" style={{ "--c": newcomerColor } as CSSProperties}>
               <div className="vo-spot-art" aria-hidden="true">
-                <span className="vo-spot-ring" />
-                <span className="vo-spot-ring vo-spot-ring-2" />
                 <CharMedal thumb={thumbFor(newcomer.slug, newcomer.profile.portrait_url)} name={newcomer.name} size={148} rarity={5} />
               </div>
               <div className="vo-spot-body">
                 <p className="rs-kicker vo-spot-kicker">
-                  New 5★ Resonator · {newcomer.profile.element} · {newcomer.profile.weapon_type}
+                  New 5★ {newcomer.profile.element}, {newcomer.profile.weapon_type}
                 </p>
                 <h2 id="vo-new-h" className="vo-spot-name">
                   {newcomer.name}
@@ -302,7 +277,7 @@ export default function VersionPage() {
                     <div>
                       <dt>Banner</dt>
                       <dd>
-                        {newcomerBanner.phase} · {formatServerDay(newcomerBanner.startsAt)} – {formatServerDay(newcomerBanner.endsAt)}
+                        {newcomerBanner.phase}, {formatServerDay(newcomerBanner.startsAt)} to {formatServerDay(newcomerBanner.endsAt)}
                       </dd>
                     </div>
                   )}
@@ -353,7 +328,7 @@ export default function VersionPage() {
                     <p className="vo-event-desc">{n.text}</p>
                     {n.href && (
                       <p style={{ margin: "0.7rem 0 0" }}>
-                        <Link href={n.href}>Read the full guide →</Link>
+                        <Link href={n.href}>Read the full guide</Link>
                       </p>
                     )}
                   </article>
@@ -399,7 +374,7 @@ export default function VersionPage() {
             </div>
           ))}
           <p className="vo-more">
-            <Link href="/events">All events, live and ending soon →</Link>
+            <Link href="/events">All events, live and ending soon</Link>
           </p>
         </section>
       )}
@@ -441,7 +416,7 @@ export default function VersionPage() {
                     <img src={o.image} alt={o.imageAlt} loading="lazy" decoding="async" />
                   </span>
                   <span className="vo-tile-kind">
-                    {o.kind} · {o.character}
+                    {o.kind} for {o.character}
                   </span>
                   <span className="vo-tile-name">{o.name}</span>
                   <span className="vo-tile-meta">{o.availability}</span>
@@ -450,7 +425,7 @@ export default function VersionPage() {
             ))}
           </div>
           <p className="vo-more">
-            <Link href="/outfits">The full cosmetics catalog →</Link>
+            <Link href="/outfits">The full cosmetics catalog</Link>
           </p>
         </section>
       )}

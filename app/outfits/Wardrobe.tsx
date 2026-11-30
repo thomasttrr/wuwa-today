@@ -419,8 +419,8 @@ function Tile({ item, onOpen }: { item: Cosmetic; onOpen: (id: string) => void }
       <span className="wd-tile-name">{item.name}</span>
       <span className="wd-tile-meta">
         {item.character}
-        {item.versionShort ? ` · ${item.versionShort}` : ""}
-        {!item.image ? " · no art" : ""}
+        {item.versionShort ? `, ${item.versionShort}` : ""}
+        {!item.image ? ", no art yet" : ""}
       </span>
     </button>
   );

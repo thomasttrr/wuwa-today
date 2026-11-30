@@ -89,7 +89,7 @@ function bannerLabel(id: string | null | undefined): string {
   const b = banners.find((x) => x.id === id);
   const state = b ? statusFromDates(b) : null;
   const tag = state === "ended" ? " (ended)" : state === "active" ? " (live now)" : state === "upcoming" ? " (upcoming)" : "";
-  return `Version ${m[1]} Phase ${m[2]}${tag} · `;
+  return `Version ${m[1]} Phase ${m[2]}${tag}. `;
 }
 
 function Caveat({ children }: { children: ReactNode }) {
@@ -294,7 +294,7 @@ function buildSummaryText(char: CharacterRecordLoose): string {
 
   const lines = [
     `${char.name} — build summary (WuWa Today)`,
-    `${p.element} · ${p.weapon_type} · ${p.rarity}★`,
+    `${p.rarity}★ ${p.element}, ${p.weapon_type}`,
     "",
     `Signature weapon: ${signature ? `${signature.name} (${signature.rarity}★)` : "none listed"}`,
     "Top weapons:",
@@ -510,7 +510,7 @@ export default async function CharacterPage({
               {bestTeam && (
                 <div>
                   <dt>Top team</dt>
-                  <dd>{bestTeam.members.map((m) => m.name).join(" · ")}</dd>
+                  <dd>{bestTeam.members.map((m) => m.name).join(", ")}</dd>
                 </div>
               )}
               {char.pull_verdict?.verdict_label && (
@@ -616,7 +616,7 @@ export default async function CharacterPage({
                   <li key={`${sp.piece}-${i}`}>
                     <div className="og-stat-head">
                       <span className="og-stat-label">
-                        <strong>{sp.piece}</strong> · {sp.main_stat}
+                        <strong>{sp.piece}</strong>: {sp.main_stat}
                       </span>
                       <span className="og-stat-rank">Priority {i + 1}</span>
                     </div>

@@ -23,7 +23,7 @@ describe("normalize", () => {
 });
 
 describe("scoreItem", () => {
-  const lily = item("Lily", { hint: "Spectro · Pistols", keywords: "Support" });
+  const lily = item("Lily", { hint: "Spectro, Pistols", keywords: "Support" });
   it("ranks exact < prefix < word starts < substring < hint words < anywhere", () => {
     expect(scoreItem(lily, "lily")).toBe(0);
     expect(scoreItem(lily, "li")).toBe(1);
@@ -173,8 +173,8 @@ describe("event results", () => {
       now,
     );
     expect(out.map((i) => i.href)).toEqual(["/events#ev-card-live", "/solaris-endings"]);
-    expect(out[0].hint).toBe("Event · until Dec 21, 2026");
-    expect(out[1].hint).toBe("Event · no end date");
+    expect(out[0].hint).toBe("Event, until Dec 21, 2026");
+    expect(out[1].hint).toBe("Event, no end date");
   });
 });
 

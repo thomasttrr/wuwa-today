@@ -42,7 +42,7 @@ export default function LaunchChecklist() {
         <p className="vo-launch-title">Don&apos;t miss the compensation</p>
         <p className="vo-launch-text">
           {launch.compensation} goes to every account that has a character created and the
-          Mail feature unlocked <strong>before Wed, Nov 11 · 3:00 PM ET</strong>
+          Mail feature unlocked <strong>before Wed, Nov 11 at 3:00 PM ET</strong>
           <YourTime iso={launch.maintenanceStartsAt} />. New or returning player? Unlock
           Mail before that time or the compensation is gone.
         </p>
@@ -65,7 +65,7 @@ export default function LaunchChecklist() {
     items.push(
       <li key="predownload" className="vo-launch-item">
         <p className="vo-launch-title">
-          {now >= T.predownload ? "Pre-download is open" : "Pre-download opens Mon, Nov 9 · 9:00 PM ET"}
+          {now >= T.predownload ? "Pre-download is open" : "Pre-download opens Mon, Nov 9 at 9:00 PM ET"}
           {now < T.predownload && <YourTime iso={launch.predownloadOpensAt} />}
         </p>
         <p className="vo-launch-text">
@@ -79,7 +79,7 @@ export default function LaunchChecklist() {
   if (now < T.goLive + 24 * 3600 * 1000) {
     items.push(
       <li key="maintenance" className="vo-launch-item">
-        <p className="vo-launch-title">Maintenance: Wed, Nov 11 · 3:00 PM – 10:00 PM ET</p>
+        <p className="vo-launch-title">Maintenance: Wed, Nov 11, 3:00 to 10:00 PM ET</p>
         <p className="vo-launch-text">
           The game is offline for the update, and Version 3.8 goes live the moment it
           ends<YourTime iso={launch.goLiveAt} />. If maintenance runs long, Kuro posts a

@@ -92,7 +92,7 @@ const oldest = Math.min(...plainVersions).toFixed(1);
 export default function OutfitsPage() {
   return (
     <>
-      <PageHero kicker={<>The Wardrobe · {items.length} pieces</>} title="Outfits and cosmetics">
+      <PageHero kicker={<>{items.length} pieces in the wardrobe</>} title="Outfits and cosmetics">
         Every outfit, accessory, weapon skin, bike livery and Phantom Echo skin
         in Wuthering Waves, with the official art and how to get each one.
       </PageHero>

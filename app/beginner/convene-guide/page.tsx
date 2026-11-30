@@ -21,7 +21,7 @@ export default function BeginnerConveneGuide() {
       </Link>
 
       <PageHero
-        kicker="Beginner guides · Convene guide"
+        kicker="Beginner guides"
         title="Beginner banners, decoded"
         meta={
           <>
@@ -51,7 +51,7 @@ export default function BeginnerConveneGuide() {
         <div className="grid grid-2">
           <Reveal>
             <section className="og-pick-card" aria-label="Utterance of Marvels">
-              <span className="rs-kicker">Classic flow · discounted novice banner</span>
+              <span className="rs-kicker">Classic flow, discounted novice banner</span>
               <h3>Utterance of Marvels</h3>
               <ul className="og-q-list">
                 <li>
@@ -70,7 +70,7 @@ export default function BeginnerConveneGuide() {
           </Reveal>
           <Reveal delay={70}>
             <section className="og-pick-card" aria-label="Beginner's Choice Convene">
-              <span className="rs-kicker">Classic flow · your pick, guaranteed</span>
+              <span className="rs-kicker">Classic flow, your pick guaranteed</span>
               <h3>Beginner&apos;s Choice Convene</h3>
               <ul className="og-q-list">
                 <li>

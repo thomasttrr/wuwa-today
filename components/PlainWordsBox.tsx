@@ -92,7 +92,7 @@ export default function PlainWordsBox({ char }: { char: CharacterRecordLoose }) 
         <p>No build published yet.</p>
       )}
       <p>
-        <Link href="/glossary">Words you don&apos;t know? See the plain-words glossary →</Link>
+        <Link href="/glossary">Words you don&apos;t know? See the plain-words glossary</Link>
       </p>
     </div>
   );

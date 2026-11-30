@@ -112,7 +112,7 @@ export default function BeginnerFirstTeams() {
       </Link>
 
       <PageHero
-        kicker="Beginner guides · First teams"
+        kicker="Beginner guides"
         title="Your first teams"
         meta={
           <>

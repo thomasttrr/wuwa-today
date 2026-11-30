@@ -472,3 +472,17 @@ html[data-theme="dark"] body.rs [style*="--el"] {
   white-space: nowrap;
   border: 0;
 }
+
+/* Best in slot: a 2px ink rule along the top edge, not a travelling beam. */
+.og-weapon-bis::before,
+.og-seq-best::before,
+.og-echo-plate-bis::before,
+.og-team-card-first::before {
+  content: none;
+}
+.og-weapon-bis,
+.og-seq-best,
+.og-echo-plate-bis,
+.og-team-card.og-team-card-first {
+  box-shadow: inset 0 2px 0 var(--ink);
+}

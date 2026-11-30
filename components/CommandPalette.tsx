@@ -63,7 +63,7 @@ export default function CommandPalette({ onClose }: { onClose: () => void }) {
       kind: "action",
       label: mode === "dark" ? "Switch to Element appearance" : "Switch to Neutral appearance",
       href: "#theme",
-      hint: "Appearance · theme element neutral dark",
+      hint: "Theme: element or neutral, both dark",
     };
     return PAGE_ITEMS.concat(index ?? [], [themeAction]);
   }, [index, mode]);

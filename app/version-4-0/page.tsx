@@ -214,7 +214,7 @@ function DripPlate({ d }: { d: Drip }) {
         <p className="v4-plate-quote">&ldquo;{d.quote}&rdquo;</p>
         <p className="v4-plate-note">{d.note}</p>
         <p className="v4-plate-note">
-          <Link href={`/characters/${d.slug}`}>See {d.name}&rsquo;s character page →</Link>
+          <Link href={`/characters/${d.slug}`}>See {d.name}&rsquo;s character page</Link>
         </p>
       </figcaption>
     </figure>
@@ -229,7 +229,7 @@ export default function Version40Page() {
       </Link>
 
       <PageHero
-        kicker="Version 4.0 · Officially revealed November 17, 2026"
+        kicker="Version 4.0, revealed November 17, 2026"
         title="Embers of the Everbright"
         meta={<UpdatedStamp />}
       >
@@ -251,7 +251,7 @@ export default function Version40Page() {
               <span className="v4-dot" aria-hidden /> Launches
             </p>
             <p className="v4-launch-date">December 22, 2026</p>
-            <p className="v4-launch-sub">Server time (UTC+8) · The New Federation opens</p>
+            <p className="v4-launch-sub">Server time (UTC+8), when The New Federation opens</p>
           </div>
           <div className="v4-launch-side">
             <p>
@@ -315,7 +315,7 @@ export default function Version40Page() {
             <figcaption className="v4-feature-body">
               <div className="v4-card-top">
                 <span className="v4-num">01</span>
-                <span className="v4-time">10:05 PM ET · First drip</span>
+                <span className="v4-time">10:05 PM ET, first drip</span>
               </div>
               <h3 className="v4-name v4-name-lg">Anna</h3>
               <p className="v4-drip">&ldquo;Roses &amp; Desires&rdquo;</p>

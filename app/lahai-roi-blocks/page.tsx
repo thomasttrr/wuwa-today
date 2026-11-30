@@ -39,7 +39,7 @@ export default function LahaiRoiBlocksPage() {
       </Link>
 
       <PageHero
-        kicker={`Version 3.8 event · ${START_DAY} – ${END_FULL}`}
+        kicker={`Version 3.8 event, ${START_DAY} to ${END_FULL}`}
         title="Lahai-Roi Blocks — Turnabout"
         meta={<UpdatedStamp />}
       >

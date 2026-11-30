@@ -31,7 +31,7 @@ export const ECHO_SETS: EchoSet[] = [
     name: "Heart of Sworn Vigil",
     icon: "/images/echoes/heart-of-sworn-vigil.webp",
     role: "Electro main DPS",
-    pill: "Best-in-slot — Hsin · Suoming",
+    pill: "Best in slot for Hsin and Suoming",
     pillBis: true,
     twoPc: "Electro DMG +10%.",
     fivePc:
@@ -74,7 +74,7 @@ export const ECHO_SETS: EchoSet[] = [
     name: "Flash of Electric Reflection",
     icon: "/images/echoes/flash-of-electric-reflection.webp",
     role: "Electro sub-DPS",
-    pill: "Sub-DPS — Electro Rover · Hsin",
+    pill: "Sub-DPS for Electro Rover and Hsin",
     pillBis: false,
     twoPc: "Electro DMG +10%.",
     fivePc:
@@ -115,7 +115,7 @@ export const ECHO_SETS: EchoSet[] = [
     id: "tinged-yearning",
     name: "Flower of Tinged Yearning",
     icon: "/images/echoes/flower-of-tinged-yearning.webp",
-    role: "Healer · Unison teams",
+    role: "Healer for Unison teams",
     pill: "Lily's set — farm it for her",
     pillBis: false,
     twoPc: "Healing Bonus +10%.",
@@ -157,8 +157,8 @@ export const ECHO_SETS: EchoSet[] = [
     id: "feathered-trace",
     name: "Song of Feathered Trace",
     icon: "/images/echoes/song-of-feathered-trace.webp",
-    role: "Havoc Bane DPS · Glacio Chafe support",
-    pill: "Best-in-slot — Yangyang: Xuanling · Suisui",
+    role: "Havoc Bane DPS, Glacio Chafe support",
+    pill: "Best in slot for Yangyang: Xuanling and Suisui",
     pillBis: true,
     twoPc: "Energy Regen +10%.",
     fivePc:
@@ -198,7 +198,7 @@ export const ECHO_SETS: EchoSet[] = [
     name: "Wishes of Quiet Snowfall",
     icon: "/images/echoes/wishes-of-quiet-snowfall.webp",
     role: "Glacio DPS",
-    pill: "Best-in-slot — Hiyuki · Lucilla",
+    pill: "Best in slot for Hiyuki and Lucilla",
     pillBis: true,
     twoPc: "Glacio DMG +10%.",
     fivePc:

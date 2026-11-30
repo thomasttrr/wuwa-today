@@ -26,5 +26,5 @@ export default function Availability({
   if (st === "unknown") return <span className="pp-avail pp-avail-unknown">Not on a banner yet</span>;
   if (st === "ended") return <span className="pp-avail pp-avail-ended">Banner ended {formatServerDate(end)}</span>;
   if (st === "soon") return <span className="pp-avail pp-avail-soon">Banner starts {formatServerDate(start)}</span>;
-  return <span className="pp-avail pp-avail-live">On banner · ends {formatServerDate(end)}</span>;
+  return <span className="pp-avail pp-avail-live">On banner, ends {formatServerDate(end)}</span>;
 }

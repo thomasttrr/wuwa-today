@@ -50,7 +50,7 @@ export default function BeginnerStartHere() {
       </Link>
 
       <PageHero
-        kicker="Beginner guides · Start here"
+        kicker="Beginner guides"
         title="Your first week"
         meta={
           <>
@@ -96,8 +96,7 @@ export default function BeginnerStartHere() {
                       <Link href={`/characters/${f.slug}`}>{char.name}</Link>
                     </p>
                     <p className="og-pick-why">
-                      {p.element} · {p.weapon_type} ·{" "}
-                      {"★".repeat(p.rarity)} · {p.role}
+                      {p.rarity}★ {p.element}, {p.weapon_type}, {p.role}
                     </p>
                     <p className="og-pick-desc">{f.how}</p>
                   </div>

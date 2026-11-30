@@ -4,11 +4,11 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import "./section-rail.css";
 
 /**
- * Section rail (Resonance). Replaces the old static "On this page" box.
- * A slim glass strip that sticks under the nav, numbers each section,
- * tracks the section you are reading (scroll-spy) with a sliding
- * element-colored pill, and shows page progress as a hairline. Same
- * props as before, so every page that used ObsidianToolbar upgrades.
+ * Section rail (Tide chart). A ruled strip that sticks to the top of the
+ * page, fills the section you are reading with ink (scroll-spy), keeps it
+ * in view when the strip overflows, and shows page progress along its
+ * foot. Same props as before, so every page that used ObsidianToolbar
+ * upgrades.
  */
 export default function ObsidianToolbar({
   items,
@@ -19,8 +19,7 @@ export default function ObsidianToolbar({
 }) {
   const [active, setActive] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
-  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
-  // While a tapped link is smooth-scrolling, hold the pill on the target so
+  // While a tapped link is smooth-scrolling, hold the fill on the target so
   // it doesn't flicker through every section in between.
   const lockUntil = useRef(0);
   const firstMeasure = useRef(true);
@@ -72,7 +71,6 @@ export default function ObsidianToolbar({
     const measure = () => {
       const a = list.querySelectorAll<HTMLElement>(":scope > a")[active];
       if (!a) return;
-      setPill({ x: a.offsetLeft, w: a.offsetWidth });
       if (list.scrollWidth > list.clientWidth) {
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         list.scrollTo({
@@ -91,9 +89,6 @@ export default function ObsidianToolbar({
   return (
     <nav className="sr" aria-label={label}>
       <div ref={listRef} className="sr-links">
-        {pill && (
-          <span className="sr-pill" aria-hidden="true" style={{ transform: `translateX(${pill.x}px)`, width: pill.w }} />
-        )}
         {items.map((item, i) => (
           <a
             key={item.href}
@@ -105,7 +100,6 @@ export default function ObsidianToolbar({
               setActive(i);
             }}
           >
-            <span className="sr-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
             {item.label}
           </a>
         ))}

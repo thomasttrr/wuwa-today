@@ -25,7 +25,7 @@ export function buildCharacterSearchItems(): SearchItem[] {
       kind: "character",
       label: t.name,
       href: `/characters/${t.slug}`,
-      hint: `${t.element} · ${t.weapon_type}`,
+      hint: `${t.element}, ${t.weapon_type}`,
       keywords: `${t.role} ${t.rarity}-star${t.preRelease ? " upcoming" : ""}`,
       color: elementColor(t.element),
       image: t.portrait_url,
@@ -45,7 +45,7 @@ export function buildWeaponSearchItems(): SearchItem[] {
         kind: "weapon",
         label: w.name,
         href: `/characters/${c.slug}#build`,
-        hint: `${c.name}'s signature · ${c.profile.weapon_type}`,
+        hint: `${c.name}'s signature, ${c.profile.weapon_type}`,
         keywords: `${w.rarity}-star weapon`,
         color: elementColor(c.profile.element),
         image: w.icon,
@@ -63,7 +63,7 @@ export function buildEventSearchItems(list: GameEvent[] = events, now: number = 
       kind: "event",
       label: e.name,
       href: e.href ?? `/events#ev-card-${e.id}`,
-      hint: e.endsAt ? `Event · until ${formatServerDate(e.endsAt)}` : "Event · no end date",
+      hint: e.endsAt ? `Event, until ${formatServerDate(e.endsAt)}` : "Event, no end date",
       keywords: `${e.type} ${e.rewards}`,
     }));
 }
@@ -73,7 +73,7 @@ export function buildEchoSetSearchItems(): SearchItem[] {
     kind: "echo-set",
     label: s.name,
     href: `/echo-sets#set-${s.id}`,
-    hint: `Echo set · ${s.role}`,
+    hint: `Echo set, ${s.role}`,
     keywords: `sonata ${s.pill} ${s.members.flatMap((m) => m.echoes.map((e) => e.name)).join(" ")}`,
     image: s.icon,
   }));
@@ -85,7 +85,7 @@ export function buildOutfitSearchItems(): SearchItem[] {
     kind: "outfit",
     label: o.name,
     href: `/outfits#${o.id}`,
-    hint: o.character ? `${o.kind} · ${o.character}` : o.kind,
+    hint: o.character ? `${o.kind} for ${o.character}` : o.kind,
     keywords: `skin cosmetic ${o.version}`,
     color: o.characterSlug ? colorOf.get(o.characterSlug) : undefined,
   }));

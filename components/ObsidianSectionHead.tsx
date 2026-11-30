@@ -26,7 +26,7 @@ export default function ObsidianSectionHead({
       </div>
       {linkHref && linkText ? (
         <Link className="og-section-link" href={linkHref}>
-          {linkText} →
+          {linkText}
         </Link>
       ) : null}
     </div>

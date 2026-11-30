@@ -63,7 +63,7 @@ export default function BeginnerMistakes() {
       </Link>
 
       <PageHero
-        kicker="Beginner guides · 5 mistakes"
+        kicker="Beginner guides"
         title="The traps, and the fixes"
         meta={
           <>

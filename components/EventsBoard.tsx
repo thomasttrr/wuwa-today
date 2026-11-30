@@ -171,7 +171,7 @@ export default function EventsBoard({ events, builtAt }: { events: GameEvent[]; 
         </div>
         {urgent && (
           <div className="ev-sum-card ev-sum-urgent">
-            <span className="ev-sum-l">Ends soonest · {urgent.e.name}</span>
+            <span className="ev-sum-l">Ends soonest: {urgent.e.name}</span>
             <RollingCountdown size="md" target={urgent.e.endsAt!} label="Ends in" />
           </div>
         )}
@@ -197,7 +197,7 @@ export default function EventsBoard({ events, builtAt }: { events: GameEvent[]; 
           <header className="ev-head">
             <h2 id="ev-cal-h">Version calendar</h2>
             <p>
-              {formatServerDate(new Date(t0).toISOString())} → {formatServerDate(new Date(t1).toISOString())} · server time
+              {formatServerDate(new Date(t0).toISOString())} to {formatServerDate(new Date(t1).toISOString())}, server time
             </p>
           </header>
           <div ref={scrollRef} className="ev-cal-scroll">
@@ -254,7 +254,7 @@ export default function EventsBoard({ events, builtAt }: { events: GameEvent[]; 
                             <span className="ev-cal-dates">
                               {e.endsAt
                                 ? `${shortDate(e.startsAt)} – ${shortDate(e.endsAt)}`
-                                : `From ${shortDate(e.startsAt)} · no end date`}
+                                : `From ${shortDate(e.startsAt)}, no end date`}
                             </span>
                           </span>
                           {st === "live" && <span className="ev-cal-live" aria-hidden="true" />}
@@ -384,7 +384,7 @@ function EventItem({ e, st, now, flash }: { e: GameEvent; st: Live; now: number;
       </p>
       {e.href && (
         <p className="ev-guide-link">
-          <a href={e.href}>{e.hrefLabel ?? "Full guide →"}</a>
+          <a href={e.href}>{e.hrefLabel ?? "Full guide"}</a>
         </p>
       )}
       {st === "live" && e.endsAt && <RollingCountdown size="sm" target={e.endsAt} label="Ends in" />}
@@ -393,7 +393,7 @@ function EventItem({ e, st, now, flash }: { e: GameEvent; st: Live; now: number;
         <summary>Details</summary>
         <p>{e.description}</p>
         <p className="ev-dates">
-          {formatServerDate(e.startsAt)} → {e.endsAt ? formatServerDate(e.endsAt) : "no end date"}
+          {formatServerDate(e.startsAt)} to {e.endsAt ? formatServerDate(e.endsAt) : "no end date"}
         </p>
         {e.timeNote && <p className="ev-note">{e.timeNote}</p>}
       </details>
