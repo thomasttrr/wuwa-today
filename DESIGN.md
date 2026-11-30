@@ -1,97 +1,133 @@
-# WuWa Today — Design System ("Resonance", Aftermath look)
+# WuWa Today — Design System ("Tide chart")
 
-The site has one design system: **Resonance**, currently dressed in the
-**Aftermath** look for the 4.0 era (Art Deco: champagne gold line work on
-slate, a display serif, red kept rare). `app/aftermath.css` loads last and
-re-points the Resonance tokens below; the home page's own components are in
-`app/home.css` (`am-*` classes, `components/home/`). Base elements (body, links, headings, the page container, footer) and the
-shared long-form content blocks (`.og-*` sections, cards, notices, tables,
-echo plates) live in `app/content.css`, which loads first. The older
-"Native Dark" and "Obsidian Glass" layers are fully folded in. New work
-uses the tokens and components below.
+The site reads like a hydrographic chart of Solaris-3 at night: deep-water
+canvas, contour lines, italic lettering for names, a graduated scale for
+time. Wuthering Waves is a game about tides, waveplates, shores and
+resonance; a sea chart is the most precise picture of that world, and charts
+are built for exactly what this site does: dense, exact data you scan fast.
+
+`app/tide.css` holds the tokens, base type and shared primitives and loads
+last. `app/tide-shell.css` holds the chrome (rail, top bar, dock, index
+sheet, search palette, version scale, page header, footer). Older layers
+(`content.css`, `resonance.css`, `resonance-shared.css`) still style the
+long-form blocks; their tokens are re-pointed here, so every page wears the
+chart without a rewrite.
 
 ## Principles
 
-1. **Gold house accent, element on character pages.** `--el` (a registered
-   `<color>`) is champagne gold (`#d9c49b`) site-wide, set in the root layout.
-   Character pages re-tune it to their element (`ElementTheme`), and element
-   colours still mark characters on cards and rings (`--c`, `--ec`). The
-   **Gold only** appearance (`html[data-theme="dark"]`, `app/theme-dark.css`)
-   locks `--el` to the house gold so character pages don't re-tint; it keeps
-   the slate surfaces. That `!important` is intentional.
-2. **Utility before atmosphere.** The first screen answers the visitor's
-   question (what's live, how long, which build). Art supports the data; it
-   never replaces it.
-3. **No glass.** Every surface is solid, chrome included: the nav, search
-   palette and sticky section rail use near-opaque slate
-   (`--rs-canvas` at 97%) with a gold hairline, not `backdrop-filter` blur.
-   Page bars still carrying blur (characters hub, teams, tier list, outfits,
-   leaks) are being moved over page by page.
-4. **Contrast ≥ 4.5:1** for all text. Every element colour sits at the same
-   lightness, so the accent never changes legibility.
-5. **Motion is gated** behind `prefers-reduced-motion`; blur degrades to solid
-   under `prefers-reduced-transparency`. Never animate the LCP image in from
-   invisible.
-6. **Trust is visible.** Verified-on stamps sit next to the data they qualify;
-   estimates and unconfirmed values are labelled, never hidden.
+1. **Ink, water, and colour that means something.** Chrome and text are chart
+   ink on deep water. Colour only appears when it carries data: a
+   Resonator's element, or the red "now" mark. No decorative gradients, no
+   glow, no glass, no drop shadows.
+2. **Depth tints, not cards.** Surfaces step from deep water (canvas) to shoal
+   (panels) to shelf (raised, hover, selected), the way a chart tints depth.
+   Panels are insets: square corners, one isobath line. Controls are small
+   rounded rectangles. Status is a symbol plus words, never a pill alone.
+3. **Names are italic.** Charts letter water features in italic. Here every
+   proper name and title is set in Castoro Italic; everything you use or
+   compare is Archivo, with tabular figures in every readout.
+4. **The scale is real.** The graduated band at the top of every page is the
+   live version: one segment per day, phase boundaries, today in red. It is
+   never decoration.
+5. **One moment of motion.** On the home cover and character pages the
+   contour lines draw in once on load. Everything else moves only when you
+   act (opening the index, copying a code). All of it is off under
+   `prefers-reduced-motion`. Images are never faded in from invisible.
+6. **Trust is visible.** Estimated dates say "estimated"; verified-on stamps
+   sit next to what they verify.
 
-## Tokens (`app/resonance.css`, `:root, body.rs`)
+## Palette (Night chart)
 
-| Group | Tokens |
-|---|---|
-| Canvas & surfaces | `--rs-canvas`, `--rs-surface`, `--rs-surface-2`, `--rs-line`, `--rs-line-soft` |
-| Ink | `--rs-ink` (primary), `--rs-ink-2` (secondary, 9:1), `--rs-ink-3` (tertiary, 5.6:1) |
-| Accent | `--el`, `--rs-el-soft`, `--rs-el-line`, `--rs-on-el` (text on an `--el` fill) |
-| Status | `--rs-warn` (amber, deadlines inside 72h, e.g. expiring codes) |
-| Character colour | `--c` on a component = that character's element |
-| Type families | `--rs-display` (Cormorant: page and section titles), `--rs-body` and `--rs-mono` (Jost: everything you read and use, numbers with lining figures). Geist Mono (`--font-geist-mono`) only for record-style details, e.g. the home archive. h3 and smaller stay in Jost. |
-| Type scale | `--fs-1` 11px · `--fs-2` 12px · `--fs-3` 13px · `--fs-4` 14px · `--fs-5` 15px · `--fs-6` 16px · `--fs-7` 18px |
-| Spacing (4px grid) | `--sp-1` 4 · `--sp-2` 8 · `--sp-3` 12 · `--sp-4` 16 · `--sp-5` 24 · `--sp-6` 32 · `--sp-7` 48 · `--sp-8` 64 |
-| Radius | 2px everywhere (`--rs-r-tile`, `--rs-r-card`, `--rs-r-ctl`); frames are gold hairlines with an inner keyline, rules are 3px double gold |
-| Aftermath palette | slate `#15171d`, ivory `#e8e0d1`, gold `#b99b68` / `#d9c49b`, Atlantic `#233745`, burgundy `#762d3b`, crimson `#a32935` (rare: section diamonds, the archive, deadlines), cyan `#73c9d3` (live) |
-| Motion | `--rs-spring`, `--rs-ease`, `--rs-d1` 180ms, `--rs-d2` 420ms, `--rs-d3` 700ms |
-
-**Type rules.** Readable text never goes below `--fs-2` (12px). `--fs-1` is
-only for uppercase mono labels and badges. Display sizes (page titles, banner
-names) use `clamp()` and must fit a 320px screen (`overflow-wrap: anywhere` as
-a safety net). Inputs are ≥ 16px so iOS doesn't zoom.
-
-**Breakpoints.** 760px (phone/tablet layout switch) and 900px (nav: bottom
-capsule ↔ full-width 64px top bar). Prefer these two. The home page stacks
-its hero and grids below 700px instead, so wide-but-short screens (an
-unfolded iPhone Duo, 890×626) keep the side-by-side layout; it was checked at
-466×678, 669×951 and 890×626.
-
-## Layout rules
-
-- Grid/flex children that hold text get `min-width: 0`, and grid tracks use
-  `minmax(0, 1fr)`, not `1fr` or implicit `auto`. Implicit tracks size to
-  min-content, which is how most 320px overflow bugs happened.
-- Decorative layers that bleed (glows, rings, grain) need `overflow-x: clip`
-  on their container.
-- Touch targets ≥ 44×44px.
-
-## Components
-
-| Component | Where | Notes |
+| Token | Hex | Role |
 |---|---|---|
-| **Nav** | `components/ResonanceNav.tsx` | Phones: Today · Banners · Characters · Teams · More. Desktop: + Events, Tier List. Sections come from `lib/nav.ts` (also used by footer, More sheet, palette). Active pill lands on More when the page lives there. |
-| **More sheet** | `components/MoreSheet.tsx` | Native `<dialog>`; every section grouped (Live / Characters & builds / Plan / Learn), search, appearance. |
-| **Command palette** | `components/CommandPalette.tsx` | ⌘K / Ctrl+K / `/`. Pages inline; characters fetched from `/search-index.json` on first open. |
-| **PageHero** | `components/PageHero.tsx` | Kicker + display title + lede for section pages. |
-| **Kicker** | `.rs-kicker` | Mono, uppercase, `--el`. |
-| **Filter chip** | `.rs-filter` (`resonance-shared.css`) | The frame of every filter row (characters, events, teams, tier list): border, fill, type, press scale, solid `--el` pressed state, disabled. Pages add size/layout, and character/element chips tint their pressed state with `--c`. |
-| **Button** | `.rs-btn`, `.rs-btn-solid` | Pill, 44px min height. |
-| **Tile** | `.rs-tile` | Solid surface card. No pointer glow. |
-| **CharPoster / CharMedal** | `components/CharThumb.tsx` | Head-cropped render via `--fx`/`--z`; `srcset` from `data/renders.json` (`thumbs`, generated by `npm run thumbs`). |
-| **Countdown** | `components/RollingCountdown.tsx` | Reels are `aria-hidden`; a visually hidden sentence carries the value. One shared clock (`useNow`). |
-| **Section rail / toolbar** | `components/ObsidianToolbar.tsx`, `section-rail.css` | Sticky in-page jump links. |
-| **Unconfirmed badge** | `.rs-unconfirmed` | For values from early sources (e.g. `rewardsUnconfirmed` on events). Explain it in visible text near the list, not only in a `title` (touch has no hover). |
-| **Local times** | `components/LocalTime.tsx` | `YourTime` / `LocalDate`: HTML carries server time (UTC+8); the viewer's zone takes over after hydration, labelled "your time". |
-| **Home columns** | `.rs-today` > `.rs-col-main` / `.rs-col-side` | Independent columns on desktop; on phones they dissolve (`display: contents`) and each wrap's `order` sets the single-column sequence. |
+| `--deep` | `#0a1721` | Canvas: deep water |
+| `--shoal` | `#0f2230` | Panels and insets |
+| `--shelf` | `#163142` | Raised, hover, selected |
+| `--isobath` | `#24445a` | Rules and inset borders |
+| `--isobath-soft` | `#1a3446` | Hairlines inside panels |
+| `--ink` | `#e2edf1` | Primary text, the house accent off character pages |
+| `--ink-2` | `#a9bdc8` | Secondary text (9:1 on shoal) |
+| `--ink-3` | `#7f98a7` | Tertiary text (5.2:1 on shoal) |
+| `--now` | `#ff5468` | Today, live, under 72 hours. Rare: a mark, never a fill |
 
-## Kept separate on purpose
+Element colours (`lib/elements.ts`) are the only other hues: Spectro
+`#f0d46a`, Havoc `#ec6aa6`, Aero `#5fd9aa`, Fusion `#f5824f`, Glacio
+`#6fc3f2`, Electro `#b28cf6`. They share one lightness, so they read the same
+on every depth tint.
 
-The link chip `.og-chip` (character page) and the badge `.rs-chip`
-(banners trust line) are not filter chips: they are a link and a label, not
-toggles. The section rail's `.sr-pill` is its sliding indicator.
+`--el` stays the accent hook. Off character pages it is chart ink; character
+pages re-tune it to the element (`ElementTheme`). The **Chart ink only**
+appearance (`html[data-theme="dark"]`) keeps it ink everywhere.
+
+## Type
+
+| Role | Face | Setting |
+|---|---|---|
+| Names and titles | Castoro Italic 400 (`--f-name`) | Page titles 40–72px, section titles 24–30px, Resonator names. Sentence case. |
+| Reading and UI | Archivo, width 100 (`--f-ui`) | Body 16px / 1.55. Never below 12px. |
+| Labels | Archivo, width 86, weight 560 | 12–13px, sentence case, `--ink-3`. No tracked capitals. |
+| Readouts | Archivo, width 74, weight 400 | Countdowns and big figures, `tabular-nums lining-nums`. |
+
+Scale (px): 12 · 13 · 14 · 16 · 18 · 21 · 24 · 30 · 40 · 56 · 72. Display
+sizes use `clamp()` and fit a 320px screen.
+
+## Layout
+
+```
+Desktop (≥ 1024px)                       Phone and small tablet (< 1024px)
+┌──────────┬─────────────────────────┐   ┌───────────────────────────┐
+│ WuWa     │ 3.8 ▕▏▏▏▏▏▏▏▏▼▏▏▏▏ 12d  │   │ WuWa Today          Find  │ top bar
+│ Today    ├─────────────────────────┤   │ 3.8 ▕▏▏▏▏▏▼▏▏▏▏▏▏▏  12d   │ version scale
+│          │ page title (italic)     │   ├───────────────────────────┤
+│ Live     │ lede                    │   │ content, one column       │
+│  Today   │                         │   │                           │
+│  Banners │ content: insets on      │   │                           │
+│  …       │ deep water, left        │   │                           │
+│ Plan     │ aligned, max 1160px     │   │                           │
+│ Learn    │                         │   ├───────────────────────────┤
+│ Find ⌘K  │                         │   │ Today Banners Chars Teams │ dock
+│ UTC+8    │                         │   │                     Index │
+└──────────┴─────────────────────────┘   └───────────────────────────┘
+```
+
+- The rail is 232px, sticky, with every section grouped (Live, Characters and
+  builds, Plan, Learn) from `lib/nav.ts`. The current page is marked by an ink
+  bar on its left edge, which slides when you navigate.
+- The dock holds the four most-used sections and **Index**, a full-height sheet
+  with every section, search and the appearance switch. It sits on the
+  safe-area inset; content clears it.
+- Content is left aligned. Grid tracks are `minmax(0, 1fr)`; text children get
+  `min-width: 0`. Touch targets are 44px.
+- Breakpoints: 1024px (rail ↔ bar and dock), 760px (one column ↔ two),
+  and 700px for the home cover. Checked at 669×951 first, then 466×678,
+  890×626, 390 and 320 wide, then desktop.
+
+## Signature pieces
+
+| Piece | Where | Notes |
+|---|---|---|
+| **Version scale** | `components/VersionScale.tsx`, `lib/version-scale.ts` | One segment per server day, alternating ink and water like a chart's neatline. Taller ticks at phase starts, red today mark placed after hydration (no layout shift). Links to the version overview. |
+| **Contours** | `components/Contours.tsx`, `lib/contours.ts` | Deterministic isobaths seeded by a Resonator's slug, in their element colour, every fifth line an index contour. Real dates run along the outer line as contour labels (`aria-hidden`; the same facts are in text). Draws in once on load. |
+| **Chart title** | `components/PageHero.tsx` | Kicker as a plain line, Castoro Italic title, lede, a thin rule with the freshness stamp. |
+| **Rail and dock** | `components/ChartNav.tsx`, `components/ChartIndex.tsx` | Replace the old capsule nav and More sheet. |
+| **Search** | `components/CommandPalette.tsx` | ⌘K / Ctrl K / `/`. Grouped results, restyled as a chart index. |
+
+## Images
+
+Official art only, already in the repo (`public/images`): full-body renders,
+outfit art, event and card art. Featured "glamour" placements (the home
+lookbook, large figure crops) show adult-presenting characters only, cropped
+for face and full figure like a fashion editorial: never suggestive framing,
+never explicit. Banner leads and character pages always show whoever the data
+says, at the same dignified crop.
+
+## Review against the brief
+
+The first plan was a paper "press proof": cream stock, a Didone, vermilion
+rules, newspaper columns. That is two of the most common generated looks at
+once (cream + serif + warm accent; broadsheet hairlines + zero radius), so it
+was dropped. The chart keeps the density and precision but takes its
+vocabulary from the game's own world (tides, shores, waveplates), sets names
+in italic the way charts do, encodes time as a real scale, and limits colour
+to meaning. Labels are sentence case, not tracked capitals; there are no
+middle-dot meta strings, no arrows appended to links, and no monospace.

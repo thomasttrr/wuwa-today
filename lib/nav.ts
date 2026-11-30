@@ -33,10 +33,8 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const NAV_GROUPS: NavGroup[] = ["Live", "Characters & builds", "Plan", "Learn"];
 
-/** Always-visible tabs on phones (the rest live under More). */
-export const MOBILE_PRIMARY = ["/", "/banners", "/characters", "/teams", "/leaks"];
-/** Always-visible tabs on desktop. */
-export const DESKTOP_PRIMARY = ["/", "/banners", "/events", "/characters", "/teams", "/tier-list", "/leaks"];
+/** Sections in the phone dock, beside Find and Index (the rest live in the Index sheet). Desktop shows every section in the rail. */
+export const DOCK_PRIMARY = ["/", "/banners", "/characters"];
 
 /** Window event that opens the command palette. */
 export const SEARCH_EVENT = "wuwa-today:search";

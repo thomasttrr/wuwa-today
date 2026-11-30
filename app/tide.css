@@ -1,0 +1,387 @@
+/* ==========================================================================
+   Tide chart — tokens, base type and shared primitives (DESIGN.md).
+
+   Loads after content.css, resonance.css and resonance-shared.css and
+   re-points their tokens (--rs-*, the Aftermath --am-* and home aliases), so
+   every page wears the chart. Primitives keep the selectors (and so the
+   specificity) of the rules they replace: page CSS can still size them.
+   The chrome lives in tide-shell.css.
+   ========================================================================== */
+
+@property --el {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e2edf1;
+}
+
+:root,
+body.rs {
+  /* --- Night chart: depth tints, isobaths, ink --- */
+  --deep: #0a1721;
+  --shoal: #0f2230;
+  --shelf: #163142;
+  --isobath: #24445a;
+  --isobath-soft: #1a3446;
+  --isobath-hi: #3d6884;
+  --ink: #e2edf1;
+  --ink-2: #a9bdc8;
+  --ink-3: #7f98a7;
+  /* Today, live, under 72 hours. A mark, never a fill. */
+  --now: #ff5468;
+  --now-soft: rgb(255 84 104 / 0.14);
+
+  /* --- type --- */
+  --f-name: var(--font-castoro), "Castoro", "Iowan Old Style", Georgia, serif;
+  --f-ui: var(--font-archivo), "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+
+  /* --- motion: no overshoot anywhere --- */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 140ms;
+  --t-med: 260ms;
+  --t-draw: 1400ms;
+
+  /* --- shape and chrome --- */
+  --r-ctl: 4px;
+  --rail-w: 232px;
+  --dock-h: 60px;
+
+  /* --- compat: Resonance tokens --- */
+  --rs-canvas: var(--deep);
+  --rs-surface: var(--shoal);
+  --rs-surface-2: var(--shelf);
+  --rs-line: var(--isobath);
+  --rs-line-soft: var(--isobath-soft);
+  --rs-ink: var(--ink);
+  --rs-ink-2: var(--ink-2);
+  --rs-ink-3: var(--ink-3);
+  --rs-el-soft: color-mix(in oklch, var(--el) 12%, transparent);
+  --rs-el-line: color-mix(in oklch, var(--el) 50%, transparent);
+  --rs-on-el: var(--deep);
+  --rs-warn: var(--now);
+  --rs-red: var(--now);
+  --rs-red-soft: var(--now-soft);
+  --rs-display: var(--f-name);
+  --rs-body: var(--f-ui);
+  --rs-mono: var(--f-ui);
+  --rs-r-sm: 2px;
+  --rs-r-card: 0px;
+  --rs-r-tile: 0px;
+  --rs-r-ctl: var(--r-ctl);
+  --rs-spring: var(--ease);
+  --rs-ease: var(--ease);
+
+  /* --- compat: Aftermath and old home aliases --- */
+  --am-gold: var(--isobath-hi);
+  --am-gold-hi: var(--ink);
+  --am-black: var(--deep);
+  --deco: var(--f-name);
+  --mono: var(--f-ui);
+  --ivory: var(--ink);
+  --soft: var(--ink-2);
+  --faint: var(--ink-3);
+  --gold: var(--isobath-hi);
+  --gold-hi: var(--ink);
+  --acc: var(--ink);
+  --cyan: var(--now);
+  --hair: var(--isobath);
+  --out: var(--ease);
+  --bg-red: var(--now);
+  --bg-burg: #3b2030;
+  --red-soft: var(--now);
+}
+
+/* ---------------------------------------------------------------- base -- */
+
+body.rs {
+  background: var(--deep);
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.55;
+  font-variant-numeric: lining-nums;
+  /* Castoro ships one weight and only its italic: never fake bold or slant. */
+  font-synthesis: none;
+  transition: --el 600ms var(--ease);
+}
+/* No atmosphere: the water is flat. */
+body.rs::before {
+  content: none;
+}
+body.rs ::selection {
+  background: var(--isobath-hi);
+  color: #fff;
+}
+body.rs :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+body.rs :is(time, td, .rs-cd, .rs-count, .tc-num) {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Same specificity as the older layers' heading rules, which load first. */
+body.rs h1,
+body.rs h2 {
+  font-family: var(--f-name);
+  font-style: italic;
+  letter-spacing: 0;
+  line-height: 1.06;
+}
+body.rs h3,
+body.rs h4 {
+  font-family: var(--f-ui);
+  font-style: normal;
+  letter-spacing: 0;
+}
+:where(body.rs) :is(h1, h2) { font-weight: 400; }
+:where(body.rs) :is(h3, h4) { font-weight: 650; }
+:where(body.rs) h1 { font-size: clamp(2.3rem, 1.7rem + 2.6vw, 3.6rem); }
+:where(body.rs) h2 { font-size: clamp(1.55rem, 1.3rem + 1vw, 2rem); }
+
+/* Links in running text carry an underline, so colour is never the only cue. */
+body.rs :is(p, li, dd, td) > a:not([class]) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--isobath-hi);
+  text-underline-offset: 3px;
+}
+body.rs :is(p, li, dd, td) > a:not([class]):hover {
+  text-decoration-color: currentColor;
+}
+
+/* One motion moment per page (the contours). Everything that used to rise
+   or fade in on load stays put. */
+body.rs :is(.rs-page-title, .rs-page-lede, .og-reveal, .rs-reveal) {
+  animation: none;
+}
+
+/* ---------------------------------------------------------- primitives -- */
+
+/* Plain label above a title: sentence case, semi-condensed, quiet. */
+.rs-kicker,
+body.rs .og-char-kicker {
+  margin: 0;
+  font-family: var(--f-ui);
+  font-stretch: 86%;
+  font-size: 0.8125rem;
+  font-weight: 560;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--ink-3);
+}
+
+.rs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--isobath);
+  border-radius: var(--r-ctl);
+  background: var(--shoal);
+  color: var(--ink);
+  font: 600 0.9375rem/1.1 var(--f-ui);
+  text-decoration: none;
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.rs-btn:hover {
+  background: var(--shelf);
+  border-color: var(--isobath-hi);
+  text-decoration: none;
+}
+.rs-btn:active { transform: translateY(1px); }
+.rs-btn-solid,
+.rs-btn-solid:hover {
+  background: var(--el);
+  border-color: var(--el);
+  color: var(--rs-on-el);
+}
+.rs-btn-solid:hover { background: color-mix(in oklch, var(--el) 86%, white); }
+
+.rs-tile {
+  background: var(--shoal);
+  border: 1px solid var(--isobath-soft);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.rs-filter {
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--isobath);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--f-ui);
+  font-stretch: 92%;
+  font-size: 0.875rem;
+  font-weight: 560;
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.rs-filter:hover { color: var(--ink); border-color: var(--isobath-hi); }
+.rs-filter:active { transform: translateY(1px); }
+.rs-filter[aria-pressed="true"] {
+  color: var(--rs-on-el);
+  background: var(--el);
+  border-color: var(--el);
+}
+
+/* Link chips and badges: small rectangles, not pills. */
+.og-chip,
+body.rs .og-char-badge,
+.rs-chip {
+  border-radius: var(--r-ctl);
+  border: 1px solid var(--isobath);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--f-ui);
+  font-stretch: 92%;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none;
+}
+.og-chip:hover { border-color: var(--isobath-hi); color: var(--ink); background: var(--shelf); }
+
+/* Back link: a plain control. */
+body.rs .og-back {
+  border-radius: var(--r-ctl);
+  border-color: var(--isobath);
+  background: transparent;
+  font-family: var(--f-ui);
+}
+
+/* Section heads: italic title on a thin isobath. */
+body.rs .og-section-head {
+  border-bottom: 1px solid var(--isobath);
+  padding-bottom: 0.7rem;
+}
+body.rs .og-h2,
+body.rs .og-sub-h {
+  font-family: var(--f-name);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+body.rs .og-h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.1rem); line-height: 1.08; }
+body.rs .og-sub-h { font-size: 1.3125rem; }
+body.rs .og-section-link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--isobath-hi); text-underline-offset: 3px; }
+
+/* Notices: an inset with a short ink rule, no wash. */
+body.rs .og-notice {
+  border-radius: 0;
+  background: var(--shoal);
+  border: 1px solid var(--isobath-soft);
+  padding: 0.9rem 1.1rem 0.9rem 1.3rem;
+}
+body.rs .og-notice::before {
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-radius: 0;
+  background: var(--el);
+}
+
+/* Dense data tables. */
+table.data {
+  font-size: 0.875rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+table.data th {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--isobath);
+  color: var(--ink-3);
+  font-stretch: 86%;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+table.data td {
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid var(--isobath-soft);
+  color: var(--ink-2);
+}
+table.data tbody tr:hover td { background: color-mix(in oklch, var(--shelf) 50%, transparent); }
+
+/* Readouts: condensed figures. */
+.rs-cd-row,
+.rs-code,
+.rs-count {
+  font-family: var(--f-ui);
+  font-stretch: 80%;
+}
+.rs-code { letter-spacing: 0.03em; font-weight: 600; }
+
+/* Codes list: one ruled row per code. */
+.rs-codes { gap: 0; border-top: 1px solid var(--isobath-soft); }
+.rs-codes li {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--isobath-soft);
+  background: transparent;
+  box-shadow: none;
+}
+.rs-codes li.is-soon { box-shadow: inset 2px 0 0 var(--now); background: transparent; }
+.rs-codes .og-btn {
+  border-radius: var(--r-ctl);
+  background: var(--ink);
+  color: var(--deep);
+}
+.rs-codes .og-btn:hover { background: #fff; }
+.rs-soon-tag { color: var(--now); background: transparent; border-color: currentColor; border-radius: var(--r-ctl); }
+
+/* Live and status marks: a red dot, no breathing glow. */
+.rs-live-dot {
+  background: var(--now);
+  box-shadow: none;
+  animation: none;
+}
+.rs-unconfirmed { border-radius: var(--r-ctl); }
+
+/* Stamps. */
+body.rs .og-updated,
+.rs-verified {
+  font-family: var(--f-ui);
+  font-stretch: 92%;
+  color: var(--ink-3);
+}
+
+/* -------------------------------------------- appearance switch (.ts) -- */
+
+/* "Chart ink only": character pages keep the ink accent. */
+html[data-theme="dark"] body.rs,
+html[data-theme="dark"] body.rs [style*="--el"] {
+  --el: #e2edf1 !important;
+}
+
+.ts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0; }
+.ts-label { font-stretch: 86%; font-size: 0.8125rem; font-weight: 560; color: var(--ink-3); }
+.ts-opts {
+  display: inline-flex;
+  border: 1px solid var(--isobath);
+  border-radius: var(--r-ctl);
+  overflow: hidden;
+}
+.ts-opts button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0 0.8rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font: 560 0.875rem/1 var(--f-ui);
+  cursor: pointer;
+}
+.ts-opts button + button { border-left: 1px solid var(--isobath); }
+.ts-opts button:hover { color: var(--ink); }
+.ts-opts button[aria-checked="true"] { background: var(--shelf); color: var(--ink); }
+.ts-swatch { width: 10px; height: 10px; border-radius: 50%; }
+.ts-swatch-resonance { background: conic-gradient(#f0d46a, #ec6aa6, #b28cf6, #6fc3f2, #5fd9aa, #f5824f, #f0d46a); }
+.ts-swatch-dark { background: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  body.rs { transition: none; }
+  .rs-btn:active,
+  .rs-filter:active { transform: none; }
+}
