@@ -1204,3 +1204,19 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   model files for either character. Graded Datamined
   (beta-client data). Link only — nothing downloaded or
   hosted, per the no-model-files rule.
+
+## 2026-11-29 — /leaks condensed + official art (Tom's pick)
+- Tom asked for the leaks page condensed ("way too long
+  and messy") with many images, and picked "official art
+  only" from three options. The page went from ~130
+  claims to 63 claims + 11 roster rows: overlapping
+  claims merged (per-character video piles, the Matrix
+  cluster, the map posts, the settled pre-reveal drip-date
+  guesses), wording trimmed, facts kept — spot-checked
+  after build (chain names, weapon stats, beta size,
+  place names, set texts all present). Images added, all
+  official Kuro art, uncovered and labelled: Anna's and
+  Lucielle's November 17 drip art heading Files 01/02,
+  and all seven official character cards as a strip in
+  File 04. The VFX-skins fan illustration stays behind
+  its spoiler cover. No leaked images restored.
