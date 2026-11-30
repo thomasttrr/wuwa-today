@@ -129,7 +129,7 @@
 }
 .hm-medal:hover { text-decoration: none; }
 .hm-medal:hover b { text-decoration: underline; text-decoration-color: var(--c); text-underline-offset: 3px; }
-.hm-medal-pic { flex: none; box-shadow: 0 0 0 1px var(--c); border-radius: 50%; }
+.hm-medal-pic { flex: none; }
 .hm-medal-t { display: grid; min-width: 0; line-height: 1.25; }
 .hm-medal-t b { font-weight: 600; font-size: 0.9375rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hm-medal-t span { font-size: 0.75rem; font-stretch: 88%; color: var(--ink-3); }

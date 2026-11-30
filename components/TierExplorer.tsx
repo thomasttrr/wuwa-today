@@ -307,7 +307,7 @@ export default function TierExplorer({ model }: { model: TierModel }) {
 
       {role === "All" && source !== "ours" && (
         <p className="tl-legend">
-          <b>D</b> DPS · <b>H</b> Hybrid · <b>S</b> Support. In “All roles”, Resonators ranked in more than one
+          <b>D</b> is DPS, <b>H</b> Hybrid and <b>S</b> Support. In “All roles”, Resonators ranked in more than one
           role sit at their best placement.
         </p>
       )}
@@ -341,7 +341,6 @@ function Segmented({
   const i = Math.max(0, options.findIndex((o) => o.key === value));
   return (
     <div className="tl-seg" role="radiogroup" aria-label={label} style={{ "--n": options.length, "--i": i } as CSSProperties}>
-      <span className="tl-seg-thumb" aria-hidden="true" />
       {options.map((o) => (
         <button
           key={o.key}
@@ -368,7 +367,7 @@ function Segmented({
 
 function placementText(ps: Placement[] | undefined) {
   if (!ps || ps.length === 0) return null;
-  return ps.map((p) => `${p.tier} ${p.role}`).join(" · ");
+  return ps.map((p) => `${p.tier} ${p.role}`).join(", ");
 }
 
 function QuickLook({
@@ -391,8 +390,8 @@ function QuickLook({
   }, []);
 
   const rows: { group: string; mode: string; text: string | null }[] = [
-    ...model.modes.prydwen.map((m) => ({ group: `Community · ${model.meta.prydwenPatch}`, mode: m, text: placementText(char.prydwen[m]) })),
-    ...model.modes.value.map((m) => ({ group: `Value · ${model.meta.valuePatch}`, mode: m, text: placementText(char.value[m]) })),
+    ...model.modes.prydwen.map((m) => ({ group: `Community, ${model.meta.prydwenPatch}`, mode: m, text: placementText(char.prydwen[m]) })),
+    ...model.modes.value.map((m) => ({ group: `Value, ${model.meta.valuePatch}`, mode: m, text: placementText(char.value[m]) })),
   ];
   const groups = [...new Set(rows.map((r) => r.group))];
 
@@ -417,7 +416,7 @@ function QuickLook({
           {char.thumb && <CharMedal thumb={char.thumb} name={char.name} size={88} rarity={char.rarity} eager />}
           <div>
             <p className="tl-sheet-kicker">
-              {[char.element, char.weapon, char.rarity ? `${char.rarity}★` : ""].filter(Boolean).join(" · ")}
+              {[char.element, char.weapon, char.rarity ? `${char.rarity}★` : ""].filter(Boolean).join(", ")}
             </p>
             <h2 id="tl-sheet-name">{char.name}</h2>
             {char.role && <p className="tl-sheet-role">{char.role}</p>}

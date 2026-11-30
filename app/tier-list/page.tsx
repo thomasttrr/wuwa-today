@@ -18,7 +18,7 @@ export default function TierListPage() {
 
   return (
     <>
-      <PageHero kicker={<>Version {meta.oursVersion} · {model.chars.length} Resonators</>} title="Tier List">
+      <PageHero kicker={<>{model.chars.length} Resonators as of Version {meta.oursVersion}</>} title="Tier list">
         Who&apos;s worth building right now. Switch game mode to watch the
           meta shift, filter by element, or mark your roster to see what you
           already own that&apos;s strong.
@@ -51,7 +51,7 @@ export default function TierListPage() {
                   <Link href={`/characters/${c.slug}`}>{c.name}</Link>
                 </span>
               ))}
-              . Our editorial list hasn&apos;t placed these yet — unreleased Resonators get
+              . Our editorial list hasn&apos;t placed these yet. Unreleased Resonators get
               no placement until launch, and newly launched ones follow once there&apos;s enough
               data. Community tiers above may already rank them.
             </p>
