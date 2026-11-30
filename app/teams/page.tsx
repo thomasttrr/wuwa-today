@@ -24,7 +24,7 @@ export default function TeamsPage() {
 
   return (
     <>
-      <PageHero kicker={<>Version {model.version} · {model.versionNote} · {total} teams</>} title="Teams">
+      <PageHero kicker={<>{total} teams for Version {model.version} ({model.versionNote.toLowerCase()})</>} title="Teams">
         Who to field together, and why it works. The best teams overall, this
           reset&apos;s Tower and Whimpering Wastes picks, and teams you can build
           for free. Tap a Resonator in the index to see every team they fit.
@@ -40,13 +40,13 @@ export default function TeamsPage() {
           <Link href="/tier-list">tier list</Link> for who&apos;s worth building.
         </p>
         <p>
-          For the boss-rush endgame — phases, the 400-Astrite reward table, Power Circuit
-          buffs and proven teams — see the{" "}
+          For the boss-rush endgame (phases, the 400-Astrite reward table, Power Circuit
+          buffs and proven teams), see the{" "}
           <Link href="/endstate-matrix">Endstate Matrix guide</Link>.
         </p>
         <p>
-          For the score-attack endgame — the current cycle, its Golden Tokens, the
-          800-Astrite reward table and the best Torrents teams — see the{" "}
+          For the score-attack endgame (the current cycle, its Golden Tokens, the
+          800-Astrite reward table and the best Torrents teams), see the{" "}
           <Link href="/whimpering-wastes">Whimpering Wastes guide</Link>.
         </p>
       </footer>

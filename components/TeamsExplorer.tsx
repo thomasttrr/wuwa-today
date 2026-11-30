@@ -25,7 +25,6 @@ const SECTIONS = [
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-/** "2026-10-12" + "2026-11-09" -> "Oct 12 – Nov 9, 2026" (no Date, no TZ drift). */
 /**
  * Shown once a reset date baked into teams.json has passed. The 28-day
  * rotations bring new enemy lineups, so we never guess the next window —
@@ -42,10 +41,11 @@ function RotationEndedNote({ target }: { target: string }) {
   );
 }
 
+/** "2026-10-12" + "2026-11-09" -> "Oct 12 to Nov 9, 2026" (no Date, no TZ drift). */
 function dateRange(start: string, end: string): string {
   const [, sm, sd] = start.split("-").map(Number);
   const [ey, em, ed] = end.split("-").map(Number);
-  return `${MONTHS[sm - 1]} ${sd} – ${MONTHS[em - 1]} ${ed}, ${ey}`;
+  return `${MONTHS[sm - 1]} ${sd} to ${MONTHS[em - 1]} ${ed}, ${ey}`;
 }
 
 const elStyle = (element: string) => ({ "--c": elementColor(element) }) as CSSProperties;
@@ -80,7 +80,7 @@ export default function TeamsExplorer({ data }: { data: PackedTeamsModel }) {
      replaces the picks lands after the reset, not at it). */
   const clock = useNow(60_000);
   const resetKicker = (start: string, end: string, nextReset: string) =>
-    `${clock && clock.getTime() >= Date.parse(nextReset) ? "Last" : "Current"} reset · ${dateRange(start, end)}`;
+    `${clock && clock.getTime() >= Date.parse(nextReset) ? "Last" : "Current"} reset, ${dateRange(start, end)}`;
   useEffect(() => {
     openHashedTeam();
     window.addEventListener("hashchange", openHashedTeam);
@@ -229,7 +229,7 @@ export default function TeamsExplorer({ data }: { data: PackedTeamsModel }) {
         title="Tower of Adversity"
         kicker={resetKicker(model.tower.resetStart, model.tower.resetEnd, model.tower.nextReset)}
         blurb="Which teams to send up which tower this reset."
-        aside={<RollingCountdown target={model.tower.nextReset} label="Hazard Zone resets in · America server" size="md" />}
+        aside={<RollingCountdown target={model.tower.nextReset} label="Hazard Zone resets in (America server)" size="md" />}
       >
         <div className="tm-notes">
           <RotationEndedNote target={model.tower.nextReset} />
@@ -246,7 +246,7 @@ export default function TeamsExplorer({ data }: { data: PackedTeamsModel }) {
                 <p className="tm-tower-pos">{tw.position}</p>
                 <h3 id={`tw-${tw.id}`} className="tm-tower-name">
                   {tw.name}
-                  {tw.floors && <span className="tm-tower-floors"> · {tw.floors}</span>}
+                  {tw.floors && <>{" "}<span className="tm-tower-floors">{tw.floors}</span></>}
                 </h3>
               </header>
               <div className="tm-tower-info">
@@ -306,7 +306,7 @@ export default function TeamsExplorer({ data }: { data: PackedTeamsModel }) {
         title="Whimpering Wastes"
         kicker={resetKicker(model.wastes.resetStart, model.wastes.resetEnd, model.wastes.nextReset)}
         blurb={model.wastes.teamsLine}
-        aside={<RollingCountdown target={model.wastes.nextReset} label="Respawning Waters resets in · America server" size="md" />}
+        aside={<RollingCountdown target={model.wastes.nextReset} label="Respawning Waters resets in (America server)" size="md" />}
       >
         <div className="tm-notes">
           <RotationEndedNote target={model.wastes.nextReset} />
@@ -356,7 +356,7 @@ export default function TeamsExplorer({ data }: { data: PackedTeamsModel }) {
       </Section>
 
       {/* --- F2P / budget --- */}
-      <Section id="budget" title="F2P and budget" blurb="Teams built from free and standard-banner Resonators — strong enough to clear most content while you save.">
+      <Section id="budget" title="F2P and budget" blurb="Teams built from free and standard-banner Resonators, strong enough to clear most content while you save.">
         <TeamGrid teams={show(model.budget)} {...cardProps} filtering={filtering} />
       </Section>
 
@@ -366,7 +366,7 @@ export default function TeamsExplorer({ data }: { data: PackedTeamsModel }) {
         title="Character index"
         blurb={
           editRoster
-            ? "Tap every Resonator you own. Your roster is saved on this device and shared with the Tier List."
+            ? "Tap every Resonator you own. Your roster is saved on this device and shared with the tier list."
             : "Tap a Resonator to show only the teams they're in. The number is how many teams on this page use them."
         }
         aside={
@@ -415,7 +415,7 @@ export default function TeamsExplorer({ data }: { data: PackedTeamsModel }) {
                           )}
                         </CharPoster>
                         <span className="tm-ix-meta">
-                          <Stars n={c.rarity} /> · {c.teamCount} {c.teamCount === 1 ? "team" : "teams"}
+                          <Stars n={c.rarity} />, {c.teamCount} {c.teamCount === 1 ? "team" : "teams"}
                         </span>
                       </button>
                     </li>
@@ -465,7 +465,7 @@ function Section({
 function Stars({ n }: { n: number }) {
   return (
     <span className={`tm-stars tm-stars-${n}`} aria-label={`${n}-star`}>
-      ★{n}
+      {n}★
     </span>
   );
 }
@@ -559,7 +559,7 @@ function Member({ m, focused, owned }: { m: TeamMember; focused: boolean; owned:
     <li className="tm-member" style={elStyle(m.element)} data-focus={focused ? "" : undefined}>
       <p className="tm-role">{m.role}</p>
       {m.hasPage ? (
-        <Link href={`/characters/${m.slug}`} className="tm-member-link" aria-label={`${m.name} — open character page`}>
+        <Link href={`/characters/${m.slug}`} className="tm-member-link" aria-label={`${m.name}, open character page`}>
           {face}
         </Link>
       ) : (
@@ -567,7 +567,7 @@ function Member({ m, focused, owned }: { m: TeamMember; focused: boolean; owned:
       )}
       <p className="tm-member-meta">
         <span className="tm-dot" aria-hidden="true" />
-        {m.element} <Stars n={m.rarity} />
+        {m.element}, <Stars n={m.rarity} />
       </p>
     </li>
   );

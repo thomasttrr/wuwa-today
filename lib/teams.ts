@@ -173,7 +173,7 @@ export function buildTeamsModel(): TeamsModel {
   // The same trio can be listed in two towers as alternatives, but a full
   // clear spends each character once — point each copy at the other.
   const trio = (t: Team) => t.members.map((m) => m.slug).sort().join("/");
-  const towerLabel = (tw: Tower) => (tw.floors ? `${tw.name} · ${tw.floors}` : tw.name);
+  const towerLabel = (tw: Tower) => (tw.floors ? `${tw.name} (${tw.floors})` : tw.name);
   for (const tw of towers) {
     for (const t of tw.teams) {
       const others = towers.filter((o) => o !== tw && o.teams.some((x) => trio(x) === trio(t))).map(towerLabel);
