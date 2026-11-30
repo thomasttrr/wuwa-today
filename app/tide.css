@@ -486,3 +486,10 @@ html[data-theme="dark"] body.rs [style*="--el"] {
 .og-team-card.og-team-card-first {
   box-shadow: inset 0 2px 0 var(--ink);
 }
+
+/* Content arrives with the page and changes in place: no load-time fades,
+   rises or settles (the contour draw-in is the page's one motion moment).
+   Sheets and dialogs that open on a tap keep their short entrances. */
+body.rs :is(.ev-cal-bar, .pp-acc-card, .wd-stage-art img) {
+  animation: none;
+}
