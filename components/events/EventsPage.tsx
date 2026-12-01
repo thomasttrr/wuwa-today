@@ -82,6 +82,9 @@ export default function EventsPage({
     return () => window.removeEventListener("hashchange", go);
   }, [quests]);
   useEffect(() => {
+    // On mount this runs once before the render that opens the row and the
+    // fold, when an ended row isn't on the page yet: wait for that render.
+    if (jump === 0) return;
     const id = target.current;
     if (!id) return;
     target.current = null;
