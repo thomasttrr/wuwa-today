@@ -99,7 +99,8 @@ describe("the search index", () => {
   })(path.resolve("app"), "");
 
   const slugs = new Set(characters.map((c) => c.slug));
-  const eventIds = new Set(events.map((e) => e.id));
+  // Only quest events have a row on /events to land on.
+  const questIds = new Set(events.filter((e) => e.quest).map((e) => e.id));
   const outfitIds = new Set(outfits.map((o) => o.id));
   const setIds = new Set(ECHO_SETS.map((s) => s.id));
   const termIds = new Set(GLOSSARY.flatMap((g) => g.terms.map(([t]) => termSlug(t))));
@@ -113,7 +114,7 @@ describe("the search index", () => {
     if (!hash) return true;
     if (p === "/echo-sets") return setIds.has(hash.replace(/^set-/, ""));
     if (p === "/glossary") return termIds.has(hash.replace(/^term-/, ""));
-    if (p === "/events") return eventIds.has(hash.replace(/^ev-card-/, ""));
+    if (p === "/events") return questIds.has(hash);
     if (p === "/outfits") return outfitIds.has(hash);
     if (p === "/banners") return hash === "afford" || hash === "who";
     return false;
@@ -166,15 +167,23 @@ describe("event results", () => {
     rewards: "Astrite",
     ...over,
   });
-  it("leaves out events that have ended and links to the card, or the event's own guide", () => {
+  const quest = { reward: "100", more: "Astrite", todo: "Play it.", rewards: "100 Astrite" };
+  const live = { endsAt: "2026-12-21T11:59:00+08:00" };
+  it("links a quest event to its row on Events, or to its own guide, and leaves out the rest", () => {
     const now = Date.parse("2026-11-25T00:00:00+08:00");
     const out = buildEventSearchItems(
-      [ev({ id: "ended" }), ev({ id: "live", endsAt: "2026-12-21T11:59:00+08:00" }), ev({ id: "guide", endsAt: null, href: "/solaris-endings" })],
+      [
+        ev({ id: "ended", quest }),
+        ev({ id: "live", ...live, quest }),
+        ev({ id: "guided", ...live, quest, href: "/solaris-endings" }),
+        ev({ id: "plain", endsAt: null, href: "/calamity-effigy" }),
+        ev({ id: "rowless", ...live }),
+      ],
       now,
     );
-    expect(out.map((i) => i.href)).toEqual(["/events#ev-card-live", "/solaris-endings"]);
+    expect(out.map((i) => i.href)).toEqual(["/events#live", "/solaris-endings", "/calamity-effigy"]);
     expect(out[0].hint).toBe("Event · until Dec 21, 2026");
-    expect(out[1].hint).toBe("Event · no end date");
+    expect(out[2].hint).toBe("Event · no end date");
   });
 });
 

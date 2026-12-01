@@ -55,17 +55,23 @@ export function buildWeaponSearchItems(): SearchItem[] {
   return out;
 }
 
-/** Events that haven't ended at `now`: their own guide page if they have one, else their card on /events. */
+/** Events that haven't ended at `now`: their own guide page if they have one,
+ *  else their row on /events. Only quest events have a row there, so any
+ *  other event without a page of its own is left out. */
 export function buildEventSearchItems(list: GameEvent[] = events, now: number = BUILD_NOW): SearchItem[] {
-  return list
-    .filter((e) => statusAt(e, now) !== "ended")
-    .map((e) => ({
-      kind: "event",
-      label: e.name,
-      href: e.href ?? `/events#ev-card-${e.id}`,
-      hint: e.endsAt ? `Event · until ${formatServerDate(e.endsAt)}` : "Event · no end date",
-      keywords: `${e.type} ${e.rewards}`,
-    }));
+  return list.flatMap((e): SearchItem[] => {
+    const href = e.href ?? (e.quest ? `/events#${e.id}` : null);
+    if (!href || statusAt(e, now) === "ended") return [];
+    return [
+      {
+        kind: "event",
+        label: e.name,
+        href,
+        hint: e.endsAt ? `Event · until ${formatServerDate(e.endsAt)}` : "Event · no end date",
+        keywords: `${e.type} ${e.rewards}`,
+      },
+    ];
+  });
 }
 
 export function buildEchoSetSearchItems(): SearchItem[] {
