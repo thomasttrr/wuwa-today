@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { backFor, onNavigate, parseHomeY, parseTrail, popTrail, type TrailEntry } from "@/lib/trail";
+import { arriveTrail, backFor, onNavigate, parseHomeY, parseTrail, popTrail, type TrailEntry } from "@/lib/trail";
 
 describe("back trail", () => {
   it("walks Events, into the Matrix guide, into Hsin from a team row", () => {
@@ -50,5 +50,25 @@ describe("home scroll memory", () => {
 
   it("ignores anything else", () => {
     for (const raw of [null, "", "abc", "-5", "Infinity", "NaN"]) expect(parseHomeY(raw)).toBeNull();
+  });
+});
+
+describe("arriveTrail", () => {
+  const home = { href: "/", label: "Home", scrollY: 0 };
+  const tier = { href: "/tier-list", label: "Tier list", scrollY: 300 };
+  const hsin = { href: "/characters/hsin", label: "Hsin", scrollY: 0 };
+
+  it("takes a step off when the browser's Back lands where the pill points", () => {
+    // Home -> Tier list -> Hsin, then the system Back gesture.
+    const t = onNavigate(onNavigate([], home, "/tier-list"), tier, "/characters/hsin");
+    const back = arriveTrail(t, hsin, "/tier-list");
+    expect(back).toEqual([home]);
+    expect(backFor(back).label).toBe("Home");
+  });
+
+  it("adds a step on any other arrival", () => {
+    const t = onNavigate([], home, "/tier-list");
+    expect(arriveTrail(t, tier, "/characters/hsin")).toEqual([home, tier]);
+    expect(arriveTrail([], home, "/tier-list")).toEqual([home]);
   });
 });

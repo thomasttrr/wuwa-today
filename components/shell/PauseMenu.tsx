@@ -189,7 +189,11 @@ export default function PauseMenu({
     if (els.length === 0) return;
     const first = els[0];
     const last = els[els.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
+    // Focus on the menu itself (a click on its background): Tab goes in.
+    if (document.activeElement === rootRef.current) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    } else if (e.shiftKey && document.activeElement === first) {
       e.preventDefault();
       last.focus();
     } else if (!e.shiftKey && document.activeElement === last) {
@@ -229,6 +233,9 @@ export default function PauseMenu({
       role="dialog"
       aria-modal="true"
       aria-label="Menu"
+      // A click on the menu's background focuses the menu, not the page
+      // behind it, so Esc and the Tab trap keep working.
+      tabIndex={-1}
       className={`pm ${phase === "closing" ? "pm-closing" : "pm-opening"}`}
       style={origin}
       onKeyDown={onKeyDown}

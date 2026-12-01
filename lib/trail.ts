@@ -60,6 +60,14 @@ export function popTrail(trail: readonly TrailEntry[]): TrailEntry[] {
   return trail.slice(0, -1);
 }
 
+/** Arriving at `to` from `from`. Landing on the page Back points at (the
+ *  browser's own Back, or a link to it) takes that step off instead of
+ *  adding one, so the pill never points forward. */
+export function arriveTrail(trail: readonly TrailEntry[], from: TrailEntry, to: string): TrailEntry[] {
+  if (trail.length > 0 && backFor(trail).href === to) return popTrail(trail);
+  return onNavigate(trail, from, to);
+}
+
 /* Home keeps its place: leaving / saves how far down you were, and coming
    back from the dock scrolls there again. */
 export const HOME_Y_KEY = "wuwa-today-home-y";

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import {
-  Fragment,
   useCallback,
   useEffect,
   useRef,
@@ -356,24 +355,33 @@ export default function Hero({ phases, cast, buildNow }: { phases: HeroPhase[]; 
           </button>
         </div>
 
-        <Fragment key={view.pick}>
+        {/* The h1 node stays put across switches (it may hold focus: the
+            Shell focuses it after a page change); the parts around it are
+            keyed by the pick so their entrances replay. */}
+        <>
           {char.tier && (
-            <Link href="/tier-list" className="hs-stamp hs-focus" aria-label={`Tier ${char.tier} on the tier list`}>
+            <Link key={`stamp-${view.pick}`} href="/tier-list" className="hs-stamp hs-focus" aria-label={`Tier ${char.tier} on the tier list`}>
               <b>{char.tier}</b>
               <span>tier</span>
             </Link>
           )}
           <div className="hs-info">
             {status && (
-              <div className="hs-in hs-tag">
+              <div key={`tag-${view.pick}`} className="hs-in hs-tag">
                 <span>
                   <span>{status.tag}</span>
                 </span>
               </div>
             )}
-            <h1 className={`hs-name hs-slam${char.name.length > 6 ? " hs-name-long" : ""}`}>{char.name}</h1>
-            <span className="hs-in hs-meta">{char.meta}</span>
-            <div className="hs-in hs-panel">
+            <h1 className={`hs-name${char.name.length > 6 ? " hs-name-long" : ""}`}>
+              <span key={view.pick} className="hs-slam">
+                {char.name}
+              </span>
+            </h1>
+            <span key={`meta-${view.pick}`} className="hs-in hs-meta">
+              {char.meta}
+            </span>
+            <div key={`panel-${view.pick}`} className="hs-in hs-panel">
               {char.pullShort && (
                 <div className="hs-pull">
                   <span style={{ background: char.color }}>Pull?</span>
@@ -406,7 +414,7 @@ export default function Hero({ phases, cast, buildNow }: { phases: HeroPhase[]; 
               )}
             </div>
           </div>
-        </Fragment>
+        </>
 
         <div className="hs-strip">
           {groups.map((g) => {

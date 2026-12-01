@@ -194,8 +194,8 @@ body.rs .og-prevnext img {
 body.rs .og-prevnext a { border-radius: var(--rs-r-tile); background: var(--rs-surface); border-color: var(--rs-line-soft); }
 body.rs .og-prevnext a:hover { border-color: var(--rs-el-line); }
 
-/* Footer clears the floating bottom nav on narrow screens. */
-@media (max-width: 899px) {
+/* Footer clears the floating bottom nav (the dock) until 1024px. */
+@media (max-width: 1023px) {
   body.rs .site-footer { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
 }
 

@@ -26,3 +26,18 @@ export function menuSearch(
   }
   return { groups, top: groups[0].items[0], empty: null };
 }
+
+export interface MenuState {
+  open: boolean;
+  /** Opened by search (Ctrl K): the search box takes focus. */
+  search: boolean;
+  /** The page it was opened on. */
+  path: string;
+}
+
+/** The menu belongs to the page it was opened on: arriving anywhere else
+ *  (a link, or the browser's Back) closes it. Unchanged state is returned
+ *  as is, so React can skip the render. */
+export function menuOnPage(menu: MenuState, pathname: string): MenuState {
+  return menu.open && menu.path !== pathname ? { ...menu, open: false } : menu;
+}

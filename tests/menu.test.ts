@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { menuGroups, menuSearch } from "@/lib/menu";
+import { menuGroups, menuOnPage, menuSearch } from "@/lib/menu";
 import { NAV_ITEMS, navLabel } from "@/lib/nav";
 import { buildSearchIndex } from "@/lib/search-index";
 import type { SearchItem } from "@/lib/search";
@@ -37,5 +37,20 @@ describe("menuGroups", () => {
     expect(g.map((x) => x.group)).toEqual(["Live", "Characters & builds", "Plan", "Learn"]);
     expect(g[0].items.map((i) => i.label)).toContain("Version 3.8");
     expect(g.flatMap((x) => x.items)).toHaveLength(NAV_ITEMS.length);
+  });
+});
+
+describe("menuOnPage", () => {
+  it("closes a menu opened on another page", () => {
+    // Opened on /events, then the browser's Back went Home: tapping Events
+    // again must not reopen it.
+    expect(menuOnPage({ open: true, search: false, path: "/events" }, "/").open).toBe(false);
+  });
+
+  it("leaves the menu alone on its own page, or when it's closed", () => {
+    const open = { open: true, search: true, path: "/events" };
+    expect(menuOnPage(open, "/events")).toBe(open);
+    const shut = { open: false, search: false, path: "/events" };
+    expect(menuOnPage(shut, "/")).toBe(shut);
   });
 });

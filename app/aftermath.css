@@ -144,7 +144,7 @@ body.rs :is(.rs-cd, .rs-count, time, td, .rs-cd-col) { font-variant-numeric: lin
 
 /* Desktop: a full-width top bar with a gold hairline, 64px tall. The home
    hero tucks under it (app/home-select.css), other pages start below it. */
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   .rs-nav {
     top: 0;
     left: 0;

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import useNow from "@/components/useNow";
 import { agoLabel, newsLinkLabel, type NewsItem } from "@/lib/news";
 import EvidenceTag from "./EvidenceTag";
@@ -28,6 +29,13 @@ export default function NewsRow({ item, buildNow, version = "" }: { item: NewsIt
   const panel = useId();
   const clock = useNow(60_000);
   const covered = item.spoiler && !shown;
+  const text = useRef<HTMLParagraphElement>(null);
+  // The cover button goes away on reveal: focus moves to the text it hid
+  // instead of dropping to the top of the page.
+  const reveal = () => {
+    flushSync(() => setShown(true));
+    text.current?.focus();
+  };
 
   return (
     <div className="nf-item">
@@ -55,9 +63,11 @@ export default function NewsRow({ item, buildNow, version = "" }: { item: NewsIt
         <div className="nf-in">
           <div className="nf-body">
             <div className={item.spoiler ? "nf-text nf-text-spoiler" : "nf-text"}>
-              <p aria-hidden={covered || undefined}>{item.body}</p>
+              <p ref={text} tabIndex={item.spoiler ? -1 : undefined} className={item.spoiler ? "nf-focus" : undefined} aria-hidden={covered || undefined}>
+                {item.body}
+              </p>
               {covered && (
-                <button type="button" className="nf-cover nf-focus" aria-label="Reveal the story spoiler" onClick={() => setShown(true)}>
+                <button type="button" className="nf-cover nf-focus" aria-label="Reveal the story spoiler" onClick={reveal}>
                   <EyeOff size={22} />
                   <b>Story spoiler</b>
                   <span>Tap to reveal</span>

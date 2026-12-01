@@ -132,6 +132,13 @@ describe("claimBox", () => {
   });
 
   it("says when nothing is left this version", () => {
-    expect(claimBox([], [], new Set())).toEqual({ label: "All Astrite claimed", astrite: 0, note: "Nothing left this version" });
+    // Nothing live means nothing was claimed either: not "All Astrite claimed".
+    expect(claimBox([], [], new Set())).toEqual({ label: "Nothing to claim right now", astrite: 0, note: "Nothing left this version" });
+  });
+
+  it("doesn't call unticked events claimed when they pay no fixed Astrite", () => {
+    const noAstrite = live.filter((e) => e.astrite === null && !/Astrite/.test(e.reward));
+    expect(noAstrite.length).toBeGreaterThan(0);
+    expect(claimBox(noAstrite, [], new Set()).label).toBe("Nothing to claim right now");
   });
 });

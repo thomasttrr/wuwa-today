@@ -4,7 +4,8 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { HERO_EVENT, HERO_KEY, readPick, type HeroChar, type HeroPhase } from "@/lib/hero";
 import { pageName } from "@/lib/nav";
-import { HOME_Y_KEY, onNavigate, parseHomeY } from "@/lib/trail";
+import { menuOnPage, type MenuState } from "@/lib/menu";
+import { arriveTrail, HOME_Y_KEY, parseHomeY } from "@/lib/trail";
 import Dock from "./Dock";
 import PauseMenu, { useMenuShortcut } from "./PauseMenu";
 import TopBar from "./TopBar";
@@ -75,7 +76,7 @@ export default function Shell({
   }, [char]);
 
   // The menu belongs to the page it was opened on: a page change closes it.
-  const [menu, setMenu] = useState({ open: false, search: false, path: "" });
+  const [menu, setMenu] = useState<MenuState>({ open: false, search: false, path: "" });
   const menuOpen = menu.open && menu.path === pathname;
   const returnTo = useRef<HTMLElement | null>(null);
   const toggleMenu = useCallback(() => {
@@ -125,8 +126,11 @@ export default function Shell({
       const y = lastY.current;
       // A Back tap already took its step off the trail.
       if (!backNav.pending) {
-        writeTrail(onNavigate(readTrail(), { href: from.path, label: from.label, scrollY: y }, pathname));
+        writeTrail(arriveTrail(readTrail(), { href: from.path, label: from.label, scrollY: y }, pathname));
       }
+      // A menu left open on the old page (the browser's Back) stays shut.
+      const shut = () => setMenu((m) => menuOnPage(m, pathname));
+      shut();
       if (from.path === "/") writeSession(HOME_Y_KEY, String(Math.round(y)));
       restoreY.current = pathname === "/" && homeFromDock.current ? parseHomeY(readStore("session", HOME_Y_KEY)) : null;
       const h1 = document.querySelector<HTMLElement>("main h1");

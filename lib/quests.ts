@@ -99,7 +99,9 @@ export function claimBox(
 ): { label: string; astrite: number; note: string } {
   const astrite = stillToClaim(live, ticks);
   const perRun = live.filter((e) => !ticks.has(e.id)).map(perRunNote).find((n) => n !== null) ?? null;
-  const label = astrite > 0 || perRun ? "Still to claim" : "All Astrite claimed";
+  // "Claimed" only when there was Astrite to claim and it's all ticked off.
+  const anyToClaim = stillToClaim(live, new Set()) > 0 || live.some((e) => perRunNote(e) !== null);
+  const label = astrite > 0 || perRun ? "Still to claim" : anyToClaim ? "All Astrite claimed" : "Nothing to claim right now";
   const note = perRun ?? (upcoming.length ? `More unlocks ${formatServerWeekday(upcoming[0].startsAt)}` : "Nothing left this version");
   return { label, astrite, note };
 }
