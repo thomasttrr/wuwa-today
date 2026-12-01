@@ -59,6 +59,11 @@ describe("hasBand", () => {
   it("and on Events", () => {
     expect(hasBand("/events")).toBe(true);
   });
+  it("and on the guides, whose headers are the character's colour", () => {
+    for (const p of ["/endstate-matrix", "/lahai-roi-blocks", "/solaris-endings", "/calamity-effigy", "/whimpering-wastes"]) {
+      expect(hasBand(p)).toBe(true);
+    }
+  });
   it("leaves it off elsewhere", () => {
     expect(hasBand("/")).toBe(false);
     expect(hasBand("/banners/2")).toBe(false);

@@ -1,0 +1,92 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { guide as matrix } from "@/app/endstate-matrix/guide";
+import { characterSlugs } from "@/lib/characters";
+import { eventById, questEvents } from "@/lib/data";
+import { formatServerDay } from "@/lib/dates";
+import { checkGuide, groupAstrite, groupSub, guideFaceSlugs, type Guide, type GuideSection } from "@/lib/guide";
+
+/* The guides' content (app/<guide>/guide.ts), checked against the data:
+   every face a character, every tick a quest event, every link a page. */
+
+const routes = new Set<string>();
+(function walk(dir: string, route: string) {
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (!ent.isDirectory()) {
+      if (ent.name === "page.tsx") routes.add(route || "/");
+      continue;
+    }
+    if (ent.name.startsWith("[") || ent.name.startsWith("(") || ent.name.startsWith("_")) continue;
+    walk(path.join(dir, ent.name), `${route}/${ent.name}`);
+  }
+})(path.resolve("app"), "");
+for (const slug of characterSlugs()) routes.add(`/characters/${slug}`);
+
+const known = {
+  faces: new Set(characterSlugs()),
+  quests: new Set(questEvents().map((e) => e.id)),
+  routes,
+};
+
+const GUIDES: Record<string, Guide> = { matrix };
+
+function section<K extends GuideSection["kind"]>(g: Guide, id: string, kind: K): Extract<GuideSection, { kind: K }> {
+  const s = g.sections.find((x) => x.id === id);
+  if (!s || s.kind !== kind) throw new Error(`no ${kind} section ${id}`);
+  return s as Extract<GuideSection, { kind: K }>;
+}
+const chips = (g: Guide) => g.sections.map((s) => s.chip);
+
+describe("every guide", () => {
+  for (const [name, g] of Object.entries(GUIDES)) {
+    it(`${name} passes the checker`, () => {
+      expect(checkGuide(g, known)).toEqual([]);
+    });
+    it(`${name}'s faces all have an icon in public/`, () => {
+      for (const slug of guideFaceSlugs(g)) expect(fs.existsSync(`public/images/chars/${slug}.webp`), slug).toBe(true);
+    });
+  }
+});
+
+describe("the Endstate Matrix guide", () => {
+  it("has the board's chips, with the cycle bonuses in place of the leak", () => {
+    expect(chips(matrix)).toEqual(["How it works", "Rewards", "Circuits", "Bosses", "Teams", "Bonuses"]);
+  });
+
+  it("pays 400 Astrite a phase, as its first fact says", () => {
+    const rewards = section(matrix, "rewards", "rewards");
+    expect(rewards.groups.map(groupAstrite)).toEqual([150, 250, 0]);
+    expect((150 + 250).toLocaleString("en-US")).toBe(matrix.facts[0].value);
+    expect(groupSub(rewards.groups[2])).toBe(`Wiped ${formatServerDay(eventById("endstate-matrix-adversity-vanguard").endsAt!)}`);
+  });
+
+  it("lists Phase IV's bosses in order", () => {
+    expect(section(matrix, "bosses", "list").rows.map((r) => r.lead)).toEqual([
+      "Feilian Beringal",
+      "Denia",
+      "Crownless",
+      "Sigillum",
+      "Matrix Mimic",
+    ]);
+  });
+
+  it("has every Game8 team, by circuit", () => {
+    const teams = section(matrix, "teams", "teams");
+    expect(teams.groups.map((g) => g.head)).toEqual([
+      "General Enhancement",
+      "Enhancement: Negative Status",
+      "Basic DMG Enhancement",
+      "Enhancement: Tune Break",
+    ]);
+    expect(teams.groups.map((g) => g.rows.length)).toEqual([8, 7, 6, 4]);
+  });
+
+  it("ticks the Matrix's own event, by phase", () => {
+    expect(matrix.quest).toEqual({ id: "endstate-matrix-adversity-vanguard", period: "phase" });
+  });
+
+  it("dates the wipe from the event's end", () => {
+    expect(matrix.facts[1].value).toBe(formatServerDay(eventById("endstate-matrix-adversity-vanguard").endsAt!));
+  });
+});
