@@ -1165,3 +1165,97 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
 ## Convene rules for the pull calculator (added 2026-11-29)
 
 `convene-rules.json` holds the published ceilings the `/pull-planner` calculator plans on: 160 Astrite per pull; featured Resonator 5-star within 80 pulls, a 50/50 for the featured one, and a guaranteed featured 5-star after a loss; featured weapon 5-star within 80 pulls and always the featured weapon (no 50/50); 0.8% base rate, 1.8% consolidated. These are the same rules the `/save-for-40` table states (Kuro's Convene Details, cross-checked Nov 19). Re-checked 2026-11-29 against Prydwen's gacha guide (https://www.prydwen.gg/wuthering-waves/guides/gacha), HunterVault's pity explainer (https://huntervault.app/blog/wuthering-waves-pity-system/) and Shattered's weapon/character pity guide (https://shattered.io/wuthering-waves-weapon-character-pity-2026/). Soft pity is deliberately absent: Kuro doesn't publish where the rate starts rising, so the calculator only answers with the worst case. `npm run check` validates the file (two sources, whole-number pity, and no 50/50 without a guarantee).
+
+## 2026-11-29 — Endstate Matrix Phase IV recheck + 4 leak approvals (Tom approved both, Nov 29 19:11 ET)
+- Matrix guide rechecked first-hand against Game8's
+  Endstate Matrix Stage Guides (game8.co/games/Wuthering-
+  Waves/archives/572519, updated 2026-11-19, read in full
+  Nov 29): Phase IV board is Feilian Beringal (Aero),
+  Denia (Fusion), Crownless (Havoc), Sigillum (Spectro) +
+  Matrix Mimic, with per-boss mechanics as now shown;
+  circuits — General Enhancement: +20% total DMG taken and
+  +20% more Resonance Liberation DMG taken; Negative
+  Status: +25% total DMG taken for 30s and +80% Glacio
+  Chafe DMG; Basic DMG Enhancement: Shield +25% total DMG
+  for 2s, total Echo DMG +65%, Unison Response +55% for
+  30s; Tune Break: Tunability-Shifting team +25% for 30s,
+  Tune Rupture DMG +30% for 30s. Teams replaced with
+  Game8's Phase IV rated teams per circuit. Lucilla is
+  Phase IV's Emergency Resonator — "Memory Palace", +1
+  Vigor, this phase only (Game8's buffs page,
+  archives/572518) — the page's "Leaked, not confirmed"
+  notice is retired; the board matches the October leak.
+- Endgame total corrected: the rewards note counted
+  Whimpering Wastes at 1,600 Astrite; the site's own
+  Wastes figures are 800 per cycle, so the version total
+  is 2,000 (Tower 800 + Wastes 800 + Matrix 400).
+- Environmental effect explained: "The Sun, Moon and the
+  Red Crescent" — Augusta + Iuno + Anna Liberations
+  together (@wuwaguy X 2127084753899900953, 11:58 ET).
+  Second effect "Moon Goddess Team" — Hiyuki + Iuno +
+  Anna (@wuwaguy X 2127103172636463510, 13:11 ET).
+- Mech passive descriptions: Seele via Reddit 1y8ie07.
+- 4.0 global map: Seele via Reddit 1y8iy2o (11:37 ET,
+  u/Gitthepro).
+- Leaks all Single leak; no images hosted.
+
+## 2026-11-29 — encore.moe model downloads (Tom approved, Nov 29 20:43 ET)
+- encore.moe's character pages for Anna (/character/1213)
+  and Lucielle (/character/1513) offer a "3D Model
+  Download" .zip, about 30 MB, described as mesh,
+  textures, materials, animations and props; the format
+  inside the zip is not labelled. First downloadable
+  model files for either character. Graded Datamined
+  (beta-client data). Link only — nothing downloaded or
+  hosted, per the no-model-files rule.
+
+## 2026-11-29 — /leaks condensed + official art (Tom's pick)
+- Tom asked for the leaks page condensed ("way too long
+  and messy") with many images, and picked "official art
+  only" from three options. The page went from ~130
+  claims to 63 claims + 11 roster rows: overlapping
+  claims merged (per-character video piles, the Matrix
+  cluster, the map posts, the settled pre-reveal drip-date
+  guesses), wording trimmed, facts kept — spot-checked
+  after build (chain names, weapon stats, beta size,
+  place names, set texts all present). Images added, all
+  official Kuro art, uncovered and labelled: Anna's and
+  Lucielle's November 17 drip art heading Files 01/02,
+  and all seven official character cards as a strip in
+  File 04. The VFX-skins fan illustration stays behind
+  its spoiler cover. No leaked images restored.
+
+## 2026-11-30 — Animated namecards & avatars (Tom approved, Nov 30 07:46 ET)
+- Seele via WuWa Universe (@WuWa_Verse1 X
+  2127240270114615506, Nov 29 22:16 ET; follow-up
+  2127240298980049138): animated namecards and avatars in
+  the 4.0 beta. Single leak; images not hosted.
+
+## 2026-11-30 — Five approved finds published (Tom approved all, Nov 30 10:17 ET)
+- Special Circuit interface: Seele via Reddit 1y93imq
+  (Nov 30 04:04 ET, Reliable) — Amplification loop UI,
+  Normal/Special loop, "Enemies take 45% more damage at
+  the end", support-role pick, 2 uses remaining. Folded
+  into the Matrix loose-ends claim.
+- Tunnel armor: Seele via Reddit 1y93l99 (Nov 30 04:08
+  ET, Reliable) — movement modes, 5 abilities, 5 parts,
+  dyeing, Lv.90 upgrades. Folded into the Mech-Suite
+  claim.
+- Tower of Adversity S44 + S45 buffs: Nanako CC via the
+  WuWa News channel #13869/#13870 and #13872/#13873
+  (Nov 30 09:10 ET). New claim in File 03.
+- Lucielle early profile: Seele via the news channel
+  #13875 (Nov 30 09:54 ET) — Gold Prospectors member,
+  occultist/alchemist, probability ability, mechanical
+  heart via a Prometheus deal; post body spoiler-blurred,
+  noted on the page. New claim in File 02.
+- All Single leak; no images hosted.
+
+## 2026-11-30 — Mount Promeus lore published (Tom approved, Nov 30 11:07 ET)
+- Mount Promeus / Buffalo's Scar region history: Seele
+  via the WuWa News channel #13876 (Nov 30 10:24 ET) —
+  ~150 years after the Resonator War, Gold Prospectors'
+  underground city, New Federation cannon ~20 years ago,
+  Calcharo's mercenary group, Buffalo's Scar origin,
+  Promeus as Calcharo's and Lynae's hometown. Translated
+  from CN. Single leak; new claim in File 03.
