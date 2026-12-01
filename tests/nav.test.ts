@@ -48,9 +48,12 @@ describe("hasBand", () => {
     expect(hasBand("/news")).toBe(true);
     expect(hasBand("/news/")).toBe(true);
   });
+  it("puts it on Banners too", () => {
+    expect(hasBand("/banners")).toBe(true);
+  });
   it("leaves it off elsewhere", () => {
     expect(hasBand("/")).toBe(false);
-    expect(hasBand("/banners")).toBe(false);
+    expect(hasBand("/banners/2")).toBe(false);
     expect(hasBand("/newsletter")).toBe(false);
   });
 });

@@ -61,7 +61,7 @@ export function dockSlot(pathname: string): string {
 /** Pages whose header is in the character's colour: on phones a strip of it
     sits under the top bar, so headings that stick below the bar meet colour,
     not the page behind. Later plans add their pages here. */
-const BAND_PAGES = ["/news"];
+const BAND_PAGES = ["/news", "/banners"];
 
 export function hasBand(pathname: string): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
