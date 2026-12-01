@@ -58,6 +58,16 @@ export function dockSlot(pathname: string): string {
   return DOCK.find((d) => isActiveHref(pathname, d.href))?.href ?? "menu";
 }
 
+/** Pages whose header is in the character's colour: on phones a strip of it
+    sits under the top bar, so headings that stick below the bar meet colour,
+    not the page behind. Later plans add their pages here. */
+const BAND_PAGES = ["/news"];
+
+export function hasBand(pathname: string): boolean {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return BAND_PAGES.includes(path);
+}
+
 /** An item's label with "%v" filled with the current version. */
 export function navLabel(item: NavItem, version: string): string {
   return item.label.replace("%v", version);

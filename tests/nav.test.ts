@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DOCK, NAV_ITEMS, dockSlot, navLabel, pageName } from "@/lib/nav";
+import { DOCK, NAV_ITEMS, dockSlot, hasBand, navLabel, pageName } from "@/lib/nav";
 
 describe("dock", () => {
   it("has the five dock pages in order", () => {
@@ -40,5 +40,17 @@ describe("pageName", () => {
 
   it("has no name for pages outside the nav", () => {
     expect(pageName("/characters/lily", "3.8")).toBeNull();
+  });
+});
+
+describe("hasBand", () => {
+  it("puts the colour band under the phone bar on News", () => {
+    expect(hasBand("/news")).toBe(true);
+    expect(hasBand("/news/")).toBe(true);
+  });
+  it("leaves it off elsewhere", () => {
+    expect(hasBand("/")).toBe(false);
+    expect(hasBand("/banners")).toBe(false);
+    expect(hasBand("/newsletter")).toBe(false);
   });
 });

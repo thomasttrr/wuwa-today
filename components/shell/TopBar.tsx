@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { nextDailyReset } from "@/lib/dates";
-import { dockSlot } from "@/lib/nav";
+import { dockSlot, hasBand } from "@/lib/nav";
 import useNow from "../useNow";
 import BackPill from "./BackPill";
 import { DockSlots } from "./Dock";
@@ -33,11 +33,14 @@ export function ResetChip({ className }: { className: string }) {
 }
 
 /** Slides the phone bar away on scroll down, back on scroll up (the
- *  prototype's barY: hide past 640px, show on a 6px scroll up). */
-function useBarHidden(): boolean {
+ *  prototype's barY: hide past 640px, show on a 6px scroll up). Pages with
+ *  the colour band keep it, so their sticky headings have a bar above. */
+function useBarHidden(enabled: boolean): boolean {
   const [hidden, setHidden] = useState(false);
   const last = useRef(0);
   useEffect(() => {
+    if (!enabled) return;
+    last.current = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
       const prev = last.current;
@@ -46,8 +49,8 @@ function useBarHidden(): boolean {
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  return hidden;
+  }, [enabled]);
+  return enabled && hidden;
 }
 
 const subscribeNothing = () => () => {};
@@ -85,11 +88,13 @@ export default function TopBar({
   const pathname = usePathname();
   const onDock = dockSlot(pathname) === pathname;
   const { back, goBack } = useTrail();
-  const hidden = useBarHidden();
+  const band = hasBand(pathname);
+  const hidden = useBarHidden(!band);
   const shortcut = useShortcutLabel();
 
   return (
     <>
+      {band && <div className="sh-band" aria-hidden="true" />}
       <div className="sh-bar" data-hidden={hidden}>
         {onDock ? <Logo /> : <BackPill back={back} onBack={goBack} />}
         <ResetChip className="sh-reset" />

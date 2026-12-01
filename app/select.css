@@ -123,6 +123,25 @@ body:not(.rs) {
 }
 .sh-bar > * { pointer-events: auto; }
 .sh-bar[data-hidden="true"] { translate: 0 -76px; }
+/* A strip of the character's colour under the phone bar on pages with a
+   colour header (lib/nav hasBand), so sticky headings meet colour. */
+.sh-band {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 59;
+  height: var(--bar-h);
+  background: var(--el);
+  pointer-events: none;
+  transition: background-color 520ms;
+}
+@media (min-width: 1024px) {
+  .sh-band { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-band { transition: none; }
+}
 /* Under 375px the logo and reset pills don't both fit at full size. */
 @media (max-width: 374px) {
   .sh-bar .sh-pill { gap: 6px; padding-right: 11px; font-size: 13px; }
