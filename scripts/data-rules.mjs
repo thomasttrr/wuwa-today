@@ -51,12 +51,18 @@ const NEWS_LIMITS = [["headline", 60], ["body", 320]];
 
 /** data/news.json, written by Muse. Field rules: docs/superpowers/specs/2026-11-30-muse-news-prompt.md.
     `ctx.appRoutes`, when given, checks each item's `link` against the site's pages. */
+/** News ids end up in /news#<id> links and as element ids on the page. */
+const NEWS_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const PAGE_IDS = new Set(["main", "site-index"]);
+
 export function checkNews(file, r, ctx = {}) {
   const ids = new Set();
   for (const n of file.items ?? []) {
     const w = `news.json ${n.id ?? n.headline ?? "(no id)"}`;
     if (!n.id) r.err(w, "missing id");
     else if (ids.has(n.id)) r.err(w, "duplicate id");
+    else if (!NEWS_ID.test(n.id)) r.err(w, `id must be lowercase words joined by hyphens: ${n.id}`);
+    else if (PAGE_IDS.has(n.id)) r.err(w, `id ${n.id} is used by the page itself`);
     ids.add(n.id);
     if (!NEWS_KINDS.has(n.kind)) r.err(w, `unknown kind: ${n.kind}`);
     if (!NEWS_TAG_NAMES.has(n.tag)) r.err(w, `unknown tag: ${n.tag}`);

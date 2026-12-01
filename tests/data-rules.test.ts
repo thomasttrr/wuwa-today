@@ -208,6 +208,12 @@ describe("checkNews", () => {
   it("caps the headline at 60 characters", () => one([item({ headline: "h".repeat(61) })], "61 characters"));
   it("caps the body at 320 characters", () => one([item({ body: "b".repeat(321) })], "321 characters"));
   it("rejects duplicate ids", () => one([item(), item()], "duplicate id"));
+  it("needs ids that work in a /news# link", () => one([item({ id: "Anna Kit" })], "lowercase words joined by hyphens"));
+  it("keeps ids off the page's own ids", () => {
+    one([item({ id: "main" })], "used by the page itself");
+    one([item({ id: "site-index" })], "used by the page itself");
+  });
+  it("accepts hyphenated ids with digits", () => expect(errorsFor([item({ id: "anna-kit-2" })])).toEqual([]));
   it("keeps notices Official", () => one([item({ kind: "notice", tag: "Single leak" })], "must be Official"));
   it("needs the code on code items", () => one([code({ code: undefined })], "code"));
   it("checks links against the site's pages", () => {
