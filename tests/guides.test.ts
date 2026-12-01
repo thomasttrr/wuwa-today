@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { guide as matrix } from "@/app/endstate-matrix/guide";
+import { guide as lahai } from "@/app/lahai-roi-blocks/guide";
 import { characterSlugs } from "@/lib/characters";
 import { eventById, questEvents } from "@/lib/data";
 import { formatServerDay } from "@/lib/dates";
@@ -29,7 +30,7 @@ const known = {
   routes,
 };
 
-const GUIDES: Record<string, Guide> = { matrix };
+const GUIDES: Record<string, Guide> = { matrix, lahai };
 
 function section<K extends GuideSection["kind"]>(g: Guide, id: string, kind: K): Extract<GuideSection, { kind: K }> {
   const s = g.sections.find((x) => x.id === id);
@@ -88,5 +89,28 @@ describe("the Endstate Matrix guide", () => {
 
   it("dates the wipe from the event's end", () => {
     expect(matrix.facts[1].value).toBe(formatServerDay(eventById("endstate-matrix-adversity-vanguard").endsAt!));
+  });
+});
+
+describe("the Lahai-Roi Blocks guide", () => {
+  it("has its four chips", () => {
+    expect(chips(lahai)).toEqual(["How it plays", "Tips", "Rewards", "To confirm"]);
+  });
+
+  it("walks a stage in its four steps, in order", () => {
+    expect(section(lahai, "how", "list").rows.map((r) => r.lead)).toEqual([
+      "You get a random set of blocks",
+      "Complete a line to break it",
+      "Place the whole set to draw the next one",
+      "Hit the target before the board jams",
+    ]);
+  });
+
+  it("ticks the event itself", () => {
+    expect(lahai.quest).toEqual({ id: "lahai-roi-blocks-turnabout", period: "event" });
+  });
+
+  it("leads with the 400 Astrite", () => {
+    expect(lahai.facts[0].value).toBe("400");
   });
 });
