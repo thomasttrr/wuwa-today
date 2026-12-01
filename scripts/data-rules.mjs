@@ -383,3 +383,27 @@ export function checkConveneRules(file, r) {
     if (typeof b.tide !== "string" || !b.tide) r.err(f, `${key}.tide must name the Tide that pays for it`);
   }
 }
+
+// ---------- reruns: last banner phase of every limited 5-star ----------
+export function checkReruns(file, r) {
+  const f = "reruns.json";
+  const versions = Array.isArray(file?.versions) ? file.versions : [];
+  // Phase numbers are 2 × the version's index + 1 or 2; 3.8 Phase 1 is 45 on every surface.
+  if (versions.indexOf("3.8") !== 22) r.err(f, `versions must put 3.8 Phase 1 at 45 (3.8 at index 22), got index ${versions.indexOf("3.8")}`);
+  const max = versions.length * 2;
+  const seen = new Set();
+  for (const e of Array.isArray(file?.last) ? file.last : []) {
+    const name = e?.name;
+    if (typeof name !== "string" || !name) {
+      r.err(f, "last: an entry has no name");
+      continue;
+    }
+    if (seen.has(name)) r.err(f, `${name} is listed twice`);
+    seen.add(name);
+    if (!Number.isInteger(e.phase) || e.phase < 1 || e.phase > max) r.err(f, `${name}: phase ${e.phase} is outside 1–${max}`);
+    if (!ELEMENTS.has(e.element)) r.err(f, `${name}: unknown element ${e.element}`);
+    if (typeof e.weapon !== "string" || !e.weapon) r.err(f, `${name}: weapon is missing`);
+    if (e.pickOne !== undefined && !versions.includes(e.pickOne)) r.err(f, `${name}: pickOne ${e.pickOne} is not in versions`);
+  }
+  if (!Array.isArray(file?.excluded)) r.err(f, "excluded must be a list of names");
+}

@@ -11,6 +11,7 @@ import {
   checkPrydwenTiers,
   checkRedirects,
   checkRenders,
+  checkReruns,
   checkTierList,
   createReport,
   isDate,
@@ -482,5 +483,43 @@ describe("the real data", () => {
   it("passes every rule (same as npm run check)", async () => {
     const { errors } = await collect();
     expect(errors).toEqual([]);
+  });
+});
+
+describe("checkReruns", () => {
+  const versions = ["1.0", "1.1", "1.2", "1.3", "1.4", "2.0", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "3.0", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8"];
+  const good = () => ({
+    versions,
+    excluded: ["Lucy"],
+    last: [
+      { name: "Carlotta", element: "Glacio", weapon: "Pistols", phase: 23 },
+      { name: "Jiyan", element: "Aero", weapon: "Broadblade", phase: 39, pickOne: "3.5" },
+    ],
+  });
+  const run = (file: unknown) => {
+    const r = createReport();
+    checkReruns(file, r);
+    return r.errors;
+  };
+  it("passes a well-formed file", () => {
+    expect(run(good())).toEqual([]);
+  });
+  it("reports a duplicate name", () => {
+    const f = good();
+    f.last.push({ ...f.last[0] });
+    expect(run(f).join("\n")).toMatch(/Carlotta.*twice/);
+  });
+  it("reports a phase past the version list", () => {
+    const f = good();
+    f.last[0].phase = 99;
+    expect(run(f).join("\n")).toMatch(/Carlotta.*phase 99/);
+  });
+  it("reports a version list that doesn't put 3.8 Phase 1 at 45", () => {
+    expect(run({ ...good(), versions: versions.slice(1) }).join("\n")).toMatch(/3\.8 Phase 1/);
+  });
+  it("reports an unknown element", () => {
+    const f = good();
+    f.last[0].element = "Wind";
+    expect(run(f).join("\n")).toMatch(/Wind/);
   });
 });

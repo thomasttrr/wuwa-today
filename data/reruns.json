@@ -1,0 +1,246 @@
+{
+  "_meta": {
+    "note": "Every limited 5-star's last banner phase before Version 3.8, for the rerun tracker on /banners. Phases are numbered from 1.0 Phase 1, two per version, so 3.8 Phase 1 is 45. A pick-one banner counts as a run. Runs from 3.7 on also come from banners.json; the later of the two wins. Collab characters (Lucy, Rebecca) are left out because they don't rerun on the usual schedule.",
+    "checked": "2026-12-01",
+    "sources": [
+      "https://wuwatracker.com/timeline",
+      "https://game8.co/games/Wuthering-Waves/archives/453303"
+    ]
+  },
+  "versions": [
+    "1.0",
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "2.0",
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.7",
+    "2.8",
+    "3.0",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.7",
+    "3.8",
+    "4.0"
+  ],
+  "excluded": [
+    "Lucy",
+    "Rebecca"
+  ],
+  "last": [
+    {
+      "name": "Carlotta",
+      "element": "Glacio",
+      "weapon": "Pistols",
+      "phase": 23
+    },
+    {
+      "name": "Shorekeeper",
+      "element": "Spectro",
+      "weapon": "Rectifier",
+      "phase": 23
+    },
+    {
+      "name": "Cantarella",
+      "element": "Havoc",
+      "weapon": "Rectifier",
+      "phase": 28
+    },
+    {
+      "name": "Ciaccona",
+      "element": "Aero",
+      "weapon": "Pistols",
+      "phase": 29
+    },
+    {
+      "name": "Augusta",
+      "element": "Electro",
+      "weapon": "Broadblade",
+      "phase": 30
+    },
+    {
+      "name": "Lupa",
+      "element": "Fusion",
+      "weapon": "Broadblade",
+      "phase": 31
+    },
+    {
+      "name": "Galbrena",
+      "element": "Fusion",
+      "weapon": "Pistols",
+      "phase": 32
+    },
+    {
+      "name": "Zani",
+      "element": "Spectro",
+      "weapon": "Gauntlets",
+      "phase": 34
+    },
+    {
+      "name": "Phrolova",
+      "element": "Havoc",
+      "weapon": "Rectifier",
+      "phase": 36
+    },
+    {
+      "name": "Cartethyia",
+      "element": "Aero",
+      "weapon": "Sword",
+      "phase": 38
+    },
+    {
+      "name": "Luuk Herssen",
+      "element": "Spectro",
+      "weapon": "Gauntlets",
+      "phase": 39
+    },
+    {
+      "name": "Jiyan",
+      "element": "Aero",
+      "weapon": "Broadblade",
+      "phase": 39,
+      "pickOne": "3.5"
+    },
+    {
+      "name": "Yinlin",
+      "element": "Electro",
+      "weapon": "Rectifier",
+      "phase": 39,
+      "pickOne": "3.5"
+    },
+    {
+      "name": "Jinhsi",
+      "element": "Spectro",
+      "weapon": "Broadblade",
+      "phase": 39,
+      "pickOne": "3.5"
+    },
+    {
+      "name": "Changli",
+      "element": "Fusion",
+      "weapon": "Sword",
+      "phase": 39,
+      "pickOne": "3.5"
+    },
+    {
+      "name": "Zhezhi",
+      "element": "Glacio",
+      "weapon": "Rectifier",
+      "phase": 39,
+      "pickOne": "3.5"
+    },
+    {
+      "name": "Xiangli Yao",
+      "element": "Electro",
+      "weapon": "Gauntlets",
+      "phase": 39,
+      "pickOne": "3.5"
+    },
+    {
+      "name": "Aemeath",
+      "element": "Fusion",
+      "weapon": "Sword",
+      "phase": 40
+    },
+    {
+      "name": "Qingxiao",
+      "element": "Aero",
+      "weapon": "Sword",
+      "phase": 41
+    },
+    {
+      "name": "Denia",
+      "element": "Fusion",
+      "weapon": "Rectifier",
+      "phase": 41
+    },
+    {
+      "name": "Jingran",
+      "element": "Fusion",
+      "weapon": "Broadblade",
+      "phase": 42
+    },
+    {
+      "name": "Mornye",
+      "element": "Fusion",
+      "weapon": "Broadblade",
+      "phase": 42
+    },
+    {
+      "name": "Hsin",
+      "element": "Electro",
+      "weapon": "Rectifier",
+      "phase": 43
+    },
+    {
+      "name": "Chisa",
+      "element": "Havoc",
+      "weapon": "Broadblade",
+      "phase": 43
+    },
+    {
+      "name": "Iuno",
+      "element": "Aero",
+      "weapon": "Gauntlets",
+      "phase": 43
+    },
+    {
+      "name": "Suoming",
+      "element": "Electro",
+      "weapon": "Sword",
+      "phase": 44
+    },
+    {
+      "name": "Lynae",
+      "element": "Spectro",
+      "weapon": "Pistols",
+      "phase": 44
+    },
+    {
+      "name": "Lucilla",
+      "element": "Glacio",
+      "weapon": "Rectifier",
+      "phase": 44
+    },
+    {
+      "name": "Sigrika",
+      "element": "Aero",
+      "weapon": "Gauntlets",
+      "phase": 33
+    },
+    {
+      "name": "Qiuyuan",
+      "element": "Aero",
+      "weapon": "Sword",
+      "phase": 33
+    },
+    {
+      "name": "Yangyang: Xuanling",
+      "element": "Havoc",
+      "weapon": "Sword",
+      "phase": 39
+    },
+    {
+      "name": "Suisui",
+      "element": "Glacio",
+      "weapon": "Rectifier",
+      "phase": 40
+    },
+    {
+      "name": "Hiyuki",
+      "element": "Glacio",
+      "weapon": "Sword",
+      "phase": 42
+    }
+  ]
+}
