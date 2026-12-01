@@ -113,6 +113,10 @@ export interface GameEvent {
   hrefLabel?: string;
   /** Official event key art, shown as the card's top strip. */
   image?: string;
+  /** Astrite the event pays in total; null when there's no fixed total. Quest-log events only. */
+  astrite?: number | null;
+  /** Home's quest log line: the reward, what comes with it, and what to do. */
+  quest?: { reward: string; more: string; todo: string };
 }
 
 export const banners = (bannersRaw as { banners: Banner[] }).banners;

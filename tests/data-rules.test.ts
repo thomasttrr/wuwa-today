@@ -140,6 +140,29 @@ describe("checkEvents", () => {
     expect(ok.errors).toEqual([]);
   });
 
+  describe("quest fields", () => {
+    const quest = { reward: "400 Astrite", more: "plus materials", todo: "Block puzzles." };
+    const errorsFor = (over: Record<string, unknown>) => {
+      const r = createReport();
+      checkEvents({ events: [ev(over)] }, ctx([]), r);
+      return r.errors;
+    };
+    const one = (over: Record<string, unknown>, ...words: string[]) => {
+      const errors = errorsFor(over);
+      expect(errors).toHaveLength(1);
+      for (const w of words) expect(errors[0]).toContain(w);
+    };
+    it("passes a quest event with its Astrite", () => expect(errorsFor({ quest, astrite: 400 })).toEqual([]));
+    it("passes a quest event whose Astrite isn't a fixed total", () => expect(errorsFor({ quest, astrite: null })).toEqual([]));
+    it("needs astrite on quest events", () => one({ quest }, "needs astrite"));
+    it("rejects fractional Astrite", () => one({ quest, astrite: 12.5 }, "whole number"));
+    it("rejects negative Astrite", () => one({ quest, astrite: -1 }, "whole number"));
+    it("caps the reward at 16 characters", () => one({ quest: { ...quest, reward: "r".repeat(17) }, astrite: 0 }, "reward", "16"));
+    it("caps the more line at 24 characters", () => one({ quest: { ...quest, more: "m".repeat(25) }, astrite: 0 }, "more", "24"));
+    it("needs a todo line", () => one({ quest: { ...quest, todo: "" }, astrite: 0 }, "todo"));
+    it("caps the todo line at 140 characters", () => one({ quest: { ...quest, todo: "t".repeat(141) }, astrite: 0 }, "todo"));
+  });
+
   it("checks eventById() calls against the event ids", () => {
     const r = createReport();
     checkEventByIdCalls([{ path: "app/x/page.tsx", text: 'eventById("tower"); eventById( "gone" )' }], new Set(["tower"]), r);
@@ -232,6 +255,22 @@ describe("checkCharacters and checkTierList", () => {
     expect([...chars.preReleaseSlugs]).toEqual(["anna"]);
     checkTierList({ tiers: [{ tier: "S", members: [{ slug: "lily" }] }] }, chars, r);
     expect(r.errors).toEqual([]);
+  });
+
+  it("caps the short pull verdict at 55 characters", () => {
+    const r = createReport();
+    const lily = launched("lily", { pull_verdict: { verdict: "Pull", verdict_label: "Pull", banner_id: "3.8-phase-1", published_at: "2026-11-06", short: "s".repeat(56) } });
+    checkCharacters([{ name: "lily.json", data: lily }], ctx("@/data/characters/lily.json"), r);
+    expect(r.errors).toHaveLength(1);
+    expect(r.errors[0]).toContain("55 at most");
+  });
+
+  it("warns when a 5-star on a live banner has no short verdict", () => {
+    const r = createReport();
+    checkCharacters([{ name: "lily.json", data: launched("lily") }], { ...ctx("@/data/characters/lily.json"), liveBannerIds: new Set(["3.8-phase-1"]) }, r);
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toHaveLength(1);
+    expect(r.warnings[0]).toContain("short verdict");
   });
 
   it("rejects a half-flagged pre-release file", () => {

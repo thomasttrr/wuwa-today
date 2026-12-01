@@ -141,6 +141,9 @@ export function checkBannerOverlaps(banners, r) {
 /** Where an event's square thumbnail lives (EventsBoard renders it). */
 export const eventThumbOf = (image) => image.replace("/images/events/", "/images/events/thumbs/");
 
+/** Home's quest log rows: the short reward, the line after it, and what to do. */
+const QUEST_LIMITS = [["reward", 16], ["more", 24], ["todo", 140]];
+
 /** @returns {Set<string>} event ids */
 export function checkEvents(file, ctx, r) {
   const eventIds = new Set();
@@ -153,6 +156,17 @@ export function checkEvents(file, ctx, r) {
     if (e.endsAt !== null && e.endsAt !== undefined && !isDate(e.endsAt)) r.err(w, `endsAt is not a date: ${notDate(e.endsAt)}`);
     if (isDate(e.startsAt) && isDate(e.endsAt) && Date.parse(e.endsAt) <= Date.parse(e.startsAt)) r.err(w, "endsAt is not after startsAt");
     if (e.href && e.href.startsWith("/") && !ctx.appRoutes.has(e.href.split(/[?#]/)[0])) r.err(w, `href points at a page that doesn't exist: ${e.href}`);
+    if ("astrite" in e && e.astrite !== null && !(Number.isInteger(e.astrite) && e.astrite >= 0)) {
+      r.err(w, `astrite must be a whole number of Astrite or null, got ${e.astrite}`);
+    }
+    if (e.quest !== undefined) {
+      if (!("astrite" in e)) r.err(w, "quest event needs astrite (a number, or null when there's no fixed total)");
+      for (const [field, max] of QUEST_LIMITS) {
+        const v = e.quest?.[field];
+        if (typeof v !== "string" || !v.trim()) r.err(w, `quest.${field} is missing`);
+        else if (v.length > max) r.err(w, `quest.${field} is ${v.length} characters, ${max} at most`);
+      }
+    }
     if (e.image && !ctx.publicFile(e.image)) r.err(w, `image not found in public/: ${e.image}`);
     else if (e.image && e.image.startsWith("/images/events/") && !ctx.publicFile(eventThumbOf(e.image))) {
       r.err(w, `thumbnail missing: ${eventThumbOf(e.image)} — run npm run thumbs:events`);
@@ -206,6 +220,11 @@ export function checkCharacters(files, ctx, r) {
     const v = c.pull_verdict ?? {};
     for (const k of ["verdict", "verdict_label", "banner_id", "published_at"]) if (!v[k]) r.err(w, `pull_verdict.${k} missing`);
     if (v.published_at && !/^\d{4}-\d{2}-\d{2}$/.test(v.published_at)) r.err(w, `pull_verdict.published_at must be YYYY-MM-DD, got "${v.published_at}"`);
+    if (v.short !== undefined && (typeof v.short !== "string" || v.short.length > 55)) {
+      r.err(w, `pull_verdict.short is ${String(v.short).length} characters, 55 at most (Home's hero shows it on one line)`);
+    } else if (v.short === undefined && p.rarity === 5 && !p.uncertain_or_prerelease && ctx.liveBannerIds?.has(v.banner_id)) {
+      r.warn(w, `no short verdict (pull_verdict.short) for a 5-star on a live banner; Home's hero hides its Pull line`);
+    }
     if (v.banner_id && !ctx.bannerIds.has(v.banner_id) && !ctx.selectorIds.has(v.banner_id) && !INTERNAL_BANNER_IDS.has(v.banner_id)) {
       r.err(w, `pull_verdict.banner_id "${v.banner_id}" is not a banner, selector or known internal id`);
     }

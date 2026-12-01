@@ -80,7 +80,9 @@ export async function collect(root = DEFAULT_ROOT) {
     }
   })("app");
 
-  const { bannerIds, selectorIds } = checkBanners(readJson("data/banners.json"), { publicFile }, r);
+  const bannersFile = readJson("data/banners.json");
+  const { bannerIds, selectorIds } = checkBanners(bannersFile, { publicFile }, r);
+  const liveBannerIds = new Set((bannersFile.banners ?? []).filter((b) => Date.parse(b.endsAt) > Date.now()).map((b) => b.id));
   const eventIds = checkEvents(readJson("data/events.json"), { publicFile, appRoutes }, r);
   checkEventByIdCalls(appSources, eventIds, r);
   checkNews(readJson("data/news.json"), r, { appRoutes });
@@ -95,7 +97,7 @@ export async function collect(root = DEFAULT_ROOT) {
         return { name, error: e.message };
       }
     });
-  const chars = checkCharacters(charFiles, { publicFile, loaderSource: fs.readFileSync(rel("lib/characters.ts"), "utf8"), bannerIds, selectorIds }, r);
+  const chars = checkCharacters(charFiles, { publicFile, loaderSource: fs.readFileSync(rel("lib/characters.ts"), "utf8"), bannerIds, selectorIds, liveBannerIds }, r);
   checkTierList(readJson("data/tier-list.json"), chars, r);
   checkPrydwenTiers(readJson("data/tier-list-prydwen.json"), readJson("data/tier-order.json").prydwen, r);
   checkRenders(readJson("data/renders.json"), { publicFile }, r);

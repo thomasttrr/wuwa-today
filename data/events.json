@@ -214,11 +214,17 @@
       "type": "trial"
     },
     {
+      "astrite": null,
       "description": "Recurring character-trial event: test the current 3.8 featured Resonators in dedicated trial stages. Each completed trial grants Astrite plus upgrade materials. Phase 1 trials (Lily, Sigrika, Qiuyuan, Youhu, Aalto, Yangyang) refresh for the Phase 2 lineup (Yangyang: Xuanling, Suisui, Hiyuki, Danjin, Baizhi, Yuanwu) at the banner flip.",
       "endsAt": "2026-12-21T03:59:00+08:00",
       "id": "ascendant-aces-3-8",
       "image": "/images/events/ascendant-aces-3-8.webp",
       "name": "Ascendant Aces",
+      "quest": {
+        "more": "per trial",
+        "reward": "20 Astrite",
+        "todo": "Trial runs with the featured Resonators. Each trial pays out once."
+      },
       "rewards": "Astrite x20 per trial, Advanced/Medium Resonance Potions, Energy Cores, Shell Credits (claimable once per trial Resonator)",
       "startsAt": "2026-11-12T10:00:00+08:00",
       "status": "active",
@@ -262,6 +268,7 @@
       "type": "spending"
     },
     {
+      "astrite": 1200,
       "description": "School-life sim event at the Second Solaris school \u2014 a full school year of classes, jobs, and friendships, with 12 endings across two or more playthroughs. The mode is permanent; its rewards are limited-time.",
       "endsAt": "2026-12-21T11:59:00+08:00",
       "href": "/solaris-endings",
@@ -269,6 +276,11 @@
       "id": "second-coming-solaris-unwritten-dreams",
       "image": "/images/events/second-coming-solaris-unwritten-dreams.webp",
       "name": "Second Coming of Solaris: Unwritten Dreams",
+      "quest": {
+        "more": "across the event",
+        "reward": "1,200 Astrite",
+        "todo": "A school-life sim: a school year of classes, jobs and friends, with 12 endings across two or more runs."
+      },
       "rewards": "1,200 Astrite total, Graduation Season sigil, Between Classes avatar, Selfie Pose: Salute, Selfie Expression: Cool, School Headlines photo frame, tuners and more",
       "startsAt": "2026-11-12T10:00:00+08:00",
       "status": "upcoming",
@@ -276,6 +288,7 @@
       "type": "leisure"
     },
     {
+      "astrite": 400,
       "description": "Block puzzle event: drag and place geometric blocks of different shapes to fill and clear rows across different levels.",
       "endsAt": "2026-12-03T03:59:00+08:00",
       "href": "/lahai-roi-blocks",
@@ -283,6 +296,11 @@
       "id": "lahai-roi-blocks-turnabout",
       "image": "/images/events/lahai-roi-blocks-turnabout.webp",
       "name": "Lahai-Roi Blocks: Turnabout",
+      "quest": {
+        "more": "plus materials",
+        "reward": "400 Astrite",
+        "todo": "Block puzzles. Drag shapes onto the board to fill and clear rows, level by level."
+      },
       "rewards": "400 Astrite, Premium Resonance Potion, Premium Energy Core, Premium Sealed Tube, Forgery Advanced Supply \u2013 Lahai-Roi",
       "startsAt": "2026-11-19T04:00:00+08:00",
       "status": "upcoming",
@@ -290,11 +308,17 @@
       "type": "leisure"
     },
     {
+      "astrite": 300,
       "description": "Combat event: clear stages with designated Resonators and unlock augments as you progress through the challenges.",
       "endsAt": "2026-12-21T03:59:00+08:00",
       "id": "dreamfield-odyssey",
       "image": "/images/events/dreamfield-odyssey.webp",
       "name": "Dreamfield Odyssey",
+      "quest": {
+        "more": "and a title",
+        "reward": "300 Astrite",
+        "todo": "Combat stages with set Resonators. Clearing stages unlocks augments for the next ones."
+      },
       "rewards": "300 Astrite, Title: Beyond the Dreamfield, Premium Sealed Tube, Premium Tuner",
       "startsAt": "2026-12-03T10:00:00+08:00",
       "status": "upcoming",
@@ -302,11 +326,17 @@
       "type": "limited"
     },
     {
+      "astrite": null,
       "description": "7-day login event during Version 3.8 \u2014 log in on seven days to claim every reward.",
       "endsAt": "2026-12-21T03:59:00+08:00",
       "id": "gifts-of-bygone-dreams",
       "image": "/images/events/gifts-of-bygone-dreams.webp",
       "name": "Gifts of Bygone Dreams",
+      "quest": {
+        "more": "for daily logins",
+        "reward": "Free Tides",
+        "todo": "Log in on seven days during 3.8 to claim every reward."
+      },
       "rewards": "Lustrous Tide, Radiant Tide",
       "startsAt": "2026-11-12T10:00:00+08:00",
       "status": "upcoming",
@@ -314,11 +344,17 @@
       "type": "login"
     },
     {
+      "astrite": 300,
       "description": "Limited-time login event during Version 3.8.",
       "endsAt": "2026-12-21T03:59:00+08:00",
       "id": "whither-the-wind",
       "image": "/images/events/whither-the-wind.webp",
       "name": "Whither the Wind",
+      "quest": {
+        "more": "for daily logins",
+        "reward": "300 Astrite",
+        "todo": "A login event. Log in on its days to claim each reward."
+      },
       "rewards": "300 Astrite, Modifier \u00d75, Premium Tuner \u00d7100, Premium Sealed Tube \u00d710, Shell Credit \u00d720,000",
       "startsAt": "2026-12-07T04:00:00+08:00",
       "status": "upcoming",
@@ -326,11 +362,17 @@
       "type": "login"
     },
     {
+      "astrite": 400,
       "description": "Featured commission event with Lollo \u2014 take on commissions and earn spins for rewards.",
       "endsAt": "2026-12-17T03:59:00+08:00",
       "id": "lollo-campaign-groundwork",
       "image": "/images/events/lollo-campaign-groundwork.webp",
       "name": "Lollo Campaign: Groundwork",
+      "quest": {
+        "more": "and 5 Lustrous Tides",
+        "reward": "400 Astrite",
+        "todo": "Take on Lollo\u2019s commissions to earn spins, then spin for rewards."
+      },
       "rewards": "400 Astrite, Lustrous Tide \u00d75, Premium Resonance Potion, Premium Tuner, Crystal Solvent, Shell Credit",
       "startsAt": "2026-12-03T10:00:00+08:00",
       "status": "upcoming",
@@ -362,11 +404,17 @@
       "type": "permanent"
     },
     {
+      "astrite": null,
       "description": "Limited-time double leveling material drops. Short one-week window.",
       "endsAt": "2026-12-03T03:59:00+08:00",
       "id": "bountiful-crescendo-3-8",
       "image": "/images/events/bountiful-crescendo-3-8.webp",
       "name": "Bountiful Crescendo",
+      "quest": {
+        "more": "on leveling materials",
+        "reward": "2\u00d7 drops",
+        "todo": "Double drops from leveling material challenges for one week. Spend your Waveplates there before it ends."
+      },
       "rewards": "Double leveling material drops",
       "startsAt": "2026-11-26T04:00:00+08:00",
       "status": "upcoming",
@@ -374,11 +422,17 @@
       "type": "limited"
     },
     {
+      "astrite": null,
       "description": "Limited-time double Echo and Echo leveling material drops for the final week of the patch.",
       "endsAt": "2026-12-21T03:59:00+08:00",
       "id": "chord-cleansing-3-8",
       "image": "/images/events/chord-cleansing-3-8.webp",
       "name": "Chord Cleansing",
+      "quest": {
+        "more": "and Echo materials",
+        "reward": "2\u00d7 Echo drops",
+        "todo": "Double Echo drops and Echo leveling materials for the last week of 3.8."
+      },
       "rewards": "Double Echo drops, double Echo leveling materials",
       "startsAt": "2026-12-14T04:00:00+08:00",
       "status": "upcoming",
@@ -386,6 +440,7 @@
       "type": "limited"
     },
     {
+      "astrite": 400,
       "description": "The final phase of the Adversity Vanguard cycle: a boss rush across Stability Accords and Singularity Expansion, where boss health carries between teams and every Resonator has limited Vigor. The cycle ends Dec 22 \u2014 unspent Encrypted Data is wiped with it.",
       "endsAt": "2026-12-22T03:59:00+08:00",
       "href": "/endstate-matrix",
@@ -393,6 +448,11 @@
       "id": "endstate-matrix-adversity-vanguard",
       "image": "/images/events/endstate-matrix.webp",
       "name": "Endstate Matrix: Adversity Vanguard",
+      "quest": {
+        "more": "this phase",
+        "reward": "400 Astrite",
+        "todo": "A boss rush in Stability Accords and Singularity Expansion. Boss health carries over between teams, and each Resonator has limited Vigor."
+      },
       "rewards": "400 Astrite per phase, plus materials, medals and Encrypted Data toward the cycle rewards",
       "startsAt": "2026-11-19T04:00:00+08:00",
       "status": "upcoming",

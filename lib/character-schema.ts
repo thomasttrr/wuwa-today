@@ -105,6 +105,8 @@ export interface PullVerdict {
   banner_id: string;
   /** Guide publish date, YYYY-MM-DD. */
   published_at: string;
+  /** One-line "pull if" for Home's hero, 55 characters at most. */
+  short?: string;
   /** Slug of the source pull guide in data/guides.json. */
   source_guide: string;
   uncertain_or_prerelease: boolean;
