@@ -11,6 +11,9 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
+      // Agent worktrees and plan workspaces: other checkouts, not this one's code.
+      ".claude/**",
+      ".superpowers/**",
     ],
   },
 ];
