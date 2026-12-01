@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { hashId } from "@/lib/hash";
+import { hashId, samePageHash } from "@/lib/hash";
 import { getCharacter, getCharacterByName } from "@/lib/characters";
 import { banners } from "@/lib/data";
 import { getPrefarmGuide, prefarmGuides, prefarmHref } from "@/lib/prefarm";
@@ -19,6 +19,20 @@ describe("hashId", () => {
   it("is empty instead of throwing on a malformed escape", () => {
     vi.stubGlobal("location", { hash: "#%E0%A4%A" });
     expect(hashId()).toBe("");
+  });
+});
+
+describe("samePageHash", () => {
+  it("gives the #id of a link to a spot on the page you're on", () => {
+    expect(samePageHash("/events#lollo-campaign-groundwork", "/events")).toBe("#lollo-campaign-groundwork");
+    expect(samePageHash("/events#lollo-campaign-groundwork", "/events/")).toBe("#lollo-campaign-groundwork");
+    expect(samePageHash("/#codes", "/")).toBe("#codes");
+  });
+  it("is null for a link to another page, or one with no #id", () => {
+    expect(samePageHash("/news#lollo-campaign-groundwork", "/events")).toBeNull();
+    expect(samePageHash("/characters/lily#build", "/characters")).toBeNull();
+    expect(samePageHash("/events", "/events")).toBeNull();
+    expect(samePageHash("/events#", "/events")).toBeNull();
   });
 });
 

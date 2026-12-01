@@ -12,6 +12,7 @@ import {
   type KeyboardEvent,
   type RefObject,
 } from "react";
+import { hashId, samePageHash } from "@/lib/hash";
 import type { HeroArt } from "@/lib/hero";
 import { menuGroups, menuSearch } from "@/lib/menu";
 import { NAV_ITEMS, navLabel } from "@/lib/nav";
@@ -30,6 +31,16 @@ function loadIndex(): Promise<SearchItem[]> {
       return [];
     });
   return indexLoad;
+}
+
+/* A spot on the page you're on. router.push and Link move the hash without a
+   hashchange, and the pages that open a row or a tab from the hash listen for
+   one. Next keeps its own history through pushState. */
+function jumpHere(hash: string) {
+  const oldURL = location.href;
+  if (location.hash !== hash) history.pushState(null, "", hash);
+  document.getElementById(hashId())?.scrollIntoView({ block: "start" });
+  window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL, newURL: location.href }));
 }
 
 /** Ctrl K / ⌘K opens the menu with the search box focused. The Shell owns the
@@ -172,9 +183,11 @@ export default function PauseMenu({
   const go = useCallback(
     (href: string) => {
       onClose();
-      router.push(href);
+      const hash = samePageHash(href, pathname);
+      if (hash === null) router.push(href);
+      else jumpHere(hash);
     },
-    [onClose, router],
+    [onClose, pathname, router],
   );
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -215,8 +228,10 @@ export default function PauseMenu({
         aria-current={here ? "page" : undefined}
         onClick={(e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-          if (here) e.preventDefault(); // the page you're on: just close
+          const hash = samePageHash(href, pathname);
+          if (here || hash !== null) e.preventDefault(); // the page you're on: just close
           onClose();
+          if (hash !== null) jumpHere(hash);
         }}
       >
         <span className="pm-slab">
