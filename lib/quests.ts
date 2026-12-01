@@ -98,7 +98,7 @@ export function questWhen(e: QuestEvent, now: number): { text: string; soon: boo
 
 /** "plus 20 per Ascendant Aces trial" for a quest that pays Astrite per run
  *  (no fixed total, reward "20 Astrite", more "per trial"). */
-function perRunNote(e: QuestEvent): string | null {
+export function perRunNote(e: QuestEvent): string | null {
   const pay = /^([\d,]+) Astrite$/.exec(e.reward);
   const unit = /^per (\w+)$/.exec(e.more);
   return e.astrite === null && pay && unit ? `plus ${pay[1]} per ${e.name} ${unit[1]}` : null;

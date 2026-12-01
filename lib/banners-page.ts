@@ -3,7 +3,7 @@
    Pure and client-safe; the page passes the clock. */
 
 import plansJson from "@/data/pull-plans.json";
-import { formatServerDay, formatServerWeekday, relSpan } from "./dates";
+import { formatServerDay, formatServerWeekday, relSpan, serverDaysTo } from "./dates";
 import { livePhaseIndex, type HeroChar, type HeroPhase } from "./hero";
 import { DEFAULT_INPUT, normalizeInput, pullsFor, RULES, type PullInput } from "./pulls";
 import { questLog, stillToClaim, unlocking, type QuestEvent } from "./quests";
@@ -25,11 +25,6 @@ export interface BannerTab {
   fill: number;
 }
 
-const DAY = 86_400_000;
-const UTC8 = 8 * 3_600_000;
-/** Whole server days (UTC+8) from `from` to `to`. */
-export const serverDaysTo = (to: number, from: number): number =>
-  Math.max(0, Math.floor((to + UTC8) / DAY) - Math.floor((from + UTC8) / DAY));
 
 /** The phase running at `now` (start <= now < end), or null in a gap
  *  between phases and after the last. */

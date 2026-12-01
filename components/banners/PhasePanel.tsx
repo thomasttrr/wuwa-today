@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import EvidenceTag from "@/components/news/EvidenceTag";
-import { serverDaysTo, type BannerTab } from "@/lib/banners-page";
-import { formatServerWeekday } from "@/lib/dates";
+import type { BannerTab } from "@/lib/banners-page";
+import { formatServerWeekday, serverDaysTo } from "@/lib/dates";
 import { elementColor } from "@/lib/elements";
 import { heroWhen, longSpan, type HeroChar, type HeroPhase } from "@/lib/hero";
 import { joinNames } from "@/lib/ticker";

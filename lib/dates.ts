@@ -51,6 +51,17 @@ export function formatServerDateTime(iso: string): string {
   });
 }
 
+/** The time of day in server time, 24h, e.g. "03:59". */
+export function formatServerClock(iso: string): string {
+  return new Date(iso).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: SERVER_TIME_ZONE });
+}
+
+const DAY_MS = 86_400_000;
+const UTC8_MS = 8 * 3_600_000;
+/** Whole server days (UTC+8) from `from` to `to`; never negative. */
+export const serverDaysTo = (to: number, from: number): number =>
+  Math.max(0, Math.floor((to + UTC8_MS) / DAY_MS) - Math.floor((from + UTC8_MS) / DAY_MS));
+
 /** Short game date in server time, no year, e.g. "Nov 12". */
 export function formatServerDay(iso: string): string {
   return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: SERVER_TIME_ZONE });
