@@ -317,7 +317,7 @@ body:not(.rs) {
 /* Below 1024px the phone bar floats over the top of the page, so inner pages
    start under it. Home's hero runs under the bar on purpose. */
 @media (max-width: 1023px) {
-  body.rs main:not(:has(.home)) { padding-top: var(--bar-h); }
+  body.rs main:not(:has(.home, .nw)) { padding-top: var(--bar-h); }
 }
 
 /* ---------- Pause menu (components/shell/PauseMenu.tsx) ---------- */
@@ -678,6 +678,32 @@ body:not(.rs) {
   font-size: 15px;
   text-decoration: none;
 }
+/* The redeem-code tile (components/HomeCodes.tsx CodeTile): Home and the
+   News page's Codes tab. */
+.hf-press { transition: scale 120ms ease; }
+.hf-press:active { scale: 0.96; }
+.hf-code {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--el);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.hf-code-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.hf-code-text span { font-size: 13px; font-weight: 700; }
+.hf-code-text b { font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1; overflow-wrap: anywhere; }
+.hf-code-btn { flex: none; padding: 9px 15px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 900; }
+@media (prefers-reduced-motion: reduce) {
+  .hf-press { transition: none; }
+}
+
 /* White ring on ink; rows inside the rounded box ring inside themselves. */
 :root .nf-focus:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; box-shadow: none; }
 :root :is(.nf-row, .ql-row, .nf-all).nf-focus:focus-visible { outline-offset: -5px; }

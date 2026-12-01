@@ -1,0 +1,186 @@
+"use client";
+
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import { CodeTile } from "@/components/HomeCodes";
+import useNow from "@/components/useNow";
+import type { RedeemCode } from "@/lib/data";
+import {
+  hashTarget,
+  NEWS_SEEN_KEY,
+  NEWS_TABS,
+  newsEmptyText,
+  newsFootText,
+  newsRows,
+  newsSummary,
+  nextSeen,
+  parseSeen,
+  serializeSeen,
+  countNew,
+  type NewsItem,
+  type NewsSeen,
+  type NewsTab,
+} from "@/lib/news";
+import { newestLiveCode } from "@/lib/status";
+import NewsRow from "./NewsRow";
+
+function readSeen(): NewsSeen | null {
+  try {
+    return parseSeen(window.localStorage.getItem(NEWS_SEEN_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function writeSeen(seen: NewsSeen): void {
+  try {
+    window.localStorage.setItem(NEWS_SEEN_KEY, serializeSeen(seen));
+  } catch {
+    // storage unavailable: the next visit reads as a first visit
+  }
+}
+
+/**
+ * The News page: a header in the character's colour with the kind tabs,
+ * then every item since the version began under day headings that stick
+ * below the top bar. The last-visit line marks where your previous visit
+ * ended; it's fixed when the page opens and saved when you leave.
+ */
+export default function NewsPage({
+  items,
+  version,
+  buildNow,
+  startedAt,
+  codes,
+}: {
+  /** Newest first. */
+  items: NewsItem[];
+  version: string;
+  buildNow: number;
+  /** When the current version began (its first banner phase), if known. */
+  startedAt: string | null;
+  codes: Pick<RedeemCode, "code" | "expiresAt" | "addedAt">[];
+}) {
+  const clock = useNow(60_000);
+  const now = clock?.getTime() ?? buildNow;
+  const [tab, setTab] = useState<NewsTab>("all");
+  const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set());
+
+  // The visit before this one, read once after mount and kept for the whole
+  // visit, so the line and the title stay put while you read. The static
+  // HTML renders as a first visit. `undefined` until read.
+  const seenRef = useRef<NewsSeen | null | undefined>(undefined);
+  const [seen, setSeen] = useState<NewsSeen | null | undefined>(undefined);
+  useEffect(() => {
+    if (seenRef.current === undefined) seenRef.current = readSeen();
+    setSeen(seenRef.current);
+    // Leaving counts everything here as seen: a page change, a reload or
+    // closing the tab.
+    const save = () => writeSeen(nextSeen(readSeen() ?? seenRef.current ?? null, items, Date.now()));
+    window.addEventListener("pagehide", save);
+    return () => {
+      window.removeEventListener("pagehide", save);
+      save();
+    };
+  }, [items]);
+
+  // /news#<id> opens that item, on arrival and when the hash changes.
+  const toggle = useCallback((id: string) => {
+    setOpen((o) => {
+      const next = new Set(o);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+  }, []);
+  // The item to scroll to once it's on screen and open; `jump` re-renders
+  // even when the tab and open rows already match.
+  const target = useRef<string | null>(null);
+  const [jump, setJump] = useState(0);
+  useEffect(() => {
+    const go = () => {
+      const id = hashTarget(window.location.hash, items);
+      if (!id) return;
+      target.current = id;
+      setTab("all");
+      setOpen((o) => (o.has(id) ? o : new Set(o).add(id)));
+      setJump((j) => j + 1);
+    };
+    go();
+    window.addEventListener("hashchange", go);
+    return () => window.removeEventListener("hashchange", go);
+  }, [items]);
+  useEffect(() => {
+    const id = target.current;
+    if (!id) return;
+    target.current = null;
+    const el = document.getElementById(id);
+    el?.scrollIntoView({ block: "start", behavior: "instant" });
+    el?.querySelector<HTMLElement>(".nf-row")?.focus({ preventScroll: true });
+  }, [jump]);
+
+  const visit = seen ?? null;
+  const rows = newsRows(items, tab, visit, now);
+  const fresh = countNew(
+    items.map((n) => n.publishedAt),
+    visit,
+  );
+
+  return (
+    <div className="nw">
+      <header className="nw-head">
+        <h1>News</h1>
+        <p className="nw-sum">{newsSummary(fresh, visit, version)}</p>
+        <div className="nw-tabs" role="group" aria-label="Show">
+          {NEWS_TABS.map((t) => (
+            <button
+              key={t.tab}
+              type="button"
+              className="nw-tab nw-focus"
+              aria-pressed={tab === t.tab}
+              onClick={() => setTab(t.tab)}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <div className="nw-list">
+        {rows.map((r) => (
+          <Fragment key={r.key}>
+            {r.type === "day" && (
+              <h2 className="nw-day">
+                <span>{r.day}</span>
+                <span className="nw-day-sub">{r.sub}</span>
+              </h2>
+            )}
+            {r.type === "line" && (
+              <p className="nw-line">
+                <span>{r.label}</span>
+                <i aria-hidden="true" />
+              </p>
+            )}
+            {r.type === "item" && (
+              <NewsRow
+                item={r.item}
+                buildNow={buildNow}
+                version={version}
+                when="clock"
+                open={open.has(r.item.id)}
+                onToggle={() => toggle(r.item.id)}
+              />
+            )}
+          </Fragment>
+        ))}
+      </div>
+
+      {rows.length === 0 ? (
+        <div className="nw-empty">
+          <p>{newsEmptyText(tab, version, !!newestLiveCode(codes, now))}</p>
+          {tab === "code" && <CodeTile codes={codes} builtAt={buildNow} />}
+        </div>
+      ) : (
+        <p className="nw-foot">{newsFootText(version, startedAt)}</p>
+      )}
+    </div>
+  );
+}

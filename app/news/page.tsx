@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import PageHero from "@/components/PageHero";
-import NewsRow from "@/components/news/NewsRow";
-import { bannerMeta, BUILD_NOW, news } from "@/lib/data";
+import NewsPage from "@/components/news/NewsPage";
+import { activeCodes, bannerMeta, BUILD_NOW, news } from "@/lib/data";
+import { buildHero } from "@/lib/hero-data";
+import { newestFirst } from "@/lib/news";
+import "../news-select.css";
 
-/* Every item as an open-in-place row, the same rows as Home's feed. Plan 2
-   builds the full page (filters and the rest). */
 export function generateMetadata(): Metadata {
   return {
     title: "Wuthering Waves news — notices, leaks, codes and reveals",
@@ -14,17 +14,16 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export default function NewsPage() {
+/* Everything since the current version began, by day, with kind tabs and
+   your last visit marked (components/news/NewsPage.tsx). */
+export default function NewsRoute() {
   return (
-    <>
-      <PageHero kicker="Live" title="News">
-        Official notices, leaks, codes and reveals, newest first.
-      </PageHero>
-      <div className="nf-list">
-        {news.map((item) => (
-          <NewsRow key={item.id} item={item} buildNow={BUILD_NOW} version={bannerMeta.version} />
-        ))}
-      </div>
-    </>
+    <NewsPage
+      items={newestFirst(news)}
+      version={bannerMeta.version}
+      buildNow={BUILD_NOW}
+      startedAt={buildHero().phases[0]?.startsAt ?? null}
+      codes={activeCodes.map(({ code, expiresAt, addedAt }) => ({ code, expiresAt, addedAt }))}
+    />
   );
 }
