@@ -26,7 +26,7 @@ function short(ms: number): string {
 
 /** "Daily reset in 7h 05m". The static HTML says "Daily reset" until the
  *  clock starts, so a page built hours ago never shows a stale time. */
-function ResetChip({ className }: { className: string }) {
+export function ResetChip({ className }: { className: string }) {
   const now = useNow(30_000);
   const left = now ? nextDailyReset(SERVER_OFFSET, now).getTime() - now.getTime() : null;
   return <span className={className}>{left === null ? "Daily reset" : `Daily reset in ${short(left)}`}</span>;

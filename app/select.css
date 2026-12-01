@@ -270,3 +270,211 @@ body:not(.rs) {
   .sh-dslot,
   .sh-search { transition: none; }
 }
+
+/* ---------- Pause menu (components/shell/PauseMenu.tsx) ---------- */
+.pm {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  background: var(--el);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+.pm-opening { animation: pm-open 440ms cubic-bezier(0.7, 0, 0.2, 1) both; }
+.pm-closing { animation: pm-close 260ms cubic-bezier(0.55, 0, 0.8, 0.3) both; }
+@keyframes pm-open {
+  from { clip-path: circle(0px at var(--mx, 90%) var(--my, 95%)); }
+  to { clip-path: circle(150vmax at var(--mx, 90%) var(--my, 95%)); }
+}
+@keyframes pm-close {
+  from { clip-path: circle(150vmax at var(--mx, 90%) var(--my, 95%)); }
+  to { clip-path: circle(0px at var(--mx, 90%) var(--my, 95%)); }
+}
+
+/* The hero's render fades in on the right, under the words. */
+.pm-art-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 56%);
+  mask-image: linear-gradient(90deg, transparent 20%, #000 56%);
+}
+.pm-art {
+  position: absolute;
+  left: calc(100% - 116px + var(--pm-ax, 0px));
+  top: var(--pm-ay, 0px);
+  width: 560px;
+  max-width: none;
+  height: auto;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(#000 42%, transparent 74%);
+  mask-image: linear-gradient(#000 42%, transparent 74%);
+  animation: pm-art 560ms cubic-bezier(0.2, 1.2, 0.35, 1) 80ms both;
+}
+@keyframes pm-art {
+  from { opacity: 0; transform: translateX(48px); }
+  to { opacity: 1; transform: none; }
+}
+
+.pm-scroll {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 100px;
+}
+.pm-qbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+}
+.pm-qbox:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
+.pm-q {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px; /* 16px keeps iOS from zooming in */
+  font-weight: 700;
+}
+/* The box shows focus (.pm-qbox:focus-within); `.pm .pm-q` outranks body.rs :focus-visible. */
+.pm .pm-q:focus,
+.pm .pm-q:focus-visible { outline: none; }
+.pm-q::placeholder { color: var(--grey-34); opacity: 1; }
+.pm-q::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+/* Black words with an outline in the page colour, so they read over the art. */
+.pm-nav {
+  margin-top: 22px;
+  --pm-ring: 2.5px 0 var(--el), -2.5px 0 var(--el), 0 2.5px var(--el), 0 -2.5px var(--el),
+    2px 2px var(--el), -2px -2px var(--el), 2px -2px var(--el), -2px 2px var(--el);
+}
+.pm-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 18px;
+}
+.pm-group + .pm-group { margin-top: 20px; }
+/* .pm .pm-head outranks the old pages' `body.rs h2` serif. */
+.pm .pm-head {
+  flex: 0 0 100%;
+  margin: 0 0 2px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-stretch: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.4;
+  text-shadow: var(--pm-ring);
+}
+.pm-item {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-display);
+  line-height: 1.1;
+  text-decoration: none;
+  animation: pm-item 420ms cubic-bezier(0.2, 1.25, 0.4, 1) both;
+}
+.pm-big { flex: 0 0 100%; padding: 1px 0; font-size: 36px; }
+.pm-small { flex: 0 0 auto; padding: 6px 0; font-size: 21px; }
+.pm-find { flex: 0 0 100%; padding: 6px 0; font-size: 25px; }
+@keyframes pm-item {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: none; }
+}
+/* The slanted slab: black under the page you're on. */
+.pm-slab {
+  display: inline-block;
+  margin-left: -8px;
+  padding: 0 8px;
+  transform: skewX(-12deg);
+}
+.pm-word {
+  display: inline-block;
+  transform: skewX(12deg);
+  text-shadow: var(--pm-ring);
+}
+.pm-item.here .pm-slab { background: var(--ink); }
+.pm-item.here .pm-word { color: var(--el); text-shadow: none; }
+.pm-empty { margin: 4px 0 0; font-size: 17px; font-weight: 900; line-height: 1.4; }
+
+.pm-foot {
+  position: absolute;
+  left: 16px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+.pm-reset {
+  padding: 7px 13px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.pm-close {
+  pointer-events: auto;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  transition: scale 120ms ease;
+}
+.pm-close:active { scale: 0.94; }
+
+@media (min-width: 1024px) {
+  .pm-art-mask {
+    -webkit-mask-image: linear-gradient(90deg, transparent 38%, #000 62%);
+    mask-image: linear-gradient(90deg, transparent 38%, #000 62%);
+  }
+  .pm-art {
+    left: calc(100% - 380px + var(--pm-dax, 0px));
+    top: var(--pm-day, 0px);
+    width: 760px;
+  }
+  .pm-scroll { padding: 32px 48px 120px; }
+  .pm-qbox { width: 560px; height: 52px; padding: 0 18px; }
+  .pm-q { font-size: 17px; }
+  .pm-nav { width: 600px; margin-top: 24px; }
+  .pm-group { column-gap: 20px; }
+  .pm-empty { font-size: 18px; }
+  .pm-foot { left: 48px; right: 32px; bottom: 28px; }
+  .pm-close { width: 62px; height: 62px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-opening,
+  .pm-closing,
+  .pm-art,
+  .pm-item { animation: none; }
+  .pm-close { transition: none; }
+}
