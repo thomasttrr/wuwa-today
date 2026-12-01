@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LEAK_TAG_COLORS, LEAK_TAG_STRENGTH, type LeakTag } from "@/lib/leak-tags";
 import Link from "next/link";
 import ObsidianToolbar from "@/components/ObsidianToolbar";
 import Reveal from "@/components/Reveal";
@@ -14,28 +15,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/leaks" },
 };
 
-type Tag = "Datamined" | "Repeated leak" | "Single leak" | "Speculation" | "In-game lore" | "Official";
-
-// Aftermath: tones step down with the evidence instead of a rainbow. Solid
-// sources read gold, repeated leaks ivory, single leaks grey, and
-// speculation the one muted red (red stays rare on the site).
-const TAG_COLORS: Record<Tag, string> = {
-  Official: "#d9c49b",
-  Datamined: "#d9c49b",
-  "In-game lore": "#d9c49b",
-  "Repeated leak": "#ece6da",
-  "Single leak": "#a29c91",
-  Speculation: "#c07a82",
-};
-
-const TAG_STRENGTH: Record<Tag, number> = {
-  Datamined: 5,
-  "In-game lore": 5,
-  Official: 5,
-  "Repeated leak": 4,
-  "Single leak": 2,
-  Speculation: 1,
-};
+type Tag = LeakTag;
+const TAG_COLORS = LEAK_TAG_COLORS;
+const TAG_STRENGTH = LEAK_TAG_STRENGTH;
 
 function Chip({ tag }: { tag: Tag }) {
   return (
