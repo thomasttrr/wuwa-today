@@ -7,7 +7,10 @@ import { elementColor } from "@/lib/elements";
 import { HERO_KEY, readPick, type HeroChar, type HeroPhase } from "@/lib/hero";
 import type { QuestEvent } from "@/lib/quests";
 import type { RerunData, Run } from "@/lib/reruns";
+import AffordCalc from "./AffordCalc";
 import PhasePanel from "./PhasePanel";
+import RerunList from "./RerunList";
+import WhoToPull from "./WhoToPull";
 
 export interface FiveRow {
   char: HeroChar;
@@ -207,6 +210,9 @@ export default function BannersPage({
         </div>
       </div>
 
+      <WhoToPull cast={cast} phases={phases} version={version} now={now} />
+      <AffordCalc quests={quests} version={version} now={now} />
+      <RerunList phases={phases} rows={rows} pickOne={pickOne} reruns={reruns} now={now} />
     </div>
   );
 }
