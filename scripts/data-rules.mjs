@@ -324,6 +324,14 @@ export function checkRenders(file, ctx, r) {
       if (!(s.w > 0) || !(s.h > 0)) r.err(w, `size ${s.file} needs positive w and h`);
       if (!s.file || !ctx.publicFile(s.file)) r.err(w, `file not found in public/: ${s.file}`);
     }
+    // Home's hero framing: px at the 390px design width (lib/hero.ts HeroArt).
+    if (rd.hero !== undefined) {
+      for (const k of ["x", "y", "w", "tx", "ty", "tw"]) {
+        const v = rd.hero?.[k];
+        if (typeof v !== "number" || !Number.isFinite(v)) r.err(w, `hero.${k} must be a number`);
+        else if ((k === "w" || k === "tw") && v <= 0) r.err(w, `hero.${k} must be above 0`);
+      }
+    }
   }
 }
 

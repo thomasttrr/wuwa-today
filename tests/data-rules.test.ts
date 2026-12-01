@@ -365,6 +365,31 @@ describe("checkRenders", () => {
       "renders.json zani: file not found in public/: /r/zani.webp",
     ]);
   });
+
+  it("checks Home's hero framing numbers", () => {
+    const sizes = [{ file: "/r/lily-600.webp", w: 600, h: 1200 }];
+    const hero = { x: -151, y: 50, w: 660, tx: -71, ty: -7, tw: 170 };
+    const r = createReport();
+    checkRenders(
+      {
+        renders: {
+          lily: { sizes, hero },
+          hsin: { sizes, hero: { ...hero, w: "660" } },
+          zani: { sizes, hero: { ...hero, tw: 0 } },
+          iuno: { sizes, hero: { x: 0, y: 0, w: 600 } },
+        },
+      },
+      allFiles,
+      r,
+    );
+    expect(r.errors).toEqual([
+      "renders.json hsin: hero.w must be a number",
+      "renders.json zani: hero.tw must be above 0",
+      "renders.json iuno: hero.tx must be a number",
+      "renders.json iuno: hero.ty must be a number",
+      "renders.json iuno: hero.tw must be a number",
+    ]);
+  });
 });
 
 describe("checkRedirects", () => {

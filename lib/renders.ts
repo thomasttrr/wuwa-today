@@ -24,7 +24,9 @@ export interface Thumb {
 }
 
 type Size = { file: string; w: number; h: number };
-type Render = { sizes: Size[]; thumbs?: Size[]; focusX?: number; focusY?: number; zoom?: number };
+/** Home hero framing, px at the 390px design width (see lib/hero.ts HeroArt). */
+export type HeroFrame = { x: number; y: number; w: number; tx: number; ty: number; tw: number };
+type Render = { sizes: Size[]; thumbs?: Size[]; focusX?: number; focusY?: number; zoom?: number; hero?: HeroFrame };
 
 /** All candidates, smallest first. A thumb is only offered when it is clearly
  *  smaller than the smallest full render; otherwise it would cost more bytes. */
@@ -68,6 +70,8 @@ export interface FullRender {
   h: number;
   /** Head x position, 0..1. */
   fx: number;
+  /** Home hero framing, when renders.json sets one. */
+  hero?: HeroFrame;
 }
 
 /** Full-body render for feature art (home hero, roster cards): every stored
@@ -83,5 +87,6 @@ export function fullRender(slug: string | null | undefined): FullRender | null {
     w: big.w,
     h: big.h,
     fx: r.focusX ?? 0.5,
+    ...(r.hero ? { hero: r.hero } : {}),
   };
 }
