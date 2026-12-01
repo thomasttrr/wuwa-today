@@ -73,6 +73,7 @@ export default function BannersPage({
   pickOne,
   next,
   leakBack,
+  leakArt,
   reruns,
   quests,
   version,
@@ -84,6 +85,7 @@ export default function BannersPage({
   pickOne: PickOne | null;
   next: { version: string; launchAt: string } | null;
   leakBack: Record<string, number>;
+  leakArt: Record<string, Pick<HeroChar, "art" | "face">>;
   reruns: { data: RerunData; runs: Run[] };
   quests: QuestEvent[];
   version: string;
@@ -233,6 +235,7 @@ export default function BannersPage({
             rows={rows.find((r) => r.id === t.id) ?? null}
             pickOne={pickOne}
             leakBack={leakBack}
+            leakArt={leakArt}
             launchAt={next?.launchAt ?? null}
             now={now}
           />

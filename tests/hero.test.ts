@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { GameCharacter } from "@/lib/data";
 import { defaultPick, heroStatus, heroWhen, livePhaseIndex, heroArtSizes, longSpan, readPick, serializePick, staleHeroScript, stripLabel, swipeStep, tiltOffset, wrapIndex, type HeroPhase } from "@/lib/hero";
-import { buildHero, toHeroChar } from "@/lib/hero-data";
+import { buildHero, tileArtFor, toHeroChar } from "@/lib/hero-data";
 
 const at = (s: string) => Date.parse(s);
 
@@ -80,6 +80,18 @@ describe("livePhaseIndex", () => {
 
   it("returns 0 for no phases", () => {
     expect(livePhaseIndex([], at("2026-12-02T00:00:00+08:00"))).toBe(0);
+  });
+});
+
+describe("tileArtFor", () => {
+  it("uses a render only with a tuned hero frame, else the square portrait", () => {
+    expect(tileArtFor("Lily").art?.src).toContain("lily");
+    expect(tileArtFor("Aemeath")).toEqual({ art: null, face: "/images/chars/aemeath.webp" });
+    expect(tileArtFor("Anna")).toEqual({ art: null, face: "/images/chars/anna.webp" });
+    expect(tileArtFor("Lucielle").face).toBe("/images/chars/lucielle.webp");
+  });
+  it("gives nothing for a name the site has no art for", () => {
+    expect(tileArtFor("Nobody Real")).toEqual({ art: null, face: null });
   });
 });
 

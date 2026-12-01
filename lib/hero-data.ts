@@ -37,6 +37,20 @@ function heroArt(render: FullRender | null): HeroArt | null {
 /** Whether a "/images/…" path exists in public/. */
 const publicFileExists = (src: string) => fs.existsSync(path.join(process.cwd(), "public", src));
 
+/** A tile's art for a character by name (one not on a banner yet, say):
+ *  the render when renders.json tunes its hero frame, else the square
+ *  portrait (the default frame is cut for the full-width hero and loses
+ *  the face in a small tile). */
+export function tileArtFor(
+  name: string,
+  hasFile: (src: string) => boolean = publicFileExists,
+): Pick<HeroChar, "art" | "face"> {
+  const slug = getCharacterByName(name)?.slug ?? slugify(name);
+  const face = `/images/chars/${slug}.webp`;
+  const render = fullRender(slug);
+  return { art: render?.hero ? heroArt(render) : null, face: hasFile(face) ? face : null };
+}
+
 export function toHeroChar(
   bannerChar: GameCharacter,
   phaseId: string,

@@ -4,7 +4,7 @@ import reruns from "@/data/reruns.json";
 import { getCharacterByName } from "@/lib/characters";
 import { leakNext } from "@/lib/banners-page";
 import { bannerMeta, banners, BUILD_NOW, nextVersion, nextVersionPending, questEvents, selectors, type Banner } from "@/lib/data";
-import { buildHero } from "@/lib/hero-data";
+import { buildHero, tileArtFor } from "@/lib/hero-data";
 import { backAfter, lastRuns, phaseNumber, type RerunData, type Run } from "@/lib/reruns";
 import { V4_PHASES } from "@/lib/v4-banners";
 import "./banners-select.css";
@@ -88,6 +88,7 @@ export default function BannersRoute() {
 
   // The leaked 4.0 reruns: how long each will have waited.
   const leakBack: Record<string, number> = {};
+  const leakArt = Object.fromEntries(V4_PHASES.flatMap((p) => p.five).map((c) => [c.name, tileArtFor(c.name)]));
   V4_PHASES.forEach((p, i) => {
     const n = phaseNumber("4.0", i === 0 ? 1 : 2, data.versions);
     if (n === null) return;
@@ -105,6 +106,7 @@ export default function BannersRoute() {
       pickOne={pickOne}
       next={next}
       leakBack={leakBack}
+      leakArt={leakArt}
       reruns={{ data, runs }}
       quests={questEvents()}
       version={bannerMeta.version}

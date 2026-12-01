@@ -149,7 +149,8 @@ body.rs .bn-sub-head h3 { margin: 0; font-family: var(--font-body); font-size: 1
   height: auto;
   max-width: none;
 }
-.bn-tile img.bn-tile-face { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* The square portraits are game icons: zoom past their frame and name strip, toward the face. */
+.bn-tile img.bn-tile-face { inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.8); transform-origin: 45% 23%; }
 .bn-tile b {
   position: absolute;
   inset: 0;

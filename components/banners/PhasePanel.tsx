@@ -11,10 +11,10 @@ import type { PhaseRows, PickOne } from "./BannersPage";
 
 const backText = (n: number) => `Back after ${n} phase${n === 1 ? "" : "s"}`;
 /** Home's tile framing is drawn for a 50px tile; this one is 56px. */
-const tileArt = (c: HeroChar) =>
+const tileArt = (c: Pick<HeroChar, "art">) =>
   c.art ? ({ "--hx": c.art.tx, "--hy": c.art.ty, "--hw": c.art.tw } as CSSProperties) : undefined;
 
-function Tile({ char, color, letter }: { char?: HeroChar; color: string; letter: string }) {
+function Tile({ char, color, letter }: { char?: Pick<HeroChar, "art" | "face">; color: string; letter: string }) {
   return (
     <span className="bn-tile" style={{ background: color }}>
       {char?.art ? (
@@ -46,6 +46,7 @@ export default function PhasePanel({
   rows,
   pickOne,
   leakBack,
+  leakArt,
   launchAt,
   now,
 }: {
@@ -54,6 +55,8 @@ export default function PhasePanel({
   rows: PhaseRows | null;
   pickOne: PickOne | null;
   leakBack: Record<string, number>;
+  /** Each leaked 5-star's tile art, by name. */
+  leakArt: Record<string, Pick<HeroChar, "art" | "face">>;
   launchAt: string | null;
   now: number;
 }) {
@@ -107,7 +110,7 @@ export default function PhasePanel({
               </div>
               {p.five.map((c) => (
                 <Link key={c.name} href="/leaks" className="bn-five bn-focus">
-                  <Tile color={elementColor(c.element)} letter={c.name.charAt(0)} />
+                  <Tile char={leakArt[c.name]} color={elementColor(c.element)} letter={c.name.charAt(0)} />
                   <span className="bn-five-main">
                     <span className="bn-five-name">
                       <b>{c.name}</b>
