@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "note": "Who to pull on /banners: one pick per kind of account, written at the start of the version named below and traced to each Resonator's pull verdict. When banners.json moves to the next version, the page says these plans are from the old one instead of relabelling them."
+  },
+  "version": "3.8",
+  "accounts": [
+    {
+      "id": "new",
+      "label": "New",
+      "picks": ["lily"],
+      "pick": "Lily",
+      "who": "New player. A fresh roster, so everything is an upgrade. Pull for units that work everywhere and rerun rarely.",
+      "why": "The safest first 5★ of 3.8. A premium healer is never wasted, and her buffs cover the Unison and Echo teams this version is built around.",
+      "alt": "Save for Xuanling in Phase 2 if you’d rather start with a top carry. She needs a status team around her, which a new roster builds slowly."
+    },
+    {
+      "id": "f2p",
+      "label": "F2P",
+      "picks": ["lily"],
+      "pick": "Lily",
+      "who": "Free to play. One guaranteed 5★ for the whole version, so pick the lowest risk.",
+      "why": "Spend the one guarantee on the support who fits the most teams. Damage dealers get replaced, and a premium healer stays useful.",
+      "alt": "Not a damage dealer. Sigrika falls off outside Echo Skill teams and wants Qiuyuan too, which is two pulls. Xuanling wants her support team built first."
+    },
+    {
+      "id": "low",
+      "label": "Low spend",
+      "picks": ["sigrika", "qiuyuan"],
+      "pick": "Sigrika and Qiuyuan",
+      "who": "Low spender on monthly pass income. One or two 5★ per version, plus a signature weapon if you plan for it.",
+      "why": "Phase 1’s pair for Echo accounts. Sigrika carries, Qiuyuan buffs her, and neither needs a signature weapon.",
+      "alt": "Lily alone, then save. Her S2 makes her fit every team, so going deep on one banner beats spreading thin."
+    },
+    {
+      "id": "vet",
+      "label": "Veteran",
+      "picks": ["yangyang-xuanling"],
+      "pick": "Xuanling",
+      "who": "Veteran. A deep roster with healers and carries covered. Pull for niches and upgrades.",
+      "why": "Phase 2 has the version’s strongest single pull, a top Havoc carry, if you can field her team with Chisa and Suisui.",
+      "alt": "Lily’s S2 if her slot is your main upgrade. If you can’t field Xuanling’s team, 3.8 is a version to save in."
+    }
+  ]
+}
