@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { GameCharacter } from "@/lib/data";
-import { defaultPick, livePhaseIndex, readPick, serializePick, type HeroPhase } from "@/lib/hero";
+import { defaultPick, heroStatus, heroWhen, livePhaseIndex, heroArtSizes, longSpan, readPick, serializePick, stripLabel, swipeStep, tiltOffset, wrapIndex, type HeroPhase } from "@/lib/hero";
 import { buildHero, toHeroChar } from "@/lib/hero-data";
 
 const at = (s: string) => Date.parse(s);
@@ -112,5 +112,80 @@ describe("toHeroChar", () => {
       { src: "/r/t-800.webp", srcSet: "/r/t-800.webp 800w", w: 800, h: 1600, fx: 0.5 },
     );
     expect(c.art).toEqual({ src: "/r/t-800.webp", srcSet: "/r/t-800.webp 800w", x: -115, y: 50, w: 620, tx: -60, ty: 0, tw: 160 });
+  });
+});
+
+describe("hero clock copy", () => {
+  const p1: HeroPhase = { id: "a", label: "Phase 1", startsAt: "2026-11-12T09:41:00+08:00", endsAt: "2026-12-03T09:59:00+08:00" };
+  const p2: HeroPhase = { id: "b", label: "Phase 2", startsAt: "2026-12-03T10:00:00+08:00", endsAt: "2026-12-21T11:59:00+08:00" };
+
+  it("counts down in days, hours, minutes and seconds", () => {
+    expect(longSpan(((12 * 24 + 4) * 60 + 3) * 60_000 + 22_000)).toBe("12d 04h 03m 22s");
+    expect(longSpan((4 * 60 + 3) * 60_000 + 2_000)).toBe("04h 03m 02s");
+    expect(longSpan(0)).toBe("Now");
+    expect(longSpan(-5)).toBe("Now");
+  });
+
+  it("names a moment in server time with its weekday", () => {
+    expect(heroWhen("2026-12-03T10:00:00+08:00")).toBe("Thu Dec 3, 10:00");
+    expect(heroWhen("2026-12-03T01:59:00Z")).toBe("Thu Dec 3, 09:59");
+  });
+
+  it("says where each phase stands", () => {
+    const now = at("2026-11-30T21:00:00+08:00");
+    expect(heroStatus(p1, now)).toEqual({
+      state: "live",
+      tag: "On the banner now",
+      timerLabel: "Banner ends in",
+      when: "Thu Dec 3, 09:59",
+      target: at(p1.endsAt),
+      pct: 88,
+    });
+    expect(heroStatus(p2, now)).toEqual({
+      state: "next",
+      tag: "Arrives Thu Dec 3, 10:00",
+      timerLabel: "Arrives in",
+      when: "Thu Dec 3, 10:00",
+      target: at(p2.startsAt),
+      pct: 0,
+    });
+    expect(heroStatus(p1, at("2026-12-04T00:00:00+08:00"))).toMatchObject({ state: "past", tag: "Banner ended", target: null, pct: 100 });
+  });
+
+  it("labels each group in the strip", () => {
+    const now = at("2026-11-30T21:00:00+08:00");
+    expect(stripLabel(p1, now)).toBe("On the banner");
+    expect(stripLabel(p2, now)).toBe("From Thu Dec 3");
+    expect(stripLabel(p1, at("2026-12-04T00:00:00+08:00"))).toBe("Ended");
+  });
+});
+
+describe("hero gestures", () => {
+  it("swaps on a long drag or a quick flick, and not on a nudge", () => {
+    expect(swipeStep(-61, 0)).toBe(1);
+    expect(swipeStep(61, 0)).toBe(-1);
+    expect(swipeStep(-30, 0.5)).toBe(1);
+    expect(swipeStep(30, -0.5)).toBe(-1);
+    expect(swipeStep(-30, 0.2)).toBe(0);
+    expect(swipeStep(-20, 2)).toBe(0);
+  });
+
+  it("wraps around both ends", () => {
+    expect(wrapIndex(6, 6)).toBe(0);
+    expect(wrapIndex(-1, 6)).toBe(5);
+    expect(wrapIndex(2, 6)).toBe(2);
+  });
+
+  it("turns phone tilt into a parallax offset between -1 and 1", () => {
+    expect(tiltOffset(50, 0)).toEqual({ x: 0, y: 0 });
+    expect(tiltOffset(61, 11)).toEqual({ x: 0.5, y: 0.5 });
+    expect(tiltOffset(0, -90)).toEqual({ x: -1, y: -1 });
+  });
+});
+
+describe("heroArtSizes", () => {
+  it("sizes a render by its design width, capped at the 480px column", () => {
+    expect(heroArtSizes(390)).toBe("(min-width: 480px) 480px, 100vw");
+    expect(heroArtSizes(620)).toBe("(min-width: 480px) 763px, 159vw");
   });
 });

@@ -89,3 +89,104 @@ export function readPick(
 export function serializePick(name: string, phaseId: string): string {
   return JSON.stringify({ name, phase: phaseId });
 }
+
+/* ---------- the hero's clock copy ---------- */
+
+const pad2 = (n: number) => String(n).padStart(2, "0");
+
+/** "12d 04h 03m 22s", "04h 03m 02s", or "Now" once it's passed. */
+export function longSpan(ms: number): string {
+  if (ms <= 0) return "Now";
+  const d = Math.floor(ms / 86_400_000);
+  const h = Math.floor(ms / 3_600_000) % 24;
+  const m = Math.floor(ms / 60_000) % 60;
+  const s = Math.floor(ms / 1000) % 60;
+  return `${d ? `${d}d ` : ""}${pad2(h)}h ${pad2(m)}m ${pad2(s)}s`;
+}
+
+const WHEN = new Intl.DateTimeFormat("en-US", {
+  weekday: "short",
+  month: "short",
+  day: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+  timeZone: "Asia/Shanghai",
+});
+const DAY = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "Asia/Shanghai" });
+const part = (parts: Intl.DateTimeFormatPart[], type: Intl.DateTimeFormatPartTypes) =>
+  parts.find((p) => p.type === type)?.value ?? "";
+
+/** "Thu Dec 3, 10:00" in server time. */
+export function heroWhen(iso: string): string {
+  const p = WHEN.formatToParts(new Date(iso));
+  return `${part(p, "weekday")} ${part(p, "month")} ${part(p, "day")}, ${part(p, "hour")}:${part(p, "minute")}`;
+}
+
+/** "Thu Dec 3" in server time. */
+function heroDay(iso: string): string {
+  const p = DAY.formatToParts(new Date(iso));
+  return `${part(p, "weekday")} ${part(p, "month")} ${part(p, "day")}`;
+}
+
+export interface HeroStatus {
+  state: "live" | "next" | "past";
+  /** The slanted tag over the name. */
+  tag: string;
+  timerLabel: string;
+  /** The moment the timer counts to, in words. */
+  when: string;
+  /** What the countdown counts to; null once the phase has ended. */
+  target: number | null;
+  /** How much of the phase has gone, 0 to 100. */
+  pct: number;
+}
+
+export function heroStatus(phase: HeroPhase, now: number): HeroStatus {
+  const start = Date.parse(phase.startsAt);
+  const end = Date.parse(phase.endsAt);
+  if (now < start) {
+    const when = heroWhen(phase.startsAt);
+    return { state: "next", tag: `Arrives ${when}`, timerLabel: "Arrives in", when, target: start, pct: 0 };
+  }
+  const when = heroWhen(phase.endsAt);
+  if (now >= end) return { state: "past", tag: "Banner ended", timerLabel: "Banner ended", when, target: null, pct: 100 };
+  const pct = Math.round(((now - start) / Math.max(1, end - start)) * 100);
+  return { state: "live", tag: "On the banner now", timerLabel: "Banner ends in", when, target: end, pct };
+}
+
+/** The chip over each group of thumbnails. */
+export function stripLabel(phase: HeroPhase, now: number): string {
+  if (now < Date.parse(phase.startsAt)) return `From ${heroDay(phase.startsAt)}`;
+  return now < Date.parse(phase.endsAt) ? "On the banner" : "Ended";
+}
+
+/* ---------- gestures ---------- */
+
+/** After a drag: 1 for the next character, -1 for the previous, 0 to stay.
+ *  A long drag (over 60px) or a quick flick (over 24px at 0.45px/ms). */
+export function swipeStep(dx: number, velocity: number): -1 | 0 | 1 {
+  const far = Math.abs(dx) > 60;
+  const flick = Math.abs(dx) > 24 && Math.abs(velocity) > 0.45;
+  if (!far && !flick) return 0;
+  return dx < 0 ? 1 : -1;
+}
+
+export function wrapIndex(i: number, n: number): number {
+  return n > 0 ? ((i % n) + n) % n : 0;
+}
+
+const clamp1 = (v: number) => Math.max(-1, Math.min(1, v));
+
+/** Phone tilt (deviceorientation beta and gamma, degrees) as a parallax
+ *  offset: upright at 50° is the rest position. */
+export function tiltOffset(beta: number, gamma: number): { x: number; y: number } {
+  // + 0 turns -0 (gamma 0, beta 50) into 0.
+  return { x: clamp1(gamma / 22) + 0, y: clamp1((beta - 50) / 22) + 0 };
+}
+
+/** `sizes` for a hero render `w` px wide at the 390px design width; the
+ *  hero's column stops growing at 480px. The page preloads with the same. */
+export function heroArtSizes(w: number): string {
+  return `(min-width: 480px) ${Math.round((w * 480) / 390)}px, ${Math.round((w / 390) * 100)}vw`;
+}

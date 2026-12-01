@@ -4,7 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { preload } from "react-dom";
-import AmHero from "../components/home/AmHero";
+import Hero from "../components/home/Hero";
 import AmGlance, { type GlanceUnlock } from "../components/home/AmGlance";
 import AmEvents, { type AmEvent } from "../components/home/AmEvents";
 import AmTimeline, { type AmPhase, type AmStop } from "../components/home/AmTimeline";
@@ -20,8 +20,11 @@ import { elementColor } from "../lib/elements";
 import { fullRender, thumbFor } from "../lib/renders";
 import { prefarmGuides, prefarmHref } from "../lib/prefarm";
 import { hasV4Takeover, V4_CAST, V4_LAUNCH_DAY, V4_TITLE, V4_TRAILER } from "../lib/v4-cast";
+import { defaultPick, heroArtSizes } from "../lib/hero";
+import { buildHero } from "../lib/hero-data";
 import { ARCHIVE_FILE, ARCHIVE_OPEN_QUESTION, ARCHIVE_RECORDS, ARCHIVE_TITLE } from "../lib/archive";
 import "./home.css";
+import "./home-select.css";
 
 export const metadata: Metadata = {
   title: "WuWa Today — Wuthering Waves banners, codes & events",
@@ -181,12 +184,7 @@ const featuredOf = (b: Banner) => {
 export default function HomePage() {
   const banner = activeBanners[0];
   const lead = banner?.characters[0];
-  const leadSlug = lead ? slugOf(lead.name) : null;
-  const heroArt = leadSlug ? fullRender(leadSlug) : null;
   const liveVersion = banner?.version ?? bannerMeta.version;
-  /* banners.json `_meta` moves to the next version as soon as it is
-     announced, so its title only names the live version while they match. */
-  const versionTitle = liveVersion === bannerMeta.version ? bannerMeta.versionTitle : `Version ${liveVersion}`;
   /* The next-version takeover shows once it is revealed with a launch date,
      until its real banners are entered in banners.json. */
   const showNext = !!nextVersion?.launchLabel && nextVersionPending;
@@ -195,30 +193,11 @@ export default function HomePage() {
   const takeover = hasV4Takeover(nextVersion, nextVersionPending);
   const launchShort = nextVersion?.launchLabel?.replace(/,\s*\d{4}$/, "") ?? "";
 
-  const heroNext =
-    takeover && nextVersion
-      ? {
-          version: nextVersion.version,
-          title: V4_TITLE,
-          launchDay: V4_LAUNCH_DAY,
-          launchLabel: launchShort,
-          revealedAt: nextVersion.revealAt,
-          revealedLabel: nextVersion.revealLabel,
-          trailer: V4_TRAILER,
-          blurb: `Version ${nextVersion.version} opens the New Federation on ${launchShort}. Seven new Resonators were revealed on ${nextVersion.revealLabel}; Anna and Lucielle are confirmed playable, with elements and weapons announced November 20. Full kits and banner order are still to come.`,
-          cast: V4_CAST.map((c) => ({ name: c.name, art: c.art })),
-        }
-      : null;
-
-  // LCP: start the hero render download from <head>.
-  if (heroArt) preload(heroArt.src, { as: "image", imageSrcSet: heroArt.srcSet, imageSizes: "(max-width: 900px) 92vw, 62vw", fetchPriority: "high" });
-
-  /* hero copy */
-  const otherFives = banner?.characters.filter((c) => c.rarity === 5 && c !== lead).map((c) => c.name) ?? [];
-  const fours = banner?.characters.filter((c) => c.rarity === 4).map((c) => c.name) ?? [];
-  const heroBlurb = lead
-    ? `${lead.rarity}★ ${lead.element}, ${lead.weaponType}.${otherFives.length ? ` ${joinNames(otherFives)} ${otherFives.length > 1 ? "rerun" : "reruns"} alongside` : ""}${fours.length ? `${otherFives.length ? ", with" : " With"} ${joinNames(fours)} as 4★ rate-ups.` : "."}`
-    : "";
+  // The character select: the build paints the live phase's first 5-star.
+  const hero = buildHero();
+  const first = hero.cast[defaultPick(hero.cast, hero.phases, BUILT_AT)];
+  // LCP: start her render download from <head>.
+  if (first?.art) preload(first.art.src, { as: "image", imageSrcSet: first.art.srcSet, imageSizes: heroArtSizes(first.art.w), fetchPriority: "high" });
 
   /* codes */
   const codes = [...activeCodes].sort((a, b) => {
@@ -341,6 +320,8 @@ export default function HomePage() {
     });
 
   return (
+    <>
+    {hero.cast.length > 0 && <Hero phases={hero.phases} cast={hero.cast} buildNow={BUILT_AT} />}
     <div className="am">
       <script
         type="application/ld+json"
@@ -363,27 +344,7 @@ export default function HomePage() {
         </symbol>
       </svg>
 
-      {banner && lead ? (
-        <AmHero
-          version={liveVersion}
-          versionTitle={versionTitle}
-          lead={{ name: lead.name, slug: leadSlug ?? null, href: leadSlug ? `/characters/${leadSlug}` : null }}
-          blurb={heroBlurb}
-          render={heroArt}
-          renderAlt={`${lead.name}, official full-body render`}
-          banner={{
-            startsAt: banner.startsAt,
-            endsAt: banner.endsAt,
-            phase: banner.phase,
-            endLabel: formatServerDateTime(banner.endsAt).replace(",", " at"),
-            estimated: !!banner.uncertainFields?.includes("endsAt"),
-          }}
-          next={heroNext}
-          builtAt={BUILT_AT}
-        />
-      ) : heroNext ? (
-        <AmHero version={heroNext.version} versionTitle={heroNext.title} lead={null} blurb="" render={null} renderAlt="" banner={null} next={heroNext} builtAt={BUILT_AT} />
-      ) : (
+      {hero.cast.length === 0 && (
         <section className="am-hero am-hero-empty" aria-labelledby="am-h1">
           <div className="am-wrap am-slide">
             <h1 id="am-h1" className="am-name am-name-sm">
@@ -578,5 +539,6 @@ export default function HomePage() {
       </section>
 
     </div>
+    </>
   );
 }
