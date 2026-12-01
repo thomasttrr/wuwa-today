@@ -32,7 +32,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/tier-list", label: "Tier list", group: "Characters & builds", hint: "Current rankings" },
   { href: "/echo-sets", label: "Echo sets", group: "Characters & builds", hint: "Sonata effects and where to farm" },
   { href: "/outfits", label: "Outfits", group: "Characters & builds", hint: "Every outfit, accessory and skin" },
-  { href: "/pull-planner", label: "Pull planner", short: "Planner", group: "Plan", hint: "Who to pull, by account type" },
+  { href: "/save-for-40", label: "Save for 4.0", group: "Plan", hint: "What to save and what a guarantee costs" },
   { href: "/pre-farm", label: "Pre-farm", group: "Plan", hint: "Materials ahead of release" },
   { href: "/beginner", label: "Beginner guides", short: "Beginner", group: "Learn", hint: "New to Solaris-3" },
   { href: "/glossary", label: "Glossary", group: "Learn", hint: "Game terms in plain words" },

@@ -115,7 +115,7 @@ describe("the search index", () => {
     if (p === "/glossary") return termIds.has(hash.replace(/^term-/, ""));
     if (p === "/events") return eventIds.has(hash.replace(/^ev-card-/, ""));
     if (p === "/outfits") return outfitIds.has(hash);
-    if (p === "/pull-planner") return hash === "calculator";
+    if (p === "/banners") return hash === "afford" || hash === "who";
     return false;
   }
 
@@ -149,7 +149,7 @@ describe("the search index", () => {
     expect(top("sworn vigil")).toMatchObject({ kind: "echo-set", href: "/echo-sets#set-sworn-vigil" });
     expect(searchGrouped(index, "fog lionarch").flatMap((g) => g.items)[0]).toMatchObject({ kind: "echo-set" });
     expect(top("xuanling")).toMatchObject({ kind: "character", href: "/characters/yangyang-xuanling" });
-    expect(top("pull calculator")).toMatchObject({ kind: "guide", href: "/pull-planner#calculator" });
+    expect(top("pull calculator")).toMatchObject({ kind: "guide", href: "/banners#afford" });
     expect(searchGrouped(index, "sub dps").flatMap((g) => g.items).some((i) => i.kind === "term" && i.label === "Sub-DPS")).toBe(true);
   });
 });

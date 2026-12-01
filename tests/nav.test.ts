@@ -25,6 +25,11 @@ describe("NAV_ITEMS", () => {
     expect(NAV_ITEMS.find((i) => i.href === "/news")).toMatchObject({ label: "News", group: "Live", dock: "news" });
   });
 
+  it("folds the Pull planner into Banners and plans with Save for 4.0", () => {
+    expect(NAV_ITEMS.some((i) => i.href === "/pull-planner")).toBe(false);
+    expect(NAV_ITEMS.find((i) => i.href === "/save-for-40")).toMatchObject({ label: "Save for 4.0", group: "Plan" });
+  });
+
   it("fills the version into a label", () => {
     expect(navLabel(NAV_ITEMS.find((i) => i.href === "/version")!, "3.8")).toBe("Version 3.8");
     expect(navLabel(NAV_ITEMS.find((i) => i.href === "/news")!, "3.8")).toBe("News");

@@ -6,6 +6,11 @@
       "permanent": true
     },
     {
+      "source": "/pull-planner",
+      "destination": "/banners#afford",
+      "permanent": true
+    },
+    {
       "source": "/guides",
       "destination": "/characters",
       "permanent": true

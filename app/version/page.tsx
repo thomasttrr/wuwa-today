@@ -264,7 +264,7 @@ export default function VersionPage() {
           })}
         </div>
         <p className="vo-more">
-          <Link href="/pull-planner">Who to pull — Pull planner →</Link>
+          <Link href="/banners#who">Who to pull →</Link>
           <Link href="/banners">Full banner schedule →</Link>
         </p>
       </section>
@@ -322,8 +322,8 @@ export default function VersionPage() {
                       Pre-farm checklist
                     </Link>
                   )}
-                  <Link href="/pull-planner" className="rs-btn">
-                    Pull planner
+                  <Link href="/banners#who" className="rs-btn">
+                    Who to pull
                   </Link>
                 </div>
               </div>

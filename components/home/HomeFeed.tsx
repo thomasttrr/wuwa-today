@@ -15,7 +15,7 @@ const GUIDES = (version: string) => [
   { href: "/tier-list", title: "Tier list", hint: `Where the ${version} cast landed` },
   { href: "/teams", title: "Teams", hint: "Who plays well together" },
   { href: "/endstate-matrix", title: "Endstate Matrix", hint: "This phase’s rewards and teams" },
-  { href: "/pull-planner", title: "Pull planner", hint: "Who to pull, and can you afford it" },
+  { href: "/banners#afford", title: "Pull calculator", hint: "Can you afford the next 5★?" },
 ];
 
 /** The white band under the hero: what's coming, on a loop. */

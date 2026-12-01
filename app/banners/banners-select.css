@@ -233,7 +233,7 @@ body.rs .bn-pick h3 { margin: 0; font-family: var(--font-body); font-size: 17px;
 .bn-button:active { scale: 0.94; }
 
 /* The sections under the rail. */
-.bn-sec { padding: 44px 16px 0; scroll-margin-top: calc(var(--bar-h) + 8px); }
+.bn-sec { padding: 44px 16px 0; scroll-margin-top: calc(var(--bar-h) + 16px); }
 body.rs .bn-sec h2 {
   margin: 0;
   font-family: var(--font-display);

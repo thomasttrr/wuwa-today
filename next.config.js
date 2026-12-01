@@ -23,6 +23,8 @@ const nextConfig = {
     return [
       // Retired /codes index -> homepage (codes live on the Today section now).
       { source: "/codes", destination: "/", permanent: true },
+      // The Pull planner folded into Banners (who to pull, can you afford it).
+      { source: "/pull-planner", destination: "/banners#afford", permanent: true },
       // Retired /guides index -> character hub.
       { source: "/guides", destination: "/characters", permanent: true },
       // Pull guides -> character pages.

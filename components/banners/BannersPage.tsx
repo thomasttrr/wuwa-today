@@ -39,6 +39,12 @@ export interface PickOne {
 const FUSION = elementColor("Fusion");
 /** A row tap this soon after a swipe was the end of the swipe. */
 const SWIPE_GUARD_MS = 450;
+/** In-page sections other pages link to. */
+const SECTIONS = ["who", "afford", "reruns"];
+function landOn(behavior: ScrollBehavior) {
+  const id = window.location.hash.slice(1);
+  if (SECTIONS.includes(id)) document.getElementById(id)?.scrollIntoView({ behavior });
+}
 
 /* The saved Home pick, read as an external store: the static HTML has none
    (undefined), and another tab picking on Home updates it. */
@@ -110,6 +116,29 @@ export default function BannersPage({
       root.style.removeProperty("--band");
     };
   }, [color]);
+
+  // A link to #who, #afford or #reruns. Arriving from another page: jump,
+  // and jump again when the panel settles on the Home pick's phase (its
+  // height changes the section's place), until the reader touches the page.
+  // A link on this page: the site's smooth scroll.
+  const landing = useRef(false);
+  useEffect(() => {
+    landing.current = true;
+    const stop = () => (landing.current = false);
+    const timer = window.setTimeout(stop, 1500);
+    const onHash = () => landOn("smooth");
+    window.addEventListener("hashchange", onHash);
+    const input = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    input.forEach((t) => window.addEventListener(t, stop, { passive: true }));
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("hashchange", onHash);
+      input.forEach((t) => window.removeEventListener(t, stop));
+    };
+  }, []);
+  useEffect(() => {
+    if (landing.current) landOn("instant");
+  }, [tab]);
 
   // Keyboard: the tabs are one tab stop; arrows, Home and End move.
   const focusTab = useRef<number | null>(null);

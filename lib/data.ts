@@ -156,7 +156,7 @@ export interface SelectorPick {
 
 /** A Reverb selector convene (Starpath / Tideforge): runs the whole version,
  *  deliberately kept out of the banners array so phase-driven surfaces
- *  (timeline, Up Next, PhaseTrack) are untouched. */
+ *  (the Banners rail, Up Next) are untouched. */
 export interface SelectorConvene {
   id: string;
   name: string;
