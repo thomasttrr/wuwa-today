@@ -1,0 +1,98 @@
+"use client";
+
+import Link from "next/link";
+import { CodeTile } from "@/components/HomeCodes";
+import NewsRow from "@/components/news/NewsRow";
+import useNow from "@/components/useNow";
+import type { RedeemCode } from "@/lib/data";
+import type { NewsItem } from "@/lib/news";
+import type { QuestEvent } from "@/lib/quests";
+import { tickerLines, type TickerInput } from "@/lib/ticker";
+import QuestLog from "./QuestLog";
+
+const GUIDES = (version: string) => [
+  { href: "/tier-list", title: "Tier list", hint: `Where the ${version} cast landed` },
+  { href: "/teams", title: "Teams", hint: "Who plays well together" },
+  { href: "/endstate-matrix", title: "Endstate Matrix", hint: "This phase’s rewards and teams" },
+  { href: "/pull-planner", title: "Pull planner", hint: "Who to pull, and can you afford it" },
+];
+
+/** The white band under the hero: what's coming, on a loop. */
+function Ticker({ input, buildNow }: { input: TickerInput; buildNow: number }) {
+  const clock = useNow(60_000);
+  const lines = tickerLines(input, clock?.getTime() ?? buildNow);
+  if (lines.length === 0) return null;
+  const run = (hidden: boolean) => (
+    <span className="hf-run" aria-hidden={hidden || undefined}>
+      {lines.map((l) => (
+        <span key={l} className="hf-line">
+          <span>{l}</span>
+          <span aria-hidden="true">★</span>
+        </span>
+      ))}
+    </span>
+  );
+  return (
+    <div className="hf-ticker">
+      <div className="hf-tick">
+        {run(false)}
+        {run(true)}
+      </div>
+    </div>
+  );
+}
+
+/** Everything under Home's hero: ticker, news, quest log, code, guides. */
+export default function HomeFeed({
+  news,
+  quests,
+  codes,
+  version,
+  buildNow,
+  ticker,
+}: {
+  news: NewsItem[];
+  quests: QuestEvent[];
+  codes: Pick<RedeemCode, "code" | "expiresAt" | "addedAt">[];
+  version: string;
+  buildNow: number;
+  ticker: Pick<TickerInput, "nextVersion" | "phases" | "cast">;
+}) {
+  return (
+    <div className="hf">
+      <Ticker input={{ ...ticker, codes, quests }} buildNow={buildNow} />
+
+      <section className="hf-sec hf-news" aria-labelledby="news">
+        <h2 id="news" className="hf-h2">
+          News
+        </h2>
+        <div className="nf-list">
+          {news.map((item) => (
+            <NewsRow key={item.id} item={item} buildNow={buildNow} version={version} />
+          ))}
+          <Link href="/news" className="nf-all hf-press nf-focus">
+            See all news
+          </Link>
+        </div>
+      </section>
+
+      <QuestLog events={quests} version={version} buildNow={buildNow} />
+
+      <CodeTile codes={codes} builtAt={buildNow} />
+
+      <section className="hf-sec hf-guides" aria-labelledby="guides">
+        <h2 id="guides" className="hf-h2">
+          Guides
+        </h2>
+        <div className="hf-guide-grid">
+          {GUIDES(version).map((g) => (
+            <Link key={g.href} href={g.href} className="hf-guide hf-press nf-focus">
+              <b>{g.title}</b>
+              <span>{g.hint}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

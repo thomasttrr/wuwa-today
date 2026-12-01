@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { codesLiveAt, liveNewestFirst, parseBuildNow, statusAt } from "@/lib/status";
+import { codesLiveAt, liveNewestFirst, newestLiveCode, parseBuildNow, statusAt } from "@/lib/status";
 
 const t = (iso: string) => Date.parse(iso);
 const phase1 = { id: "p1", status: "active", startsAt: "2026-11-12T10:00:00+08:00", endsAt: "2026-12-03T09:59:00+08:00" };
@@ -55,5 +55,24 @@ describe("codesLiveAt", () => {
   it("drops codes expired at the given instant and keeps codes with no usable expiry", () => {
     expect(codesLiveAt(codes, t("2026-11-29T00:00:00Z")).map((c) => c.code)).toEqual(["A", "B", "C"]);
     expect(codesLiveAt(codes, t("2026-12-02T00:00:00Z")).map((c) => c.code)).toEqual(["A", "C"]);
+  });
+});
+
+describe("newestLiveCode", () => {
+  const now = t("2026-11-30T00:00:00+08:00");
+
+  it("picks the most recently added code that still works", () => {
+    const codes = [
+      { code: "OLD", expiresAt: null, addedAt: "2026-10-01T00:00:00+08:00" },
+      { code: "GONE", expiresAt: "2026-11-01T00:00:00+08:00", addedAt: "2026-11-20T00:00:00+08:00" },
+      { code: "NEW", expiresAt: null, addedAt: "2026-11-10T00:00:00+08:00" },
+      { code: "UNDATED", expiresAt: null },
+    ];
+    expect(newestLiveCode(codes, now)?.code).toBe("NEW");
+  });
+
+  it("keeps file order when nothing says which is newer, and is null with none", () => {
+    expect(newestLiveCode([{ code: "A", expiresAt: null }, { code: "B", expiresAt: null }], now)?.code).toBe("A");
+    expect(newestLiveCode([], now)).toBeNull();
   });
 });

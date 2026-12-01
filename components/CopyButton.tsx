@@ -2,23 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/**
- * Copy-to-clipboard button for redeem codes. Morphs to a check on copy.
- * Styled as a small glass HUD button (chrome, not content).
- *
- * `buttonLabel` overrides the visible text (default "Copy"); `label`
- * overrides the accessible name (default `Copy code ${text}`) — used when
- * copying something other than a redeem code.
- */
-export default function CopyButton({
-  text,
-  buttonLabel = "Copy",
-  label,
-}: {
-  text: string;
-  buttonLabel?: string;
-  label?: string;
-}) {
+/** Copies `text` to the clipboard; `copied` stays true for two seconds. */
+export function useCopy(text: string): { copied: boolean; copy(): Promise<void> } {
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | null>(null);
 
@@ -44,6 +29,28 @@ export default function CopyButton({
     if (timer.current !== null) window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setCopied(false), 2000);
   }
+
+  return { copied, copy };
+}
+
+/**
+ * Copy-to-clipboard button for redeem codes. Morphs to a check on copy.
+ * Styled as a small glass HUD button (chrome, not content).
+ *
+ * `buttonLabel` overrides the visible text (default "Copy"); `label`
+ * overrides the accessible name (default `Copy code ${text}`) — used when
+ * copying something other than a redeem code.
+ */
+export default function CopyButton({
+  text,
+  buttonLabel = "Copy",
+  label,
+}: {
+  text: string;
+  buttonLabel?: string;
+  label?: string;
+}) {
+  const { copied, copy } = useCopy(text);
 
   return (
     <button

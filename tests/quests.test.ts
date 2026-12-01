@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { questEvents } from "@/lib/data";
 import {
+  claimBox,
   parseTicks,
+  questWhen,
   questKey,
   questLog,
   serializeTicks,
@@ -88,5 +90,48 @@ describe("ticks", () => {
 
   it("keys the ticks by version", () => {
     expect(questKey("3.8")).toBe("wuwa-today-quests-3.8");
+  });
+});
+
+describe("questWhen", () => {
+  const ending = (endsAt: string | null): QuestEvent => ({
+    id: "x", name: "X", startsAt: "2026-11-12T10:00:00+08:00", endsAt, astrite: 0, reward: "", more: "", todo: "",
+  });
+  const now = at("2026-12-01T15:00:00+08:00");
+
+  it("counts down inside three days of the end", () => {
+    expect(questWhen(ending("2026-12-03T03:59:00+08:00"), now)).toEqual({ text: "1d 12h left", soon: true });
+  });
+
+  it("names the end day further out", () => {
+    expect(questWhen(ending("2026-12-21T03:59:00+08:00"), now)).toEqual({ text: "Mon Dec 21", soon: false });
+  });
+
+  it("has no countdown without an end", () => {
+    expect(questWhen(ending(null), now)).toEqual({ text: "No end date", soon: false });
+  });
+});
+
+describe("claimBox", () => {
+  const { live, upcoming } = questLog(q, at("2026-11-30T21:00:00+08:00"));
+
+  it("totals the live Astrite and notes the per-trial pay", () => {
+    expect(claimBox(live, upcoming, new Set())).toEqual({
+      label: "Still to claim",
+      astrite: 2000,
+      note: "plus 20 per Ascendant Aces trial",
+    });
+  });
+
+  it("points at the next unlock once everything live is ticked", () => {
+    expect(claimBox(live, upcoming, new Set(live.map((e) => e.id)))).toEqual({
+      label: "All Astrite claimed",
+      astrite: 0,
+      note: "More unlocks Thu Dec 3",
+    });
+  });
+
+  it("says when nothing is left this version", () => {
+    expect(claimBox([], [], new Set())).toEqual({ label: "All Astrite claimed", astrite: 0, note: "Nothing left this version" });
   });
 });

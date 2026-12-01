@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { agoLabel, NEWS_TAGS, newestFirst, type NewsItem } from "@/lib/news";
+import { agoLabel, NEWS_TAGS, newestFirst, newsLinkLabel, type NewsItem } from "@/lib/news";
 
 const at = (s: string) => Date.parse(s);
 const now = at("2026-11-30T21:00:00+08:00");
@@ -37,5 +37,19 @@ describe("NEWS_TAGS", () => {
     expect(NEWS_TAGS["Repeated leak"]).toEqual({ bars: 4, look: "outlined" });
     expect(NEWS_TAGS["Single leak"]).toEqual({ bars: 2, look: "grey" });
     expect(NEWS_TAGS.Speculation).toEqual({ bars: 1, look: "dashed" });
+  });
+});
+
+describe("newsLinkLabel", () => {
+  it("names the page an item links to", () => {
+    expect(newsLinkLabel("/leaks", "3.8")).toBe("Open the Leaks page");
+    expect(newsLinkLabel("/version", "3.8")).toBe("Open the Version 3.8 page");
+    expect(newsLinkLabel("/version-4-0", "3.8")).toBe("Open the Version 4.0 page");
+    expect(newsLinkLabel("/version", "")).toBe("Open the Version page");
+  });
+
+  it("falls back for pages it can't name", () => {
+    expect(newsLinkLabel("/somewhere-new", "3.8")).toBe("Read more");
+    expect(newsLinkLabel("https://example.com/post", "3.8")).toBe("Read more");
   });
 });

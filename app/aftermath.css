@@ -11,7 +11,7 @@
      their element through <ElementTheme>.
    - Shape: square-ish corners (2px), double gold rules, no pointer glow.
    - Surfaces: solid. No glass (backdrop blur) anywhere, chrome included.
-   The home page's own components live in app/home.css.
+   The home page's own styles live in app/home-select.css.
    ========================================================================== */
 
 :root, body.rs {
@@ -143,7 +143,7 @@ body.rs :is(.rs-cd, .rs-count, time, td, .rs-cd-col) { font-variant-numeric: lin
 .rs-search-btn kbd, .rs-palette kbd { border-radius: 1px; border-color: rgb(185 155 104 / 0.4); color: var(--am-gold-hi); }
 
 /* Desktop: a full-width top bar with a gold hairline, 64px tall. The home
-   hero tucks under it (app/home.css), other pages start below it. */
+   hero tucks under it (app/home-select.css), other pages start below it. */
 @media (min-width: 900px) {
   .rs-nav {
     top: 0;

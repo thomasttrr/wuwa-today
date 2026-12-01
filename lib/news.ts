@@ -3,6 +3,9 @@
    checkNews in scripts/data-rules.mjs). Pure and client-safe: no
    lib/data.ts import, so client components can use it. */
 
+import { pageName } from "./nav";
+import { GUIDE_PAGES } from "./site-pages";
+
 export type NewsKind = "notice" | "leak" | "code" | "reveal";
 export type NewsTag = "Official" | "Datamined" | "In-game lore" | "Repeated leak" | "Single leak" | "Speculation";
 
@@ -63,4 +66,10 @@ export function agoLabel(item: Pick<NewsItem, "publishedAt" | "timeKnown">, now:
   if (days <= 0) return "Today";
   if (days === 1) return "Yesterday";
   return `${days} days ago`;
+}
+
+/** The words on an item's link: "Open the Leaks page". */
+export function newsLinkLabel(link: string, version: string): string {
+  const name = (pageName(link, version) ?? GUIDE_PAGES.find((p) => p.href === link)?.label)?.trim();
+  return name ? `Open the ${name} page` : "Read more";
 }

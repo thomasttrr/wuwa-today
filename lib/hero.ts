@@ -3,6 +3,8 @@
    server and the page passes it down. The pick is remembered per phase, so
    a new phase always opens on its own first 5-star. */
 
+import { formatServerWeekday } from "./dates";
+
 export const HERO_KEY = "wuwa-today-hero";
 /** Fired by the Home hero on every switch (`detail: { index }`); the Shell
  *  listens so the site colour follows the pick. */
@@ -113,7 +115,6 @@ const WHEN = new Intl.DateTimeFormat("en-US", {
   hourCycle: "h23",
   timeZone: "Asia/Shanghai",
 });
-const DAY = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "Asia/Shanghai" });
 const part = (parts: Intl.DateTimeFormatPart[], type: Intl.DateTimeFormatPartTypes) =>
   parts.find((p) => p.type === type)?.value ?? "";
 
@@ -121,12 +122,6 @@ const part = (parts: Intl.DateTimeFormatPart[], type: Intl.DateTimeFormatPartTyp
 export function heroWhen(iso: string): string {
   const p = WHEN.formatToParts(new Date(iso));
   return `${part(p, "weekday")} ${part(p, "month")} ${part(p, "day")}, ${part(p, "hour")}:${part(p, "minute")}`;
-}
-
-/** "Thu Dec 3" in server time. */
-function heroDay(iso: string): string {
-  const p = DAY.formatToParts(new Date(iso));
-  return `${part(p, "weekday")} ${part(p, "month")} ${part(p, "day")}`;
 }
 
 export interface HeroStatus {
@@ -157,7 +152,7 @@ export function heroStatus(phase: HeroPhase, now: number): HeroStatus {
 
 /** The chip over each group of thumbnails. */
 export function stripLabel(phase: HeroPhase, now: number): string {
-  if (now < Date.parse(phase.startsAt)) return `From ${heroDay(phase.startsAt)}`;
+  if (now < Date.parse(phase.startsAt)) return `From ${formatServerWeekday(phase.startsAt)}`;
   return now < Date.parse(phase.endsAt) ? "On the banner" : "Ended";
 }
 

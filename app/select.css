@@ -506,3 +506,127 @@ body:not(.rs) {
 /* Focus lands on the new page's heading after a page change (Shell). It
    isn't a control, so it takes focus without a ring. */
 :root main h1[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- News rows (components/news): Home's feed and the News page ---------- */
+
+/* Evidence: a slanted chip drawn by how solid the source is, and its
+   signal bars out of 5 (NEWS_TAGS in lib/news.ts). */
+.ev-tag {
+  display: inline-block;
+  padding: 1px 9px;
+  border: 2px solid var(--paper);
+  transform: skewX(-14deg);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.ev-tag > span { display: inline-block; transform: skewX(14deg); }
+.ev-filled { background: var(--paper); color: var(--ink); }
+.ev-outlined { color: var(--paper); }
+.ev-grey { color: var(--grey-83); border-color: var(--grey-54); }
+.ev-dashed { color: var(--grey-64); border-color: var(--grey-54); border-style: dashed; }
+.ev-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; }
+.ev-bars i { display: block; width: 4px; border-radius: 1px; background: var(--grey-23); }
+.ev-bars i:nth-child(1) { height: 5px; }
+.ev-bars i:nth-child(2) { height: 7px; }
+.ev-bars i:nth-child(3) { height: 9px; }
+.ev-bars i:nth-child(4) { height: 11px; }
+.ev-bars i:nth-child(5) { height: 13px; }
+.ev-bars i.on { background: var(--paper); }
+
+.nf-list {
+  border: 2px solid var(--paper);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+}
+.nf-item + .nf-item { border-top: 1.5px solid var(--grey-18); }
+.nf-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  column-gap: 12px;
+  row-gap: 9px;
+  align-items: start;
+  padding: 14px;
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.nf-head { font-size: 16px; font-weight: 900; line-height: 1.3; }
+.nf-chev {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  color: var(--paper);
+  transition: rotate 340ms cubic-bezier(0.2, 1.4, 0.4, 1), background-color 200ms ease, scale 120ms ease;
+}
+.nf-row[aria-expanded="true"] .nf-chev { rotate: 180deg; background: var(--paper); color: var(--ink); }
+.nf-row:active .nf-chev { scale: 0.86; }
+.nf-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.nf-spoiler { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 900; color: var(--grey-90); }
+.nf-ago { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--grey-64); white-space: nowrap; }
+/* Open and close: the panel's row grows from nothing. */
+.nf-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 320ms cubic-bezier(0.3, 0.7, 0.3, 1); }
+.nf-wrap[data-open="true"] { grid-template-rows: 1fr; }
+.nf-in { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s linear 320ms; }
+.nf-wrap[data-open="true"] .nf-in { visibility: visible; transition-delay: 0s; }
+.nf-body { display: flex; flex-direction: column; gap: 12px; padding: 0 14px 16px; }
+.nf-text { position: relative; }
+.nf-text p { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--grey-90); }
+.nf-text-spoiler p { min-height: 96px; }
+.nf-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 2px dashed var(--grey-42);
+  border-radius: 14px;
+  background: repeating-linear-gradient(-45deg, var(--grey-11) 0 8px, var(--ink) 8px 16px);
+  color: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+.nf-cover b { font-size: 15px; font-weight: 900; }
+.nf-cover span { padding: 4px 12px; border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 900; }
+.nf-fix { margin: 0; padding-left: 10px; border-left: 3px solid var(--paper); font-size: 14px; font-weight: 700; line-height: 1.45; }
+.nf-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 13px; font-weight: 700; color: var(--grey-64); }
+.nf-list .nf-foot a,
+.nf-list .nf-foot a:hover {
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.nf-list .nf-all,
+.nf-list .nf-all:hover {
+  display: block;
+  padding: 15px 16px;
+  border-top: 2px solid var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 15px;
+  text-decoration: none;
+}
+/* White ring on ink; rows inside the rounded box ring inside themselves. */
+:root .nf-focus:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; box-shadow: none; }
+:root :is(.nf-row, .ql-row, .nf-all).nf-focus:focus-visible { outline-offset: -5px; }
+:root .nf-all.nf-focus:focus-visible { outline-color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .nf-wrap, .nf-chev, .nf-in { transition: none; }
+}

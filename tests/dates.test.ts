@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatServerDate, formatServerDay, formatSpan, nextDailyReset, nextWeeklyReset, relSpan, SERVER_OPTIONS } from "@/lib/dates";
+import { formatServerDate, formatServerDay, formatServerWeekday, formatSpan, nextDailyReset, nextWeeklyReset, relSpan, SERVER_OPTIONS } from "@/lib/dates";
 
 const at = (iso: string) => new Date(iso);
 const offset = (id: string) => SERVER_OPTIONS.find((s) => s.id === id)!.offsetHours;
@@ -81,5 +81,12 @@ describe("server-time formatting is pinned to UTC+8", () => {
   });
   it("null means no announced expiry", () => {
     expect(formatServerDate(null)).toBe("No expiry announced");
+  });
+});
+
+describe("formatServerWeekday", () => {
+  it("names the server day with its weekday", () => {
+    expect(formatServerWeekday("2026-12-03T10:00:00+08:00")).toBe("Thu Dec 3");
+    expect(formatServerWeekday("2026-12-02T20:00:00Z")).toBe("Thu Dec 3");
   });
 });

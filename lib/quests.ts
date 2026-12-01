@@ -2,6 +2,8 @@
    the visitor's clock (not the build's), with ticks kept per version in
    localStorage. Client-safe: lib/data.ts questEvents() feeds it. */
 
+import { formatServerWeekday, formatSpan } from "./dates";
+
 export interface QuestEvent {
   id: string;
   name: string;
@@ -69,4 +71,35 @@ export function unlocking(upcoming: readonly QuestEvent[]): { astrite: number; f
   if (paying.length === 0) return { astrite: 0, from: null };
   const first = paying.reduce((a, b) => (Date.parse(b.startsAt) < Date.parse(a.startsAt) ? b : a));
   return { astrite: paying.reduce((n, e) => n + (e.astrite ?? 0), 0), from: first.startsAt };
+}
+
+const SOON_MS = 3 * 86_400_000;
+
+/** A live quest's end: "1d 12h left" inside three days, else "Mon Dec 21". */
+export function questWhen(e: QuestEvent, now: number): { text: string; soon: boolean } {
+  if (!e.endsAt) return { text: "No end date", soon: false };
+  const left = Date.parse(e.endsAt) - now;
+  return left < SOON_MS ? { text: `${formatSpan(left)} left`, soon: true } : { text: formatServerWeekday(e.endsAt), soon: false };
+}
+
+/** "plus 20 per Ascendant Aces trial" for a quest that pays Astrite per run
+ *  (no fixed total, reward "20 Astrite", more "per trial"). */
+function perRunNote(e: QuestEvent): string | null {
+  const pay = /^([\d,]+) Astrite$/.exec(e.reward);
+  const unit = /^per (\w+)$/.exec(e.more);
+  return e.astrite === null && pay && unit ? `plus ${pay[1]} per ${e.name} ${unit[1]}` : null;
+}
+
+/** The box under the live quests: what's left to claim, and what to say
+ *  under the total. */
+export function claimBox(
+  live: readonly QuestEvent[],
+  upcoming: readonly QuestEvent[],
+  ticks: ReadonlySet<string>,
+): { label: string; astrite: number; note: string } {
+  const astrite = stillToClaim(live, ticks);
+  const perRun = live.filter((e) => !ticks.has(e.id)).map(perRunNote).find((n) => n !== null) ?? null;
+  const label = astrite > 0 || perRun ? "Still to claim" : "All Astrite claimed";
+  const note = perRun ?? (upcoming.length ? `More unlocks ${formatServerWeekday(upcoming[0].startsAt)}` : "Nothing left this version");
+  return { label, astrite, note };
 }

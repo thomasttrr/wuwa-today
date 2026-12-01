@@ -56,6 +56,13 @@ export function formatServerDay(iso: string): string {
   return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: SERVER_TIME_ZONE });
 }
 
+/** Server day with its weekday, e.g. "Thu Dec 3". */
+export function formatServerWeekday(iso: string): string {
+  const p = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: SERVER_TIME_ZONE }).formatToParts(new Date(iso));
+  const part = (type: Intl.DateTimeFormatPartTypes) => p.find((x) => x.type === type)?.value ?? "";
+  return `${part("weekday")} ${part("month")} ${part("day")}`;
+}
+
 /**
  * The viewer's own wall clock, e.g. "Tue, Nov 10, 3:00 PM EST".
  * Client-only: the static export has no idea where the viewer is, so call

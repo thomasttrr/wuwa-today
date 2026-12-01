@@ -48,3 +48,10 @@ export function liveNewestFirst<T extends { startsAt: string; endsAt: string | n
 export function codesLiveAt<T extends { expiresAt: string | null }>(codes: readonly T[], now: number): T[] {
   return codes.filter((c) => !c.expiresAt || Number.isNaN(Date.parse(c.expiresAt)) || Date.parse(c.expiresAt) > now);
 }
+
+/** The most recently added code still working at `now` (file order breaks
+ *  ties, and codes with no added date come after dated ones), or null. */
+export function newestLiveCode<T extends { expiresAt: string | null; addedAt?: string }>(codes: readonly T[], now: number): T | null {
+  const added = (c: T) => (c.addedAt ? Date.parse(c.addedAt) : -Infinity);
+  return codesLiveAt(codes, now).reduce<T | null>((best, c) => (best === null || added(c) > added(best) ? c : best), null);
+}
