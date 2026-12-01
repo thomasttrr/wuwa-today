@@ -59,3 +59,14 @@ export function backFor(trail: readonly TrailEntry[]): TrailEntry {
 export function popTrail(trail: readonly TrailEntry[]): TrailEntry[] {
   return trail.slice(0, -1);
 }
+
+/* Home keeps its place: leaving / saves how far down you were, and coming
+   back from the dock scrolls there again. */
+export const HOME_Y_KEY = "wuwa-today-home-y";
+
+/** A saved Home position, or null when there's nothing usable. */
+export function parseHomeY(raw: string | null): number | null {
+  if (!raw) return null;
+  const y = Number(raw);
+  return Number.isFinite(y) && y >= 0 ? Math.round(y) : null;
+}

@@ -4,6 +4,9 @@
    a new phase always opens on its own first 5-star. */
 
 export const HERO_KEY = "wuwa-today-hero";
+/** Fired by the Home hero on every switch (`detail: { index }`); the Shell
+ *  listens so the site colour follows the pick. */
+export const HERO_EVENT = "wuwa-today:hero";
 
 export interface HeroPhase {
   id: string;

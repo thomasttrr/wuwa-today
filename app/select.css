@@ -478,3 +478,31 @@ body:not(.rs) {
   .pm-item { animation: none; }
   .pm-close { transition: none; }
 }
+
+/* ---------- Colour wipe (components/shell/Wipe.tsx) ---------- */
+
+/* A circle in the character's colour grows from the tap (clip-path, set by
+   the Web Animations API), holds the new page's name, then lifts. */
+.sh-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding-inline: 16px;
+  background: var(--el);
+  color: var(--ink);
+}
+.sh-wipe[hidden] { display: none; }
+.sh-wipe-name {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 13vw, 120px);
+  line-height: 0.95;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transform: skewX(-12deg);
+}
+
+/* Focus lands on the new page's heading after a page change (Shell). It
+   isn't a control, so it takes focus without a ring. */
+:root main h1[tabindex="-1"]:focus { outline: none; }

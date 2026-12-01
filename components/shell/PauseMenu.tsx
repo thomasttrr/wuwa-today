@@ -115,9 +115,12 @@ export default function PauseMenu({
     }
     if (phaseRef.current === "closed") return;
     const finish = () => {
+      // A page change may already have moved focus to its heading: keep it there.
+      const a = document.activeElement;
+      const lost = !a || a === document.body || !!rootRef.current?.contains(a);
       setPhase("closed");
       setQuery("");
-      returnFocusTo.current?.focus();
+      if (lost) returnFocusTo.current?.focus();
     };
     if (prefersReducedMotion()) {
       finish();

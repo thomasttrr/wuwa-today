@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import SearchButton from "@/components/SearchButton";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -20,7 +19,7 @@ export default function NotFound() {
         <li><Link href="/banners">Banners</Link></li>
         <li><Link href="/events">Events</Link></li>
       </ul>
-      <SearchButton />
+      <p>Or open Menu and search for it.</p>
     </section>
   );
 }

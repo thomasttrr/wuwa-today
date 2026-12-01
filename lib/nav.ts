@@ -40,14 +40,6 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const NAV_GROUPS: NavGroup[] = ["Live", "Characters & builds", "Plan", "Learn"];
 
-/** Always-visible tabs on phones (the rest live under More). */
-export const MOBILE_PRIMARY = ["/", "/banners", "/characters", "/teams", "/leaks"];
-/** Always-visible tabs on desktop. */
-export const DESKTOP_PRIMARY = ["/", "/banners", "/events", "/characters", "/teams", "/tier-list", "/leaks"];
-
-/** Window event that opens the command palette. */
-export const SEARCH_EVENT = "wuwa-today:search";
-
 export function isActiveHref(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
@@ -69,4 +61,10 @@ export function dockSlot(pathname: string): string {
 /** An item's label with "%v" filled with the current version. */
 export function navLabel(item: NavItem, version: string): string {
   return item.label.replace("%v", version);
+}
+
+/** A nav page's name ("Version 3.8"), or null for pages outside the nav. */
+export function pageName(pathname: string, version: string): string | null {
+  const item = NAV_ITEMS.find((i) => i.href === pathname);
+  return item ? navLabel(item, version) : null;
 }

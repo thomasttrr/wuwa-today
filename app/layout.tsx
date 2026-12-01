@@ -2,14 +2,12 @@ import type { CSSProperties } from "react";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Cormorant, Dela_Gothic_One, Geist_Mono, Jost, Zen_Kaku_Gothic_New } from "next/font/google";
-import ResonanceNav from "@/components/ResonanceNav";
-import ScrollTop from "@/components/ScrollTop";
-import SiteTheme from "@/components/SiteTheme";
-import ThemeSwitch from "@/components/ThemeSwitch";
-import { themeBootScript } from "@/lib/theme-mode";
+import Shell from "@/components/shell/Shell";
 import { countdownBootScript } from "@/lib/countdown-boot";
 import { NAV_GROUPS, NAV_ITEMS, navLabel } from "@/lib/nav";
-import { versionNow } from "@/lib/data";
+import { BUILD_NOW, versionNow } from "@/lib/data";
+import { defaultPick } from "@/lib/hero";
+import { buildHero } from "@/lib/hero-data";
 import "./content.css";
 import "./resonance.css";
 import "./resonance-shared.css";
@@ -55,11 +53,6 @@ const zen = Zen_Kaku_Gothic_New({
   display: "swap",
 });
 
-/* Champagne gold is the house accent (--el). Character pages still re-tune
-   it to their element while open (<ElementTheme>), and the Dark appearance
-   still locks it to platinum. */
-const SITE_ACCENT = "#d9c49b";
-
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -85,29 +78,37 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const version = versionNow().version;
+  /* The site colour is the hero character's (--el on <html>). The build
+     paints the live phase's first; the Shell switches to the saved pick.
+     Character pages still re-tune it to their element while open. */
+  const hero = buildHero();
+  const first = hero.cast[defaultPick(hero.cast, hero.phases, BUILD_NOW)];
   return (
-    <html lang="en" className={`${cormorant.variable} ${jost.variable} ${geistMono.variable} ${dela.variable} ${zen.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${jost.variable} ${geistMono.variable} ${dela.variable} ${zen.variable}`}
+      style={first ? ({ "--el": first.color } as CSSProperties) : undefined}
+      /* The old pages scroll smoothly; this tells Next.js to jump to the top
+         of a new page instead of gliding there. */
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
-        {/* Applies the saved Dark appearance before first paint (no flash). */}
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <script dangerouslySetInnerHTML={{ __html: countdownBootScript }} />
       </head>
-      <body
-        className="og rs"
-        data-site-el={SITE_ACCENT}
-        style={{ "--el": SITE_ACCENT } as CSSProperties}
-      >
+      <body className="og rs">
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <SiteTheme slots={[]} fallback={SITE_ACCENT} />
-        <ResonanceNav />
+        <Shell version={version} hero={hero} />
         <main id="main">
           <div className="container">{children}</div>
         </main>
         <footer className="site-footer">
           <div className="container">
-            <nav className="site-footer-nav" aria-label="Site">
+            {/* The Menu link's target without JavaScript. */}
+            <nav className="site-footer-nav" aria-label="Site" id="site-index">
               {NAV_GROUPS.map((g) => (
                 <div key={g} className="site-footer-group">
                   <h2>{g}</h2>
@@ -115,7 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     {NAV_ITEMS.filter((i) => i.group === g).map((i) => (
                       <li key={i.href}>
                         <Link href={i.href} prefetch={false}>
-                          {navLabel(i, versionNow().version)}
+                          {navLabel(i, version)}
                         </Link>
                       </li>
                     ))}
@@ -123,7 +124,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </div>
               ))}
             </nav>
-            <ThemeSwitch />
             <p>
               <strong>WuWa Today</strong> is an unofficial fan project. Wuthering
               Waves is a trademark of Kuro Games. This site is not affiliated
@@ -138,7 +138,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </p>
           </div>
         </footer>
-        <ScrollTop />
       </body>
     </html>
   );

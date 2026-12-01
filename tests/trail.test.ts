@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { backFor, onNavigate, parseTrail, popTrail, type TrailEntry } from "@/lib/trail";
+import { backFor, onNavigate, parseHomeY, parseTrail, popTrail, type TrailEntry } from "@/lib/trail";
 
 describe("back trail", () => {
   it("walks Events, into the Matrix guide, into Hsin from a team row", () => {
@@ -38,5 +38,17 @@ describe("parseTrail", () => {
     expect(
       parseTrail(JSON.stringify([{ href: "/a", label: "A", scrollY: 1 }, { href: 5, label: "B", scrollY: 0 }, null, { href: "https://evil.example", label: "X", scrollY: 0 }])),
     ).toEqual([{ href: "/a", label: "A", scrollY: 1 }]);
+  });
+});
+
+describe("home scroll memory", () => {
+  it("reads a saved position", () => {
+    expect(parseHomeY("1400")).toBe(1400);
+    expect(parseHomeY("812.6")).toBe(813);
+    expect(parseHomeY("0")).toBe(0);
+  });
+
+  it("ignores anything else", () => {
+    for (const raw of [null, "", "abc", "-5", "Infinity", "NaN"]) expect(parseHomeY(raw)).toBeNull();
   });
 });

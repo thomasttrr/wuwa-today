@@ -41,8 +41,9 @@ export default function useTrail(): { back: TrailEntry; goBack(): void } {
     const target = backNav.pending;
     if (target && target.href === pathname) {
       backNav.pending = null;
-      // After the new page has laid out.
-      requestAnimationFrame(() => window.scrollTo({ top: target.scrollY, behavior: "instant" }));
+      // A passive effect: the new page is committed, and Next.js (told not to
+      // scroll) has left it alone.
+      window.scrollTo({ top: target.scrollY, behavior: "instant" });
     }
   }, [pathname]);
 

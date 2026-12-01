@@ -11,6 +11,7 @@ export default function BackPill({ back, onBack }: { back: TrailEntry; onBack():
       href={back.href}
       className="sh-pill sh-back sh-focus"
       aria-label={`Back to ${back.label}`}
+      data-no-wipe=""
       onClick={(e) => {
         e.preventDefault();
         onBack();

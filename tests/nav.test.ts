@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DOCK, NAV_ITEMS, dockSlot, navLabel } from "@/lib/nav";
+import { DOCK, NAV_ITEMS, dockSlot, navLabel, pageName } from "@/lib/nav";
 
 describe("dock", () => {
   it("has the five dock pages in order", () => {
@@ -28,5 +28,17 @@ describe("NAV_ITEMS", () => {
   it("fills the version into a label", () => {
     expect(navLabel(NAV_ITEMS.find((i) => i.href === "/version")!, "3.8")).toBe("Version 3.8");
     expect(navLabel(NAV_ITEMS.find((i) => i.href === "/news")!, "3.8")).toBe("News");
+  });
+});
+
+describe("pageName", () => {
+  it("names nav pages, with the version filled in", () => {
+    expect(pageName("/", "3.8")).toBe("Home");
+    expect(pageName("/version", "3.8")).toBe("Version 3.8");
+    expect(pageName("/tier-list", "3.8")).toBe("Tier list");
+  });
+
+  it("has no name for pages outside the nav", () => {
+    expect(pageName("/characters/lily", "3.8")).toBeNull();
   });
 });
