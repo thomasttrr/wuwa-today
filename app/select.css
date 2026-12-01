@@ -635,10 +635,14 @@ body:not(.rs) {
 }
 .nf-cover b { font-size: 15px; font-weight: 900; }
 .nf-cover span { padding: 4px 12px; border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 900; }
-.nf-fix { margin: 0; padding-left: 10px; border-left: 3px solid var(--paper); font-size: 14px; font-weight: 700; line-height: 1.45; }
+.nf-fix { margin: 0; padding: 2px 0 2px 12px; border-left: 4px solid var(--paper); color: var(--paper); font-size: 14px; font-weight: 700; line-height: 1.45; }
+.nf-fix b { font-weight: 900; }
+.nf-updated { font-size: 13px; font-weight: 900; color: var(--grey-90); }
 .nf-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 13px; font-weight: 700; color: var(--grey-64); }
 .nf-list .nf-foot a,
-.nf-list .nf-foot a:hover {
+.nf-list .nf-foot a:hover,
+.nw-list .nf-foot a,
+.nw-list .nf-foot a:hover {
   color: var(--paper);
   text-decoration: underline;
   text-decoration-thickness: 2px;

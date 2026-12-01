@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import useNow from "@/components/useNow";
-import { agoLabel, newsLinkLabel, type NewsItem } from "@/lib/news";
+import { agoLabel, clockLabel, newsLinkLabel, type NewsItem } from "@/lib/news";
 import EvidenceTag from "./EvidenceTag";
+import useRevealed from "./useRevealed";
 
 function EyeOff({ size }: { size: number }) {
   return (
@@ -19,13 +20,31 @@ function EyeOff({ size }: { size: number }) {
 }
 
 /**
- * One news item: the headline, its evidence tag and age. Tapping opens it
- * in place (body, sources, link); a story spoiler's body stays under a
- * cover until it's tapped. Lives inside a `.nf-list` box.
+ * One news item: the headline, its evidence tag and age (Home) or clock
+ * time (/news). Tapping opens it in place (body, sources, links); a story
+ * spoiler's body stays under a cover until it's tapped, and a reveal holds
+ * everywhere the item shows. Home's rows keep their own open state; the
+ * News page passes `open` and `onToggle`.
  */
-export default function NewsRow({ item, buildNow, version = "" }: { item: NewsItem; buildNow: number; version?: string }) {
-  const [open, setOpen] = useState(false);
-  const [shown, setShown] = useState(false);
+export default function NewsRow({
+  item,
+  buildNow,
+  version = "",
+  open: openProp,
+  onToggle,
+  when = "ago",
+}: {
+  item: NewsItem;
+  buildNow: number;
+  version?: string;
+  open?: boolean;
+  onToggle?: () => void;
+  when?: "ago" | "clock";
+}) {
+  const [openSelf, setOpenSelf] = useState(false);
+  const open = openProp ?? openSelf;
+  const toggle = onToggle ?? (() => setOpenSelf((o) => !o));
+  const [shown, show] = useRevealed(item.id);
   const panel = useId();
   const clock = useNow(60_000);
   const covered = item.spoiler && !shown;
@@ -33,13 +52,14 @@ export default function NewsRow({ item, buildNow, version = "" }: { item: NewsIt
   // The cover button goes away on reveal: focus moves to the text it hid
   // instead of dropping to the top of the page.
   const reveal = () => {
-    flushSync(() => setShown(true));
+    flushSync(show);
     text.current?.focus();
   };
+  const time = when === "clock" ? clockLabel(item) : agoLabel(item, clock?.getTime() ?? buildNow);
 
   return (
-    <div className="nf-item">
-      <button type="button" className="nf-row nf-focus" aria-expanded={open} aria-controls={panel} onClick={() => setOpen((o) => !o)}>
+    <div className="nf-item" id={item.id}>
+      <button type="button" className="nf-row nf-focus" aria-expanded={open} aria-controls={panel} onClick={toggle}>
         <b className="nf-head">{item.headline}</b>
         <span className="nf-chev" aria-hidden="true">
           <svg width="14" height="14" viewBox="0 0 24 24">
@@ -54,9 +74,12 @@ export default function NewsRow({ item, buildNow, version = "" }: { item: NewsIt
               Spoiler
             </span>
           )}
-          <time className="nf-ago" dateTime={item.publishedAt}>
-            {agoLabel(item, clock?.getTime() ?? buildNow)}
-          </time>
+          {item.correction && <span className="nf-updated">Updated</span>}
+          {time && (
+            <time className="nf-ago" dateTime={item.publishedAt}>
+              {time}
+            </time>
+          )}
         </span>
       </button>
       <div id={panel} className="nf-wrap" data-open={open}>
@@ -74,7 +97,11 @@ export default function NewsRow({ item, buildNow, version = "" }: { item: NewsIt
                 </button>
               )}
             </div>
-            {item.correction && <p className="nf-fix">{item.correction}</p>}
+            {item.correction && (
+              <p className="nf-fix">
+                <b>Update:</b> {item.correction}
+              </p>
+            )}
             <span className="nf-foot">
               {item.sources.length > 0 && (
                 <span>
@@ -94,6 +121,9 @@ export default function NewsRow({ item, buildNow, version = "" }: { item: NewsIt
                   {newsLinkLabel(item.link, version)}
                 </Link>
               )}
+              <Link href={`/news#${item.id}`} className="nf-more nf-focus">
+                Link to this
+              </Link>
             </span>
           </div>
         </div>
