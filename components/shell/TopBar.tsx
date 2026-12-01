@@ -1,0 +1,114 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { nextDailyReset } from "@/lib/dates";
+import { dockSlot } from "@/lib/nav";
+import useNow from "../useNow";
+import BackPill from "./BackPill";
+import { DockSlots } from "./Dock";
+import Icon from "./DockIcons";
+import useTrail from "./useTrail";
+
+/** Daily reset is 04:00 server time; dates across the site are UTC+8. */
+const SERVER_OFFSET = 8;
+
+const pad = (n: number) => String(n).padStart(2, "0");
+/** "7h 05m", or "1d 3h" past a day (the prototype's short()). */
+function short(ms: number): string {
+  if (ms <= 0) return "now";
+  const d = Math.floor(ms / 864e5);
+  const h = Math.floor(ms / 36e5) % 24;
+  const m = Math.floor(ms / 6e4) % 60;
+  return d ? `${d}d ${h}h` : `${h}h ${pad(m)}m`;
+}
+
+/** "Daily reset in 7h 05m". The static HTML says "Daily reset" until the
+ *  clock starts, so a page built hours ago never shows a stale time. */
+function ResetChip({ className }: { className: string }) {
+  const now = useNow(30_000);
+  const left = now ? nextDailyReset(SERVER_OFFSET, now).getTime() - now.getTime() : null;
+  return <span className={className}>{left === null ? "Daily reset" : `Daily reset in ${short(left)}`}</span>;
+}
+
+/** Slides the phone bar away on scroll down, back on scroll up (the
+ *  prototype's barY: hide past 640px, show on a 6px scroll up). */
+function useBarHidden(): boolean {
+  const [hidden, setHidden] = useState(false);
+  const last = useRef(0);
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      const prev = last.current;
+      last.current = y;
+      setHidden((h) => (!h && y > 640 && y > prev + 2 ? true : h && (y < prev - 6 || y <= 640) ? false : h));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return hidden;
+}
+
+const subscribeNothing = () => () => {};
+/** "⌘K" on a Mac, "Ctrl K" elsewhere (and in the static HTML). */
+function useShortcutLabel(): string {
+  return useSyncExternalStore(
+    subscribeNothing,
+    () => (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K"),
+    () => "Ctrl K",
+  );
+}
+
+function Logo() {
+  return (
+    <Link href="/" className="sh-pill sh-focus">
+      <span className="sh-disc">W</span>WuWa Today
+    </Link>
+  );
+}
+
+/**
+ * Phone (under 1024px): the WuWa Today pill on dock pages, the back pill
+ * everywhere else, and the reset chip. Desktop: one 64px black bar with the
+ * logo, the five pages and Menu, search and the reset chip.
+ */
+export default function TopBar({
+  onMenu,
+  onSearch,
+  menuOpen = false,
+}: {
+  onMenu(): void;
+  onSearch(): void;
+  menuOpen?: boolean;
+}) {
+  const pathname = usePathname();
+  const onDock = dockSlot(pathname) === pathname;
+  const { back, goBack } = useTrail();
+  const hidden = useBarHidden();
+  const shortcut = useShortcutLabel();
+
+  return (
+    <>
+      <div className="sh-bar" data-hidden={hidden}>
+        {onDock ? <Logo /> : <BackPill back={back} onBack={goBack} />}
+        <ResetChip className="sh-reset" />
+      </div>
+
+      <header className="sh-desk">
+        <Logo />
+        <nav className="sh-nav" aria-label="Main">
+          <DockSlots onMenu={onMenu} menuOpen={menuOpen} slotClass="sh-dslot" iconSize={18} />
+        </nav>
+        <button type="button" className="sh-search sh-focus" aria-haspopup="dialog" onClick={onSearch}>
+          <Icon name="search" size={18} stroke={2.6} />
+          <span className="sh-search-label">Search pages and Resonators</span>
+          <span className="sh-kbd" aria-hidden="true">
+            {shortcut}
+          </span>
+        </button>
+        <ResetChip className="sh-reset sh-reset-desk" />
+      </header>
+    </>
+  );
+}
