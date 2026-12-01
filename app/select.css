@@ -1,0 +1,48 @@
+/* Option A ("Select screen") tokens. Imported last in app/layout.tsx.
+   Ink is pure black, paper pure white; --el is the current character's
+   element colour (Spectro until the Shell reads the saved hero pick).
+   The greys are the ones the prototype uses (docs/superpowers/prototype). */
+:root {
+  --ink: #000000;
+  --paper: #ffffff;
+  --el: #ffd23d;
+
+  --font-display: var(--font-dela), "Dela Gothic One", system-ui, sans-serif;
+  --font-body: var(--font-zen), "Zen Kaku Gothic New", system-ui, sans-serif;
+
+  --bar-h: 64px;
+
+  --grey-90: #e6e6e6; /* soft text on ink */
+  --grey-83: #d4d4d4;
+  --grey-64: #a3a3a3; /* secondary text on ink */
+  --grey-54: #8a8a8a;
+  --grey-42: #6b6b6b;
+  --grey-35: #5a5a5a;
+  --grey-34: #575757; /* input placeholders */
+  --grey-23: #3a3a3a;
+  --grey-20: #333333;
+  --grey-18: #2e2e2e; /* rules and outlines on ink */
+  --grey-15: #262626;
+  --grey-13: #222222;
+  --grey-11: #1c1c1c; /* raised rows on ink */
+}
+
+/* Old Aftermath pages keep body.rs (and its cream ink) until plan 7 replaces
+   them; everything else starts from ink and paper. */
+body:not(.rs) {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

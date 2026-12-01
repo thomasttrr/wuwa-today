@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Cormorant, Geist_Mono, Jost } from "next/font/google";
+import { Cormorant, Dela_Gothic_One, Geist_Mono, Jost, Zen_Kaku_Gothic_New } from "next/font/google";
 import ResonanceNav from "@/components/ResonanceNav";
 import ScrollTop from "@/components/ScrollTop";
 import SiteTheme from "@/components/SiteTheme";
@@ -15,6 +15,7 @@ import "./resonance-shared.css";
 import "./guide-kit.css";
 import "./theme-dark.css";
 import "./aftermath.css";
+import "./select.css";
 
 /* Aftermath type system (app/aftermath.css): Cormorant for display, Jost
    for reading and every number, Geist Mono for record-style details. */
@@ -37,6 +38,22 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+/* Option A type (app/select.css): Dela Gothic One for display, Zen Kaku
+   Gothic New for everything else. The three above stay until plan 7
+   retires the old pages. */
+const dela = Dela_Gothic_One({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-dela",
+  display: "swap",
+});
+const zen = Zen_Kaku_Gothic_New({
+  weight: ["400", "500", "700", "900"],
+  subsets: ["latin"],
+  variable: "--font-zen",
+  display: "swap",
+});
+
 /* Champagne gold is the house accent (--el). Character pages still re-tune
    it to their element while open (<ElementTheme>), and the Dark appearance
    still locks it to platinum. */
@@ -49,8 +66,8 @@ export const viewport: Viewport = {
   /* viewport-fit=cover engages the iPhone notch/home-indicator safe-area
      insets so env(safe-area-inset-bottom) on the floating nav is real. */
   viewportFit: "cover",
-  /* Tint mobile browser chrome / overscroll to the dark canvas. */
-  themeColor: "#15171d",
+  /* Tint mobile browser chrome / overscroll to the ink. */
+  themeColor: "#000000",
   colorScheme: "dark",
 };
 
@@ -68,7 +85,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${jost.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${cormorant.variable} ${jost.variable} ${geistMono.variable} ${dela.variable} ${zen.variable}`} suppressHydrationWarning>
       <head>
         {/* Applies the saved Dark appearance before first paint (no flash). */}
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />

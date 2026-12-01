@@ -1,15 +1,14 @@
-/** Resonance element palette. Every element sits at the same perceived
- * lightness (OKLCH L ~0.80) so text contrast is identical whichever element
- * the page is tuned to. These drive the site-wide `--el` accent: the
- * featured banner sets it in the root layout, character pages override it
- * via <ElementTheme>, and dots/rings/pills read it directly. */
+/** Resonance element palette (Option A). Bright, saturated tones that read on
+ * pure black: they drive the site-wide `--el` accent (Home's hero pick sets it
+ * on <html>, character pages override it via <ElementTheme>), and dots, rings
+ * and pills read it directly. */
 export const ELEMENT_COLORS: Record<string, string> = {
-  Spectro: "#f0d46a",
-  Havoc: "#ec6aa6",
-  Aero: "#5fd9aa",
-  Fusion: "#f5824f",
-  Glacio: "#6fc3f2",
-  Electro: "#b28cf6",
+  Spectro: "#ffd23d",
+  Havoc: "#ff7eb3",
+  Aero: "#4fe3ad",
+  Fusion: "#ff9a5c",
+  Glacio: "#8fd4ff",
+  Electro: "#c9a8ff",
 };
 
 export const ELEMENT_FALLBACK = "#a7a9b4";
