@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { guide as effigy } from "@/app/calamity-effigy/guide";
 import { guide as matrix } from "@/app/endstate-matrix/guide";
 import { guide as lahai } from "@/app/lahai-roi-blocks/guide";
 import { guide as solaris } from "@/app/solaris-endings/guide";
@@ -31,7 +32,7 @@ const known = {
   routes,
 };
 
-const GUIDES: Record<string, Guide> = { matrix, lahai, solaris };
+const GUIDES: Record<string, Guide> = { matrix, lahai, solaris, effigy };
 
 function section<K extends GuideSection["kind"]>(g: Guide, id: string, kind: K): Extract<GuideSection, { kind: K }> {
   const s = g.sections.find((x) => x.id === id);
@@ -135,5 +136,19 @@ describe("the Unwritten Dreams guide", () => {
 
   it("leads with the 1,200 Astrite", () => {
     expect(solaris.facts[0].value).toBe("1,200");
+  });
+});
+
+describe("the Calamity Effigy guide", () => {
+  it("has its six chips", () => {
+    expect(chips(effigy)).toEqual(["Unlock", "The boss", "Mechanism", "Stages", "Who to bring", "Tips"]);
+  });
+
+  it("pays 120 Astrite for first clears and 25 for trophies", () => {
+    expect(section(effigy, "stages", "rewards").groups.map(groupAstrite)).toEqual([120, 25]);
+  });
+
+  it("has no tick, as it isn't an event", () => {
+    expect(effigy.quest).toBeUndefined();
   });
 });
