@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { CodeTile } from "@/components/HomeCodes";
+import NewPill from "@/components/news/NewPill";
 import NewsRow from "@/components/news/NewsRow";
 import useNow from "@/components/useNow";
 import type { RedeemCode } from "@/lib/data";
@@ -45,6 +46,7 @@ function Ticker({ input, buildNow }: { input: TickerInput; buildNow: number }) {
 /** Everything under Home's hero: ticker, news, quest log, code, guides. */
 export default function HomeFeed({
   news,
+  newsAt,
   quests,
   codes,
   version,
@@ -52,6 +54,8 @@ export default function HomeFeed({
   ticker,
 }: {
   news: NewsItem[];
+  /** Every item's publishedAt, for the "N new" pill. */
+  newsAt: string[];
   quests: QuestEvent[];
   codes: Pick<RedeemCode, "code" | "expiresAt" | "addedAt">[];
   version: string;
@@ -64,9 +68,12 @@ export default function HomeFeed({
 
       {news.length > 0 && (
         <section className="hf-sec hf-news" aria-labelledby="news">
-          <h2 id="news" className="hf-h2">
-            News
-          </h2>
+          <div className="hf-news-top">
+            <h2 id="news" className="hf-h2">
+              News
+            </h2>
+            <NewPill publishedAt={newsAt} />
+          </div>
           <div className="nf-list">
             {news.map((item) => (
               <NewsRow key={item.id} item={item} buildNow={buildNow} version={version} />

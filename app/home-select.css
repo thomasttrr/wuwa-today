@@ -430,6 +430,22 @@ html[data-hero-stale] .hs .hs-col { visibility: hidden; animation: hs-unhide 0s 
 .hf-line > span:first-child { padding: 0 14px; }
 
 .hf-news { padding-top: 42px; }
+.hf-news-top { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
+.hf .hf-news-top .hf-h2 { margin: 0; }
+.hf-new {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--el);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: background-color 520ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hf-new { transition: none; }
+}
 
 /* ---------- Quest log ---------- */
 .ql { padding-top: 34px; }
