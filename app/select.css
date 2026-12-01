@@ -317,7 +317,7 @@ body:not(.rs) {
 /* Below 1024px the phone bar floats over the top of the page, so inner pages
    start under it. Home's hero runs under the bar on purpose. */
 @media (max-width: 1023px) {
-  body.rs main:not(:has(.home, .nw, .bn)) { padding-top: var(--bar-h); }
+  body.rs main:not(:has(.home, .nw, .bn, .ev)) { padding-top: var(--bar-h); }
 }
 
 /* ---------- Pause menu (components/shell/PauseMenu.tsx) ---------- */

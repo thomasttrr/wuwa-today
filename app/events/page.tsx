@@ -1,30 +1,37 @@
-import PageHero from "@/components/PageHero";
 import type { Metadata } from "next";
-import EventsBoard from "../../components/EventsBoard";
-import UpdatedStamp from "../../components/UpdatedStamp";
-import { events, BUILD_NOW, versionNow } from "../../lib/data";
-import "./events.css";
+import EventsPage from "@/components/events/EventsPage";
+import { bannerMeta, banners, BUILD_NOW, events, nextVersion, questEvents } from "@/lib/data";
+import { noEndNotes, versionWindow, type TrialCast } from "@/lib/events-page";
+import "./events-select.css";
 
 export const metadata: Metadata = {
   title: "Wuthering Waves events — active & upcoming",
-  description:
-    "Every active Wuthering Waves event with end-date countdowns, a version calendar, and what's coming next. Never miss limited rewards again.",
+  description: "What to play in Wuthering Waves this version, grouped by the day each event ends, with the Astrite still to claim.",
   alternates: { canonical: "/events" },
 };
 
-const BUILT_AT = BUILD_NOW;
-
-export default function EventsPage() {
+/* Home's quest log at full size (components/events/EventsPage.tsx): this
+   version's events by the day they end, with ticks shared with Home. */
+export default function EventsRoute() {
+  const phases = banners
+    .filter((b) => b.version === bannerMeta.version)
+    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+  const next = nextVersion && nextVersion.version !== bannerMeta.version ? nextVersion : null;
+  const win = versionWindow(bannerMeta.version, phases, next);
+  // Ascendant Aces' trials are each phase's banner characters, 5★ first.
+  const casts: TrialCast[] = phases.map((p) => ({
+    startsAt: p.startsAt,
+    endsAt: p.endsAt,
+    names: [...p.characters.filter((c) => c.rarity === 5), ...p.characters.filter((c) => c.rarity === 4)].map((c) => c.name),
+  }));
   return (
-    <>
-      <PageHero kicker={<>Version {versionNow().version} · {versionNow().title}</>} title="Events">
-        What&apos;s running, what ends first, and what starts next. Statuses
-          update live from each event&apos;s dates, in server time (UTC+8).
-      </PageHero>
-      <EventsBoard events={events} builtAt={BUILT_AT} />
-      <div className="ev-stamp">
-        <UpdatedStamp />
-      </div>
-    </>
+    <EventsPage
+      quests={questEvents()}
+      win={win}
+      casts={casts}
+      notes={noEndNotes(events, win)}
+      version={bannerMeta.version}
+      buildNow={BUILD_NOW}
+    />
   );
 }

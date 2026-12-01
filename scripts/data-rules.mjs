@@ -144,7 +144,7 @@ export function checkBannerOverlaps(banners, r) {
 }
 
 // ---------- events ----------
-/** Where an event's square thumbnail lives (EventsBoard renders it). */
+/** Where an event's square thumbnail lives (made by npm run thumbs:events). */
 export const eventThumbOf = (image) => image.replace("/images/events/", "/images/events/thumbs/");
 
 /** Quest log rows: the short reward, the line after it, what to do, and the
