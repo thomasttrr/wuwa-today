@@ -4,6 +4,9 @@
  */
 export type NavGroup = "Live" | "Characters & builds" | "Plan" | "Learn";
 
+/** The five pages on the dock, by their icon. */
+export type DockIcon = "home" | "banners" | "events" | "news" | "characters";
+
 export interface NavItem {
   href: string;
   label: string;
@@ -12,19 +15,23 @@ export interface NavItem {
   group: NavGroup;
   /** One-line description, shown in search and the More sheet. */
   hint: string;
+  /** Set on the five dock pages. */
+  dock?: DockIcon;
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { href: "/", label: "Today", group: "Live", hint: "Banners, codes, resets" },
-  { href: "/banners", label: "Banners", group: "Live", hint: "Live, upcoming, history" },
-  { href: "/version", label: "Version overview", short: "Version", group: "Live", hint: "Everything in the current patch" },
-  { href: "/events", label: "Events", group: "Live", hint: "What's live and ending soon" },
+  { href: "/", label: "Home", group: "Live", hint: "Banners, codes, resets", dock: "home" },
+  { href: "/banners", label: "Banners", group: "Live", hint: "Live, upcoming, history", dock: "banners" },
+  /* "%v" is the current version; read labels through navLabel(). */
+  { href: "/version", label: "Version %v", short: "Version", group: "Live", hint: "Everything in the current patch" },
+  { href: "/events", label: "Events", group: "Live", hint: "What's live and ending soon", dock: "events" },
+  { href: "/news", label: "News", group: "Live", hint: "Official notices, leaks, codes and reveals", dock: "news" },
   { href: "/leaks", label: "Leaks", group: "Live", hint: "4.0 and later leaks and rumors, evidence-tagged" },
-  { href: "/characters", label: "Characters", group: "Characters & builds", hint: "Builds for every Resonator" },
+  { href: "/characters", label: "Characters", group: "Characters & builds", hint: "Builds for every Resonator", dock: "characters" },
   { href: "/teams", label: "Teams", group: "Characters & builds", hint: "Best teams, Tower, Whimpering Wastes" },
   { href: "/tier-list", label: "Tier list", group: "Characters & builds", hint: "Current rankings" },
   { href: "/echo-sets", label: "Echo sets", group: "Characters & builds", hint: "Sonata effects and where to farm" },
-  { href: "/outfits", label: "Outfits and cosmetics", group: "Characters & builds", hint: "Every outfit, accessory and skin" },
+  { href: "/outfits", label: "Outfits", group: "Characters & builds", hint: "Every outfit, accessory and skin" },
   { href: "/pull-planner", label: "Pull planner", short: "Planner", group: "Plan", hint: "Who to pull, by account type" },
   { href: "/pre-farm", label: "Pre-farm", group: "Plan", hint: "Materials ahead of release" },
   { href: "/beginner", label: "Beginner guides", short: "Beginner", group: "Learn", hint: "New to Solaris-3" },
@@ -43,4 +50,23 @@ export const SEARCH_EVENT = "wuwa-today:search";
 
 export function isActiveHref(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+}
+
+const DOCK_ORDER: DockIcon[] = ["home", "banners", "events", "news", "characters"];
+
+/** Home, Banners, Events, News, Characters. */
+export const DOCK: NavItem[] = DOCK_ORDER.map((icon) => {
+  const item = NAV_ITEMS.find((i) => i.dock === icon);
+  if (!item) throw new Error(`[wuwa-today] no NAV_ITEMS entry for the ${icon} dock tab`);
+  return item;
+});
+
+/** The dock tab a page lights up (its DOCK href), or "menu" for every other page. */
+export function dockSlot(pathname: string): string {
+  return DOCK.find((d) => isActiveHref(pathname, d.href))?.href ?? "menu";
+}
+
+/** An item's label with "%v" filled with the current version. */
+export function navLabel(item: NavItem, version: string): string {
+  return item.label.replace("%v", version);
 }

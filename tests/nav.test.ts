@@ -1,0 +1,32 @@
+import { describe, expect, it } from "vitest";
+import { DOCK, NAV_ITEMS, dockSlot, navLabel } from "@/lib/nav";
+
+describe("dock", () => {
+  it("has the five dock pages in order", () => {
+    expect(DOCK.map((d) => d.label)).toEqual(["Home", "Banners", "Events", "News", "Characters"]);
+    expect(DOCK.map((d) => d.dock)).toEqual(["home", "banners", "events", "news", "characters"]);
+  });
+
+  it("lights the dock tab a page belongs to, or Menu", () => {
+    expect(dockSlot("/")).toBe("/");
+    expect(dockSlot("/news")).toBe("/news");
+    expect(dockSlot("/characters/hsin")).toBe("/characters");
+    expect(dockSlot("/leaks")).toBe("menu");
+    expect(dockSlot("/endstate-matrix")).toBe("menu");
+    expect(dockSlot("/bannersx")).toBe("menu");
+  });
+});
+
+describe("NAV_ITEMS", () => {
+  it("names pages the new way", () => {
+    const label = (href: string) => NAV_ITEMS.find((i) => i.href === href)?.label;
+    expect(label("/")).toBe("Home");
+    expect(label("/outfits")).toBe("Outfits");
+    expect(NAV_ITEMS.find((i) => i.href === "/news")).toMatchObject({ label: "News", group: "Live", dock: "news" });
+  });
+
+  it("fills the version into a label", () => {
+    expect(navLabel(NAV_ITEMS.find((i) => i.href === "/version")!, "3.8")).toBe("Version 3.8");
+    expect(navLabel(NAV_ITEMS.find((i) => i.href === "/news")!, "3.8")).toBe("News");
+  });
+});

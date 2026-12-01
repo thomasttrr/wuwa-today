@@ -8,7 +8,8 @@ import SiteTheme from "@/components/SiteTheme";
 import ThemeSwitch from "@/components/ThemeSwitch";
 import { themeBootScript } from "@/lib/theme-mode";
 import { countdownBootScript } from "@/lib/countdown-boot";
-import { NAV_GROUPS, NAV_ITEMS } from "@/lib/nav";
+import { NAV_GROUPS, NAV_ITEMS, navLabel } from "@/lib/nav";
+import { versionNow } from "@/lib/data";
 import "./content.css";
 import "./resonance.css";
 import "./resonance-shared.css";
@@ -114,7 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     {NAV_ITEMS.filter((i) => i.group === g).map((i) => (
                       <li key={i.href}>
                         <Link href={i.href} prefetch={false}>
-                          {i.label}
+                          {navLabel(i, versionNow().version)}
                         </Link>
                       </li>
                     ))}
