@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-01T19:37:00+08:00",
+    "updatedAt": "2026-12-01T23:24:00+08:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
@@ -19,6 +19,115 @@
           "url": "https://t.me/waves_wuthering/13883"
         }
       ]
+    },
+    {
+      "id": "2026-11-30-promeus-lore",
+      "kind": "leak",
+      "tag": "Single leak",
+      "publishedAt": "2026-11-30T23:24:00+08:00",
+      "timeKnown": true,
+      "headline": "The new region’s history, from one post",
+      "body": "A lore post sets Mount Promeus about 150 years after the Resonator War: the Gold Prospectors’ underground city, a New Federation cannon, and how Buffalo’s Scar was made. Translated from Chinese.",
+      "spoiler": true,
+      "sources": [
+        {
+          "name": "Seele, via WuWa News",
+          "url": "https://t.me/waves_wuthering/13876"
+        }
+      ],
+      "link": "/leaks"
+    },
+    {
+      "id": "2026-11-30-lucielle-early-profile",
+      "kind": "leak",
+      "tag": "Single leak",
+      "publishedAt": "2026-11-30T22:54:00+08:00",
+      "timeKnown": true,
+      "headline": "Lucielle’s early story, from one post",
+      "body": "An early profile makes Lucielle a Gold Prospectors member and occultist whose heart is mechanical, gained through a deal with Prometheus. The post sits behind a spoiler blur, so some lines are only partly readable.",
+      "spoiler": true,
+      "sources": [
+        {
+          "name": "Seele, via WuWa News",
+          "url": "https://t.me/waves_wuthering/13875"
+        }
+      ],
+      "characters": [
+        "lucielle"
+      ],
+      "link": "/leaks"
+    },
+    {
+      "id": "2026-11-30-toa-s44-s45",
+      "kind": "leak",
+      "tag": "Single leak",
+      "publishedAt": "2026-11-30T22:10:00+08:00",
+      "timeKnown": true,
+      "headline": "Tower seasons 44 and 45 buffs surface",
+      "body": "Two seasons of Tower of Adversity buffs from the beta: season 44 cuts Havoc RES by 10%, and season 45 brings Electro and Aero RES changes with Crit DMG buffs. Captions and cards only.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Nanako CC, via WuWa News (S44)",
+          "url": "https://t.me/waves_wuthering/13869"
+        },
+        {
+          "name": "Nanako CC, via WuWa News (S45)",
+          "url": "https://t.me/waves_wuthering/13872"
+        }
+      ],
+      "link": "/leaks"
+    },
+    {
+      "id": "2026-11-30-tunnel-armor",
+      "kind": "leak",
+      "tag": "Single leak",
+      "publishedAt": "2026-11-30T17:08:00+08:00",
+      "timeKnown": true,
+      "headline": "Tunnel armor: modes, parts and dyeing",
+      "body": "A Seele post details the mech’s Tunnel armor: sprint, flight and hover modes, 5 abilities, 5 equippable parts with their own buffs, dyeing, and upgrades to level 90 fed by daily experience.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Seele, via r/WutheringWavesLeaks",
+          "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1y93l99/"
+        }
+      ],
+      "link": "/leaks"
+    },
+    {
+      "id": "2026-11-30-special-circuit-ui",
+      "kind": "leak",
+      "tag": "Single leak",
+      "publishedAt": "2026-11-30T17:04:00+08:00",
+      "timeKnown": true,
+      "headline": "The Special Circuit’s interface",
+      "body": "The Endstate Matrix’s Special Circuit screen has surfaced: a Normal loop or Special loop choice, enemies taking 45% more damage at the end, a support-role pick, and 2 uses remaining.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Seele, via r/WutheringWavesLeaks",
+          "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1y93imq/"
+        }
+      ],
+      "link": "/leaks"
+    },
+    {
+      "id": "2026-11-30-animated-namecards",
+      "kind": "leak",
+      "tag": "Single leak",
+      "publishedAt": "2026-11-30T11:16:00+08:00",
+      "timeKnown": true,
+      "headline": "Animated namecards and avatars",
+      "body": "A Seele post shows animated namecards and avatars in the 4.0 beta, the first animated profile items seen for the game. Beta material, so the final set can change.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Seele, via WuWa Universe on X",
+          "url": "https://x.com/WuWa_Verse1/status/2127240270114615506"
+        }
+      ],
+      "link": "/leaks"
     },
     {
       "id": "2026-11-29-showcases",

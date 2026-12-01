@@ -1284,3 +1284,10 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   still awaiting Tom's taps (held with the leaks pause).
 - Codes unchanged: WUTHERINGGIFT remains the only active
   code (Dec 1 scout), so no code items yet.
+
+## 2026-12-01 — news.json: six leak items added (Tom approved all)
+- Added the six drafts from the Dec 1 report, all Single
+  leak, all already published on /leaks: Mount Promeus
+  lore and Lucielle's early profile (both spoiler-flagged),
+  Tower S44/S45 buffs, Tunnel armor, Special Circuit UI,
+  animated namecards. Nothing else waiting for Tom.
