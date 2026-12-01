@@ -193,6 +193,9 @@ const REQUIRED = ["slug", "name", "game_version", "profile", "pull_verdict", "bu
  * `files` is [{ name: "lily.json", data } | { name, error }].
  * @returns {{ slugs: Set<string>, preReleaseSlugs: Set<string>, records: Map<string, object> }}
  */
+/** Matches banner names to records the way lib/characters.ts does. */
+export const heroKey = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "");
+
 export function checkCharacters(files, ctx, r) {
   const slugs = new Set(files.map((f) => f.name.replace(/\.json$/, "")));
   const preReleaseSlugs = new Set();
@@ -224,6 +227,11 @@ export function checkCharacters(files, ctx, r) {
       r.err(w, `pull_verdict.short is ${String(v.short).length} characters, 55 at most (Home's hero shows it on one line)`);
     } else if (v.short === undefined && p.rarity === 5 && !p.uncertain_or_prerelease && ctx.liveBannerIds?.has(v.banner_id)) {
       r.warn(w, `no short verdict (pull_verdict.short) for a 5-star on a live banner; Home's hero hides its Pull line`);
+    }
+    // Home's hero shows the short verdict only for the banner it was written for.
+    const heroBanner = ctx.heroBanners?.get(heroKey(c.name ?? ""));
+    if (heroBanner && v.short && v.banner_id !== heroBanner) {
+      r.warn(w, `pull_verdict.short was written for "${v.banner_id}", but she's on "${heroBanner}" now; Home's hero hides its Pull line until the verdict is redone for this banner`);
     }
     if (v.banner_id && !ctx.bannerIds.has(v.banner_id) && !ctx.selectorIds.has(v.banner_id) && !INTERNAL_BANNER_IDS.has(v.banner_id)) {
       r.err(w, `pull_verdict.banner_id "${v.banner_id}" is not a banner, selector or known internal id`);

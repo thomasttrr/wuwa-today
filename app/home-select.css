@@ -319,11 +319,18 @@ main:has(.home) { container-type: inline-size; }
   line-height: 1.4;
 }
 .hs-group:last-child:not(:first-child) .hs-chip { align-self: flex-end; }
-.hs-tiles { display: flex; gap: 6px; }
+/* Tiles shrink to fit a bigger cast (a 4 + 3 split) instead of running off. */
+.hs-group { min-width: 0; }
+.hs-strip { gap: 8px; }
+.hs-tiles { display: flex; align-items: flex-end; gap: 6px; min-width: 0; }
+.hs-group:last-child:not(:first-child) .hs-tiles { align-self: stretch; justify-content: flex-end; }
 .hs-tile {
   position: relative;
-  width: 50px;
-  height: 50px;
+  flex: 0 1 auto;
+  width: var(--tile, 50px);
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1;
   padding: 0;
   border: 2.5px solid var(--ink);
   border-radius: 14px;
@@ -332,7 +339,7 @@ main:has(.home) { container-type: inline-size; }
   transition: translate 200ms ease, background-color 200ms ease;
   animation: hs-pop 520ms cubic-bezier(0.2, 1.4, 0.35, 1) both;
 }
-.hs-tile-big { width: 54px; height: 54px; }
+.hs-tile-big { --tile: 54px; }
 .hs-tile.on { translate: 0 -7px; }
 .hs-tile img {
   position: absolute;
@@ -344,6 +351,13 @@ main:has(.home) { container-type: inline-size; }
 }
 .hs-tile.later img { filter: grayscale(1); }
 .hs-tile img.hs-tile-face { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* No portrait at all: her initial. */
+.hs-tile-letter { display: grid; place-items: center; height: 100%; font-family: var(--font-display); font-size: 22px; color: var(--ink); }
+
+/* A build from before the last phase change (staleHeroScript): hide the
+   wrong character until the Hero mounts; show anyway after 4s if it never does. */
+html[data-hero-stale] .hs .hs-col { visibility: hidden; animation: hs-unhide 0s 4s forwards; }
+@keyframes hs-unhide { to { visibility: visible; } }
 @keyframes hs-pop { from { opacity: 0; scale: 0.4; } to { opacity: 1; scale: 1; } }
 
 /* A saved pick switched in on load, and reduced motion: no motion. */
@@ -535,7 +549,8 @@ main:has(.home) { container-type: inline-size; }
 
 /* No banner data at all: a plain heading on the colour. */
 .hf-empty { width: 100cqw; margin: -1rem 0 0 calc(50% - 50cqw); padding: 84px 16px 28px; background: var(--el); color: var(--ink); }
-.hf-empty h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 48px; line-height: 1; color: var(--ink); }
+/* body.rs h1 (old serif) outranks a bare .hf-empty h1. */
+body.rs .hf-empty h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 48px; line-height: 1; color: var(--ink); }
 .hf-empty p { margin: 14px 0 0; font-size: 17px; font-weight: 700; line-height: 1.4; }
 @media (min-width: 1024px) {
   .hf-empty { margin-top: -1.75rem; }
@@ -607,8 +622,8 @@ main:has(.home) { container-type: inline-size; }
   .hs-count { font-size: 21px; }
   .hs-strip { left: 32px; right: 28px; bottom: 24px; }
   .hs-group { gap: 5px; }
-  .hs-tile { width: 54px; height: 54px; border-radius: 15px; }
-  .hs-tile-big { width: 58px; height: 58px; }
+  .hs-tile { --tile: 54px; border-radius: 15px; }
+  .hs-tile-big { --tile: 58px; }
 
   .hs-arrows {
     position: absolute;

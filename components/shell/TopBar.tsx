@@ -100,13 +100,22 @@ export default function TopBar({
         <nav className="sh-nav" aria-label="Main">
           <DockSlots onMenu={onMenu} menuOpen={menuOpen} slotClass="sh-dslot" iconSize={18} />
         </nav>
-        <button type="button" className="sh-search sh-focus" aria-haspopup="dialog" onClick={onSearch}>
+        {/* Without JavaScript, search jumps to the footer's page index, like Menu. */}
+        <a
+          href="#site-index"
+          className="sh-search sh-focus"
+          aria-haspopup="dialog"
+          onClick={(e) => {
+            e.preventDefault();
+            onSearch();
+          }}
+        >
           <Icon name="search" size={18} stroke={2.6} />
           <span className="sh-search-label">Search pages and Resonators</span>
           <span className="sh-kbd" aria-hidden="true">
             {shortcut}
           </span>
-        </button>
+        </a>
         <ResetChip className="sh-reset sh-reset-desk" />
       </header>
     </>

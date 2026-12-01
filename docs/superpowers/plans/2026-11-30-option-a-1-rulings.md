@@ -98,15 +98,23 @@ Every call made on Tom's behalf while building plan 1 (shell and Home), in order
 8. M3→Important menu Esc dead after clicking its background — browser RED (tabindex stripped in page): focus on body, Esc ignored → GREEN: focus on .pm, Tab enters search, Esc closes, focus back on Menu; suite 231/231
 9. M7→Important claim label says "All Astrite claimed" with nothing claimed — tests/quests.test.ts RED→GREEN; suite 231/231
 
-## Deferred minors
+## Deferred minors (all fixed on 2026-12-01, Tom's call)
 
-1. the hero's "1 of 6" live counter is hidden on phones and doesn't say the name
-2. a build older than a phase boundary paints the build-time pick before hydration and preloads the wrong render
-3. the hero strip has no wrap for a 4+3 cast
-4. .hf-empty h1 loses to body.rs h1 (old serif) in the no-banner fallback
-5. the quest log's claim live region announces on load
-6. an empty news list shows a lone heading
-7. a missing character record gives the hero a broken image
-8. check-data doesn't warn when a verdict's banner_id isn't the phase id
-9. the hero's tilt timeout isn't cleared on unmount
-10. the desktop search button does nothing without JS
+1. The hero's "1 of 6" live counter was hidden on phones and didn't say the name. Now a hidden line on every width says "Qiuyuan, 3 of 6" after each switch, and nothing on load.
+2. A build older than a phase change painted the build-time pick before hydration. Now an inline script in the layout's head marks the page stale and the hero's column stays hidden until the Hero mounts (shown anyway after 4s).
+3. The strip had no room for a 4 + 3 cast. Tiles now shrink to fit (48 and 45px at 390, 39 and 37px at 320); a 6-cast keeps full-size tiles.
+4. The no-banner heading used the old serif. It now outranks body.rs h1.
+5. The quest log's claim line was read out on load. Now a hidden line is read out only after you tick something.
+6. An empty news list showed a lone heading. Home now drops the News section when there's no news.
+7. A character with no record showed a broken image. With no portrait file, the hero shows no image and her tile shows her initial.
+8. check-data didn't warn when a hero 5-star's short verdict was for another banner. It warns now.
+9. The tilt timeout wasn't cleared on unmount. It is now.
+10. The desktop search button did nothing without JS. It's now a link to the footer's page index, like Menu.
+
+## Rulings in the minors pass
+
+1. **Minors**: Ruling: the strip's tiles shrink to fit instead of wrapping to a second row — a second row would push into the info stack above — cost if wrong: art crops shift a few pixels in shrunken tiles.
+2. **Minors**: Ruling: a stale build hides only the hero's column, not its colour or the preload — the colour needs no hiding and every cast render downloads anyway — cost if wrong: for up to about an hour after a phase change, the old pick's colour shows for a moment before the page loads.
+3. **Minors**: Ruling: the stale-build script sits in the layout's head and runs on every page — React flags scripts rendered inside a page on client navigation; the mark only affects Home's hero — cost if wrong: none seen.
+4. **Minors**: Ruling: no-JS search goes to the footer's page index, as Menu does — there's no /search page — cost if wrong: no-JS users get the page list, not a search box.
+5. **Minors**: Ruling: component and CSS fixes checked on a temporary /minor-check page with a fake 4 + 3 cast, a portrait-less character, no news and the no-banner heading, deleted before commit — cost if wrong: no regression tests for them.

@@ -30,7 +30,7 @@ function writeSession(key: string, value: string): void {
 
 /** The Menu link on screen: the dock's on phones, the top bar's on desktop. */
 function menuLink(): HTMLElement | null {
-  const links = document.querySelectorAll<HTMLElement>('a[href="#site-index"][aria-haspopup]');
+  const links = document.querySelectorAll<HTMLElement>('a[href="#site-index"][aria-haspopup]:not(.sh-search)');
   return [...links].find((el) => el.getClientRects().length > 0) ?? null;
 }
 

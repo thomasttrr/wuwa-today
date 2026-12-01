@@ -45,8 +45,8 @@ export interface HeroChar {
   /** Best teammates, at most 2. */
   mates: { slug: string; name: string }[];
   art: HeroArt | null;
-  /** Square portrait: "/images/chars/<slug>.webp". */
-  face: string;
+  /** Square portrait: "/images/chars/<slug>.webp", or null when there's no file. */
+  face: string | null;
 }
 
 /** The phase whose window holds `now`. Before the first, the first; after the
@@ -184,6 +184,16 @@ export function tiltOffset(beta: number, gamma: number): { x: number; y: number 
  *  hero's column stops growing at 480px. From 1024px the hero is a sticky
  *  half whose 736 design units fill the height under the 64px bar. The
  *  page preloads with the same. */
+/** An inline script for the page's HTML: when a phase has ended since the
+ *  build, the build's pick is the wrong character, so it marks <html>
+ *  data-hero-stale and CSS hides the hero's column until the Hero mounts and
+ *  picks for the real clock. Mirrors livePhaseIndex. */
+export function staleHeroScript(phases: readonly HeroPhase[], buildNow: number): string {
+  const ends = phases.map((p) => Date.parse(p.endsAt));
+  const built = livePhaseIndex(phases, buildNow);
+  return `(function(){var e=${JSON.stringify(ends)},n=Date.now(),i=0;while(i<e.length-1&&n>=e[i])i++;if(i!==${built})document.documentElement.setAttribute("data-hero-stale","")})()`;
+}
+
 export function heroArtSizes(w: number): string {
   return `(min-width: 1024px) calc(${w} * (100vh - 64px) / 736), (min-width: 480px) ${Math.round((w * 480) / 390)}px, ${Math.round((w / 390) * 100)}vw`;
 }

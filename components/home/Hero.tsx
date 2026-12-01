@@ -91,6 +91,8 @@ export default function Hero({ phases, cast, buildNow }: { phases: HeroPhase[]; 
       }
       const i = readPick(raw, cast, phases, Date.now());
       setView((v) => (i === v.pick ? v : { pick: i, prev: null, dir: 0, still: true }));
+      // A build from before a phase change hid the column (staleHeroScript).
+      document.documentElement.removeAttribute("data-hero-stale");
       setCanTilt(window.matchMedia("(pointer: coarse)").matches && !reducedMotion());
     };
     restore();
@@ -213,7 +215,14 @@ export default function Hero({ phases, cast, buildNow }: { phases: HeroPhase[]; 
   // Tilt: iOS asks for permission on the tap; a phone that never reports a
   // reading (no sensor, blocked by the browser) says so.
   const stopTilt = useRef<(() => void) | null>(null);
-  useEffect(() => () => stopTilt.current?.(), []);
+  const tiltTimer = useRef(0);
+  useEffect(
+    () => () => {
+      stopTilt.current?.();
+      window.clearTimeout(tiltTimer.current);
+    },
+    [],
+  );
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
   const toggleTilt = async () => {
     if (tilt === "on") {
@@ -245,7 +254,8 @@ export default function Hero({ phases, cast, buildNow }: { phases: HeroPhase[]; 
     const stop = () => window.removeEventListener("deviceorientation", onTilt);
     stopTilt.current = stop;
     setTilt("on");
-    window.setTimeout(() => {
+    window.clearTimeout(tiltTimer.current);
+    tiltTimer.current = window.setTimeout(() => {
       if (heard || stopTilt.current !== stop) return;
       stop();
       stopTilt.current = null;
@@ -314,7 +324,7 @@ export default function Hero({ phases, cast, buildNow }: { phases: HeroPhase[]; 
                 decoding="async"
                 fetchPriority={i === view.pick ? "high" : "low"}
               />
-            ) : (
+            ) : c.face ? (
               // eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize
               <img
                 key={c.slug}
@@ -324,7 +334,7 @@ export default function Hero({ phases, cast, buildNow }: { phases: HeroPhase[]; 
                 alt=""
                 draggable={false}
               />
-            ),
+            ) : null,
           )}
         </div>
 
@@ -338,6 +348,13 @@ export default function Hero({ phases, cast, buildNow }: { phases: HeroPhase[]; 
           </button>
         )}
 
+        {/* Says who's showing after a switch, on every width (the arrows
+            are desktop only). Empty until the first switch, so nothing is
+            read out on load. */}
+        <span className="sr-only" aria-live="polite">
+          {swiped ? `${char.name}, ${view.pick + 1} of ${cast.length}` : ""}
+        </span>
+
         {/* Desktop only (CSS): a mouse can't swipe. */}
         <div className="hs-arrows">
           <button type="button" className="hs-arrow hs-press hs-focus" aria-label="Previous character" onClick={() => go(view.pick - 1, -1)}>
@@ -345,7 +362,7 @@ export default function Hero({ phases, cast, buildNow }: { phases: HeroPhase[]; 
               <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
-          <span className="hs-at" aria-live="polite">
+          <span className="hs-at" aria-hidden="true">
             {view.pick + 1} of {cast.length}
           </span>
           <button type="button" className="hs-arrow hs-press hs-focus" aria-label="Next character" onClick={() => go(view.pick + 1, 1)}>
@@ -446,9 +463,13 @@ export default function Hero({ phases, cast, buildNow }: { phases: HeroPhase[]; 
                             alt=""
                             draggable={false}
                           />
-                        ) : (
+                        ) : c.face ? (
                           // eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize
                           <img className="hs-tile-face" src={c.face} alt="" draggable={false} />
+                        ) : (
+                          <span className="hs-tile-letter" aria-hidden="true">
+                            {c.name.charAt(0)}
+                          </span>
                         )}
                       </button>
                     );

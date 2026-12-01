@@ -1,6 +1,8 @@
 /* Server side of Home's hero: builds the cast from banners.json, the
    character records and renders.json. The page hands the result to the
    client; lib/hero.ts holds the client-safe types and pick logic. */
+import fs from "node:fs";
+import path from "node:path";
 import { bannerMeta, banners, type GameCharacter } from "./data";
 import { getCharacterByName, type CharacterRecordLoose } from "./characters";
 import { elementColor } from "./elements";
@@ -32,11 +34,15 @@ function heroArt(render: FullRender | null): HeroArt | null {
   return { src: render.src, srcSet: render.srcSet, ...frame };
 }
 
+/** Whether a "/images/…" path exists in public/. */
+const publicFileExists = (src: string) => fs.existsSync(path.join(process.cwd(), "public", src));
+
 export function toHeroChar(
   bannerChar: GameCharacter,
   phaseId: string,
   record: CharacterRecordLoose | undefined,
   render: FullRender | null,
+  hasFile: (src: string) => boolean = publicFileExists,
 ): HeroChar {
   const slug = record?.slug ?? slugify(bannerChar.name);
   const name = shortName(bannerChar.name);
@@ -72,7 +78,8 @@ export function toHeroChar(
     pullShort,
     mates,
     art: heroArt(render),
-    face: `/images/chars/${slug}.webp`,
+    // A character with no record may have no portrait either: no broken image.
+    face: hasFile(`/images/chars/${slug}.webp`) ? `/images/chars/${slug}.webp` : null,
   };
 }
 

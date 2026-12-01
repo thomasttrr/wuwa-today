@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { GameCharacter } from "@/lib/data";
-import { defaultPick, heroStatus, heroWhen, livePhaseIndex, heroArtSizes, longSpan, readPick, serializePick, stripLabel, swipeStep, tiltOffset, wrapIndex, type HeroPhase } from "@/lib/hero";
+import { defaultPick, heroStatus, heroWhen, livePhaseIndex, heroArtSizes, longSpan, readPick, serializePick, staleHeroScript, stripLabel, swipeStep, tiltOffset, wrapIndex, type HeroPhase } from "@/lib/hero";
 import { buildHero, toHeroChar } from "@/lib/hero-data";
 
 const at = (s: string) => Date.parse(s);
@@ -91,6 +91,7 @@ describe("toHeroChar", () => {
       "3.8-phase-1",
       undefined,
       null,
+      () => true,
     );
     expect(bare).toMatchObject({
       name: "Test",
@@ -102,6 +103,17 @@ describe("toHeroChar", () => {
       mates: [],
       face: "/images/chars/test.webp",
     });
+  });
+
+  it("has no face when the face file doesn't exist", () => {
+    const c = toHeroChar(
+      { name: "Nobody", element: "Aero", rarity: 5, status: "new", weaponType: "Sword" } as GameCharacter,
+      "3.8-phase-1",
+      undefined,
+      null,
+      () => false,
+    );
+    expect(c.face).toBeNull();
   });
 
   it("frames a render with no hero block from its focus point", () => {
@@ -193,5 +205,38 @@ describe("heroArtSizes", () => {
     // From 1024px the hero is a sticky half: 736 design units fill the
     // height under the 64px bar.
     expect(heroArtSizes(390).startsWith("(min-width: 1024px) calc(390 * (100vh - 64px) / 736), ")).toBe(true);
+  });
+});
+
+describe("staleHeroScript", () => {
+  const phases: HeroPhase[] = [
+    { id: "p1", label: "Phase 1", startsAt: "2026-11-12T10:00:00+08:00", endsAt: "2026-12-03T09:59:00+08:00" },
+    { id: "p2", label: "Phase 2", startsAt: "2026-12-03T10:00:00+08:00", endsAt: "2026-12-22T09:59:00+08:00" },
+  ];
+  // Runs the inline script against a fake <html> and clock.
+  const run = (script: string, now: number) => {
+    const attrs: Record<string, string> = {};
+    const doc = { documentElement: { setAttribute: (k: string, v: string) => (attrs[k] = v) } };
+    new Function("document", "Date", script)(doc, { now: () => now });
+    return attrs;
+  };
+
+  it("marks the page stale when a phase ended after the build", () => {
+    const script = staleHeroScript(phases, at("2026-12-01T12:00:00+08:00"));
+    expect(run(script, at("2026-12-03T10:30:00+08:00"))).toEqual({ "data-hero-stale": "" });
+  });
+
+  it("leaves a fresh build alone", () => {
+    const script = staleHeroScript(phases, at("2026-12-01T12:00:00+08:00"));
+    expect(run(script, at("2026-12-02T12:00:00+08:00"))).toEqual({});
+  });
+
+  it("leaves the last phase alone after it ends, as livePhaseIndex does", () => {
+    const script = staleHeroScript(phases, at("2026-12-10T12:00:00+08:00"));
+    expect(run(script, at("2026-12-25T12:00:00+08:00"))).toEqual({});
+  });
+
+  it("does nothing with no phases", () => {
+    expect(run(staleHeroScript([], 0), 1)).toEqual({});
   });
 });

@@ -46,6 +46,7 @@ import {
   checkRenders,
   checkTierList,
   createReport,
+  heroKey,
 } from "./data-rules.mjs";
 
 const DEFAULT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -83,6 +84,12 @@ export async function collect(root = DEFAULT_ROOT) {
   const bannersFile = readJson("data/banners.json");
   const { bannerIds, selectorIds } = checkBanners(bannersFile, { publicFile }, r);
   const liveBannerIds = new Set((bannersFile.banners ?? []).filter((b) => Date.parse(b.endsAt) > Date.now()).map((b) => b.id));
+  // Home's hero cast: the current version's 5-stars, by name, and their banner.
+  const heroBanners = new Map(
+    (bannersFile.banners ?? [])
+      .filter((b) => b.id.startsWith(`${bannersFile._meta?.version}-`))
+      .flatMap((b) => (b.characters ?? []).filter((c) => c.rarity === 5).map((c) => [heroKey(c.name), b.id])),
+  );
   const eventIds = checkEvents(readJson("data/events.json"), { publicFile, appRoutes }, r);
   checkEventByIdCalls(appSources, eventIds, r);
   checkNews(readJson("data/news.json"), r, { appRoutes });
@@ -97,7 +104,7 @@ export async function collect(root = DEFAULT_ROOT) {
         return { name, error: e.message };
       }
     });
-  const chars = checkCharacters(charFiles, { publicFile, loaderSource: fs.readFileSync(rel("lib/characters.ts"), "utf8"), bannerIds, selectorIds, liveBannerIds }, r);
+  const chars = checkCharacters(charFiles, { publicFile, loaderSource: fs.readFileSync(rel("lib/characters.ts"), "utf8"), bannerIds, selectorIds, liveBannerIds, heroBanners }, r);
   checkTierList(readJson("data/tier-list.json"), chars, r);
   checkPrydwenTiers(readJson("data/tier-list-prydwen.json"), readJson("data/tier-order.json").prydwen, r);
   checkRenders(readJson("data/renders.json"), { publicFile }, r);

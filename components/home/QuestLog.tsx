@@ -48,8 +48,11 @@ export default function QuestLog({ events, version, buildNow }: { events: QuestE
     };
     load();
   }, [version]);
+  // Set by the first tick: the claim line is read out from then on.
+  const [touched, setTouched] = useState(false);
   const toggle = useCallback(
     (id: string) => {
+      setTouched(true);
       setTicks((prev) => {
         const next = new Set(prev);
         if (next.has(id)) next.delete(id);
@@ -113,7 +116,11 @@ export default function QuestLog({ events, version, buildNow }: { events: QuestE
             </button>
           );
         })}
-        <div className="ql-claim" aria-live="polite">
+        {/* Read out after a tick only: the restore on load changes the box too. */}
+        <span className="sr-only" aria-live="polite">
+          {touched ? `${claim.label}: ${fmt(claim.astrite)} Astrite` : ""}
+        </span>
+        <div className="ql-claim">
           <span className="ql-claim-label">{claim.label}</span>
           <b>{fmt(claim.astrite)} Astrite</b>
           <span className="ql-claim-note">{claim.note}</span>

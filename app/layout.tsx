@@ -6,7 +6,7 @@ import Shell from "@/components/shell/Shell";
 import { countdownBootScript } from "@/lib/countdown-boot";
 import { NAV_GROUPS, NAV_ITEMS, navLabel } from "@/lib/nav";
 import { BUILD_NOW, versionNow } from "@/lib/data";
-import { defaultPick } from "@/lib/hero";
+import { defaultPick, staleHeroScript } from "@/lib/hero";
 import { buildHero } from "@/lib/hero-data";
 import "./content.css";
 import "./resonance.css";
@@ -96,6 +96,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: countdownBootScript }} />
+        {/* Before first paint: a build older than the last phase change
+            would show Home's hero the wrong character until it mounts. */}
+        <script dangerouslySetInnerHTML={{ __html: staleHeroScript(hero.phases, BUILD_NOW) }} />
       </head>
       <body className="og rs">
         <a className="skip-link" href="#main">

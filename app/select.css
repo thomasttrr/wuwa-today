@@ -252,6 +252,8 @@ body:not(.rs) {
   cursor: pointer;
   transition: background-color 160ms ease, scale 120ms ease;
 }
+/* It's a link (for no-JS); the old link colours and underline stay off it. */
+:root .sh-desk a.sh-search { color: var(--grey-64); text-decoration: none; }
 .sh-search svg { flex: none; color: var(--paper); }
 .sh-search:hover { background: var(--grey-11); }
 .sh-search:active { scale: 0.97; }

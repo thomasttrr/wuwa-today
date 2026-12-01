@@ -62,19 +62,21 @@ export default function HomeFeed({
     <div className="hf">
       <Ticker input={{ ...ticker, codes, quests }} buildNow={buildNow} />
 
-      <section className="hf-sec hf-news" aria-labelledby="news">
-        <h2 id="news" className="hf-h2">
-          News
-        </h2>
-        <div className="nf-list">
-          {news.map((item) => (
-            <NewsRow key={item.id} item={item} buildNow={buildNow} version={version} />
-          ))}
-          <Link href="/news" className="nf-all hf-press nf-focus">
-            See all news
-          </Link>
-        </div>
-      </section>
+      {news.length > 0 && (
+        <section className="hf-sec hf-news" aria-labelledby="news">
+          <h2 id="news" className="hf-h2">
+            News
+          </h2>
+          <div className="nf-list">
+            {news.map((item) => (
+              <NewsRow key={item.id} item={item} buildNow={buildNow} version={version} />
+            ))}
+            <Link href="/news" className="nf-all hf-press nf-focus">
+              See all news
+            </Link>
+          </div>
+        </section>
+      )}
 
       <QuestLog events={quests} version={version} buildNow={buildNow} />
 

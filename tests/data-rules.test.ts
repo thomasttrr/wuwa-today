@@ -273,6 +273,22 @@ describe("checkCharacters and checkTierList", () => {
     expect(r.warnings[0]).toContain("short verdict");
   });
 
+  it("warns when a hero 5-star's short verdict is for another banner", () => {
+    const r = createReport();
+    const lily = launched("lily", { pull_verdict: { verdict: "Pull", verdict_label: "Pull", banner_id: "3.5-phase-1", published_at: "2026-06-01", short: "Pull" } });
+    checkCharacters([{ name: "lily.json", data: lily }], { ...ctx("@/data/characters/lily.json"), bannerIds: new Set(["3.5-phase-1", "3.8-phase-1"]), heroBanners: new Map([["lily", "3.8-phase-1"]]) }, r);
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toHaveLength(1);
+    expect(r.warnings[0]).toContain("3.8-phase-1");
+  });
+
+  it("doesn't warn when the short verdict is for her banner now", () => {
+    const r = createReport();
+    const lily = launched("lily", { pull_verdict: { verdict: "Pull", verdict_label: "Pull", banner_id: "3.8-phase-1", published_at: "2026-11-06", short: "Pull" } });
+    checkCharacters([{ name: "lily.json", data: lily }], { ...ctx("@/data/characters/lily.json"), heroBanners: new Map([["lily", "3.8-phase-1"]]) }, r);
+    expect(r.warnings).toEqual([]);
+  });
+
   it("rejects a half-flagged pre-release file", () => {
     const r = createReport();
     const half = pre("anna");
