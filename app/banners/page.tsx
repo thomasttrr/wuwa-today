@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import BannersPage, { type FiveRow, type PhaseRows, type PickOne } from "@/components/banners/BannersPage";
 import reruns from "@/data/reruns.json";
 import { getCharacterByName } from "@/lib/characters";
-import { bannerMeta, banners, BUILD_NOW, nextVersion, questEvents, selectors, type Banner } from "@/lib/data";
+import { leakNext } from "@/lib/banners-page";
+import { bannerMeta, banners, BUILD_NOW, nextVersion, nextVersionPending, questEvents, selectors, type Banner } from "@/lib/data";
 import { buildHero } from "@/lib/hero-data";
 import { backAfter, lastRuns, phaseNumber, type RerunData, type Run } from "@/lib/reruns";
 import { V4_PHASES } from "@/lib/v4-banners";
@@ -55,7 +56,9 @@ const backBefore = (runs: Run[], name: string, n: number): number | null => {
 /** Banners: the phase rail, Who to pull, Can you afford it, and the rerun
  *  tracker. The build seeds every clock; the client takes over on mount. */
 export default function BannersRoute() {
-  const hero = buildHero();
+  // The live version's phases, then the next version's once its banners are in.
+  const hero = buildHero(nextVersion && !nextVersionPending ? [bannerMeta.version, nextVersion.version] : [bannerMeta.version]);
+  const next = leakNext(nextVersion ?? null, nextVersionPending);
   const runs = knownRuns();
   const byId = new Map(banners.map((b) => [b.id, b]));
 
@@ -100,7 +103,7 @@ export default function BannersRoute() {
       cast={hero.cast}
       rows={rows}
       pickOne={pickOne}
-      next={nextVersion?.launchAt ? { version: nextVersion.version, launchAt: nextVersion.launchAt } : null}
+      next={next}
       leakBack={leakBack}
       reruns={{ data, runs }}
       quests={questEvents()}

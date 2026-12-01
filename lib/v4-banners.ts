@@ -25,6 +25,9 @@ export interface V4Phase {
   four: string[];
 }
 
+/** The version the leaked lineup below is for. */
+export const V4_VERSION = "4.0";
+
 export const V4_PHASES: V4Phase[] = [
   {
     label: "Phase 1, from Tue Dec 22",

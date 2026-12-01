@@ -83,11 +83,11 @@ export function toHeroChar(
   };
 }
 
-/** The current version's phases in start order, and each one's 5-stars in
- *  banner order. */
-export function buildHero(): { phases: HeroPhase[]; cast: HeroChar[] } {
+/** The current version's phases in start order (or those of `versions`),
+ *  and each one's 5-stars in banner order. */
+export function buildHero(versions: readonly string[] = [bannerMeta.version]): { phases: HeroPhase[]; cast: HeroChar[] } {
   const current = banners
-    .filter((b) => b.id.startsWith(`${bannerMeta.version}-`))
+    .filter((b) => versions.some((v) => b.id.startsWith(`${v}-`)))
     .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
   const phases = current.map((b) => ({ id: b.id, label: b.phase, startsAt: b.startsAt, endsAt: b.endsAt }));
   const cast = current.flatMap((b) =>

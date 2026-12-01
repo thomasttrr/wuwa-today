@@ -6,7 +6,7 @@
     "versionTitle": "Lilies in a Dying Dream"
   },
   "nextVersion": {
-    "_comment": "Drives the 'next version' tab on the /banners phase rail, the home page's next-version hero slide and section, and the fallback copy used after the live version ends. Holds only what Kuro has officially announced: version, title, reveal time, launch day. No phase dates, headliner or reruns. When the real banners for this version go into `banners` below, every surface switches to them on its own; then delete this block.",
+    "_comment": "Drives the 'next version' tab on the /banners phase rail, the home page's next-version hero slide and section, and the fallback copy used after the live version ends. Holds only what Kuro has officially announced: version, title, reveal time, launch day. No phase dates, headliner or reruns. When the real banners for this version go into `banners` below, every surface switches to them on its own and the Banners rail shows both versions' phases; delete this block when `_meta.version` moves to this version.",
     "version": "4.0",
     "title": "Embers of the Everbright",
     "revealAt": "2026-11-17T22:05:00-05:00",

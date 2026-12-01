@@ -60,7 +60,11 @@ export default function PhasePanel({
   let timer: { label: string; when: string; value: string; pct: number | null };
   if (tab.leak || !phase) {
     const at = launchAt ?? new Date(now).toISOString();
-    timer = { label: "Starts in", when: `${formatServerWeekday(at)}, time not announced`, value: `${serverDaysTo(Date.parse(at), now)} days`, pct: null };
+    const days = serverDaysTo(Date.parse(at), now);
+    timer =
+      now < Date.parse(at)
+        ? { label: "Starts in", when: `${formatServerWeekday(at)}, time not announced`, value: `${days} day${days === 1 ? "" : "s"}`, pct: null }
+        : { label: "Out since", when: formatServerWeekday(at), value: "Banners not in yet", pct: null };
   } else if (tab.state === "soon") {
     timer = { label: "Starts in", when: heroWhen(phase.startsAt), value: longSpan(Date.parse(phase.startsAt) - now), pct: null };
   } else if (tab.state === "live") {

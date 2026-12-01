@@ -7,6 +7,7 @@ import { formatServerDay, formatServerWeekday, relSpan } from "./dates";
 import { livePhaseIndex, type HeroChar, type HeroPhase } from "./hero";
 import { DEFAULT_INPUT, normalizeInput, pullsFor, RULES, type PullInput } from "./pulls";
 import { questLog, stillToClaim, unlocking, type QuestEvent } from "./quests";
+import { V4_VERSION } from "./v4-banners";
 
 /* ---------- the phase rail ---------- */
 
@@ -30,6 +31,38 @@ const UTC8 = 8 * 3_600_000;
 export const serverDaysTo = (to: number, from: number): number =>
   Math.max(0, Math.floor((to + UTC8) / DAY) - Math.floor((from + UTC8) / DAY));
 
+/** The phase running at `now` (start <= now < end), or null in a gap
+ *  between phases and after the last. */
+export function runningPhase(phases: readonly HeroPhase[], now: number): number | null {
+  const i = phases.findIndex((p) => now >= Date.parse(p.startsAt) && now < Date.parse(p.endsAt));
+  return i < 0 ? null : i;
+}
+
+/** The first phase still to start, or null. */
+export function comingPhase(phases: readonly HeroPhase[], now: number): number | null {
+  const i = phases.findIndex((p) => now < Date.parse(p.startsAt));
+  return i < 0 ? null : i;
+}
+
+/** The next version for the leak tab: only while it's announced with a
+ *  launch day, has no banners in banners.json yet, and is the version the
+ *  leaked lineup is for. */
+export function leakNext(
+  next: { version: string; launchAt?: string | null } | null,
+  pending: boolean,
+): { version: string; launchAt: string } | null {
+  if (!next?.launchAt || !pending || next.version !== V4_VERSION) return null;
+  return { version: next.version, launchAt: next.launchAt };
+}
+
+/** What to say when no banner is running and none is scheduled. */
+export function idleLine(next: { version: string; launchAt: string } | null, now: number): string {
+  if (!next) return "No banner is running right now.";
+  return now < Date.parse(next.launchAt)
+    ? `Version ${next.version} launches ${formatServerWeekday(next.launchAt)}. Kuro hasn’t announced its banners yet.`
+    : `Version ${next.version} is out. Its banners go up here once Kuro’s notice is checked.`;
+}
+
 /** One tab per phase, then the next version's leak tab while it has no phases here. */
 export function bannerTabs(
   phases: readonly HeroPhase[],
@@ -46,22 +79,22 @@ export function bannerTabs(
     return { ...base, state: "live", top: "Live now", left: `${relSpan(end - now)} left`, fill };
   });
   if (next && !phases.some((p) => p.id.startsWith(`${next.version}-`))) {
-    const days = serverDaysTo(Date.parse(next.launchAt), now);
-    tabs.push({
-      id: "leak",
-      name: next.version,
-      state: "soon",
-      leak: true,
-      top: `From ${formatServerDay(next.launchAt)}`,
-      left: `in ${days} day${days === 1 ? "" : "s"}`,
-      fill: 0,
-    });
+    const launch = Date.parse(next.launchAt);
+    const days = serverDaysTo(launch, now);
+    tabs.push(
+      now < launch
+        ? { id: "leak", name: next.version, state: "soon", leak: true, top: `From ${formatServerDay(next.launchAt)}`, left: `in ${days} day${days === 1 ? "" : "s"}`, fill: 0 }
+        : { id: "leak", name: next.version, state: "live", leak: true, top: "Out now", left: "Banners not in yet", fill: 100 },
+    );
   }
   return tabs;
 }
 
-/** The Home pick's phase, but never one that has ended while a later one runs. */
-export function openingPhase(pickPhase: number | null, phases: readonly HeroPhase[], now: number): number {
+/** The Home pick's phase, but never one that has ended while a later one
+ *  runs; once every phase has ended, the next version's tab when there is one. */
+export function openingPhase(pickPhase: number | null, phases: readonly HeroPhase[], now: number, tabCount = phases.length): number {
+  const last = phases[phases.length - 1];
+  if (last && now >= Date.parse(last.endsAt) && tabCount > phases.length) return phases.length;
   return Math.max(pickPhase ?? 0, livePhaseIndex(phases, now));
 }
 

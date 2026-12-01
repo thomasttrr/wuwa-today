@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { formatServerWeekday } from "@/lib/dates";
+import { comingPhase, idleLine, runningPhase } from "@/lib/banners-page";
 import { livePhaseIndex, type HeroPhase } from "@/lib/hero";
 import { waitingRows, type RerunData, type Run } from "@/lib/reruns";
 import { joinNames } from "@/lib/ticker";
@@ -17,25 +18,30 @@ export default function RerunList({
   rows,
   pickOne,
   reruns,
+  next,
   now,
 }: {
   phases: HeroPhase[];
   rows: PhaseRows[];
   pickOne: PickOne | null;
   reruns: { data: RerunData; runs: Run[] };
+  /** The next version while its leaked lineup is shown; null hides the leak chips. */
+  next: { version: string; launchAt: string } | null;
   now: number;
 }) {
   const [open, setOpen] = useState(false);
-  const live = livePhaseIndex(phases, now);
-  const current = rows[live];
-  const all = current?.number ? waitingRows(reruns.data, reruns.runs, current.number, v4Leaks()) : [];
+  // Phases waiting count from the live phase (in a gap, the one about to start).
+  const current = rows[livePhaseIndex(phases, now)];
+  const all = current?.number ? waitingRows(reruns.data, reruns.runs, current.number, next ? v4Leaks() : {}) : [];
   const shown = open ? all : all.slice(0, SHOWN);
 
-  const onNow = current ? joinNames(current.five.map((f) => f.char.name)) : "";
+  const running = runningPhase(phases, now);
+  const coming = comingPhase(phases, now);
+  const onNow = running !== null && rows[running] ? joinNames(rows[running].five.map((f) => f.char.name)) : "";
   const pickOneLive = pickOne && now >= Date.parse(pickOne.startsAt) && now < Date.parse(pickOne.endsAt);
-  // Who comes back next phase, and after how long; only while it's still to come.
-  const next = phases[live + 1] && now < Date.parse(phases[live + 1].startsAt) ? rows[live + 1] : undefined;
-  const back = (next?.five ?? []).filter((f) => f.back !== null);
+  // Who comes back next phase, and after how long.
+  const upNext = coming !== null ? rows[coming] : undefined;
+  const back = (upNext?.five ?? []).filter((f) => f.back !== null);
   const backText = joinNames(back.map((f, i) => `${f.char.name} after ${i === 0 ? phasesWord(f.back!) : f.back}`));
 
   if (all.length === 0) return null;
@@ -49,9 +55,14 @@ export default function RerunList({
           {pickOneLive && ` On the pick-one banner: ${joinNames(pickOne.pool.map((p) => p.name))}.`}
         </p>
       )}
-      {next && back.length > 0 && (
+      {coming !== null && back.length > 0 && (
         <p className="bn-wait-line">
-          <b>Back {formatServerWeekday(phases[live + 1].startsAt)}:</b> {backText}.
+          <b>Back {formatServerWeekday(phases[coming].startsAt)}:</b> {backText}.
+        </p>
+      )}
+      {running === null && coming === null && !pickOneLive && (
+        <p className="bn-wait-line">
+          <b>On a banner now:</b> nothing. {idleLine(next, now)}
         </p>
       )}
       <ul id="bn-wait-list" className="bn-wait">

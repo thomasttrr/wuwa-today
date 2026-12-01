@@ -4,11 +4,15 @@ import {
   bannerTabs,
   DEFAULT_ACCOUNT,
   eventAstrite,
+  comingPhase,
   headerColor,
+  idleLine,
+  leakNext,
   openingPhase,
   parseAfford,
   planWhen,
   PULL_PLANS,
+  runningPhase,
   serializeAfford,
   type Afford,
 } from "@/lib/banners-page";
@@ -24,6 +28,8 @@ const NEXT = { version: "4.0", launchAt: "2026-12-22T00:00:00+08:00" };
 const at = (iso: string) => Date.parse(iso);
 const NOV20 = at("2026-11-20T12:00:00+08:00");
 const DEC5 = at("2026-12-05T12:00:00+08:00");
+const GAP = at("2026-12-03T09:59:30+08:00");
+const AFTER = at("2026-12-21T12:00:00+08:00");
 
 describe("bannerTabs", () => {
   it("labels each phase and the leak tab", () => {
@@ -61,6 +67,53 @@ describe("openingPhase", () => {
   it("opens on the live phase with no pick", () => {
     expect(openingPhase(null, PHASES, NOV20)).toBe(0);
     expect(openingPhase(null, PHASES, DEC5)).toBe(1);
+  });
+});
+
+describe("runningPhase", () => {
+  it("is the phase whose window holds now, on the second", () => {
+    expect(runningPhase(PHASES, NOV20)).toBe(0);
+    expect(runningPhase(PHASES, at("2026-12-03T09:58:59+08:00"))).toBe(0);
+    expect(runningPhase(PHASES, at("2026-12-03T10:00:00+08:00"))).toBe(1);
+  });
+  it("is null in the gap between phases and after the last", () => {
+    expect(runningPhase(PHASES, GAP)).toBeNull();
+    expect(runningPhase(PHASES, AFTER)).toBeNull();
+  });
+});
+
+describe("comingPhase", () => {
+  it("is the next phase still to start", () => {
+    expect(comingPhase(PHASES, NOV20)).toBe(1);
+    expect(comingPhase(PHASES, GAP)).toBe(1);
+    expect(comingPhase(PHASES, DEC5)).toBeNull();
+  });
+});
+
+describe("after the version ends", () => {
+  it("opens on the next version's tab, not an ended phase", () => {
+    expect(openingPhase(1, PHASES, AFTER, 3)).toBe(2);
+    expect(openingPhase(1, PHASES, AFTER, 2)).toBe(1);
+    expect(openingPhase(0, PHASES, DEC5, 3)).toBe(1);
+  });
+  it("says the leak tab's version is out once launch day passes", () => {
+    const leak = bannerTabs(PHASES, NEXT, at("2026-12-23T12:00:00+08:00"))[2];
+    expect(leak).toMatchObject({ state: "live", top: "Out now", left: "Banners not in yet", fill: 100 });
+  });
+  it("says what's next when nothing is running and nothing is scheduled", () => {
+    expect(idleLine(NEXT, AFTER)).toBe("Version 4.0 launches Tue Dec 22. Kuro hasn’t announced its banners yet.");
+    expect(idleLine(NEXT, at("2026-12-23T12:00:00+08:00"))).toBe("Version 4.0 is out. Its banners go up here once Kuro’s notice is checked.");
+    expect(idleLine(null, AFTER)).toBe("No banner is running right now.");
+  });
+});
+
+describe("leakNext", () => {
+  it("shows the leak tab only while 4.0 is announced without banners", () => {
+    expect(leakNext({ version: "4.0", launchAt: NEXT.launchAt }, true)).toEqual(NEXT);
+    expect(leakNext({ version: "4.0", launchAt: NEXT.launchAt }, false)).toBeNull();
+    expect(leakNext({ version: "4.0" }, true)).toBeNull();
+    expect(leakNext({ version: "4.1", launchAt: NEXT.launchAt }, true)).toBeNull();
+    expect(leakNext(null, true)).toBeNull();
   });
 });
 

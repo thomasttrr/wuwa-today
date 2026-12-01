@@ -101,7 +101,7 @@ export default function BannersPage({
   const [view, setView] = useState<{ chosen: number | null; dir: number; swap: number }>({ chosen: null, dir: 0, swap: 0 });
 
   const last = tabs.length - 1;
-  const tab = Math.min(view.chosen ?? openingPhase(pickPhase < 0 ? null : pickPhase, phases, now), last);
+  const tab = Math.min(view.chosen ?? openingPhase(pickPhase < 0 ? null : pickPhase, phases, now, tabs.length), last);
   const step = (k: number) => {
     const to = Math.max(0, Math.min(last, k));
     if (to !== tab) setView((v) => ({ chosen: to, dir: to > tab ? 1 : -1, swap: v.swap + 1 }));
@@ -241,7 +241,7 @@ export default function BannersPage({
 
       <WhoToPull cast={cast} phases={phases} version={version} now={now} />
       <AffordCalc quests={quests} version={version} now={now} />
-      <RerunList phases={phases} rows={rows} pickOne={pickOne} reruns={reruns} now={now} />
+      <RerunList phases={phases} rows={rows} pickOne={pickOne} reruns={reruns} next={next} now={now} />
     </div>
   );
 }
