@@ -1,6 +1,8 @@
 import bannersRaw from "../data/banners.json";
 import codesRaw from "../data/codes.json";
 import eventsRaw from "../data/events.json";
+import newsRaw from "../data/news.json";
+import { newestFirst, type NewsItem } from "./news";
 import outfitsRaw from "../data/outfits.json";
 import versionNotesRaw from "../data/version-notes.json";
 import launchRaw from "../data/launch.json";
@@ -170,6 +172,10 @@ export const codesMeta = (codesRaw as { _meta: { updatedAt: string } })._meta;
 
 export const events = (eventsRaw as { events: GameEvent[] }).events;
 export const eventsMeta = (eventsRaw as { _meta: { updatedAt: string } })._meta;
+
+/** News from data/news.json, newest first (Muse writes it; see lib/news.ts). */
+export const news: NewsItem[] = newestFirst((newsRaw as { items: NewsItem[] }).items);
+export const newsMeta = (newsRaw as { _meta: { updatedAt: string } })._meta;
 
 export interface OutfitItem {
   id: string;

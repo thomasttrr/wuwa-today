@@ -7,6 +7,7 @@ import {
   checkConveneRules,
   checkEventByIdCalls,
   checkEvents,
+  checkNews,
   checkPrydwenTiers,
   checkRedirects,
   checkRenders,
@@ -143,6 +144,53 @@ describe("checkEvents", () => {
     const r = createReport();
     checkEventByIdCalls([{ path: "app/x/page.tsx", text: 'eventById("tower"); eventById( "gone" )' }], new Set(["tower"]), r);
     expect(r.errors).toEqual(['app/x/page.tsx: eventById("gone") — no such event in data/events.json']);
+  });
+});
+
+describe("checkNews", () => {
+  const item = (over: Record<string, unknown> = {}) => ({
+    id: "2026-11-28-anna-weapon",
+    kind: "leak",
+    tag: "Datamined",
+    publishedAt: "2026-11-28T12:00:00+08:00",
+    timeKnown: false,
+    headline: "Anna's signature weapon",
+    body: "A 5-star Rectifier.",
+    spoiler: false,
+    sources: [{ name: "Nanoka", url: "https://nanoka.cc/" }],
+    ...over,
+  });
+  const code = (over: Record<string, unknown> = {}) =>
+    item({ id: "2026-11-30-code", kind: "code", tag: "Official", code: "WUTHERINGGIFT", rewards: "50 Astrite", expiresAt: null, ...over });
+  const errorsFor = (items: unknown[]) => {
+    const r = createReport();
+    checkNews({ _meta: { updatedAt: "2026-11-30T12:00:00+08:00" }, items }, r);
+    return r.errors;
+  };
+  const one = (items: unknown[], words: string) => {
+    const errors = errorsFor(items);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain(words);
+  };
+
+  it("passes a clean leak and a clean code item", () => {
+    expect(errorsFor([item(), code()])).toEqual([]);
+  });
+  it("requires a headline", () => one([item({ headline: undefined })], "headline"));
+  it("rejects an unknown kind", () => one([item({ kind: "rumour" })], "unknown kind"));
+  it("rejects an unknown tag", () => one([item({ tag: "Hearsay" })], "unknown tag"));
+  it("needs an offset on publishedAt", () => one([item({ publishedAt: "2026-11-27T12:00:00" })], "needs a UTC offset"));
+  it("needs http source urls", () => one([item({ sources: [{ name: "x", url: "ftp://x.y" }] })], "http"));
+  it("needs at least one source", () => one([item({ sources: [] })], "source"));
+  it("caps the headline at 60 characters", () => one([item({ headline: "h".repeat(61) })], "61 characters"));
+  it("caps the body at 320 characters", () => one([item({ body: "b".repeat(321) })], "321 characters"));
+  it("rejects duplicate ids", () => one([item(), item()], "duplicate id"));
+  it("keeps notices Official", () => one([item({ kind: "notice", tag: "Single leak" })], "must be Official"));
+  it("needs the code on code items", () => one([code({ code: undefined })], "code"));
+  it("checks links against the site's pages", () => {
+    const r = createReport();
+    checkNews({ items: [item({ link: "/leaks" }), item({ id: "b", link: "/no-such-page" })] }, r, { appRoutes: new Set(["/leaks"]) });
+    expect(r.errors).toEqual(["news.json b: link points at a page that doesn't exist: /no-such-page"]);
   });
 });
 

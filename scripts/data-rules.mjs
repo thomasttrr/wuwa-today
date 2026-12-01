@@ -44,6 +44,45 @@ export function createReport() {
 
 const hours = (ms) => Math.round((ms / 3_600_000) * 10) / 10;
 
+// ---------- news ----------
+export const NEWS_KINDS = new Set(["notice", "leak", "code", "reveal"]);
+export const NEWS_TAG_NAMES = new Set(["Official", "Datamined", "In-game lore", "Repeated leak", "Single leak", "Speculation"]);
+const NEWS_LIMITS = [["headline", 60], ["body", 320]];
+
+/** data/news.json, written by Muse. Field rules: docs/superpowers/specs/2026-11-30-muse-news-prompt.md.
+    `ctx.appRoutes`, when given, checks each item's `link` against the site's pages. */
+export function checkNews(file, r, ctx = {}) {
+  const ids = new Set();
+  for (const n of file.items ?? []) {
+    const w = `news.json ${n.id ?? n.headline ?? "(no id)"}`;
+    if (!n.id) r.err(w, "missing id");
+    else if (ids.has(n.id)) r.err(w, "duplicate id");
+    ids.add(n.id);
+    if (!NEWS_KINDS.has(n.kind)) r.err(w, `unknown kind: ${n.kind}`);
+    if (!NEWS_TAG_NAMES.has(n.tag)) r.err(w, `unknown tag: ${n.tag}`);
+    else if (n.kind !== "leak" && NEWS_KINDS.has(n.kind) && n.tag !== "Official") r.err(w, `${n.kind} items must be Official, not ${n.tag}`);
+    if (!isDate(n.publishedAt)) r.err(w, `publishedAt is not a date: ${notDate(n.publishedAt)}`);
+    if (typeof n.timeKnown !== "boolean") r.err(w, "timeKnown must be true or false");
+    if (typeof n.spoiler !== "boolean") r.err(w, "spoiler must be true or false");
+    for (const [field, max] of NEWS_LIMITS) {
+      const v = n[field];
+      if (typeof v !== "string" || !v.trim()) r.err(w, `missing ${field}`);
+      else if (v.length > max) r.err(w, `${field} is ${v.length} characters, ${max} at most`);
+    }
+    if (!Array.isArray(n.sources) || n.sources.length === 0) r.err(w, "needs at least one source");
+    else for (const s of n.sources) if (!s?.name || !isHttpUrl(s.url)) r.err(w, `each source needs a name and an http(s) url: ${s?.url}`);
+    if (n.kind === "code") {
+      if (!n.code) r.err(w, "code items need the code");
+      if (!n.rewards) r.err(w, "code items need the rewards");
+      if (!("expiresAt" in n) || (n.expiresAt !== null && !isDate(n.expiresAt))) r.err(w, "code items need expiresAt (a date with an offset, or null)");
+    }
+    if (n.link !== undefined) {
+      if (typeof n.link !== "string" || !n.link.startsWith("/")) r.err(w, `link must be a path on this site: ${n.link}`);
+      else if (ctx.appRoutes && !ctx.appRoutes.has(n.link.split(/[?#]/)[0])) r.err(w, `link points at a page that doesn't exist: ${n.link}`);
+    }
+  }
+}
+
 // ---------- banners ----------
 /** @returns {{ bannerIds: Set<string>, selectorIds: Set<string> }} */
 export function checkBanners(file, ctx, r) {
