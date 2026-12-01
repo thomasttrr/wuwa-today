@@ -1,0 +1,68 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { hashId } from "@/lib/hash";
+import { getCharacter, getCharacterByName } from "@/lib/characters";
+import { banners } from "@/lib/data";
+import { getPrefarmGuide, prefarmGuides, prefarmHref } from "@/lib/prefarm";
+
+describe("hashId", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+  it("decodes the fragment without the #", () => {
+    vi.stubGlobal("location", { hash: "#ev-card-tower%20reset" });
+    expect(hashId()).toBe("ev-card-tower reset");
+  });
+  it("is empty for no fragment", () => {
+    vi.stubGlobal("location", { hash: "" });
+    expect(hashId()).toBe("");
+  });
+  it("is empty instead of throwing on a malformed escape", () => {
+    vi.stubGlobal("location", { hash: "#%E0%A4%A" });
+    expect(hashId()).toBe("");
+  });
+});
+
+describe("prefarmHref", () => {
+  // data/prefarm.json is empty between versions; the loop covers whatever it holds.
+  it("points every pre-farm guide at its character page, at #farming when the page has that section", () => {
+    for (const g of prefarmGuides) {
+      const slug = g.character_slug ?? g.slug;
+      const href = prefarmHref(g.slug);
+      expect(getCharacter(slug), `${g.slug} → character ${slug}`).toBeDefined();
+      expect(href).toBe(getCharacter(slug)!.materials ? `/characters/${slug}#farming` : `/characters/${slug}`);
+    }
+  });
+  it("links to #farming only when the character page renders a Farming section", () => {
+    expect(getCharacter("lily")?.materials).toBeTruthy();
+    expect(prefarmHref("lily")).toBe("/characters/lily#farming");
+    expect(getCharacter("anna")?.materials).toBeFalsy();
+    expect(prefarmHref("anna")).toBe("/characters/anna");
+  });
+  it("falls back to the plain character page for a slug with no guide", () => {
+    expect(getPrefarmGuide("no-such-character")).toBeUndefined();
+    expect(prefarmHref("no-such-character")).toBe("/characters/no-such-character");
+  });
+});
+
+describe("banner names resolve to characters", () => {
+  // The pull planner's phase track draws a portrait per 5-star (audit M8).
+  it("every 5-star on a banner maps to a character record", () => {
+    for (const b of banners) {
+      for (const c of b.characters.filter((x) => x.rarity === 5)) {
+        expect(getCharacterByName(c.name), `${b.id}: ${c.name}`).toBeDefined();
+      }
+    }
+  });
+});
+
+describe("home 4.0 takeover gate", () => {
+  it("shows only for a pending, dated 4.0", async () => {
+    const { hasV4Takeover, V4_VERSION } = await import("@/lib/v4-cast");
+    expect(V4_VERSION).toBe("4.0");
+    expect(hasV4Takeover({ version: "4.0", launchLabel: "Dec 22, 2026" }, true)).toBe(true);
+    expect(hasV4Takeover({ version: "4.0", launchLabel: "Dec 22, 2026" }, false)).toBe(false);
+    expect(hasV4Takeover({ version: "4.0" }, true)).toBe(false);
+    expect(hasV4Takeover({ version: "4.1", launchLabel: "Feb 2, 2027" }, true)).toBe(false);
+    expect(hasV4Takeover(null, true)).toBe(false);
+  });
+});

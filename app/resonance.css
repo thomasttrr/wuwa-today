@@ -475,7 +475,7 @@ body.rs .rs-palette-field input:focus-visible { outline: none; }
 }
 .rs-palette-opt {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) auto;
+  grid-template-columns: 32px minmax(0, 1fr);
   align-items: center;
   gap: 0.8rem;
   padding: 0.5rem 0.7rem;
@@ -896,3 +896,10 @@ html { scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
 /* FallingLilies — decorative petal drift for Lily's launch. The falling
    span is as tall as its layer, so translateY % tracks the layer height.
    Motion only under no-preference; the layer is gone entirely on reduce. */
+
+/* Palette results, grouped by kind (components/CommandPalette.tsx). */
+.rs-palette-group + .rs-palette-group { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--rs-line-soft); }
+.rs-palette-group-h { margin: 0; padding: 0.45rem 0.7rem 0.25rem; font-size: var(--fs-1); letter-spacing: 0.01em; color: var(--am-gold-hi, var(--rs-ink-3)); }
+.rs-palette-text { display: grid; min-width: 0; gap: 0.05rem; }
+.rs-palette-text .rs-palette-hint { overflow: hidden; text-overflow: ellipsis; }
+.rs-palette-glyph { font-size: var(--fs-2); }

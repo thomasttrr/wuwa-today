@@ -183,3 +183,94 @@
   .pp-seg button { font-size: var(--fs-2); }
   .pp-acc-face { --s: 72px !important; }
 }
+
+/* --- pull calculator (components/PullCalculator.tsx) ---
+   Aftermath: solid slate tile, gold hairline + inner keyline, no glow. The
+   verdict is the only large type; numbers are set in the mono face. */
+.pp-calc {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1px solid rgb(185 155 104 / 0.22);
+  border-radius: var(--rs-r-tile);
+  background: rgb(185 155 104 / 0.16);
+  box-shadow: inset 0 0 0 3px var(--rs-surface), inset 0 0 0 4px rgb(185 155 104 / 0.1);
+}
+@media (min-width: 860px) {
+  .pp-calc { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
+.pp-calc-form, .pp-calc-out { min-width: 0; padding: 1.2rem 1.25rem; background: var(--rs-surface); }
+.pp-calc-form { display: grid; gap: 1.1rem; }
+.pp-calc-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; gap: 0.6rem; }
+.pp-calc-form legend {
+  padding: 0 0 0.35rem;
+  font-family: var(--rs-display);
+  font-weight: 600;
+  font-size: var(--fs-6);
+  color: var(--am-gold-hi, var(--rs-ink));
+}
+.pp-calc-row { display: grid; gap: 0.6rem; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+.pp-calc-field { display: grid; align-content: start; gap: 0.3rem; min-width: 0; }
+.pp-calc-label { font-size: var(--fs-2); color: var(--rs-ink-3); }
+.pp-calc-hint { font-family: var(--rs-mono); font-size: var(--fs-1); color: var(--rs-ink-3); }
+.pp-calc-field input,
+.pp-calc-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 0.7rem;
+  border-radius: var(--rs-r-ctl);
+  border: 1px solid rgb(185 155 104 / 0.28);
+  background: rgb(255 255 255 / 0.03);
+  color: var(--rs-ink);
+  font-family: var(--rs-mono);
+  font-size: var(--fs-4);
+}
+.pp-calc-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 1.8rem;
+  font-family: inherit;
+  background: rgb(255 255 255 / 0.03) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23d9c49b' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 0.7rem center;
+  cursor: pointer;
+}
+.pp-calc-field select option { background: #15171d; color: #f3f3f6; }
+.pp-calc-field input:focus-visible,
+.pp-calc-field select:focus-visible { outline: 1px solid var(--am-gold-hi, var(--el)); outline-offset: 1px; border-color: transparent; }
+.pp-calc-field input::placeholder { color: var(--rs-ink-3); }
+.pp-calc-check { display: flex; align-items: flex-start; gap: 0.6rem; font-size: var(--fs-3); line-height: 1.45; color: var(--rs-ink-2); cursor: pointer; }
+.pp-calc-check input { flex: none; width: 18px; height: 18px; margin: 0.1rem 0 0; accent-color: var(--am-gold, var(--el)); }
+
+.pp-calc-out { display: grid; align-content: start; gap: 0.85rem; }
+.pp-calc-kicker { margin: 0; font-size: var(--fs-3); color: var(--rs-ink-3); }
+.pp-calc[data-verdict="covered"] .pp-calc-kicker { color: var(--am-gold-hi, var(--el)); }
+.pp-calc-verdict {
+  margin: 0;
+  font-family: var(--rs-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 4.2vw, 2.1rem);
+  line-height: 1.1;
+  color: var(--rs-ink);
+  overflow-wrap: anywhere;
+}
+.pp-calc[data-verdict="nothing"] .pp-calc-verdict { font-size: var(--fs-7); color: var(--rs-ink-2); }
+.pp-calc-aside { font-family: var(--rs-mono); font-size: var(--fs-3); font-weight: 400; color: var(--rs-ink-3); white-space: nowrap; }
+.pp-calc-facts { margin: 0; display: grid; gap: 0; border-top: 1px solid rgb(185 155 104 / 0.18); }
+.pp-calc-facts > div { display: grid; grid-template-columns: minmax(7.5rem, auto) minmax(0, 1fr); gap: 0.75rem; padding: 0.55rem 0; border-bottom: 1px solid var(--rs-line-soft); }
+.pp-calc-facts dt { font-size: var(--fs-2); color: var(--rs-ink-3); }
+.pp-calc-facts dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font-family: var(--rs-mono); font-size: var(--fs-3); color: var(--rs-ink); }
+.pp-calc-facts dd .pp-calc-aside { font-size: var(--fs-2); }
+.pp-calc-note { margin: 0; font-size: var(--fs-2); line-height: 1.55; color: var(--rs-ink-3); }
+.pp-calc-note a { color: var(--am-gold-hi, var(--el)); }
+.pp-calc-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0; font-size: var(--fs-2); color: var(--rs-ink-3); }
+.pp-calc-reset {
+  min-height: 36px;
+  padding: 0 0.9rem;
+  border-radius: var(--rs-r-ctl);
+  border: 1px solid rgb(185 155 104 / 0.45);
+  background: transparent;
+  color: var(--rs-ink-2);
+  font: inherit;
+  cursor: pointer;
+}
+.pp-calc-reset:hover { border-color: var(--am-gold-hi); color: var(--rs-ink); }

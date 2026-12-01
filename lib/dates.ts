@@ -98,6 +98,20 @@ export function formatSpan(ms: number): string {
   return `${Math.max(1, m)}m`;
 }
 
+/**
+ * "14d 6h", "5h 12m", "38m": the home page's short relative span. Unlike
+ * formatSpan it keeps a zero second part ("1d 0h") and floors to "0m", and it
+ * must stay identical to S() in lib/countdown-boot.ts, which paints the same
+ * text before hydration (tests/countdown-boot.test.ts checks the pair).
+ */
+export function relSpan(ms: number): string {
+  const v = Math.max(0, ms);
+  const d = Math.floor(v / 86_400_000);
+  const h = Math.floor((v % 86_400_000) / 3_600_000);
+  const m = Math.floor((v % 3_600_000) / 60_000);
+  return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`;
+}
+
 /** Format a game date in server time + note, e.g. "Oct 26, 2026 (estimated)". */
 export function formatServerDateWithNote(iso: string | null, note?: string): string {
   const base = formatServerDate(iso);

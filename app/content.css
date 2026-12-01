@@ -1627,3 +1627,7 @@ body.og { overflow-x: clip; }
 .og-gloss-term strong {
   color: var(--rs-ink);
 }
+
+/* Glossary terms are search targets (#term-<slug>): clear the nav, mark the hit. */
+.og-gloss-term[id] { scroll-margin-top: calc(var(--nav-h, 64px) + 16px); }
+.og-gloss-term:target { box-shadow: inset 2px 0 0 var(--am-gold, var(--el)); background: rgb(185 155 104 / 0.07); }

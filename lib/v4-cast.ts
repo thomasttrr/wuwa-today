@@ -14,10 +14,23 @@ export interface V4Resonator {
   accent: string;
 }
 
+/** The version this file describes. The home takeover only uses it for this version. */
+export const V4_VERSION = "4.0";
 export const V4_TITLE = "Embers of the Everbright";
 export const V4_TRAILER = "Beneath Promeus's Embrace";
 /** Start of launch day in server time (UTC+8). Kuro gave the date, not the hour. */
 export const V4_LAUNCH_DAY = "2026-12-22T00:00:00+08:00";
+
+/**
+ * Whether the home page may show the 4.0 takeover (hero slide + New
+ * Federation band): the next version is announced with a launch date, its
+ * banners aren't entered yet, and it IS 4.0. Once banners.json names 4.1 as
+ * the next version, this file's 4.0 title, trailer and cast would be wrong,
+ * so the takeover hides until a takeover for that version is written.
+ */
+export function hasV4Takeover(next: { version: string; launchLabel?: string } | null, pending: boolean): boolean {
+  return !!next?.launchLabel && pending && next.version === V4_VERSION;
+}
 
 export const V4_CAST: V4Resonator[] = [
   {

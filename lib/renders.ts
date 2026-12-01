@@ -41,7 +41,7 @@ const renders = rendersData.renders as Record<string, Render>;
 
 export function thumbFor(slug: string | null | undefined, portrait?: string | null): Thumb | null {
   const r = slug ? renders[slug] : undefined;
-  if (r) {
+  if (r && r.sizes.length > 0) {
     const smallest = r.sizes.reduce((a, b) => (b.w < a.w ? b : a));
     const all = candidates(r);
     return {
@@ -74,7 +74,7 @@ export interface FullRender {
  *  size in the srcset, so the browser picks the sharpest file it needs. */
 export function fullRender(slug: string | null | undefined): FullRender | null {
   const r = slug ? renders[slug] : undefined;
-  if (!r) return null;
+  if (!r || r.sizes.length === 0) return null;
   const sorted = [...r.sizes].sort((a, b) => a.w - b.w);
   const big = sorted[sorted.length - 1];
   return {

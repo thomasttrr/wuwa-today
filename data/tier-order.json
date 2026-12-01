@@ -1,0 +1,4 @@
+{
+  "_note": "Tier rows, best first. lib/tier-rank.ts (the tier explorer, banner and tier pages) and scripts/check-data.mjs both read this list, so a tier letter added to tier-list-prydwen.json must be added here too or the build fails.",
+  "prydwen": ["T0", "T0.5", "T1", "T1.5", "T2", "T3", "T4"]
+}

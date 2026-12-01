@@ -9,11 +9,13 @@ import editorial from "@/data/tier-list.json";
 import { characters } from "@/lib/characters";
 import { elementColor } from "@/lib/elements";
 import { thumbFor, type Thumb } from "@/lib/renders";
+import { bestPlacement, PRYDWEN_TIERS } from "@/lib/tier-rank";
+
+export { PRYDWEN_TIERS };
 
 export type TierRole = "DPS" | "Hybrid" | "Support";
 export type SourceKey = "prydwen" | "value" | "ours";
 
-export const PRYDWEN_TIERS = ["T0", "T0.5", "T1", "T1.5", "T2", "T3", "T4"];
 export const OUR_TIERS = editorial.tiers.map((t) => t.tier);
 export const OUR_TIER_LABELS: Record<string, string> = Object.fromEntries(
   editorial.tiers.map((t) => [t.tier, t.label])
@@ -55,6 +57,8 @@ export interface TierModel {
     oursUpdated: string;
     oursNote: string;
   };
+  /** Our editorial tier rows, best first (data/tier-list.json order). */
+  oursOrder: string[];
   unranked: { slug: string; name: string }[];
 }
 
@@ -145,6 +149,7 @@ export function buildTierModel(): TierModel {
       oursUpdated: editorial.updatedAt,
       oursNote: editorial.note,
     },
+    oursOrder: OUR_TIERS,
     unranked,
   };
 }
@@ -161,8 +166,6 @@ export function tierFor(slug: string): {
   cached ??= new Map(buildTierModel().chars.map((c) => [c.slug, c]));
   const c = cached.get(slug);
   const ps = c?.prydwen["Tower of Adversity"] ?? [];
-  const best = ps.length
-    ? ps.reduce((a, b) => (PRYDWEN_TIERS.indexOf(b.tier) < PRYDWEN_TIERS.indexOf(a.tier) ? b : a))
-    : null;
+  const best = bestPlacement(ps);
   return { ours: c?.ours ?? null, community: best ? `${best.tier} ${best.role}` : null };
 }

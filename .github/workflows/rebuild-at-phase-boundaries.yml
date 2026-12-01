@@ -38,7 +38,7 @@ jobs:
           SERVER_TZ = datetime.timezone(datetime.timedelta(hours=8))
           now = datetime.datetime.now(datetime.timezone.utc)
           lo = now - datetime.timedelta(minutes=70)
-          hi = now + datetime.timedelta(minutes=5)
+          hi = now
           due = []
           # Banner phases and events both flip state at build time, so a
           # boundary in either file needs a rebuild.

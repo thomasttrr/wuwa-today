@@ -13,8 +13,9 @@ import {
 import type { Placement, SourceKey, TierChar, TierModel, TierRole } from "@/lib/tiers";
 import { CharMedal, CharPoster } from "./CharThumb";
 import { ELEMENT_COLORS } from "@/lib/elements";
+import { bestPlacement, byTier, PRYDWEN_TIERS } from "@/lib/tier-rank";
+import useRoster from "./useRoster";
 
-const PRYDWEN_TIERS = ["T0", "T0.5", "T1", "T1.5", "T2", "T3", "T4"];
 const ROLES: ("All" | TierRole)[] = ["All", "DPS", "Hybrid", "Support"];
 const ROLE_LABEL: Record<string, string> = { All: "All roles", DPS: "DPS", Hybrid: "Hybrid", Support: "Support" };
 // One palette for the whole site (lib/elements), listed A–Z.
@@ -29,7 +30,6 @@ const MODE_SHORT: Record<string, string> = {
   "Whimpering Wastes": "WhiWa",
   Overall: "Overall",
 };
-const ROSTER_KEY = "wuwa-today:roster";
 
 interface Placed {
   char: TierChar;
@@ -37,9 +37,9 @@ interface Placed {
 }
 
 function bestOf(placements: Placement[]): { tier: string; roles: TierRole[] } | null {
-  if (placements.length === 0) return null;
-  const rank = (t: string) => PRYDWEN_TIERS.indexOf(t);
-  const best = placements.reduce((a, b) => (rank(b.tier) < rank(a.tier) ? b : a));
+  // Unknown tier letters never win and have no row (check-data rejects them).
+  const best = bestPlacement(placements);
+  if (!best) return null;
   return {
     tier: best.tier,
     roles: placements.filter((p) => p.tier === best.tier).map((p) => p.role),
@@ -52,7 +52,7 @@ export default function TierExplorer({ model }: { model: TierModel }) {
   const [role, setRole] = useState<"All" | TierRole>("All");
   const [elements, setElements] = useState<Set<string>>(new Set());
   const [query, setQuery] = useState("");
-  const [owned, setOwned] = useState<Set<string>>(new Set());
+  const [owned, toggleOwned] = useRoster();
   const [rosterOnly, setRosterOnly] = useState(false);
   const [editRoster, setEditRoster] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
@@ -85,29 +85,6 @@ export default function TierExplorer({ model }: { model: TierModel }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(ROSTER_KEY);
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- post-hydration restore of the visitor's saved roster; the server render never reads localStorage.
-      if (raw) setOwned(new Set(JSON.parse(raw) as string[]));
-    } catch {
-      // storage unavailable: roster stays session-only
-    }
-  }, []);
-
-  const toggleOwned = (slug: string) => {
-    setOwned((prev) => {
-      const next = new Set(prev);
-      if (next.has(slug)) next.delete(slug);
-      else next.add(slug);
-      try {
-        window.localStorage.setItem(ROSTER_KEY, JSON.stringify([...next]));
-      } catch {
-        // storage unavailable: roster stays session-only
-      }
-      return next;
-    });
-  };
 
   /** Re-tiering changes go through a React transition so <ViewTransition>
    * slides each portrait from its old tier row to its new one. */
@@ -119,8 +96,7 @@ export default function TierExplorer({ model }: { model: TierModel }) {
   const rows = useMemo(() => {
     if (source === "ours") {
       const tiers = [...new Set(model.chars.filter((c) => c.ours).map((c) => c.ours!.tier))];
-      const order = ["SS", "S+", "S", "A", "B", "C", "D"];
-      tiers.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+      tiers.sort(byTier(model.oursOrder));
       return tiers.map((tier) => ({
         tier,
         label: model.chars.find((c) => c.ours?.tier === tier)?.ours?.label ?? "",
@@ -132,10 +108,10 @@ export default function TierExplorer({ model }: { model: TierModel }) {
       const all = char[source][activeMode] ?? [];
       const ps = role === "All" ? all : all.filter((p) => p.role === role);
       const best = bestOf(ps);
-      if (best) buckets.get(best.tier)!.push({ char, roles: best.roles });
+      if (best) buckets.get(best.tier)?.push({ char, roles: best.roles });
     }
     return PRYDWEN_TIERS.map((tier) => ({ tier, label: "", items: buckets.get(tier)! })).filter((r) => r.items.length > 0);
-  }, [model.chars, source, activeMode, role]);
+  }, [model.chars, model.oursOrder, source, activeMode, role]);
 
   const q = query.trim().toLowerCase();
   const matches = (c: TierChar) =>
