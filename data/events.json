@@ -223,7 +223,9 @@
       "quest": {
         "more": "per trial",
         "reward": "20 Astrite",
-        "todo": "Trial runs with the featured Resonators. Each trial pays out once."
+        "rewards": "20 Astrite per trial, plus Resonance Potions, Energy Cores and Shell Credits.",
+        "todo": "Trial runs with the featured Resonators. Each trial pays out once.",
+        "trials": true
       },
       "rewards": "Astrite x20 per trial, Advanced/Medium Resonance Potions, Energy Cores, Shell Credits (claimable once per trial Resonator)",
       "startsAt": "2026-11-12T10:00:00+08:00",
@@ -272,13 +274,15 @@
       "description": "School-life sim event at the Second Solaris school \u2014 a full school year of classes, jobs, and friendships, with 12 endings across two or more playthroughs. The mode is permanent; its rewards are limited-time.",
       "endsAt": "2026-12-21T11:59:00+08:00",
       "href": "/solaris-endings",
-      "hrefLabel": "All 12 endings & routes \u2192",
+      "hrefLabel": "Solaris endings",
       "id": "second-coming-solaris-unwritten-dreams",
       "image": "/images/events/second-coming-solaris-unwritten-dreams.webp",
       "name": "Second Coming of Solaris: Unwritten Dreams",
       "quest": {
         "more": "across the event",
+        "note": "The mode stays after 3.8. Its rewards don\u2019t.",
         "reward": "1,200 Astrite",
+        "rewards": "1,200 Astrite, the Graduation Season sigil, the Between Classes avatar, a selfie pose and expression, the School Headlines photo frame, and Tuners.",
         "todo": "A school-life sim: a school year of classes, jobs and friends, with 12 endings across two or more runs."
       },
       "rewards": "1,200 Astrite total, Graduation Season sigil, Between Classes avatar, Selfie Pose: Salute, Selfie Expression: Cool, School Headlines photo frame, tuners and more",
@@ -292,13 +296,14 @@
       "description": "Block puzzle event: drag and place geometric blocks of different shapes to fill and clear rows across different levels.",
       "endsAt": "2026-12-03T03:59:00+08:00",
       "href": "/lahai-roi-blocks",
-      "hrefLabel": "How Blocks works & tips \u2192",
+      "hrefLabel": "Lahai-Roi Blocks guide",
       "id": "lahai-roi-blocks-turnabout",
       "image": "/images/events/lahai-roi-blocks-turnabout.webp",
       "name": "Lahai-Roi Blocks: Turnabout",
       "quest": {
         "more": "plus materials",
         "reward": "400 Astrite",
+        "rewards": "400 Astrite, a Premium Resonance Potion, a Premium Energy Core, a Premium Sealed Tube and a Forgery Advanced Supply (Lahai-Roi).",
         "todo": "Block puzzles. Drag shapes onto the board to fill and clear rows, level by level."
       },
       "rewards": "400 Astrite, Premium Resonance Potion, Premium Energy Core, Premium Sealed Tube, Forgery Advanced Supply \u2013 Lahai-Roi",
@@ -317,6 +322,7 @@
       "quest": {
         "more": "and a title",
         "reward": "300 Astrite",
+        "rewards": "300 Astrite, the Beyond the Dreamfield title, a Premium Sealed Tube and a Premium Tuner.",
         "todo": "Combat stages with set Resonators. Clearing stages unlocks augments for the next ones."
       },
       "rewards": "300 Astrite, Title: Beyond the Dreamfield, Premium Sealed Tube, Premium Tuner",
@@ -335,6 +341,7 @@
       "quest": {
         "more": "for daily logins",
         "reward": "Free Tides",
+        "rewards": "Lustrous Tides and Radiant Tides.",
         "todo": "Log in on seven days during 3.8 to claim every reward."
       },
       "rewards": "Lustrous Tide, Radiant Tide",
@@ -353,6 +360,7 @@
       "quest": {
         "more": "for daily logins",
         "reward": "300 Astrite",
+        "rewards": "300 Astrite, 5 Modifiers, 100 Premium Tuners, 10 Premium Sealed Tubes and 20,000 Shell Credits.",
         "todo": "A login event. Log in on its days to claim each reward."
       },
       "rewards": "300 Astrite, Modifier \u00d75, Premium Tuner \u00d7100, Premium Sealed Tube \u00d710, Shell Credit \u00d720,000",
@@ -371,6 +379,7 @@
       "quest": {
         "more": "and 5 Lustrous Tides",
         "reward": "400 Astrite",
+        "rewards": "400 Astrite, 5 Lustrous Tides, a Premium Resonance Potion, a Premium Tuner, Crystal Solvent and Shell Credits.",
         "todo": "Take on Lollo\u2019s commissions to earn spins, then spin for rewards."
       },
       "rewards": "400 Astrite, Lustrous Tide \u00d75, Premium Resonance Potion, Premium Tuner, Crystal Solvent, Shell Credit",
@@ -392,8 +401,10 @@
       "type": "limited"
     },
     {
-      "description": "New permanent Tactical Hologram challenge: Sparring \u2014 Calamity Effigy.",
+      "description": "A permanent challenge against the Calamity Effigy. Its rewards aren\u2019t confirmed yet.",
       "endsAt": null,
+      "href": "/calamity-effigy",
+      "hrefLabel": "Calamity Effigy guide",
       "id": "tactical-hologram-sparring",
       "image": "/images/events/tactical-hologram-sparring.webp",
       "name": "Tactical Hologram: Sparring",
@@ -413,6 +424,7 @@
       "quest": {
         "more": "on leveling materials",
         "reward": "2\u00d7 drops",
+        "rewards": "Twice the usual leveling materials per run.",
         "todo": "Double drops from leveling material challenges for one week. Spend your Waveplates there before it ends."
       },
       "rewards": "Double leveling material drops",
@@ -431,6 +443,7 @@
       "quest": {
         "more": "and Echo materials",
         "reward": "2\u00d7 Echo drops",
+        "rewards": "Twice the usual Echoes and Echo materials.",
         "todo": "Double Echo drops and Echo leveling materials for the last week of 3.8."
       },
       "rewards": "Double Echo drops, double Echo leveling materials",
@@ -450,7 +463,9 @@
       "name": "Endstate Matrix: Adversity Vanguard",
       "quest": {
         "more": "this phase",
+        "note": "Spend your Encrypted Data before Tue Dec 22. It\u2019s wiped when the cycle ends.",
         "reward": "400 Astrite",
+        "rewards": "400 Astrite this phase, plus materials, medals and Encrypted Data toward the cycle rewards.",
         "todo": "A boss rush in Stability Accords and Singularity Expansion. Boss health carries over between teams, and each Resonator has limited Vigor."
       },
       "rewards": "400 Astrite per phase, plus materials, medals and Encrypted Data toward the cycle rewards",

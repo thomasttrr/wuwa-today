@@ -60,7 +60,7 @@ describe("questLog", () => {
   });
 
   it("keeps an event with no end live once it starts", () => {
-    const open: QuestEvent = { id: "x", name: "X", startsAt: "2026-11-01T00:00:00Z", endsAt: null, astrite: 100, reward: "100 Astrite", more: "", todo: "" };
+    const open: QuestEvent = { id: "x", name: "X", startsAt: "2026-11-01T00:00:00Z", endsAt: null, astrite: 100, reward: "100 Astrite", more: "", todo: "", rewards: "" };
     expect(questLog([open], at("2030-01-01T00:00:00Z")).live).toEqual([open]);
     expect(questLog([open], at("2026-10-01T00:00:00Z")).upcoming).toEqual([open]);
   });
@@ -95,7 +95,7 @@ describe("ticks", () => {
 
 describe("questWhen", () => {
   const ending = (endsAt: string | null): QuestEvent => ({
-    id: "x", name: "X", startsAt: "2026-11-12T10:00:00+08:00", endsAt, astrite: 0, reward: "", more: "", todo: "",
+    id: "x", name: "X", startsAt: "2026-11-12T10:00:00+08:00", endsAt, astrite: 0, reward: "", more: "", todo: "", rewards: "",
   });
   const now = at("2026-12-01T15:00:00+08:00");
 

@@ -186,7 +186,7 @@ describe("affordText", () => {
 
 describe("eventAstrite", () => {
   const ev = (id: string, startsAt: string, endsAt: string | null, astrite: number | null): QuestEvent => ({
-    id, name: id, startsAt, endsAt, astrite, reward: "", more: "", todo: "",
+    id, name: id, startsAt, endsAt, astrite, reward: "", more: "", todo: "", rewards: "",
   });
   const events = [
     ev("a", "2026-11-12T10:00:00+08:00", "2026-12-01T04:00:00+08:00", 400),

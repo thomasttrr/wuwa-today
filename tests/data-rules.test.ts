@@ -142,7 +142,7 @@ describe("checkEvents", () => {
   });
 
   describe("quest fields", () => {
-    const quest = { reward: "400 Astrite", more: "plus materials", todo: "Block puzzles." };
+    const quest = { reward: "400 Astrite", more: "plus materials", todo: "Block puzzles.", rewards: "400 Astrite and materials." };
     const errorsFor = (over: Record<string, unknown>) => {
       const r = createReport();
       checkEvents({ events: [ev(over)] }, ctx([]), r);
@@ -162,6 +162,24 @@ describe("checkEvents", () => {
     it("caps the more line at 24 characters", () => one({ quest: { ...quest, more: "m".repeat(25) }, astrite: 0 }, "more", "24"));
     it("needs a todo line", () => one({ quest: { ...quest, todo: "" }, astrite: 0 }, "todo"));
     it("caps the todo line at 140 characters", () => one({ quest: { ...quest, todo: "t".repeat(141) }, astrite: 0 }, "todo"));
+    it("needs the full reward line", () => {
+      const { rewards: _, ...short } = quest;
+      one({ quest: short, astrite: 0 }, "quest.rewards is missing");
+    });
+    it("lets a note be left out, but not left empty", () => {
+      expect(errorsFor({ quest: { ...quest, note: "Spend it first." }, astrite: 0 })).toEqual([]);
+      one({ quest: { ...quest, note: " " }, astrite: 0 }, "quest.note");
+    });
+    it("takes trials as true or nothing", () => {
+      expect(errorsFor({ quest: { ...quest, trials: true }, astrite: null })).toEqual([]);
+      one({ quest: { ...quest, trials: "yes" }, astrite: 0 }, "quest.trials must be true or left out");
+    });
+  });
+
+  it("keeps arrows out of link labels", () => {
+    const r = createReport();
+    checkEvents({ events: [ev({ href: "/events", hrefLabel: "Guide →" })] }, ctx([]), r);
+    expect(r.errors).toEqual(["events.json tower: hrefLabel has an arrow; the link says where it goes without one"]);
   });
 
   it("checks eventById() calls against the event ids", () => {

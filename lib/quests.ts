@@ -14,6 +14,12 @@ export interface QuestEvent {
   reward: string;
   more: string;
   todo: string;
+  /** The full reward line, shown when the row opens on Events. */
+  rewards: string;
+  /** A warning shown when the row opens ("Spend your Encrypted Data…"). */
+  note?: string;
+  /** The opened row names the running phase's trial cast. */
+  trials?: boolean;
   href?: string;
   hrefLabel?: string;
 }

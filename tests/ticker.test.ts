@@ -29,7 +29,7 @@ describe("tickerLines", () => {
   it("says tomorrow or today for a quest closing that soon", () => {
     const quest: QuestEvent = {
       id: "a", name: "Lahai-Roi Blocks: Turnabout", startsAt: "2026-11-19T04:00:00+08:00",
-      endsAt: "2026-12-03T03:59:00+08:00", astrite: 400, reward: "", more: "", todo: "",
+      endsAt: "2026-12-03T03:59:00+08:00", astrite: 400, reward: "", more: "", todo: "", rewards: "",
     };
     const only = (now: number) => tickerLines({ nextVersion: null, phases: [], cast: [], codes: [], quests: [quest] }, now);
     expect(only(at("2026-12-02T12:00:00+08:00"))).toEqual(["Lahai-Roi Blocks closes tomorrow at 03:59"]);

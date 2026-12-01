@@ -147,8 +147,9 @@ export function checkBannerOverlaps(banners, r) {
 /** Where an event's square thumbnail lives (EventsBoard renders it). */
 export const eventThumbOf = (image) => image.replace("/images/events/", "/images/events/thumbs/");
 
-/** Home's quest log rows: the short reward, the line after it, and what to do. */
-const QUEST_LIMITS = [["reward", 16], ["more", 24], ["todo", 140]];
+/** Quest log rows: the short reward, the line after it, what to do, and the
+ *  full reward line the Events page shows when a row opens. */
+const QUEST_LIMITS = [["reward", 16], ["more", 24], ["todo", 140], ["rewards", 200]];
 
 /** @returns {Set<string>} event ids */
 export function checkEvents(file, ctx, r) {
@@ -162,6 +163,7 @@ export function checkEvents(file, ctx, r) {
     if (e.endsAt !== null && e.endsAt !== undefined && !isDate(e.endsAt)) r.err(w, `endsAt is not a date: ${notDate(e.endsAt)}`);
     if (isDate(e.startsAt) && isDate(e.endsAt) && Date.parse(e.endsAt) <= Date.parse(e.startsAt)) r.err(w, "endsAt is not after startsAt");
     if (e.href && e.href.startsWith("/") && !ctx.appRoutes.has(e.href.split(/[?#]/)[0])) r.err(w, `href points at a page that doesn't exist: ${e.href}`);
+    if (typeof e.hrefLabel === "string" && e.hrefLabel.includes("→")) r.err(w, "hrefLabel has an arrow; the link says where it goes without one");
     if ("astrite" in e && e.astrite !== null && !(Number.isInteger(e.astrite) && e.astrite >= 0)) {
       r.err(w, `astrite must be a whole number of Astrite or null, got ${e.astrite}`);
     }
@@ -172,6 +174,10 @@ export function checkEvents(file, ctx, r) {
         if (typeof v !== "string" || !v.trim()) r.err(w, `quest.${field} is missing`);
         else if (v.length > max) r.err(w, `quest.${field} is ${v.length} characters, ${max} at most`);
       }
+      const note = e.quest?.note;
+      if (note !== undefined && (typeof note !== "string" || !note.trim())) r.err(w, "quest.note is empty; leave it out instead");
+      else if (typeof note === "string" && note.length > 200) r.err(w, `quest.note is ${note.length} characters, 200 at most`);
+      if (e.quest?.trials !== undefined && e.quest.trials !== true) r.err(w, "quest.trials must be true or left out");
     }
     if (e.image && !ctx.publicFile(e.image)) r.err(w, `image not found in public/: ${e.image}`);
     else if (e.image && e.image.startsWith("/images/events/") && !ctx.publicFile(eventThumbOf(e.image))) {

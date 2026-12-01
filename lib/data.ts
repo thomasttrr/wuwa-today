@@ -116,8 +116,10 @@ export interface GameEvent {
   image?: string;
   /** Astrite the event pays in total; null when there's no fixed total. Quest-log events only. */
   astrite?: number | null;
-  /** Home's quest log line: the reward, what comes with it, and what to do. */
-  quest?: { reward: string; more: string; todo: string };
+  /** A quest log row (Home and Events): the reward, what comes with it, what
+   *  to do, the full reward line, an optional warning, and whether the row
+   *  names the running phase's trial cast. */
+  quest?: { reward: string; more: string; todo: string; rewards: string; note?: string; trials?: boolean };
 }
 
 export const banners = (bannersRaw as { banners: Banner[] }).banners;
