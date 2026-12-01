@@ -97,13 +97,17 @@ export interface NewsSeen {
 
 export const NEWS_SEEN_KEY = "wuwa-news-seen";
 
+/** A time a Date can hold (ms from 1970 up to the year 275760), so
+    formatting it never throws. */
+const isTime = (n: unknown): n is number => typeof n === "number" && n >= 0 && n <= 8.64e15;
+
 export function parseSeen(raw: string | null): NewsSeen | null {
   if (!raw) return null;
   try {
     const v: unknown = JSON.parse(raw);
     if (!v || typeof v !== "object" || Array.isArray(v)) return null;
     const { upTo, on } = v as Record<string, unknown>;
-    return typeof upTo === "number" && Number.isFinite(upTo) && typeof on === "number" && Number.isFinite(on) ? { upTo, on } : null;
+    return isTime(upTo) && isTime(on) ? { upTo, on } : null;
   } catch {
     return null;
   }

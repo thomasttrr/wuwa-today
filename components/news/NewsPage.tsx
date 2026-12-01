@@ -73,12 +73,18 @@ export default function NewsPage({
   useEffect(() => {
     if (seenRef.current === undefined) seenRef.current = readSeen();
     setSeen(seenRef.current);
-    // Leaving counts everything here as seen: a page change, a reload or
-    // closing the tab.
+    // Leaving counts everything here as seen: a page change, a reload,
+    // closing the tab, or (phones) switching away, which is often the last
+    // event a phone browser sends before it drops the tab.
     const save = () => writeSeen(nextSeen(readSeen() ?? seenRef.current ?? null, items, Date.now()));
+    const onHide = () => {
+      if (document.visibilityState === "hidden") save();
+    };
     window.addEventListener("pagehide", save);
+    document.addEventListener("visibilitychange", onHide);
     return () => {
       window.removeEventListener("pagehide", save);
+      document.removeEventListener("visibilitychange", onHide);
       save();
     };
   }, [items]);
@@ -150,6 +156,7 @@ export default function NewsPage({
             {r.type === "day" && (
               <h2 className="nw-day">
                 <span>{r.day}</span>
+                <span className="sr-only">, </span>
                 <span className="nw-day-sub">{r.sub}</span>
               </h2>
             )}

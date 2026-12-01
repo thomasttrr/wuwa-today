@@ -108,6 +108,9 @@ describe("saved visits", () => {
   it("treats anything else as no visit", () => {
     for (const raw of [null, "", "{", "[]", '{"upTo":"x","on":2}', '{"upTo":1}', "null", "7"]) expect(parseSeen(raw)).toBeNull();
   });
+  it("rejects times no date can hold, so the page never crashes on them", () => {
+    for (const raw of ['{"upTo":1795924800000,"on":1e20}', '{"upTo":1e20,"on":1}', '{"upTo":-1,"on":1}']) expect(parseSeen(raw)).toBeNull();
+  });
   it("moves up to the newest item when you leave", () => {
     expect(nextSeen(null, page, 99)).toEqual({ upTo: at("2026-11-29T12:00:00+08:00"), on: 99 });
   });

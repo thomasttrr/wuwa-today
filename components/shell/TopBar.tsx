@@ -37,6 +37,13 @@ export function ResetChip({ className }: { className: string }) {
  *  the colour band keep it, so their sticky headings have a bar above. */
 function useBarHidden(enabled: boolean): boolean {
   const [hidden, setHidden] = useState(false);
+  // Leaving or entering a band page shows the bar again, so a bar hidden on
+  // Home doesn't stay hidden at the top of the next page.
+  const [wasEnabled, setWasEnabled] = useState(enabled);
+  if (wasEnabled !== enabled) {
+    setWasEnabled(enabled);
+    setHidden(false);
+  }
   const last = useRef(0);
   useEffect(() => {
     if (!enabled) return;
