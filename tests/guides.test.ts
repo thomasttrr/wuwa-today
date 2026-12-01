@@ -5,10 +5,12 @@ import { guide as effigy } from "@/app/calamity-effigy/guide";
 import { guide as matrix } from "@/app/endstate-matrix/guide";
 import { guide as lahai } from "@/app/lahai-roi-blocks/guide";
 import { guide as solaris } from "@/app/solaris-endings/guide";
+import { guide as wastes } from "@/app/whimpering-wastes/guide";
 import { characterSlugs } from "@/lib/characters";
 import { eventById, questEvents } from "@/lib/data";
 import { formatServerDay } from "@/lib/dates";
 import { checkGuide, groupAstrite, groupSub, guideFaceSlugs, type Guide, type GuideSection } from "@/lib/guide";
+import { buildTeamsModel } from "@/lib/teams";
 
 /* The guides' content (app/<guide>/guide.ts), checked against the data:
    every face a character, every tick a quest event, every link a page. */
@@ -32,7 +34,7 @@ const known = {
   routes,
 };
 
-const GUIDES: Record<string, Guide> = { matrix, lahai, solaris, effigy };
+const GUIDES: Record<string, Guide> = { matrix, lahai, solaris, effigy, wastes };
 
 function section<K extends GuideSection["kind"]>(g: Guide, id: string, kind: K): Extract<GuideSection, { kind: K }> {
   const s = g.sections.find((x) => x.id === id);
@@ -150,5 +152,31 @@ describe("the Calamity Effigy guide", () => {
 
   it("has no tick, as it isn't an event", () => {
     expect(effigy.quest).toBeUndefined();
+  });
+});
+
+describe("the Whimpering Wastes guide", () => {
+  const model = buildTeamsModel().wastes;
+
+  it("has its five chips", () => {
+    expect(chips(wastes)).toEqual(["This cycle", "How it works", "Rewards", "Tokens", "Teams"]);
+  });
+
+  it("pays 800 Astrite every cycle and 800 once", () => {
+    expect(section(wastes, "rewards", "rewards").groups.map(groupAstrite)).toEqual([800, 800]);
+  });
+
+  it("lists each half's teams, one row a team, faces from its members", () => {
+    const teams = section(wastes, "teams", "teams");
+    expect(teams.groups.map((g) => g.head)).toEqual(model.halves.map((h) => h.name));
+    expect(teams.groups.map((g) => g.rows.map((r) => r.faces))).toEqual(model.halves.map((h) => h.teams.map((t) => t.members.map((m) => m.slug))));
+  });
+
+  it("dates the cycle's end from the data", () => {
+    expect(wastes.facts[1].value).toBe(formatServerDay(model.resetEnd));
+  });
+
+  it("has no tick, as it isn't an event", () => {
+    expect(wastes.quest).toBeUndefined();
   });
 });
