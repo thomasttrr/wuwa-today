@@ -3,6 +3,7 @@ import codesRaw from "../data/codes.json";
 import eventsRaw from "../data/events.json";
 import newsRaw from "../data/news.json";
 import { newestFirst, type NewsItem } from "./news";
+import type { QuestEvent } from "./quests";
 import outfitsRaw from "../data/outfits.json";
 import versionNotesRaw from "../data/version-notes.json";
 import launchRaw from "../data/launch.json";
@@ -176,6 +177,27 @@ export const codesMeta = (codesRaw as { _meta: { updatedAt: string } })._meta;
 
 export const events = (eventsRaw as { events: GameEvent[] }).events;
 export const eventsMeta = (eventsRaw as { _meta: { updatedAt: string } })._meta;
+
+/** Home's quest log: events with quest fields, in file order. Grouped on the
+ *  client by the visitor's clock (lib/quests.ts). */
+export function questEvents(): QuestEvent[] {
+  return events.flatMap((e) =>
+    e.quest
+      ? [
+          {
+            id: e.id,
+            name: e.name,
+            startsAt: e.startsAt,
+            endsAt: e.endsAt,
+            astrite: e.astrite ?? null,
+            ...e.quest,
+            ...(e.href ? { href: e.href } : {}),
+            ...(e.hrefLabel ? { hrefLabel: e.hrefLabel } : {}),
+          },
+        ]
+      : [],
+  );
+}
 
 /** News from data/news.json, newest first (Muse writes it; see lib/news.ts). */
 export const news: NewsItem[] = newestFirst((newsRaw as { items: NewsItem[] }).items);
