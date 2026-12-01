@@ -1,0 +1,235 @@
+/* The guide template (spec, round 3 part 7): one layout for every event and
+   endgame guide. The types say what a guide holds; the functions are the
+   page's logic, kept free of the DOM so the tests can run them. Client-safe:
+   nothing here reads the character or event data. */
+
+import { formatServerClock, formatServerWeekday, formatSpan } from "@/lib/dates";
+
+/** A big value and the one line that explains it. */
+export interface GuideFact {
+  value: string;
+  text: string;
+}
+
+/** A row: a bold lead and its text. `tag` draws a pill, filled in the
+ *  element's colour when `element` is set, outlined otherwise. */
+export interface GuideRow {
+  lead: string;
+  text: string;
+  tag?: string;
+  element?: string;
+}
+
+/** A reward line: "4,800 points" on the left, Astrite first on the right. */
+export interface RewardRow {
+  value: string;
+  unit: string;
+  astrite: number;
+  rest: string;
+}
+
+/** A reward table. Its heading shows the Astrite total unless `sub` says
+ *  something else ("Wiped Dec 22"). */
+export interface RewardGroup {
+  head: string;
+  sub?: string;
+  rows: RewardRow[];
+}
+
+/** A team: three character slugs, drawn as face tiles. */
+export interface TeamRow {
+  name?: string;
+  tag?: string;
+  why?: string;
+  faces: string[];
+}
+
+export interface TeamGroup {
+  head?: string;
+  rows: TeamRow[];
+}
+
+interface SectionBase {
+  /** The heading's id and the chip's #link: lowercase, digits, dashes. */
+  id: string;
+  chip: string;
+  title: string;
+  /** Grey text under the heading. May hold [label](href) links, as may
+   *  `note`, a row's `text`, a team's `why` and a reward's `rest`. */
+  intro?: string;
+  /** The ruled-off note after the rows. */
+  note?: string;
+}
+
+export type GuideSection =
+  | (SectionBase & { kind: "rows"; rows: GuideRow[] })
+  | (SectionBase & { kind: "list"; rows: GuideRow[] })
+  | (SectionBase & { kind: "rewards"; groups: RewardGroup[] })
+  | (SectionBase & { kind: "teams"; groups: TeamGroup[] });
+
+/** A guide to a quest-log event carries its tick and countdown. The tick is
+ *  the event's own, shared with Home and Events. */
+export interface GuideQuest {
+  id: string;
+  period: "phase" | "event";
+}
+
+export interface Guide {
+  title: string;
+  sub: string;
+  quest?: GuideQuest;
+  facts: GuideFact[];
+  sections: GuideSection[];
+  sources: string;
+}
+
+/* ---------- the header's ruled row ---------- */
+
+export interface GuideTiming {
+  state: "soon" | "live" | "ended";
+  /** "Ends Tue Dec 22, 03:59", "Opens Thu Nov 19, 04:00", "Ended Tue Dec 22". */
+  when: string;
+  /** "21d 6h left", "in 1d", "Closed". Never "0m": the last minute reads "1m". */
+  left: string;
+}
+
+const stamp = (iso: string) => `${formatServerWeekday(iso)}, ${formatServerClock(iso)}`;
+
+export function guideTiming(startsAt: string, endsAt: string, now: number): GuideTiming {
+  const start = Date.parse(startsAt);
+  const end = Date.parse(endsAt);
+  if (now < start) return { state: "soon", when: `Opens ${stamp(startsAt)}`, left: `in ${formatSpan(start - now)}` };
+  if (now < end) return { state: "live", when: `Ends ${stamp(endsAt)}`, left: `${formatSpan(end - now)} left` };
+  return { state: "ended", when: `Ended ${formatServerWeekday(endsAt)}`, left: "Closed" };
+}
+
+/* ---------- the chips' scroll spy ---------- */
+
+/**
+ * Which chip to light: the last section whose heading has reached `line`
+ * (pixels from the top of the window), the first while none has, and the
+ * last once the page is scrolled to its bottom, so a short last section
+ * still gets its turn. `tops` are the headings' tops in window pixels.
+ */
+export function spyIndex({
+  tops,
+  line,
+  scrollY,
+  viewH,
+  docH,
+}: {
+  tops: readonly number[];
+  line: number;
+  scrollY: number;
+  viewH: number;
+  docH: number;
+}): number {
+  if (tops.length === 0) return 0;
+  if (scrollY > 0 && scrollY + viewH >= docH - 4) return tops.length - 1;
+  let at = 0;
+  tops.forEach((top, i) => {
+    if (top <= line) at = i;
+  });
+  return at;
+}
+
+/* ---------- reward tables ---------- */
+
+export const groupAstrite = (g: RewardGroup): number => g.rows.reduce((n, r) => n + r.astrite, 0);
+
+/** The heading's right side: its own `sub`, else "150 Astrite", else nothing. */
+export function groupSub(g: RewardGroup): string {
+  if (g.sub !== undefined) return g.sub;
+  const total = groupAstrite(g);
+  return total > 0 ? `${total.toLocaleString("en-US")} Astrite` : "";
+}
+
+/* ---------- links in the copy ---------- */
+
+export type RichPart = { text: string } | { text: string; href: string; external: boolean };
+
+// [label](href), where the href may hold one level of brackets.
+const LINK = /\[([^\]\n]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g;
+
+/** Splits "See [Teams](/teams)." into text and links. Only site paths and
+ *  https links become links; anything else keeps its label as plain text. */
+export function splitLinks(text: string): RichPart[] {
+  const out: RichPart[] = [];
+  const push = (t: string) => {
+    if (!t) return;
+    const last = out[out.length - 1];
+    if (last && !("href" in last)) last.text += t;
+    else out.push({ text: t });
+  };
+  let i = 0;
+  for (const m of text.matchAll(LINK)) {
+    push(text.slice(i, m.index));
+    const [whole, label, href] = m;
+    const site = href.startsWith("/") && !href.startsWith("//");
+    if (site || href.startsWith("https://")) out.push({ text: label, href, external: !site });
+    else push(label);
+    i = m.index + whole.length;
+  }
+  push(text.slice(i));
+  return out;
+}
+
+/* ---------- checking a guide ---------- */
+
+/** Every face slug the guide's teams use, once each, in page order. */
+export function guideFaceSlugs(g: Guide): string[] {
+  const out = new Set<string>();
+  for (const s of g.sections) {
+    if (s.kind !== "teams") continue;
+    for (const group of s.groups) for (const row of group.rows) row.faces.forEach((f) => out.add(f));
+  }
+  return [...out];
+}
+
+function strings(v: unknown, out: string[] = []): string[] {
+  if (typeof v === "string") out.push(v);
+  else if (Array.isArray(v)) v.forEach((x) => strings(x, out));
+  else if (v && typeof v === "object") Object.values(v).forEach((x) => strings(x, out));
+  return out;
+}
+
+const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const CHIP_MAX = 14;
+
+/**
+ * What's wrong with a guide, as sentences; empty when it's sound. `known`
+ * holds the character slugs, the quest event ids and the site's routes.
+ */
+export function checkGuide(
+  g: Guide,
+  known: { faces: ReadonlySet<string>; quests: ReadonlySet<string>; routes: ReadonlySet<string> },
+): string[] {
+  const errors: string[] = [];
+  const ids = new Set<string>();
+  for (const s of g.sections) {
+    if (ids.has(s.id)) errors.push(`two sections use the id ${s.id}`);
+    ids.add(s.id);
+    if (!ID.test(s.id)) errors.push(`section id "${s.id}" must be lowercase letters, digits and dashes`);
+    if (s.chip.length > CHIP_MAX) errors.push(`chip "${s.chip}" is over ${CHIP_MAX} characters`);
+    if (s.kind !== "teams") continue;
+    for (const group of s.groups) {
+      for (const row of group.rows) {
+        if (row.faces.length !== 3) errors.push(`a team in ${s.title} has ${row.faces.length} faces, not 3`);
+        for (const f of row.faces) if (!known.faces.has(f)) errors.push(`no character for the face ${f}`);
+      }
+    }
+  }
+  if (g.facts.length !== 4) errors.push(`a guide has 4 facts, this one has ${g.facts.length}`);
+  if (g.quest && !known.quests.has(g.quest.id)) errors.push(`${g.quest.id} is not a quest event`);
+  for (const str of strings(g)) {
+    if (str.includes("—")) errors.push(`an em dash in "${str}"`);
+    if (str.includes("·")) errors.push(`a middle dot in "${str}"`);
+    if (str.includes("→")) errors.push(`an arrow in "${str}"`);
+    for (const part of splitLinks(str)) {
+      if ("href" in part && !part.external && !known.routes.has(part.href.split(/[?#]/)[0])) {
+        errors.push(`a link points at a page that doesn't exist: ${part.href}`);
+      }
+    }
+  }
+  return errors;
+}

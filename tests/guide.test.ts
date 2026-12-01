@@ -1,0 +1,223 @@
+import { describe, expect, it } from "vitest";
+import { faceFor, facesFor } from "@/lib/faces";
+import {
+  checkGuide,
+  groupAstrite,
+  groupSub,
+  guideFaceSlugs,
+  guideTiming,
+  splitLinks,
+  spyIndex,
+  type Guide,
+  type RewardGroup,
+} from "@/lib/guide";
+
+const at = (iso: string) => Date.parse(iso);
+const S = "2026-11-19T04:00:00+08:00";
+const E = "2026-12-22T03:59:00+08:00";
+
+describe("guideTiming", () => {
+  it("counts down to the end while the phase is live", () => {
+    expect(guideTiming(S, E, at("2026-11-30T21:00:00+08:00"))).toEqual({
+      state: "live",
+      when: "Ends Tue Dec 22, 03:59",
+      left: "21d 6h left",
+    });
+  });
+
+  it("counts down to the opening before it opens", () => {
+    expect(guideTiming(S, E, at("2026-11-18T04:00:00+08:00"))).toEqual({
+      state: "soon",
+      when: "Opens Thu Nov 19, 04:00",
+      left: "in 1d",
+    });
+    expect(guideTiming(S, E, at(S) - 1).state).toBe("soon");
+  });
+
+  it("is live from the opening minute to the last millisecond", () => {
+    expect(guideTiming(S, E, at(S)).state).toBe("live");
+    expect(guideTiming(S, E, at(E) - 1)).toMatchObject({ state: "live", left: "1m left" });
+  });
+
+  it("closes at the end", () => {
+    expect(guideTiming(S, E, at(E))).toEqual({ state: "ended", when: "Ended Tue Dec 22", left: "Closed" });
+  });
+});
+
+describe("spyIndex", () => {
+  const page = { line: 160, viewH: 800, docH: 4000 };
+
+  it("lights the first chip at the top of the page", () => {
+    expect(spyIndex({ ...page, tops: [500, 1500, 2500], scrollY: 0 })).toBe(0);
+  });
+
+  it("lights the last heading that has passed the line", () => {
+    expect(spyIndex({ ...page, tops: [-800, 120, 2000], scrollY: 1200 })).toBe(1);
+  });
+
+  it("lights the last chip at the bottom, even when its heading is below the line", () => {
+    expect(spyIndex({ ...page, tops: [-2000, -900, 400], scrollY: 3200 })).toBe(2);
+  });
+
+  it("keeps the first chip on a short page that hasn't scrolled", () => {
+    expect(spyIndex({ ...page, tops: [100, 400, 600], scrollY: 0, docH: 700 })).toBe(0);
+  });
+
+  it("copes with no headings", () => {
+    expect(spyIndex({ ...page, tops: [], scrollY: 300 })).toBe(0);
+  });
+});
+
+describe("reward groups", () => {
+  const row = (astrite: number) => ({ value: "4,800", unit: "points", astrite, rest: "Shell Credit ×60,000" });
+
+  it("totals the Astrite for the heading", () => {
+    const g: RewardGroup = { head: "Stability Accords", rows: [row(50), row(50), row(50)] };
+    expect(groupAstrite(g)).toBe(150);
+    expect(groupSub(g)).toBe("150 Astrite");
+  });
+
+  it("keeps a heading's own note, and shows nothing for a group with no Astrite", () => {
+    expect(groupSub({ head: "Encrypted Data shop", sub: "Wiped Dec 22", rows: [row(0)] })).toBe("Wiped Dec 22");
+    expect(groupSub({ head: "Shop", rows: [row(0)] })).toBe("");
+  });
+
+  it("writes big totals with a thousands comma", () => {
+    expect(groupSub({ head: "All", rows: [row(1000), row(200)] })).toBe("1,200 Astrite");
+  });
+});
+
+describe("splitLinks", () => {
+  it("turns [label](href) into links, site and outside", () => {
+    expect(splitLinks("See [Teams](/teams) and [the clear](https://www.youtube.com/watch?v=RIq__HS370k).")).toEqual([
+      { text: "See " },
+      { text: "Teams", href: "/teams", external: false },
+      { text: " and " },
+      { text: "the clear", href: "https://www.youtube.com/watch?v=RIq__HS370k", external: true },
+      { text: "." },
+    ]);
+  });
+
+  it("keeps a link to anywhere else as its plain label", () => {
+    expect(splitLinks("[bad](javascript:alert(1))")).toEqual([{ text: "bad" }]);
+  });
+
+  it("leaves stray brackets alone", () => {
+    expect(splitLinks("a [b] c")).toEqual([{ text: "a [b] c" }]);
+    expect(splitLinks("[open(")).toEqual([{ text: "[open(" }]);
+    expect(splitLinks("")).toEqual([]);
+  });
+});
+
+describe("faces", () => {
+  it("finds a face by slug, cropped from the character icon", () => {
+    expect(faceFor("luuk-herssen")).toEqual({
+      slug: "luuk-herssen",
+      name: "Luuk Herssen",
+      element: "Spectro",
+      color: "#ffd23d",
+      src: "/images/chars/luuk-herssen.webp",
+      href: "/characters/luuk-herssen",
+    });
+    expect(faceFor("yangyang-xuanling")?.name).toBe("Yangyang Xuanling");
+  });
+
+  it("has no face for a slug the data doesn't know", () => {
+    expect(faceFor("nobody")).toBeNull();
+    expect(Object.keys(facesFor(["hsin", "nobody", "hsin"]))).toEqual(["hsin"]);
+  });
+});
+
+/* ---------- the checker ---------- */
+
+const valid = (): Guide => ({
+  title: "Endstate Matrix",
+  sub: "Adversity Vanguard, Phase IV.",
+  quest: { id: "matrix", period: "phase" },
+  facts: [
+    { value: "400", text: "Astrite a phase." },
+    { value: "Dec 22", text: "The cycle ends." },
+    { value: "24", text: "Crests to unlock." },
+    { value: "5,000", text: "points a team." },
+  ],
+  sections: [
+    { id: "how", chip: "How it works", title: "How it works", kind: "rows", rows: [{ lead: "Vigor", text: "Each fights once." }], note: "See [Teams](/teams)." },
+    {
+      id: "teams",
+      chip: "Teams",
+      title: "Teams",
+      kind: "teams",
+      groups: [{ head: "General", rows: [{ why: "No conditions.", faces: ["hsin", "lily", "suoming"] }] }],
+    },
+  ],
+  sources: "Sources: Game8.",
+});
+const known = {
+  faces: new Set(["hsin", "lily", "suoming"]),
+  quests: new Set(["matrix"]),
+  routes: new Set(["/", "/teams", "/events"]),
+};
+
+describe("checkGuide", () => {
+  it("passes a sound guide", () => {
+    expect(checkGuide(valid(), known)).toEqual([]);
+  });
+
+  it("collects the face slugs a guide's teams use", () => {
+    expect(guideFaceSlugs(valid())).toEqual(["hsin", "lily", "suoming"]);
+  });
+
+  const broken = (change: (g: Guide) => void) => {
+    const g = valid();
+    change(g);
+    return checkGuide(g, known);
+  };
+
+  it("catches two sections with one id", () => {
+    expect(broken((g) => (g.sections[1].id = "how"))).toEqual(["two sections use the id how"]);
+  });
+
+  it("catches an id that can't be a link target", () => {
+    expect(broken((g) => (g.sections[0].id = "How it"))).toEqual(['section id "How it" must be lowercase letters, digits and dashes']);
+  });
+
+  it("catches a chip too long for the row", () => {
+    expect(broken((g) => (g.sections[0].chip = "How it all works out"))).toEqual(['chip "How it all works out" is over 14 characters']);
+  });
+
+  it("wants exactly four facts", () => {
+    expect(broken((g) => g.facts.pop())).toEqual(["a guide has 4 facts, this one has 3"]);
+  });
+
+  it("catches a face the data doesn't know", () => {
+    expect(
+      broken((g) => {
+        const s = g.sections[1];
+        if (s.kind === "teams") s.groups[0].rows[0].faces[2] = "nobody";
+      }),
+    ).toEqual(["no character for the face nobody"]);
+  });
+
+  it("wants three faces in a team", () => {
+    expect(
+      broken((g) => {
+        const s = g.sections[1];
+        if (s.kind === "teams") s.groups[0].rows[0].faces.pop();
+      }),
+    ).toEqual(["a team in Teams has 2 faces, not 3"]);
+  });
+
+  it("catches an em dash, a middle dot or an arrow anywhere", () => {
+    expect(broken((g) => (g.sub = "Phase IV — the last"))).toEqual(['an em dash in "Phase IV — the last"']);
+    expect(broken((g) => (g.facts[0].text = "Astrite · a phase"))).toEqual(['a middle dot in "Astrite · a phase"']);
+    expect(broken((g) => (g.sources = "See Teams →"))).toEqual(['an arrow in "See Teams →"']);
+  });
+
+  it("catches a tick on an event that isn't a quest event", () => {
+    expect(broken((g) => (g.quest = { id: "nope", period: "event" }))).toEqual(["nope is not a quest event"]);
+  });
+
+  it("catches a link to a page that doesn't exist", () => {
+    expect(broken((g) => (g.sections[0].note = "See [Nope](/nope#x)."))).toEqual(["a link points at a page that doesn't exist: /nope#x"]);
+  });
+});
