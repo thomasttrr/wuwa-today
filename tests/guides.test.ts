@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { guide as matrix } from "@/app/endstate-matrix/guide";
 import { guide as lahai } from "@/app/lahai-roi-blocks/guide";
+import { guide as solaris } from "@/app/solaris-endings/guide";
 import { characterSlugs } from "@/lib/characters";
 import { eventById, questEvents } from "@/lib/data";
 import { formatServerDay } from "@/lib/dates";
@@ -30,7 +31,7 @@ const known = {
   routes,
 };
 
-const GUIDES: Record<string, Guide> = { matrix, lahai };
+const GUIDES: Record<string, Guide> = { matrix, lahai, solaris };
 
 function section<K extends GuideSection["kind"]>(g: Guide, id: string, kind: K): Extract<GuideSection, { kind: K }> {
   const s = g.sections.find((x) => x.id === id);
@@ -112,5 +113,27 @@ describe("the Lahai-Roi Blocks guide", () => {
 
   it("leads with the 400 Astrite", () => {
     expect(lahai.facts[0].value).toBe("400");
+  });
+});
+
+describe("the Unwritten Dreams guide", () => {
+  it("has its eight chips", () => {
+    expect(chips(solaris)).toEqual(["How it works", "Endings", "Run 1", "Run 2", "Great Rover", "Rewards", "Mistakes", "To confirm"]);
+  });
+
+  it("lists all 12 endings", () => {
+    expect(section(solaris, "endings", "rows").rows).toHaveLength(12);
+  });
+
+  it("dates run 2's steps on the school calendar, in order", () => {
+    expect(section(solaris, "run2", "list").rows.map((r) => r.tag)).toEqual(["Mar 16", "Mar 18", "May 23", "Jul 6", "Dec 1", "Dec 2"]);
+  });
+
+  it("ticks the event itself", () => {
+    expect(solaris.quest).toEqual({ id: "second-coming-solaris-unwritten-dreams", period: "event" });
+  });
+
+  it("leads with the 1,200 Astrite", () => {
+    expect(solaris.facts[0].value).toBe("1,200");
   });
 });
