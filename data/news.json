@@ -1,0 +1,287 @@
+{
+  "_meta": {
+    "updatedAt": "2026-12-01T19:37:00+08:00",
+    "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
+  },
+  "items": [
+    {
+      "id": "2026-12-01-pizza-hut-collab",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-12-01T19:37:00+08:00",
+      "timeKnown": true,
+      "headline": "Wuthering Waves x Pizza Hut collab video posted",
+      "body": "Kuro posted a Pizza Hut collaboration video on Dec 1. The posts seen did not say which regions the collab covers.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "WuWa News, relaying Kuro's post",
+          "url": "https://t.me/waves_wuthering/13883"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-29-showcases",
+      "kind": "leak",
+      "tag": "Single leak",
+      "publishedAt": "2026-11-29T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Full beta showcases of Anna and Lucielle",
+      "body": "Two videos from the 4.0 beta: three and a half minutes of Anna, the longest Anna footage yet, and just under two minutes of Lucielle. Video only.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "@wuwaguy on X (Anna showcase)",
+          "url": "https://x.com/wuwaguy/status/2126973521469559266"
+        },
+        {
+          "name": "@wuwaguy on X (Lucielle showcase)",
+          "url": "https://x.com/wuwaguy/status/2126968980988719206"
+        }
+      ],
+      "characters": [
+        "anna",
+        "lucielle"
+      ],
+      "link": "/leaks"
+    },
+    {
+      "id": "2026-11-28-weapons",
+      "kind": "leak",
+      "tag": "Datamined",
+      "publishedAt": "2026-11-28T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Anna’s and Lucielle’s signature weapons",
+      "body": "Anna’s Nightmare’s Desire is a 5★ Rectifier with 588 ATK and 24.3% Crit Rate, though one screenshot reads 587 ATK. Lucielle’s Meow is 5★ Pistols with 413 ATK and 77.04% Energy Regen.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Nanoka beta cards",
+          "url": "https://nanoka.cc/"
+        }
+      ],
+      "characters": [
+        "anna",
+        "lucielle"
+      ],
+      "link": "/leaks"
+    },
+    {
+      "id": "2026-11-28-chains",
+      "kind": "leak",
+      "tag": "Single leak",
+      "publishedAt": "2026-11-28T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Anna’s and Lucielle’s Resonance Chains",
+      "body": "The beta cards name all six chains for both. Anna’s fourth raises her ATK by 20%. Lucielle’s sixth raises her Liberation’s damage multiplier by 40%. Beta text, so it can change before launch.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Nanoka beta cards",
+          "url": "https://nanoka.cc/"
+        }
+      ],
+      "characters": [
+        "anna",
+        "lucielle"
+      ],
+      "link": "/leaks"
+    },
+    {
+      "id": "2026-11-20-gameplay",
+      "kind": "reveal",
+      "tag": "Official",
+      "publishedAt": "2026-11-20T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Kuro shows Anna and Lucielle in combat",
+      "body": "The first combat footage of both, with their Resonator Previews the same day: Anna is Fusion with a Rectifier, which she swings like a scythe, and Lucielle is Spectro with Pistols. The footage also shows the Strider Mechsuit, a mech you wear.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Kuro Games on YouTube",
+          "url": "https://www.youtube.com/watch?v=k8X8Gt5KhKI"
+        }
+      ],
+      "characters": [
+        "anna",
+        "lucielle"
+      ],
+      "link": "/version-4-0"
+    },
+    {
+      "id": "2026-11-20-anna-past",
+      "kind": "leak",
+      "tag": "Single leak",
+      "publishedAt": "2026-11-20T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Anna’s early story, from one post",
+      "body": "A Seele post says Resonance left Anna unable to practice medicine, and that she built an underwater “Free Port” city in a legal gray zone. It is one post, and story leaks this early can change.",
+      "spoiler": true,
+      "sources": [
+        {
+          "name": "Seele, via r/WutheringWavesLeaks",
+          "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1y0zvh2/40_about_anna_major_spoilers_open_at_your_own/"
+        }
+      ],
+      "characters": [
+        "anna"
+      ],
+      "link": "/leaks"
+    },
+    {
+      "id": "2026-11-19-lucielle-drip",
+      "kind": "reveal",
+      "tag": "Official",
+      "publishedAt": "2026-11-20T11:00:00+08:00",
+      "timeKnown": true,
+      "headline": "Lucielle is a 5★, her drip art confirms",
+      "body": "Kuro’s playable drip shows Lucielle’s five stars and names her a cat-eared Goldrunner from Buffalo Rock. An animated version followed with her lore: she fights beside creatures she shapes from Tacetite dust.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Kuro Games, official news",
+          "url": "https://wutheringwaves.kurogames.com/en/main"
+        }
+      ],
+      "characters": [
+        "lucielle"
+      ],
+      "link": "/version-4-0"
+    },
+    {
+      "id": "2026-11-19-anna-kit",
+      "kind": "leak",
+      "tag": "Single leak",
+      "publishedAt": "2026-11-19T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Anna as a Fusion Rectifier sub-DPS",
+      "body": "WuWa Timeline tags Anna as Fusion, with a Rectifier, playing sub-DPS on Tune Break. Her weapon has changed with every round of leaks, so this is the latest word, not the last.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "WuWa Timeline (@wuwaguy) on X",
+          "url": "https://x.com/wuwaguy/status/2123806912970129690"
+        }
+      ],
+      "characters": [
+        "anna"
+      ],
+      "link": "/leaks",
+      "correction": "Kuro’s Nov 20 preview confirmed Fusion and a Rectifier."
+    },
+    {
+      "id": "2026-11-18-anna-drip",
+      "kind": "reveal",
+      "tag": "Official",
+      "publishedAt": "2026-11-19T11:00:00+08:00",
+      "timeKnown": true,
+      "headline": "Anna is a 5★, her drip art confirms",
+      "body": "Kuro’s playable drip gives Anna new art and shows her five stars, the first rarity confirmed among the seven. An animated version followed minutes later.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Kuro Games, official news",
+          "url": "https://wutheringwaves.kurogames.com/en/main"
+        }
+      ],
+      "characters": [
+        "anna"
+      ],
+      "link": "/version-4-0"
+    },
+    {
+      "id": "2026-11-18-pre-register",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-11-18T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Pre-register for 4.0 to get 100 Astrite",
+      "body": "Pre-registration is open on Kuro’s official page. Claim 100 Astrite in-game once 4.0 goes live on Tue Dec 22.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Kuro Games, official news",
+          "url": "https://wutheringwaves.kurogames.com/en/main"
+        }
+      ],
+      "link": "/version-4-0"
+    },
+    {
+      "id": "2026-11-17-v40-date",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-11-17T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Version 4.0 lands Tue Dec 22, with no 3.9",
+      "body": "Kuro revealed Embers of the Everbright with a 1:44 trailer. Version 3.8 ends on Mon Dec 21 and 4.0 opens the next day, server time.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Kuro Games, official news",
+          "url": "https://wutheringwaves.kurogames.com/en/main"
+        }
+      ],
+      "link": "/version-4-0"
+    },
+    {
+      "id": "2026-11-17-seven",
+      "kind": "reveal",
+      "tag": "Official",
+      "publishedAt": "2026-11-17T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Seven new Resonators revealed for 4.0",
+      "body": "Anna, April, Gordia, Lucielle, Cairn, Iya and Simulsys, all in one evening of drip art. No elements, weapons or kits yet.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Kuro Games, official news",
+          "url": "https://wutheringwaves.kurogames.com/en/main"
+        }
+      ],
+      "link": "/version-4-0"
+    },
+    {
+      "id": "2026-11-12-v38-live",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-11-12T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Version 3.8 is live with Lily, Sigrika and Qiuyuan",
+      "body": "Phase 1 brings Lily, Sigrika and Qiuyuan. The story boards the Soul Train, and the Calamity Effigy hologram opens at Union Level 27.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Kuro Games, 3.8 preview broadcast",
+          "url": "https://www.youtube.com/watch?v=Ic8dDOPKdlE"
+        },
+        {
+          "name": "Kuro Games, official news",
+          "url": "https://wutheringwaves.kurogames.com/en/main"
+        }
+      ],
+      "characters": [
+        "lily",
+        "sigrika",
+        "qiuyuan"
+      ],
+      "link": "/version"
+    },
+    {
+      "id": "2026-11-12-v38-compensation",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-11-12T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "3.8 compensation: 600 Astrite, 2 Crystal Solvent",
+      "body": "Kuro's 3.8 maintenance compensation is 600 Astrite and 2 Crystal Solvent, sent by mail. Create a character and unlock the Mail feature before the update; it stays claimable until the next version update.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Kuro Games, official news",
+          "url": "https://wutheringwaves.kurogames.com/en/main"
+        }
+      ],
+      "link": "/version"
+    }
+  ]
+}
