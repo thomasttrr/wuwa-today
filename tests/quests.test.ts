@@ -8,6 +8,7 @@ import {
   questLog,
   serializeTicks,
   stillToClaim,
+  toggleTick,
   unlocking,
   type QuestEvent,
 } from "@/lib/quests";
@@ -90,6 +91,27 @@ describe("ticks", () => {
 
   it("keys the ticks by version", () => {
     expect(questKey("3.8")).toBe("wuwa-today-quests-3.8");
+  });
+
+  it("flips one tick and writes the rest back", () => {
+    expect(toggleTick(null, "a")).toBe('["a"]');
+    expect(toggleTick('["a","b"]', "a")).toBe('["b"]');
+    expect(toggleTick('[1,"b"]', "a")).toBe('["a","b"]');
+  });
+
+  it("starts from nothing when storage holds garbage", () => {
+    expect(toggleTick("not json", "a")).toBe('["a"]');
+    expect(toggleTick('{"a":true}', "a")).toBe('["a"]');
+  });
+
+  it("keeps a stale id but never counts it", () => {
+    const raw = toggleTick('["gone"]', "a");
+    expect(raw).toBe('["a","gone"]');
+    const live: QuestEvent[] = [
+      { id: "a", name: "A", startsAt: "2026-11-12T10:00:00+08:00", endsAt: null, astrite: 300, reward: "", more: "", todo: "", rewards: "" },
+      { id: "b", name: "B", startsAt: "2026-11-12T10:00:00+08:00", endsAt: null, astrite: 400, reward: "", more: "", todo: "", rewards: "" },
+    ];
+    expect(stillToClaim(live, parseTicks(raw))).toBe(400);
   });
 });
 

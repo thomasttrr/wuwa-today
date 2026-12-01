@@ -44,6 +44,14 @@ export function serializeTicks(ticks: ReadonlySet<string>): string {
   return JSON.stringify([...ticks].sort());
 }
 
+/** The stored ticks with `id` flipped. Garbage reads as nothing ticked;
+ *  ids of events no longer in the data stay (they never count). */
+export function toggleTick(raw: string | null, id: string): string {
+  const ticks = parseTicks(raw);
+  if (!ticks.delete(id)) ticks.add(id);
+  return serializeTicks(ticks);
+}
+
 const end = (e: QuestEvent) => (e.endsAt ? Date.parse(e.endsAt) : Infinity);
 
 /** Live (soonest end first), upcoming (soonest start first) and ended (most

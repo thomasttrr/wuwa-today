@@ -1,19 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import useNow from "@/components/useNow";
+import useQuestTicks from "@/components/useQuestTicks";
 import { formatServerWeekday } from "@/lib/dates";
-import {
-  claimBox,
-  parseTicks,
-  questKey,
-  questLog,
-  questWhen,
-  serializeTicks,
-  unlocking,
-  type QuestEvent,
-} from "@/lib/quests";
+import { claimBox, questLog, questWhen, unlocking, type QuestEvent } from "@/lib/quests";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
@@ -36,37 +28,15 @@ export default function QuestLog({ events, version, buildNow }: { events: QuestE
   const now = clock?.getTime() ?? buildNow;
   const { live, upcoming } = questLog(events, now);
 
-  // Ticks are this device's: read after mount so the build's HTML matches.
-  const [ticks, setTicks] = useState<Set<string>>(() => new Set());
-  useEffect(() => {
-    const load = () => {
-      try {
-        setTicks(parseTicks(window.localStorage.getItem(questKey(version))));
-      } catch {
-        // storage unavailable: nothing ticked
-      }
-    };
-    load();
-  }, [version]);
+  // Ticks are this device's, shared with Banners and Events; the build's
+  // HTML shows none ticked.
+  const { ticks, toggle: flip } = useQuestTicks(version);
   // Set by the first tick: the claim line is read out from then on.
   const [touched, setTouched] = useState(false);
-  const toggle = useCallback(
-    (id: string) => {
-      setTouched(true);
-      setTicks((prev) => {
-        const next = new Set(prev);
-        if (next.has(id)) next.delete(id);
-        else next.add(id);
-        try {
-          window.localStorage.setItem(questKey(version), serializeTicks(next));
-        } catch {
-          // storage unavailable: ticks last until reload
-        }
-        return next;
-      });
-    },
-    [version],
-  );
+  const toggle = (id: string) => {
+    setTouched(true);
+    flip(id);
+  };
 
   const done = live.filter((e) => ticks.has(e.id)).length;
   const claim = claimBox(live, upcoming, ticks);

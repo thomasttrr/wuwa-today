@@ -2,7 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 import { AFFORD_KEY, affordText, eventAstrite, parseAfford, serializeAfford, type Afford } from "@/lib/banners-page";
-import { parseTicks, questKey, type QuestEvent } from "@/lib/quests";
+import useQuestTicks from "@/components/useQuestTicks";
+import type { QuestEvent } from "@/lib/quests";
 
 /* The calculator's numbers live in localStorage. Read as an external store
    (the static HTML shows an empty calculator); if storage is off, they
@@ -45,10 +46,6 @@ function subscribeAfford(onChange: () => void) {
   };
 }
 
-const subscribeStorage = (onChange: () => void) => {
-  window.addEventListener("storage", onChange);
-  return () => window.removeEventListener("storage", onChange);
-};
 const none = () => null;
 
 type Field = "astrite" | "radiant" | "forging" | "resonatorPity";
@@ -74,18 +71,8 @@ function Switch({ on, label, onToggle }: { on: boolean; label: string; onToggle:
  *  "covered" means certain. */
 export default function AffordCalc({ quests, version, now }: { quests: QuestEvent[]; version: string; now: number }) {
   const a = parseAfford(useSyncExternalStore(subscribeAfford, readAfford, none));
-  const ticksRaw = useSyncExternalStore(
-    subscribeStorage,
-    () => {
-      try {
-        return window.localStorage.getItem(questKey(version));
-      } catch {
-        return null;
-      }
-    },
-    none,
-  );
-  const events = eventAstrite(quests, parseTicks(ticksRaw), now);
+  const { ticks } = useQuestTicks(version);
+  const events = eventAstrite(quests, ticks, now);
   const answer = affordText(a, events);
   // Each change starts from the latest saved value, not this render's, so
   // two taps before a re-render both land.

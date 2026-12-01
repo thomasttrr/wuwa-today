@@ -163,8 +163,7 @@ describe("checkEvents", () => {
     it("needs a todo line", () => one({ quest: { ...quest, todo: "" }, astrite: 0 }, "todo"));
     it("caps the todo line at 140 characters", () => one({ quest: { ...quest, todo: "t".repeat(141) }, astrite: 0 }, "todo"));
     it("needs the full reward line", () => {
-      const { rewards: _, ...short } = quest;
-      one({ quest: short, astrite: 0 }, "quest.rewards is missing");
+      one({ quest: { reward: quest.reward, more: quest.more, todo: quest.todo }, astrite: 0 }, "quest.rewards is missing");
     });
     it("lets a note be left out, but not left empty", () => {
       expect(errorsFor({ quest: { ...quest, note: "Spend it first." }, astrite: 0 })).toEqual([]);
