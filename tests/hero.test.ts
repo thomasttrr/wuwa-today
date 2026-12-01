@@ -185,7 +185,13 @@ describe("hero gestures", () => {
 
 describe("heroArtSizes", () => {
   it("sizes a render by its design width, capped at the 480px column", () => {
-    expect(heroArtSizes(390)).toBe("(min-width: 480px) 480px, 100vw");
-    expect(heroArtSizes(620)).toBe("(min-width: 480px) 763px, 159vw");
+    expect(heroArtSizes(390)).toBe("(min-width: 1024px) calc(390 * (100vh - 64px) / 736), (min-width: 480px) 480px, 100vw");
+    expect(heroArtSizes(620)).toBe("(min-width: 1024px) calc(620 * (100vh - 64px) / 736), (min-width: 480px) 763px, 159vw");
+  });
+
+  it("scales with the window's height on the desktop split", () => {
+    // From 1024px the hero is a sticky half: 736 design units fill the
+    // height under the 64px bar.
+    expect(heroArtSizes(390).startsWith("(min-width: 1024px) calc(390 * (100vh - 64px) / 736), ")).toBe(true);
   });
 });

@@ -39,26 +39,29 @@ export default function HomePage() {
           }),
         }}
       />
-      {hero.cast.length > 0 ? (
-        <Hero phases={hero.phases} cast={hero.cast} buildNow={BUILD_NOW} />
-      ) : (
-        <section className="hf-empty" aria-labelledby="home-h1">
-          <h1 id="home-h1">Wuthering Waves today</h1>
-          <p>{noBannerLine(BUILD_NOW)}</p>
-        </section>
-      )}
-      <HomeFeed
-        news={news.slice(0, 5)}
-        quests={questEvents()}
-        codes={activeCodes.map(({ code, expiresAt, addedAt }) => ({ code, expiresAt, addedAt }))}
-        version={bannerMeta.version}
-        buildNow={BUILD_NOW}
-        ticker={{
-          nextVersion: nextVersion ? { version: nextVersion.version, launchAt: nextVersion.launchAt } : null,
-          phases: hero.phases,
-          cast: hero.cast.map((c) => ({ name: c.name, phaseId: c.phaseId })),
-        }}
-      />
+      {/* One block on phones; from 1024px a split: sticky hero, feed beside it. */}
+      <div className="home">
+        {hero.cast.length > 0 ? (
+          <Hero phases={hero.phases} cast={hero.cast} buildNow={BUILD_NOW} />
+        ) : (
+          <section className="hf-empty" aria-labelledby="home-h1">
+            <h1 id="home-h1">Wuthering Waves today</h1>
+            <p>{noBannerLine(BUILD_NOW)}</p>
+          </section>
+        )}
+        <HomeFeed
+          news={news.slice(0, 5)}
+          quests={questEvents()}
+          codes={activeCodes.map(({ code, expiresAt, addedAt }) => ({ code, expiresAt, addedAt }))}
+          version={bannerMeta.version}
+          buildNow={BUILD_NOW}
+          ticker={{
+            nextVersion: nextVersion ? { version: nextVersion.version, launchAt: nextVersion.launchAt } : null,
+            phases: hero.phases,
+            cast: hero.cast.map((c) => ({ name: c.name, phaseId: c.phaseId })),
+          }}
+        />
+      </div>
     </>
   );
 }

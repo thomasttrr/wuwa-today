@@ -172,7 +172,11 @@ export default function Hero({ phases, cast, buildNow }: { phases: HeroPhase[]; 
     if (!d.side) {
       if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         d.side = true;
-        el.setPointerCapture(e.pointerId);
+        try {
+          el.setPointerCapture(e.pointerId);
+        } catch {
+          // the pointer is already gone (released mid-move): drag uncaptured
+        }
         el.dataset.drag = "1";
       } else {
         if (Math.abs(dy) > 8) drag.current = null; // a scroll
@@ -334,6 +338,23 @@ export default function Hero({ phases, cast, buildNow }: { phases: HeroPhase[]; 
             {TILT_LABEL[tilt]}
           </button>
         )}
+
+        {/* Desktop only (CSS): a mouse can't swipe. */}
+        <div className="hs-arrows">
+          <button type="button" className="hs-arrow hs-press hs-focus" aria-label="Previous character" onClick={() => go(view.pick - 1, -1)}>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <span className="hs-at" aria-live="polite">
+            {view.pick + 1} of {cast.length}
+          </span>
+          <button type="button" className="hs-arrow hs-press hs-focus" aria-label="Next character" onClick={() => go(view.pick + 1, 1)}>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
 
         <Fragment key={view.pick}>
           {char.tier && (

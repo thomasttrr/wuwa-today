@@ -123,6 +123,11 @@ body:not(.rs) {
 }
 .sh-bar > * { pointer-events: auto; }
 .sh-bar[data-hidden="true"] { translate: 0 -76px; }
+/* Under 375px the logo and reset pills don't both fit at full size. */
+@media (max-width: 374px) {
+  .sh-bar .sh-pill { gap: 6px; padding-right: 11px; font-size: 13px; }
+  .sh-bar .sh-reset { padding: 6px 10px; font-size: 12px; }
+}
 
 /* Phone dock: a white pill on the bottom edge, slots share the width. */
 .sh-dock {
@@ -261,6 +266,23 @@ body:not(.rs) {
   font-weight: 900;
 }
 .sh-reset-desk { background: transparent; padding: 8px 13px; }
+/* 1024 to 1279: the bar's fixed pieces leave no room for the long search
+   pill, so it becomes a round icon button (its label stays for screen
+   readers) and the page slots tighten. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .sh-desk .sh-reset { flex: none; }
+  .sh-dslot { padding-inline: 10px; }
+  .sh-search { flex: none; width: 40px; padding: 0; gap: 0; justify-content: center; }
+  .sh-search-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .sh-kbd { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .sh-bar,
