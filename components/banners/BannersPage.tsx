@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
+import useScrollSpy from "@/components/guide/useScrollSpy";
+import SplitIndex from "@/components/shell/SplitIndex";
 import useNow from "@/components/useNow";
-import { bannerTabs, headerColor, openingPhase } from "@/lib/banners-page";
+import { bannerIndex, bannerTabs, featuredChar, headerColor, openingPhase, panelTitle, waitingAll } from "@/lib/banners-page";
 import { elementColor } from "@/lib/elements";
 import { HERO_KEY, readPick, type HeroChar, type HeroPhase } from "@/lib/hero";
 import type { QuestEvent } from "@/lib/quests";
 import type { RerunData, Run } from "@/lib/reruns";
+import { V4_PHASES } from "@/lib/v4-banners";
 import AffordCalc from "./AffordCalc";
 import PhasePanel from "./PhasePanel";
 import RerunList from "./RerunList";
@@ -61,10 +64,45 @@ const readHeroKey = (): string | null => {
 };
 const noHeroKey = (): undefined => undefined;
 
+/** The featured Resonator's art, cut at the left half's edge (desktop only):
+ *  their render, else their face in a square, else nothing. */
+function FeaturedArt({ char, slide }: { char: Pick<HeroChar, "art" | "face"> | null; slide: string }) {
+  if (char?.art) {
+    return (
+      <span className="bn-art" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
+        <img
+          className={`bn-art-img ${slide}`}
+          src={char.art.src}
+          srcSet={char.art.srcSet}
+          sizes="480px"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+        />
+      </span>
+    );
+  }
+  if (char?.face) {
+    return (
+      <span className="bn-art" aria-hidden="true">
+        <span className={`bn-sq ${slide}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
+          <img src={char.face} alt="" width={500} height={500} loading="lazy" decoding="async" draggable={false} />
+        </span>
+      </span>
+    );
+  }
+  return null;
+}
+
 /**
  * The Banners page: a header in the viewed phase's colour with the phase
  * rail, the phase's lineup (swipe or arrow between phases), then Who to
- * pull, Can you afford it, and Waiting for a rerun.
+ * pull, Can you afford it, and Waiting for a rerun. From 1024px the header
+ * holds the left half with the featured Resonator's art and an index of the
+ * page; the rest scrolls on the right.
  */
 export default function BannersPage({
   phases,
@@ -109,7 +147,8 @@ export default function BannersPage({
     if (to !== tab) setView((v) => ({ chosen: to, dir: to > tab ? 1 : -1, swap: v.swap + 1 }));
   };
 
-  const color = headerColor(tab, tabs, cast, pick === null ? null : (cast[pick] ?? null), FUSION);
+  const pickChar = pick === null ? null : (cast[pick] ?? null);
+  const color = headerColor(tab, tabs, cast, pickChar, FUSION);
   // The colour band under the phone bar follows the header.
   useEffect(() => {
     const root = document.documentElement;
@@ -185,10 +224,20 @@ export default function BannersPage({
 
   const t = tabs[tab];
   const slide = view.dir ? `bn-sw-${view.dir > 0 ? "r" : "l"}${view.swap % 2}` : "";
+  const panelRows = rows.find((r) => r.id === t.id) ?? null;
+  // On the leak tab, the leaked version's first 5-star.
+  const featured = t.leak ? (leakArt[V4_PHASES[0].five[0].name] ?? null) : featuredChar(tab, tabs, cast, pickChar);
+  const index = bannerIndex({
+    title: panelTitle(t, panelRows?.title ?? null),
+    fives: t.leak ? null : cast.filter((c) => c.phaseId === t.id).length,
+    waiting: waitingAll(phases, rows, reruns, next !== null, now).length,
+  });
+  const { at, go } = useScrollSpy(index.map((r) => r.id), { deskBar: true });
 
   return (
-    <div className="bn" style={{ "--bn": color } as React.CSSProperties}>
-      <header className="bn-head">
+    <div className="bn split" style={{ "--bn": color } as React.CSSProperties}>
+      <header className="bn-head split-head">
+        <FeaturedArt key={`${t.id}-${view.swap}`} char={featured} slide={slide} />
         <h1>Banners</h1>
         <div className="bn-bars" aria-hidden="true">
           {tabs.map((x) => (
@@ -216,35 +265,38 @@ export default function BannersPage({
             </button>
           ))}
         </div>
+        <SplitIndex label="On this page" rows={index} current={at} onJump={go} />
       </header>
 
-      <div
-        id="bn-panel"
-        className="bn-panel"
-        role="tabpanel"
-        aria-labelledby={`bn-tab-${tab}`}
-        onPointerDown={onPointerDown}
-        onPointerUp={onPointerUp}
-        onPointerCancel={() => (down.current = null)}
-        onClickCapture={onClickCapture}
-      >
-        <div key={`${t.id}-${view.swap}`} className={slide}>
-          <PhasePanel
-            tab={t}
-            phase={phases.find((p) => p.id === t.id) ?? null}
-            rows={rows.find((r) => r.id === t.id) ?? null}
-            pickOne={pickOne}
-            leakBack={leakBack}
-            leakArt={leakArt}
-            launchAt={next?.launchAt ?? null}
-            now={now}
-          />
+      <div className="split-body">
+        <div
+          id="bn-panel"
+          className="bn-panel"
+          role="tabpanel"
+          aria-labelledby={`bn-tab-${tab}`}
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+          onPointerCancel={() => (down.current = null)}
+          onClickCapture={onClickCapture}
+        >
+          <div key={`${t.id}-${view.swap}`} className={slide}>
+            <PhasePanel
+              tab={t}
+              phase={phases.find((p) => p.id === t.id) ?? null}
+              rows={panelRows}
+              pickOne={pickOne}
+              leakBack={leakBack}
+              leakArt={leakArt}
+              launchAt={next?.launchAt ?? null}
+              now={now}
+            />
+          </div>
         </div>
-      </div>
 
-      <WhoToPull cast={cast} phases={phases} version={version} now={now} />
-      <AffordCalc quests={quests} version={version} now={now} />
-      <RerunList phases={phases} rows={rows} pickOne={pickOne} reruns={reruns} next={next} now={now} />
+        <WhoToPull cast={cast} phases={phases} version={version} now={now} />
+        <AffordCalc quests={quests} version={version} now={now} />
+        <RerunList phases={phases} rows={rows} pickOne={pickOne} reruns={reruns} next={next} now={now} />
+      </div>
     </div>
   );
 }

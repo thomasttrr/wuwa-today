@@ -413,13 +413,44 @@ body.rs .bn-sec h2 {
   .bn-tab-top, .bn-tab-left { font-size: 11px; }
 }
 
+/* The featured Resonator's art: desktop only (lazy, so phones never fetch it). */
+.bn-art,
+.bn-sq { display: none; }
+
+/* From 1024px Banners splits (the Split screen kit in select.css): the
+   header holds the left half with the featured Resonator cut at its right
+   edge and an index of the page; the panel and sections scroll on the right. */
 @media (min-width: 1024px) {
   /* The header starts right under the desktop bar. */
   .bn { margin-top: -1.75rem; }
-  .bn-head { padding-top: 44px; }
+  .bn .bn-art { display: block; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  /* As the Resonator page's render (img.rp-art on desktop). */
+  .bn .bn-art-img { position: absolute; right: -150px; top: 20px; width: auto; max-width: none; height: 860px; user-select: none; }
+  /* No render of their own: the face, cropped from the 500px icon as .rp-sq. */
+  .bn .bn-sq {
+    display: block;
+    position: absolute;
+    right: 56px;
+    top: 236px;
+    width: 250px;
+    height: 250px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 3px solid var(--ink);
+    border-radius: 34px;
+    background: var(--grey-11);
+  }
+  .bn .bn-sq img { position: absolute; top: -17.333%; left: -12%; width: 166.667%; max-width: none; height: 166.667%; }
+  /* The title, rail and index sit over the art; index rows on solid colour. */
+  .bn .bn-head > :not(.bn-art) { position: relative; z-index: 1; }
+  .bn .split-index { background: var(--bn); transition: background-color 520ms; }
+  /* Text starts 28px in: the panel and the sections pad 16px inside. */
+  .bn .bn-panel > *,
+  .bn .bn-sec { max-width: 720px; margin-inline: 12px 0; }
+  #bn-panel { scroll-margin-top: calc(var(--bar-h) + 16px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bn-head, .bn .bn-tab, .bn-bars i, .bn .bn-button, .bn .bn-seg button, .bn-knob, .bn-answer, .bn-wait-bar i { transition: none; }
+  .bn-head, .bn .split-index, .bn .bn-tab, .bn-bars i, .bn .bn-button, .bn .bn-seg button, .bn-knob, .bn-answer, .bn-wait-bar i { transition: none; }
   .bn-sw-r0, .bn-sw-r1, .bn-sw-l0, .bn-sw-l1 { animation: none; }
 }

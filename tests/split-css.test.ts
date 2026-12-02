@@ -89,3 +89,18 @@ describe("News on the split", () => {
     expect(find(rules("app/news-select.css"), ".nw .nw-tabs", DESK)[0].body).toMatch(/display:\s*none/);
   });
 });
+
+describe("Banners on the split", () => {
+  const BN = rules("app/banners/banners-select.css");
+
+  it("draws the featured art on desktop only, cut at the half's edge", () => {
+    expect(BN.find((r) => r.media === "" && r.selectors.includes(".bn-art"))!.body).toMatch(/display:\s*none/);
+    const b = find(BN, ".bn .bn-art", DESK)[0].body;
+    expect(b).toMatch(/overflow:\s*hidden/);
+    expect(b).toMatch(/inset:\s*0/);
+  });
+
+  it("lands the phase panel 16px under the bar", () => {
+    expect(find(BN, "#bn-panel", DESK)[0].body).toMatch(/scroll-margin-top:\s*calc\(var\(--bar-h\) \+ 16px\)/);
+  });
+});

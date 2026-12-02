@@ -1,14 +1,17 @@
 import { describe, expect, it } from "vitest";
 import {
   affordText,
+  bannerIndex,
   bannerTabs,
   DEFAULT_ACCOUNT,
   eventAstrite,
   comingPhase,
+  featuredChar,
   headerColor,
   idleLine,
   leakNext,
   openingPhase,
+  panelTitle,
   parseAfford,
   planWhen,
   PULL_PLANS,
@@ -130,6 +133,31 @@ describe("headerColor", () => {
   });
   it("is Fusion on the leak tab", () => {
     expect(headerColor(2, tabs, cast, cast[1], "#fusion")).toBe("#fusion");
+  });
+  it("features the Home pick on its own phase, else the phase's first 5★", () => {
+    expect(featuredChar(0, tabs, cast, cast[1])).toBe(cast[1]);
+    expect(featuredChar(1, tabs, cast, cast[1])).toBe(cast[2]);
+    expect(featuredChar(0, tabs, cast, null)).toBe(cast[0]);
+    expect(featuredChar(2, tabs, cast, cast[1])).toBeNull();
+  });
+  it("colours the header with the featured Resonator", () => {
+    for (const [i, pick] of [[0, cast[1]], [1, cast[1]], [0, null]] as const) {
+      expect(headerColor(i, tabs, cast, pick, "#fusion")).toBe(featuredChar(i, tabs, cast, pick)!.color);
+    }
+  });
+  it("titles the panel by version and phase, or the leaked version", () => {
+    expect(panelTitle(tabs[1], "Version 3.8, Phase 2")).toBe("Version 3.8, Phase 2");
+    expect(panelTitle(tabs[2], null)).toBe(`Version ${tabs[2].name}`);
+  });
+  it("indexes the panel, Who to pull, the calculator and the reruns", () => {
+    expect(bannerIndex({ title: "Version 3.8, Phase 2", fives: 3, waiting: 28 })).toEqual([
+      { id: "bn-panel", label: "Version 3.8, Phase 2", count: 3 },
+      { id: "who", label: "Who to pull" },
+      { id: "afford", label: "Can you afford it?" },
+      { id: "reruns", label: "Waiting for a rerun", count: 28 },
+    ]);
+    // RerunList renders nothing when nobody is waiting, so the index leaves it out.
+    expect(bannerIndex({ title: "Version 4.0", fives: null, waiting: 0 }).map((r) => r.id)).toEqual(["bn-panel", "who", "afford"]);
   });
 });
 

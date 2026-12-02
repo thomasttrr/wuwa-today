@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import EvidenceTag from "@/components/news/EvidenceTag";
-import type { BannerTab } from "@/lib/banners-page";
+import { panelTitle, type BannerTab } from "@/lib/banners-page";
 import { formatServerWeekday, serverDaysTo } from "@/lib/dates";
 import { elementColor } from "@/lib/elements";
 import { heroWhen, longSpan, type HeroChar, type HeroPhase } from "@/lib/hero";
@@ -76,7 +76,7 @@ export default function PhasePanel({
     timer = { label: "Ended", when: heroWhen(phase.endsAt), value: "Over", pct: null };
   }
   const pill = tab.leak ? "Not announced" : tab.state === "live" ? "Live" : tab.state === "past" ? "Ended" : "Next";
-  const title = tab.leak ? `Version ${tab.name}` : (rows?.title ?? tab.name);
+  const title = panelTitle(tab, rows?.title ?? null);
   const showPickOne = !tab.leak && tab.state !== "past" && pickOne && now < Date.parse(pickOne.endsAt);
 
   return (

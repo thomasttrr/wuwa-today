@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { formatServerWeekday } from "@/lib/dates";
-import { comingPhase, idleLine, runningPhase } from "@/lib/banners-page";
-import { livePhaseIndex, type HeroPhase } from "@/lib/hero";
-import { waitingRows, type RerunData, type Run } from "@/lib/reruns";
+import { comingPhase, idleLine, runningPhase, waitingAll } from "@/lib/banners-page";
+import type { HeroPhase } from "@/lib/hero";
+import type { RerunData, Run } from "@/lib/reruns";
 import { joinNames } from "@/lib/ticker";
-import { V4_PHASES, v4Leaks } from "@/lib/v4-banners";
+import { V4_PHASES } from "@/lib/v4-banners";
 import type { PhaseRows, PickOne } from "./BannersPage";
 
 const SHOWN = 8;
@@ -31,8 +31,7 @@ export default function RerunList({
 }) {
   const [open, setOpen] = useState(false);
   // Phases waiting count from the live phase (in a gap, the one about to start).
-  const current = rows[livePhaseIndex(phases, now)];
-  const all = current?.number ? waitingRows(reruns.data, reruns.runs, current.number, next ? v4Leaks() : {}) : [];
+  const all = waitingAll(phases, rows, reruns, next !== null, now);
   const shown = open ? all : all.slice(0, SHOWN);
 
   const running = runningPhase(phases, now);

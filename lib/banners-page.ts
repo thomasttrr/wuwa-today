@@ -7,7 +7,9 @@ import { formatServerDay, formatServerWeekday, relSpan, serverDaysTo } from "./d
 import { livePhaseIndex, type HeroChar, type HeroPhase } from "./hero";
 import { DEFAULT_INPUT, normalizeInput, pullsFor, RULES, type PullInput } from "./pulls";
 import { questLog, stillToClaim, unlocking, type QuestEvent } from "./quests";
-import { V4_VERSION } from "./v4-banners";
+import { waitingRows, type RerunData, type Run, type WaitRow } from "./reruns";
+import type { IndexRow } from "./split-index";
+import { V4_VERSION, v4Leaks } from "./v4-banners";
 
 /* ---------- the phase rail ---------- */
 
@@ -93,8 +95,17 @@ export function openingPhase(pickPhase: number | null, phases: readonly HeroPhas
   return Math.max(pickPhase ?? 0, livePhaseIndex(phases, now));
 }
 
-/** The header's colour: the Home pick on their own phase, else the phase's
- *  first 5-star; the leak tab is Fusion. */
+/** The Resonator a phase tab features (its colour, and its art on desktop):
+ *  the Home pick on their own phase, else the phase's first 5-star; none on
+ *  the leak tab. */
+export function featuredChar(tab: number, tabs: readonly BannerTab[], cast: readonly HeroChar[], pick: HeroChar | null): HeroChar | null {
+  const t = tabs[tab];
+  if (!t || t.leak) return null;
+  if (pick && pick.phaseId === t.id) return pick;
+  return cast.find((c) => c.phaseId === t.id) ?? null;
+}
+
+/** The header's colour: the featured Resonator's; the leak tab is Fusion. */
 export function headerColor(
   tab: number,
   tabs: readonly BannerTab[],
@@ -102,10 +113,39 @@ export function headerColor(
   pick: HeroChar | null,
   fusion: string,
 ): string {
-  const t = tabs[tab];
-  if (!t || t.leak) return fusion;
-  if (pick && pick.phaseId === t.id) return pick.color;
-  return cast.find((c) => c.phaseId === t.id)?.color ?? fusion;
+  return featuredChar(tab, tabs, cast, pick)?.color ?? fusion;
+}
+
+/** The phase panel's title: "Version 3.8, Phase 2", or the leaked "Version 4.0". */
+export function panelTitle(tab: BannerTab, rowsTitle: string | null): string {
+  return tab.leak ? `Version ${tab.name}` : (rowsTitle ?? tab.name);
+}
+
+/** Waiting for a rerun: every limited 5-star by phases since their last
+ *  banner, counted from the live phase (in a gap, the one about to start).
+ *  With `withLeaks`, the next version's leaked returns are marked. */
+export function waitingAll(
+  phases: readonly HeroPhase[],
+  rows: readonly { number: number | null }[],
+  reruns: { data: RerunData; runs: Run[] },
+  withLeaks: boolean,
+  now: number,
+): WaitRow[] {
+  const current = rows[livePhaseIndex(phases, now)];
+  return current?.number ? waitingRows(reruns.data, reruns.runs, current.number, withLeaks ? v4Leaks() : {}) : [];
+}
+
+/** The desktop index: the phase panel (with its 5-star count), Who to pull,
+ *  the calculator, and the reruns while anyone is waiting (RerunList renders
+ *  nothing otherwise). */
+export function bannerIndex({ title, fives, waiting }: { title: string; fives: number | null; waiting: number }): IndexRow[] {
+  const rows: IndexRow[] = [
+    { id: "bn-panel", label: title, ...(fives === null ? {} : { count: fives }) },
+    { id: "who", label: "Who to pull" },
+    { id: "afford", label: "Can you afford it?" },
+  ];
+  if (waiting > 0) rows.push({ id: "reruns", label: "Waiting for a rerun", count: waiting });
+  return rows;
 }
 
 /* ---------- Can you afford it ---------- */
