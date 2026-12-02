@@ -3,12 +3,12 @@ import { ELEMENT_FALLBACK, elementColor } from "@/lib/elements";
 
 describe("elementColor", () => {
   it("uses the Option A element colours", () => {
-    expect(elementColor("Spectro")).toBe("#ffd23d");
-    expect(elementColor("Aero")).toBe("#4fe3ad");
-    expect(elementColor("Glacio")).toBe("#8fd4ff");
-    expect(elementColor("Havoc")).toBe("#ff7eb3");
-    expect(elementColor("Fusion")).toBe("#ff9a5c");
-    expect(elementColor("Electro")).toBe("#c9a8ff");
+    expect(elementColor("Spectro")).toBe("#efc84d");
+    expect(elementColor("Aero")).toBe("#47d0a3");
+    expect(elementColor("Glacio")).toBe("#7ec5f1");
+    expect(elementColor("Havoc")).toBe("#ec73a0");
+    expect(elementColor("Fusion")).toBe("#f58d56");
+    expect(elementColor("Electro")).toBe("#bb9bf2");
   });
 
   it("falls back for anything that isn't an element", () => {

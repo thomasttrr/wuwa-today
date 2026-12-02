@@ -61,7 +61,7 @@ export const viewport: Viewport = {
      insets so env(safe-area-inset-bottom) on the floating nav is real. */
   viewportFit: "cover",
   /* Tint mobile browser chrome / overscroll to the ink. */
-  themeColor: "#000000",
+  themeColor: "#0e1319",
   colorScheme: "dark",
 };
 

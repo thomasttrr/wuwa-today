@@ -134,7 +134,7 @@ describe("faces", () => {
       slug: "luuk-herssen",
       name: "Luuk Herssen",
       element: "Spectro",
-      color: "#ffd23d",
+      color: "#efc84d",
       src: "/images/chars/luuk-herssen.webp",
       href: "/characters/luuk-herssen",
     });

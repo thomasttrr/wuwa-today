@@ -28,7 +28,7 @@ describe("buildHero", () => {
     expect(cast[3]).toMatchObject({
       slug: "yangyang-xuanling",
       meta: "Yangyang: Xuanling, Havoc, Sword",
-      color: "#ff7eb3",
+      color: "#ec73a0",
       phaseId: "3.8-phase-2",
     });
     expect(cast[4].mates.map((m) => m.slug)).toEqual(["hsin", "electro-rover"]);
@@ -108,7 +108,7 @@ describe("toHeroChar", () => {
     expect(bare).toMatchObject({
       name: "Test",
       slug: "test",
-      color: "#4fe3ad",
+      color: "#47d0a3",
       art: null,
       pullShort: null,
       tier: null,
