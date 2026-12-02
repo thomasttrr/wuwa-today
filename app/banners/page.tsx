@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import BannersPage, { type FiveRow, type PhaseRows, type PickOne } from "@/components/banners/BannersPage";
-import reruns from "@/data/reruns.json";
-import { getCharacterByName } from "@/lib/characters";
 import { leakNext } from "@/lib/banners-page";
-import { bannerMeta, banners, BUILD_NOW, nextVersion, nextVersionPending, questEvents, selectors, type Banner } from "@/lib/data";
+import { knownRuns, liveVersions, phaseNumberOf, RERUN_DATA } from "@/lib/banner-runs";
+import { banners, bannerMeta, BUILD_NOW, nextVersion, nextVersionPending, questEvents, selectors } from "@/lib/data";
 import { buildHero, tileArtFor } from "@/lib/hero-data";
-import { backAfter, lastRuns, phaseNumber, type RerunData, type Run } from "@/lib/reruns";
+import { backAfter, lastRuns, phaseNumber, type Run } from "@/lib/reruns";
 import { V4_PHASES } from "@/lib/v4-banners";
 import "./banners-select.css";
 
@@ -16,36 +15,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/banners" },
 };
 
-const data = reruns as RerunData;
+const data = RERUN_DATA;
 
 /** "Yangyang: Xuanling" shows as "Xuanling". */
 const shortName = (name: string) => name.split(": ").pop() ?? name;
 
-const numberOf = (b: Pick<Banner, "version" | "phase">) =>
-  phaseNumber(b.version, b.phase === "Phase 2" ? 2 : 1, data.versions);
-
-/** Every 5-star run banners.json and the pick-one banners know about. */
-function knownRuns(): Run[] {
-  const runs: Run[] = [];
-  for (const b of banners) {
-    const n = numberOf(b);
-    if (n === null) continue;
-    for (const c of b.characters) if (c.rarity === 5) runs.push({ name: c.name, phase: n, element: c.element, weapon: c.weaponType });
-  }
-  // A pick-one banner counts as a run in every phase it overlaps.
-  for (const s of selectors) {
-    if (s.kind !== "resonator") continue;
-    for (const b of banners) {
-      const n = numberOf(b);
-      if (n === null || Date.parse(b.startsAt) >= Date.parse(s.endsAt) || Date.parse(b.endsAt) <= Date.parse(s.startsAt)) continue;
-      for (const p of s.pool) {
-        const rec = getCharacterByName(p.name);
-        runs.push({ name: p.name, phase: n, pickOne: b.version, element: rec?.profile.element, weapon: rec?.profile.weapon_type });
-      }
-    }
-  }
-  return runs;
-}
+const numberOf = phaseNumberOf;
 
 /** The phase before `n` each character last ran in, for "Back after N phases". */
 const backBefore = (runs: Run[], name: string, n: number): number | null => {
@@ -57,7 +32,7 @@ const backBefore = (runs: Run[], name: string, n: number): number | null => {
  *  tracker. The build seeds every clock; the client takes over on mount. */
 export default function BannersRoute() {
   // The live version's phases, then the next version's once its banners are in.
-  const hero = buildHero(nextVersion && !nextVersionPending ? [bannerMeta.version, nextVersion.version] : [bannerMeta.version]);
+  const hero = buildHero(liveVersions());
   const next = leakNext(nextVersion ?? null, nextVersionPending);
   const runs = knownRuns();
   const byId = new Map(banners.map((b) => [b.id, b]));
