@@ -1259,3 +1259,35 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   Calcharo's mercenary group, Buffalo's Scar origin,
   Promeus as Calcharo's and Lynae's hometown. Translated
   from CN. Single leak; new claim in File 03.
+
+## 2026-12-01 — data/news.json started (Tom's brief, wuwa-updates chat)
+- Created data/news.json on main from the Option A branch
+  seed (12 items, Nov 12–29), so the file is current when
+  the new design lands.
+- Fixed two seed dates to server time: Anna's playable
+  drip was Nov 18 22:00 ET = Nov 19 11:00 +08; Lucielle's
+  was Nov 19 22:00 ET = Nov 20 11:00 +08 (both now
+  timeKnown true). Item ids unchanged.
+- Added (auto-approved kinds, two-source rule passed):
+  3.8 compensation notice (Nov 12, 600 Astrite + 2
+  Crystal Solvent, official notice + RSS feed) and the
+  Pizza Hut collab video notice (Dec 1, official post
+  seen via the WuWa News channel #13883 and Reddit's
+  official post; regions not stated).
+- Waiting for Tom: six leak drafts posted in the
+  wuwa-updates chat Dec 1 (namecards, Lucielle profile,
+  Mount Promeus lore, Tower S44/S45 buffs, Tunnel armor,
+  Special Circuit UI) — all already published on /leaks.
+- Skipped: the December calendar post (no source URL
+  captured); Endstate Matrix Phase IV (live content
+  covered by its guide, not news); the four leak items
+  still awaiting Tom's taps (held with the leaks pause).
+- Codes unchanged: WUTHERINGGIFT remains the only active
+  code (Dec 1 scout), so no code items yet.
+
+## 2026-12-01 — news.json: six leak items added (Tom approved all)
+- Added the six drafts from the Dec 1 report, all Single
+  leak, all already published on /leaks: Mount Promeus
+  lore and Lucielle's early profile (both spoiler-flagged),
+  Tower S44/S45 buffs, Tunnel armor, Special Circuit UI,
+  animated namecards. Nothing else waiting for Tom.
