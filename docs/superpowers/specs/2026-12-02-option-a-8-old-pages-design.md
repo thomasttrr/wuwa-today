@@ -122,24 +122,38 @@ Tom asked for it to be done "carefully and beautifully".
 6. **Card strip.** One component, used by Version's 4.0 tab and Leaks' cast: official cards at
    132×235 on phone in a sideways strip with scroll snap and names under, wrapping into a row on
    desktop. A Resonator with no official card in `public/` gets a plain card in their element
-   colour with their name.
+   colour with their name. Tapping a card opens its notes in a sheet (the mockup Tom picked from
+   says "tap one for its notes"), built on the same pattern as Outfits' quick-look sheet. On
+   Version the sheet holds what `/version-4-0` shows per card today: tagline, reveal time, notes
+   and Tacet Mark. On Leaks it holds that Resonator's claims with their evidence chips.
 
 ### Version (`/version`)
 
-Built first among the pages: it has to be right before 4.0 on Dec 22.
+Built first among the pages: it has to be right before 4.0 on Dec 22. Version's tasks come
+first in round 1 and leave the site whole on their own, so Version could go live alone if the
+rest slips. Whether it does is Tom's call at the time, like every push.
 
 - **Rail.** Banners' rail, reused: progress bars over tab cards (paper; ink when selected). Two
-  tabs at most: the live version ("Live now", "N days left") and the next announced version with
-  a launch day ("From Dec 22", "in N days"). The next tab exists only while that version has a
-  launch day.
-- **Launch day.** By the clock in the browser (server time), the next version becomes the live
-  tab and the ended version's tab drops off. Until Muse adds the new version's notes, its tab
-  keeps the preview sections and reads "Out now" (as Banners' leak tab does). When the notes
-  land, the live sections take over.
+  tabs at most:
+  - the current version, `bannerMeta.version` ("Live now", "N days left");
+  - the next version, while `nextVersion` has a launch day **and** a written preview exists for
+    it ("From Dec 22", "in N days"). Today only 4.0 has one (`V4_VERSION`, as `leakNext` checks).
+  The next tab does **not** key off `nextVersionPending`: it stays when Muse adds the next
+  version's banners before launch.
+- **Launch day, before Muse moves the site's version.** Once the browser clock (server time)
+  passes the launch, the next tab reads "Out now" and opens by default; the old version's tab
+  reads "Ended" and stays reachable. Never two "Live now" tabs.
+- **After Muse moves `_meta.version`** (and drops or replaces `nextVersion`): the new version is
+  the current tab with the live sections, built exactly as today from `bannerMeta.version`. The
+  old version's tab and the preview sections are gone. The live sections are never built for a
+  version other than the site's current one.
+- **A next version with no written preview** (for example 4.1 announced with a launch day): no
+  tab. The current tab shows one row with its launch day instead.
 - **Links.** `/version#3-8` and `/version#4-0` open that tab (dots become dashes). With no hash,
   the live tab opens. `/version-4-0` redirects to `/version#4-0`.
-- **Live tab sections** (today's data-driven `/version` content): What's new, What changed,
-  Events, Codes, Cosmetics. Today's "The banners" section becomes one row linking to
+- **Live tab sections** (today's data-driven `/version` content): What's new (today's spotlight
+  on the new Resonator, `#vo-new`), What changed (today's story and system notes from
+  `version-notes.json`, `#vo-changes`), Events, Codes, Cosmetics. Today's "The banners" section becomes one row linking to
   `/banners`, since Banners owns that. The launch checklist stays in the tab of the version it
   belongs to while any of its items is active.
 - **Next tab sections** (today's `/version-4-0` content): Embers of the Everbright, the trailer,
@@ -158,10 +172,15 @@ Built first among the pages: it has to be right before 4.0 on Dec 22.
   - Budget: "12 free to build". The 12 budget teams.
   Tab lines come from `data/teams.json`, so they change with the data.
 - **Switch:** "With anyone" or "Teams I can field", using today's saved roster (`useRoster`,
-  same key). Editing the roster stays on this page.
-- **Focus:** tapping a face shows only teams with that Resonator, with a chip to clear it, as
-  today.
-- **Rows:** team name, tag, why, three faces, in the guide template's team-row style.
+  same key). With an empty roster, "Teams I can field" shows one line, "Mark your roster first",
+  with a jump to the Character index, as today.
+- **Character index** (kept, after the tab's teams, outside the tabs): a face grid in the new
+  face-tile look, but the faces are buttons, not links. As today, tapping a face sets the focus
+  (only teams with that Resonator, a chip to clear it), and "Mark my roster" switches the grid to
+  marking who you own. It is the site's only roster editor, so it stays. On desktop it is a row
+  in the left half's index.
+- **Rows:** team name, tag, why, three faces, in the guide template's team-row style. Faces in
+  team rows keep linking to the Resonator page.
 - **Links:** `#best`, `#variants`, `#tower`, `#wastes` and `#budget` open the right tab (and
   section). The Endstate Matrix stays on `/endstate-matrix`.
 
@@ -255,10 +274,18 @@ Runs after Tom has used round 1 live. In order:
 
 Made while writing this (not in the playback; Tom checks these while reading):
 
-9. Teams' "Character index" section goes. Its jobs are covered by the focus filter and each
-   Resonator page's own teams.
+9. Teams keeps its Character index after the teams (focus picker and the only roster editor).
+   An earlier draft dropped it; the builder check showed that would lose both jobs.
 10. The Wardrobe's "Surprise me" button goes; search, shelves and the quick-look sheet stay.
 11. Gliders and wings share a shelf; display themes and the collection item sit on a last shelf.
+
+From the builder check (settled without Tom, recorded so they can be checked):
+
+12. Version's next tab follows `nextVersion` plus a written preview, not `nextVersionPending`.
+13. Version's preview turns live when Muse moves `_meta.version`, not when notes appear.
+14. A next version with no written preview gets no tab, only a launch-day row.
+15. Card strip cards open a notes sheet, as the picked mockup says.
+16. Version is built first and kept separable, so it can go live alone if Tom chooses.
 
 ## Left to the builder
 
@@ -267,7 +294,8 @@ Made while writing this (not in the playback; Tom checks these while reading):
 - How the Version rail shares code with Banners' rail (`bannerTabs` and its CSS) without Banners
   changing.
 - Markup and exact sizes, within the system: chips, rules, face tiles, header sizes.
-- Tests: tab and hash logic as pure functions (Version's rail on both sides of launch, Teams'
+- Tests: tab and hash logic as pure functions (Version's rail in all four states: before launch,
+  next version's banners added, launched before Muse moves the version, after the move; Teams'
   hashes, Banners' `#phase-N`); every redirect (source, target, both config files); nav, sitemap,
   search and site-pages lists; CSS checks in the style of `tests/characters-css.test.ts` for the
   anti-goals; and, in round 2, that no source file imports a deleted sheet, font or component.
