@@ -64,6 +64,9 @@ body.rs .cr-head h1 {
 }
 .cr-n { font-weight: 700; opacity: 0.72; }
 
+/* The tier index: the left half's, from 1024px. */
+.cr-index { display: none; }
+
 /* The faces, four to a row, under tier headings that stick below the bar. */
 .cr-grid { padding: 0 16px; }
 .cr-tier {
@@ -144,6 +147,61 @@ body.rs .cr-tier h2 {
 }
 .cr .cr-note { margin-top: 30px; }
 
+@media (min-width: 1024px) {
+  /* Two halves under the desktop bar: the header holds on the left while the faces scroll. */
+  .cr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    margin-top: -1.75rem;
+    padding-bottom: 0;
+  }
+  .cr-head {
+    position: sticky;
+    top: var(--bar-h);
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - var(--bar-h));
+    box-sizing: border-box;
+    overflow-y: auto;
+    padding: 40px 40px 32px;
+  }
+  body.rs .cr-head h1 { font-size: 84px; }
+  .cr-sub { margin-top: 14px; max-width: 480px; font-size: 18px; }
+  .cr-chips { gap: 6px; margin: 20px 0 24px; }
+  .cr-chip { padding: 6px 12px; font-size: 14px; }
+  .cr-index { display: block; margin-top: auto; border-top: 2.5px solid var(--ink); }
+  .cr-index-row {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: baseline;
+    margin: 0 -12px;
+    padding: 11px 12px;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+  .cr-index-row + .cr-index-row { border-top: 2px solid var(--ink); }
+  .cr-index-row b { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1; }
+  .cr-index-row span { font-size: 16px; font-weight: 900; }
+  .cr-index-row small { font-size: 14px; font-weight: 700; }
+
+  .cr-body { padding-bottom: 48px; }
+  .cr-grid { padding: 0 28px; }
+  .cr-tier { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 10px; }
+  body.rs .cr-tier h2 { gap: 12px; margin: 0 -28px; padding: 22px 28px 10px; font-size: 16px; }
+  .cr-tier h2 b { font-size: 28px; }
+  .cr-tier h2 small { font-size: 14px; }
+  .cr .cr-note { margin: 30px 28px 0; }
+}
+
+/* Only where a pointer hovers: the face leans in; an index row fills black. */
+@media (hover: hover) {
+  /* Scale about the face, not the icon: its centre sits 37.2% across and 40.4% down the image. */
+  .cr-sq img { transform-origin: 37.2% 40.4%; transition: scale 260ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+  .cr-face:hover .cr-sq img { scale: 1.07; }
+  body.rs .cr .cr-index-row:hover { background: var(--ink); color: var(--paper); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .cr-head, .cr-chip, .cr-face { transition: none !important; }
+  .cr-head, .cr-chip, .cr-face, .cr-sq img, .cr-index-row { transition: none !important; }
 }

@@ -5,6 +5,8 @@ import type { CSSProperties, ReactNode } from "react";
 import FaceTile from "@/components/guide/FaceTile";
 import RichText from "@/components/guide/RichText";
 import useScrollSpy from "@/components/guide/useScrollSpy";
+import BackPill from "@/components/shell/BackPill";
+import useTrail from "@/components/shell/useTrail";
 import useNow from "@/components/useNow";
 import { bannerLine, pullBadge, RP_SECTIONS } from "@/lib/resonator-page";
 import type { ResonatorProps } from "@/lib/resonator-props";
@@ -36,7 +38,8 @@ function Empty({ children }: { children: string }) {
  * A Resonator's page: the art on the element's colour with the build at a
  * glance, sticky chips that follow the sections, then Build, Best teams,
  * Sequences, Farming and Should you pull?. The badge and the banner line
- * follow the clock.
+ * follow the clock. From 1024px the header holds the left half and the
+ * rest scrolls on the right.
  */
 export default function ResonatorPage(p: ResonatorProps) {
   const clock = useNow(60_000);
@@ -44,6 +47,7 @@ export default function ResonatorPage(p: ResonatorProps) {
   const badge = pullBadge(p.pull.info, now);
   const line = bannerLine(p.pull.info, now);
   const { at, go, barRef, rowRef } = useScrollSpy(IDS);
+  const { back, goBack } = useTrail();
   const style = { "--rc": p.color, "--hs": `${p.size.phone}px`, "--hs-desk": `${p.size.desk}px` } as CSSProperties;
 
   return (
@@ -72,6 +76,10 @@ export default function ResonatorPage(p: ResonatorProps) {
               <img src={p.face} alt="" width={500} height={500} draggable={false} />
             </span>
           )}
+          {/* Desktop only: on phones the top bar carries the back pill. */}
+          <span className="rp-back">
+            <BackPill back={back} onBack={goBack} />
+          </span>
           <div className="rp-id">
             {badge && <span className="rp-badge">{badge}</span>}
             <h1>{p.name}</h1>
@@ -102,167 +110,175 @@ export default function ResonatorPage(p: ResonatorProps) {
         </div>
       </header>
 
-      <div className="gd-chips-bar" ref={barRef}>
-        <nav ref={rowRef} aria-label="On this page" className="gd-chips">
-          {RP_SECTIONS.map((s) => (
-            <a
-              key={s.id}
-              href={`#${s.id}`}
-              data-gd={s.id}
-              data-no-wipe=""
-              aria-current={at === s.id ? "location" : undefined}
-              className="gd-chip nf-focus"
-              onClick={(e) => go(s.id, e)}
-            >
-              {s.chip}
-            </a>
-          ))}
-        </nav>
-      </div>
+      <div className="rp-main">
+        <div className="gd-chips-bar" ref={barRef}>
+          <nav ref={rowRef} aria-label="On this page" className="gd-chips">
+            {RP_SECTIONS.map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                data-gd={s.id}
+                data-no-wipe=""
+                aria-current={at === s.id ? "location" : undefined}
+                className="gd-chip nf-focus"
+                onClick={(e) => go(s.id, e)}
+              >
+                {s.chip}
+              </a>
+            ))}
+          </nav>
+        </div>
 
-      <Section id="build">
-        {p.thin ? (
-          <Empty>No build until launch.</Empty>
-        ) : (
-          <>
-            <h3 className="rp-h3">Weapons, best first</h3>
-            <ol className="rp-weapons">
-              {p.weapons.map((w, i) => (
-                <li key={w.name}>
-                  <b className="rp-n" aria-hidden="true">
-                    {i + 1}
-                  </b>
-                  <span className="rp-col">
-                    <span className="rp-line">
-                      <b>{w.name}</b>
-                      <span className="rp-pill">{w.rarity}★</span>
-                      {w.signature && <span className="rp-pill sig">Signature</span>}
+        <Section id="build">
+          {p.thin ? (
+            <Empty>No build until launch.</Empty>
+          ) : (
+            <>
+              <h3 className="rp-h3">Weapons, best first</h3>
+              <ol className="rp-weapons">
+                {p.weapons.map((w, i) => (
+                  <li key={w.name}>
+                    <b className="rp-n" aria-hidden="true">
+                      {i + 1}
+                    </b>
+                    <span className="rp-col">
+                      <span className="rp-line">
+                        <b>{w.name}</b>
+                        <span className="rp-pill">{w.rarity}★</span>
+                        {w.signature && <span className="rp-pill sig">Signature</span>}
+                      </span>
+                      <span className="rp-note">{w.note}</span>
                     </span>
-                    <span className="rp-note">{w.note}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-
-            <h3 className="rp-h3">Echo sets</h3>
-            {p.echoes.map((e) => (
-              <div key={e.name} className="rp-echo">
-                <span className="rp-line">
-                  {e.href ? (
-                    <Link href={e.href} prefetch={false} className="rp-link rp-focus">
-                      {e.name}
-                    </Link>
-                  ) : (
-                    <b>{e.name}</b>
-                  )}
-                  <span className="rp-pill">{e.pieces}</span>
-                </span>
-                <p className="rp-note">{e.line}</p>
-              </div>
-            ))}
-            {p.echoNote && <p className="rp-echo-note">{p.echoNote}</p>}
-
-            <h3 className="rp-h3 rp-split">
-              <span>Main stats</span>
-              {p.layout && <span className="rp-lay">Cost layout {p.layout}</span>}
-            </h3>
-            {p.mains.map((m) => (
-              <div key={m.piece} className="rp-main">
-                <span>{m.piece}</span>
-                <b>{m.stat}</b>
-              </div>
-            ))}
-
-            <h3 className="rp-h3">Substats, best first</h3>
-            <ol className="rp-subs">
-              {p.subs.map((s, i) => (
-                <li key={s}>
-                  <span aria-hidden="true">{i + 1}</span>
-                  {s}
-                </li>
-              ))}
-            </ol>
-            {p.er && <p className="rp-rule">{p.er}</p>}
-          </>
-        )}
-      </Section>
-
-      <Section id="teams">
-        {p.teams.length ? (
-          p.teams.map((t, i) => (
-            <div key={`${t.name}-${i}`} className="rp-team">
-              <h3>{t.name}</h3>
-              <div className="gd-faces">
-                {t.faces.map((slug) => (
-                  <FaceTile key={slug} face={p.faces[slug]} current={slug === p.slug} />
+                  </li>
                 ))}
-              </div>
-            </div>
-          ))
-        ) : (
-          <Empty>No teams until launch.</Empty>
-        )}
-      </Section>
+              </ol>
 
-      <Section id="chain">
-        {p.chain ? (
-          <>
-            <p className="rp-rule rp-chain-note">{p.chain.note}</p>
-            {p.chain.stops.map((s) => (
-              <div key={s.stop} className="rp-stop">
-                <b>{s.stop}</b>
-                <span className="rp-col">
-                  <b>{s.tag}</b>
-                  <span className="rp-note">{s.why}</span>
-                </span>
+              {/* Side by side from 1024px. */}
+              <div className="rp-two">
+                <div>
+                  <h3 className="rp-h3">Echo sets</h3>
+                  {p.echoes.map((e) => (
+                    <div key={e.name} className="rp-echo">
+                      <span className="rp-line">
+                        {e.href ? (
+                          <Link href={e.href} prefetch={false} className="rp-link rp-focus">
+                            {e.name}
+                          </Link>
+                        ) : (
+                          <b>{e.name}</b>
+                        )}
+                        <span className="rp-pill">{e.pieces}</span>
+                      </span>
+                      <p className="rp-note">{e.line}</p>
+                    </div>
+                  ))}
+                  {p.echoNote && <p className="rp-echo-note">{p.echoNote}</p>}
+                </div>
+                <div>
+                  <h3 className="rp-h3 rp-split">
+                    <span>Main stats</span>
+                    {p.layout && <span className="rp-lay">Cost layout {p.layout}</span>}
+                  </h3>
+                  {p.mains.map((m) => (
+                    <div key={m.piece} className="rp-main-stat">
+                      <span>{m.piece}</span>
+                      <b>{m.stat}</b>
+                    </div>
+                  ))}
+                </div>
               </div>
-            ))}
-          </>
-        ) : (
-          <Empty>No sequence advice until launch.</Empty>
-        )}
-      </Section>
 
-      <Section id="farming">
-        {p.farming.length ? (
-          p.farming.map((g) => (
-            <div key={g.head}>
-              <h3 className="rp-h3 rp-split">
-                <span>{g.head}</span>
-                <span className="rp-lay">{g.sub}</span>
-              </h3>
-              {g.items.map((m) => (
-                <div key={m.name} className="rp-farm">
+              <h3 className="rp-h3">Substats, best first</h3>
+              <ol className="rp-subs">
+                {p.subs.map((s, i) => (
+                  <li key={s}>
+                    <span aria-hidden="true">{i + 1}</span>
+                    {s}
+                  </li>
+                ))}
+              </ol>
+              {p.er && <p className="rp-rule">{p.er}</p>}
+            </>
+          )}
+        </Section>
+
+        <Section id="teams">
+          {p.teams.length ? (
+            p.teams.map((t, i) => (
+              <div key={`${t.name}-${i}`} className="rp-team">
+                <h3>{t.name}</h3>
+                <div className="gd-faces">
+                  {t.faces.map((slug) => (
+                    <FaceTile key={slug} face={p.faces[slug]} current={slug === p.slug} />
+                  ))}
+                </div>
+              </div>
+            ))
+          ) : (
+            <Empty>No teams until launch.</Empty>
+          )}
+        </Section>
+
+        <Section id="chain">
+          {p.chain ? (
+            <>
+              <p className="rp-rule rp-chain-note">{p.chain.note}</p>
+              {p.chain.stops.map((s) => (
+                <div key={s.stop} className="rp-stop">
+                  <b>{s.stop}</b>
                   <span className="rp-col">
-                    <b>{m.name}</b>
-                    {m.where && <span>{m.where}</span>}
+                    <b>{s.tag}</b>
+                    <span className="rp-note">{s.why}</span>
                   </span>
-                  <b className="rp-qty">{m.qty}</b>
                 </div>
               ))}
-            </div>
-          ))
-        ) : (
-          <Empty>The farming list isn’t written yet.</Empty>
-        )}
-      </Section>
+            </>
+          ) : (
+            <Empty>No sequence advice until launch.</Empty>
+          )}
+        </Section>
 
-      <Section id="pull">
-        <div className="rp-pull">
-          <b className="rp-verdict">{p.pull.label}</b>
-          <p>{p.pull.text}</p>
-          {line && <p className="rp-banner">{line}</p>}
-          <Link href="/banners" className="rp-open rp-focus">
-            Open Banners
-          </Link>
-        </div>
-      </Section>
+        <Section id="farming">
+          {p.farming.length ? (
+            p.farming.map((g) => (
+              <div key={g.head}>
+                <h3 className="rp-h3 rp-split">
+                  <span>{g.head}</span>
+                  <span className="rp-lay">{g.sub}</span>
+                </h3>
+                {g.items.map((m) => (
+                  <div key={m.name} className="rp-farm">
+                    <span className="rp-col">
+                      <b>{m.name}</b>
+                      {m.where && <span>{m.where}</span>}
+                    </span>
+                    <b className="rp-qty">{m.qty}</b>
+                  </div>
+                ))}
+              </div>
+            ))
+          ) : (
+            <Empty>The farming list isn’t written yet.</Empty>
+          )}
+        </Section>
 
-      <footer className="rp-foot">
-        <p>
-          <RichText text={p.sources} />
-        </p>
-      </footer>
+        <Section id="pull">
+          <div className="rp-pull">
+            <b className="rp-verdict">{p.pull.label}</b>
+            <p>{p.pull.text}</p>
+            {line && <p className="rp-banner">{line}</p>}
+            <Link href="/banners" className="rp-open rp-focus">
+              Open Banners
+            </Link>
+          </div>
+        </Section>
+
+        <footer className="rp-foot">
+          <p>
+            <RichText text={p.sources} />
+          </p>
+        </footer>
+      </div>
     </article>
   );
 }

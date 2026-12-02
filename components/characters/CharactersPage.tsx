@@ -60,6 +60,16 @@ export default function CharactersPage({ groups, chips, phases, sub, note, build
             </button>
           ))}
         </div>
+        {/* Desktop only: the left half's index of the tiers on show. */}
+        <nav className="cr-index" aria-label="Jump to a tier">
+          {shown.map((g) => (
+            <a key={g.id} href={`#${g.id}`} data-no-wipe="" className="cr-index-row cr-focus">
+              <b>{g.tier}</b>
+              <span>{g.label}</span>
+              <small>{countLine(g.faces.length)}</small>
+            </a>
+          ))}
+        </nav>
       </header>
 
       <div className="cr-body">

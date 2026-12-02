@@ -64,6 +64,8 @@ img.rp-art {
   align-items: flex-start;
   gap: 8px;
 }
+/* The back pill: the left half's, from 1024px (the phone bar has its own). */
+.rp-back { display: none; }
 .rp-badge {
   padding: 4px 11px;
   border-radius: 999px;
@@ -174,7 +176,7 @@ body.rs .rp-link { text-decoration: underline; text-decoration-thickness: 2px; t
 .rp-echo { padding: 12px 0; border-top: 1.5px solid var(--grey-18); }
 .rp-echo .rp-note { margin-top: 5px; }
 .rp .rp-echo-note { margin-top: 6px; font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--grey-64); }
-.rp-main {
+.rp-main-stat {
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr);
   column-gap: 12px;
@@ -182,8 +184,8 @@ body.rs .rp-link { text-decoration: underline; text-decoration-thickness: 2px; t
   padding: 10px 0;
   border-top: 1.5px solid var(--grey-18);
 }
-.rp-main span { font-size: 14px; font-weight: 700; color: var(--grey-64); }
-.rp-main b { font-size: 15px; font-weight: 900; line-height: 1.35; }
+.rp-main-stat span { font-size: 14px; font-weight: 700; color: var(--grey-64); }
+.rp-main-stat b { font-size: 15px; font-weight: 900; line-height: 1.35; }
 body.rs .rp-subs { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
 .rp-subs li {
   display: inline-flex;
@@ -280,12 +282,64 @@ body.rs .rp .rp-open {
 }
 
 @media (min-width: 1024px) {
-  /* The header starts right under the desktop bar. */
-  .rp { margin-top: -1.75rem; }
+  /* Two halves under the desktop bar: the art and the glance hold on the left while the build scrolls. */
+  .rp {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    margin-top: -1.75rem;
+    padding-bottom: 0;
+  }
+  .rp-head { position: sticky; top: var(--bar-h); height: calc(100vh - var(--bar-h)); overflow: clip; }
+  .rp-stage { position: absolute; inset: 0; height: auto; }
+  img.rp-art { right: -150px; top: 20px; height: 860px; }
+  .rp-sq { right: 56px; top: 236px; width: 250px; height: 250px; border-radius: 34px; }
+  .rp-back { display: block; position: absolute; left: 32px; top: 24px; z-index: 2; }
+  .rp-back .sh-back { max-width: 240px; }
+  .rp-back .sh-disc { color: var(--rc); }
+  .rp-id { left: 32px; right: 32px; top: 92px; bottom: auto; z-index: 2; gap: 10px; }
   body.rs .rp-head h1 { font-size: var(--hs-desk); }
+  .rp-tier, .rp-meta { padding: 3px 11px; font-size: 14px; }
+
+  /* The glance: a black card at the foot of the left half. */
+  .rp-glance {
+    position: absolute;
+    left: 32px;
+    bottom: 32px;
+    z-index: 2;
+    width: 384px;
+    box-sizing: content-box;
+    padding: 4px 18px;
+    border-radius: 20px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .rp-glance dl { border-top: 0; }
+  .rp-glance dl > div { padding: 12px 0; }
+  .rp-glance dl > div + div { border-top: 1.5px solid var(--grey-20); }
+  .rp-glance dt { color: var(--rc); }
+  .rp-glance dd span { color: var(--grey-64); }
+  .rp-thin { padding: 14px 0; border-top: 0; }
+
+  /* The right half: the chips stick at the bar, the sections fill the column. */
+  .rp-main { padding-bottom: 48px; }
+  .rp .gd-chips { max-width: none; padding: 12px 32px; }
+  .rp-sec { max-width: none; padding: 30px 32px 0; }
+  body.rs .rp-sec h2 { font-size: 24px; }
+  /* The chip row is 4px taller here, so a heading still lands 14px under it. */
+  body.rs .rp-sec h2, .rp .gd-alias { scroll-margin-top: calc(var(--bar-h) + 75px); }
+  .rp-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .rp-foot { max-width: none; padding: 0 32px; }
+}
+
+/* Only where a pointer hovers: a team face leans in. */
+@media (hover: hover) {
+  /* Scale about the face, not the icon: its centre sits 37.2% across and 40.4% down the image. */
+  .rp .gd-face img { transform-origin: 37.2% 40.4%; transition: scale 260ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+  .rp .gd-face:hover img { scale: 1.07; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .rp-art { animation: none; }
-  .rp-open { transition: none !important; }
+  .rp-open, .rp .gd-face img { transition: none !important; }
 }
