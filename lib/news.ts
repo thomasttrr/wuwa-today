@@ -169,6 +169,15 @@ export function newsTabCount(items: readonly NewsItem[], tab: NewsTab, now: numb
   return newsRows(items, tab, null, now).filter((r) => r.type === "item").length;
 }
 
+/**
+ * After a pick in the desktop index, where the window scrolls to: back to the
+ * top (0) once the feed's top has gone under the bar, so the new feed starts at
+ * its newest item; null leaves the window where it is.
+ */
+export function newsPickScroll({ listTop, barH }: { listTop: number; barH: number }): number | null {
+  return listTop < barH ? 0 : null;
+}
+
 /** The line under the News title. */
 export function newsSummary(newCount: number, seen: NewsSeen | null, version: string): string {
   if (!seen) return `Everything since ${version} began, newest first.`;

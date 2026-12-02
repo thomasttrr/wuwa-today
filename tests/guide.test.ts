@@ -7,6 +7,7 @@ import {
   groupSub,
   guideFaceSlugs,
   guideTiming,
+  makeFocusable,
   splitLinks,
   spyIndex,
   spyLine,
@@ -67,6 +68,32 @@ describe("spyIndex", () => {
 
   it("copes with no headings", () => {
     expect(spyIndex({ ...page, tops: [], scrollY: 300 })).toBe(0);
+  });
+});
+
+describe("makeFocusable", () => {
+  // Enough of an element for the helper: its tabIndex, and the tabindex attribute.
+  const el = (tabIndex: number, attr: string | null) => {
+    const set: string[] = [];
+    return {
+      tabIndex,
+      hasAttribute: (n: string) => n === "tabindex" && attr !== null,
+      setAttribute: (n: string, v: string) => void set.push(`${n}=${v}`),
+      set,
+    };
+  };
+
+  it("lets a jump target that can't take focus take it, without adding it to the tab order", () => {
+    const section = el(-1, null);
+    makeFocusable(section);
+    expect(section.set).toEqual(["tabindex=-1"]);
+  });
+
+  it("leaves headings that already take focus, and controls, as they are", () => {
+    for (const e of [el(-1, "-1"), el(0, null), el(0, "0")]) {
+      makeFocusable(e);
+      expect(e.set).toEqual([]);
+    }
   });
 });
 

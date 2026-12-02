@@ -388,7 +388,8 @@ body.rs .split .split-row[aria-current="location"],
 body.rs .split .split-row[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
 @media (hover: hover) {
-  body.rs .split .split-row:hover { background: var(--ink); color: var(--paper); }
+  /* No underline either: the old sheets' a:hover outranks .split-row's reset. */
+  body.rs .split .split-row:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -783,6 +784,8 @@ body.rs .split .split-row[aria-pressed="true"] { background: var(--ink); color: 
 :root .nf-focus:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; box-shadow: none; }
 :root :is(.nf-row, .ql-row, .nf-all).nf-focus:focus-visible { outline-offset: -5px; }
 :root .nf-all.nf-focus:focus-visible { outline-color: var(--ink); }
+/* The split index sits on a colour band, where a paper ring barely shows. */
+:root .split-row.nf-focus:focus-visible { outline-color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .nf-wrap, .nf-chev, .nf-in { transition: none; }
 }

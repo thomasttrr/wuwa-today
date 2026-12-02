@@ -147,6 +147,17 @@ export function spyLine({ chipsBottom, barH, deskBar }: { chipsBottom: number; b
   return (deskBar ? barH : chipsBottom) + SPY_LINE;
 }
 
+type Focusable = { tabIndex: number; hasAttribute(name: string): boolean; setAttribute(name: string, value: string): void };
+
+/**
+ * Lets a jump target (a section, a panel) take focus, so keyboard focus can
+ * follow a jump to it, without putting it in the tab order. Headings that
+ * already take focus, and controls, are left alone.
+ */
+export function makeFocusable(el: Focusable): void {
+  if (el.tabIndex < 0 && !el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+}
+
 /**
  * Where the chip row scrolls to put the lit chip 16px from its left edge.
  * Measured from window positions (`rowLeft`, `chipLeft`), so it doesn't

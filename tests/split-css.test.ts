@@ -50,6 +50,20 @@ describe("the split screen", () => {
     expect(beats(specificity(".split-row"), specificity("a"))).toBeGreaterThan(0);
   });
 
+  it("never underlines a hovered row, over the old sheets' a:hover", () => {
+    // content.css: a:hover { text-decoration: underline } is (0,1,1), over .split-row's (0,1,0).
+    const sel = "body.rs .split .split-row:hover";
+    expect(find(rs, sel, "(hover: hover)")[0].body).toMatch(/text-decoration:\s*none/);
+    expect(beats(specificity(sel), specificity("a:hover"))).toBeGreaterThan(0);
+  });
+
+  it("rings a focused row in ink, which shows on every colour band", () => {
+    // nf-focus rings in paper: under 3:1 on all six element colours.
+    const sel = ":root .split-row.nf-focus:focus-visible";
+    expect(find(rs, sel)[0].body).toMatch(/outline-color:\s*var\(--ink\)/);
+    expect(beats(specificity(sel), specificity(":root .nf-focus:focus-visible"))).toBeGreaterThan(0);
+  });
+
   it("stops the row fill under reduced motion", () => {
     expect(find(rs, ".split-row", "prefers-reduced-motion")[0].body).toMatch(/transition:\s*none/);
   });

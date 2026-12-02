@@ -12,6 +12,7 @@ import {
   newsLinkLabel,
   newsRows,
   newsSummary,
+  newsPickScroll,
   newsTabCount,
   nextSeen,
   parseSeen,
@@ -200,6 +201,18 @@ describe("hashTarget", () => {
   });
   it("ignores anything else", () => {
     for (const h of ["#nope", "", "#", "#%E0%A4%A"]) expect(hashTarget(h, page)).toBeNull();
+  });
+});
+
+describe("newsPickScroll", () => {
+  it("takes the reader back to the top of the feed after a pick made deep in it", () => {
+    expect(newsPickScroll({ listTop: -2400, barH: 64 })).toBe(0);
+    expect(newsPickScroll({ listTop: 63, barH: 64 })).toBe(0);
+  });
+
+  it("leaves the page where it is while the feed's top is still in view", () => {
+    expect(newsPickScroll({ listTop: 64, barH: 64 })).toBeNull();
+    expect(newsPickScroll({ listTop: 120, barH: 64 })).toBeNull();
   });
 });
 

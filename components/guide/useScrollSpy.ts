@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
-import { chipScrollLeft, spyIndex, spyLine } from "@/lib/guide";
+import { chipScrollLeft, makeFocusable, spyIndex, spyLine } from "@/lib/guide";
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -78,6 +78,8 @@ export default function useScrollSpy(ids: readonly string[], opts?: { deskBar?: 
     // The heading's scroll-margin-top (guide-select.css) lands it 14px under
     // the chips once they stick, the same place a link to #id lands.
     head.scrollIntoView({ block: "start", behavior: still ? "instant" : "smooth" });
+    // Sections and panels (Events, Banners) don't take focus on their own.
+    makeFocusable(head);
     head.focus({ preventScroll: true });
     // Next keeps its own history state through a replaceState with null.
     history.replaceState(null, "", `#${id}`);

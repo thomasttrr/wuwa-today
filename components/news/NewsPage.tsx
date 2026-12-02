@@ -11,6 +11,7 @@ import {
   NEWS_TABS,
   newsEmptyText,
   newsFootText,
+  newsPickScroll,
   newsRows,
   newsSummary,
   newsTabCount,
@@ -135,6 +136,16 @@ export default function NewsPage({
   );
 
   const kinds = NEWS_TABS.map((t) => ({ id: t.tab, label: t.label, count: newsTabCount(items, t.tab, now) }));
+  // A pick in the desktop index, often made deep in the feed: the new feed
+  // starts at its newest item. Instant, since the items scrolled past are gone.
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const pick = (id: string) => {
+    const listTop = listRef.current?.getBoundingClientRect().top;
+    const barH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar-h")) || 64;
+    const y = listTop === undefined ? null : newsPickScroll({ listTop, barH });
+    if (y !== null) window.scrollTo({ top: y, behavior: "instant" });
+    setTab(id as NewsTab);
+  };
 
   return (
     <div className="nw split">
@@ -154,11 +165,11 @@ export default function NewsPage({
             </button>
           ))}
         </div>
-        <SplitIndex label="Show" rows={kinds} current={tab} onPick={(id) => setTab(id as NewsTab)} />
+        <SplitIndex label="Show" rows={kinds} current={tab} onPick={pick} />
       </header>
 
       <div className="split-body">
-        <div className="nw-list">
+        <div className="nw-list" ref={listRef}>
           {rows.map((r) => (
             <Fragment key={r.key}>
               {r.type === "day" && (
