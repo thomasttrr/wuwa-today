@@ -9,7 +9,9 @@ import { ECHO_SETS } from "@/lib/echo-sets";
 import { ECHO_GUIDE_ANCHORS, echoGuideHref } from "@/lib/echo-guide";
 import { GLOSSARY, termSlug } from "@/lib/glossary";
 import { characters } from "@/lib/characters";
-import { events, outfits, type GameEvent } from "@/lib/data";
+import { bannerMeta, events, outfits, type GameEvent } from "@/lib/data";
+import { PREVIEW_40_INDEX } from "@/app/version/preview-40-data";
+import { tabHash } from "@/lib/version-page";
 
 const item = (label: string, over: Partial<SearchItem> = {}): SearchItem => ({ kind: "character", label, href: `/x/${label}`, hint: "", ...over });
 
@@ -104,6 +106,9 @@ describe("the search index", () => {
   const outfitIds = new Set(outfits.map((o) => o.id));
   const setIds = new Set(ECHO_SETS.map((s) => s.id));
   const termIds = new Set(GLOSSARY.flatMap((g) => g.terms.map(([t]) => termSlug(t))));
+  // Version: its tabs, the live sections (and their old vo- ids), the 4.0 preview's sections.
+  const LIVE = ["launch", "new", "banners", "changes", "events", "codes", "cosmetics"];
+  const VERSION_ANCHORS = new Set([tabHash(bannerMeta.version), "4-0", ...LIVE, ...LIVE.map((id) => `vo-${id}`), ...PREVIEW_40_INDEX.map((r) => r.id)]);
 
   /** Fails with the href when it points at a page or anchor that doesn't exist. */
   function resolves(href: string): boolean {
@@ -118,8 +123,15 @@ describe("the search index", () => {
     if (p === "/outfits") return outfitIds.has(hash);
     if (p === "/banners") return hash === "afford" || hash === "who";
     if (p === "/characters") return hash === "tiers";
+    if (p === "/version") return VERSION_ANCHORS.has(hash);
     return false;
   }
+
+  it("finds the 4.0 preview on Version, and the old Version anchors land", () => {
+    expect(GUIDE_PAGES).toContainEqual(expect.objectContaining({ href: "/version#4-0", label: "Version 4.0" }));
+    for (const h of ["/version#3-8", "/version#4-0", "/version#vo-new", "/version#vo-codes", "/version#trailer", "/version#seven"]) expect(resolves(h), h).toBe(true);
+    expect(resolves("/version-4-0")).toBe(false);
+  });
 
   it("covers every kind of thing on the site", () => {
     const kinds = new Set(index.map((i) => i.kind));

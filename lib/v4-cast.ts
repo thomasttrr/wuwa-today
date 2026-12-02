@@ -2,7 +2,7 @@
  * The seven Resonators Kuro revealed for Version 4.0 on Nov 17, 2026, in
  * reveal order. Names, taglines and card art are official; nothing else
  * (element, weapon, rarity, banner order) has been announced. The full
- * write-up, with notes and Tacet Marks, lives on /version-4-0.
+ * write-up, with notes and Tacet Marks, lives on Version's 4.0 tab.
  */
 export interface V4Resonator {
   name: string;

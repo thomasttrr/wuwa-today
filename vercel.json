@@ -16,6 +16,11 @@
       "permanent": true
     },
     {
+      "source": "/version-4-0",
+      "destination": "/version#4-0",
+      "permanent": true
+    },
+    {
       "source": "/guides",
       "destination": "/characters",
       "permanent": true

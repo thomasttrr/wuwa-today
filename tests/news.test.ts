@@ -63,7 +63,7 @@ describe("newsLinkLabel", () => {
   it("names the page an item links to", () => {
     expect(newsLinkLabel("/leaks", "3.8")).toBe("Open the Leaks page");
     expect(newsLinkLabel("/version", "3.8")).toBe("Open the Version 3.8 page");
-    expect(newsLinkLabel("/version-4-0", "3.8")).toBe("Open the Version 4.0 page");
+    expect(newsLinkLabel("/version#4-0", "3.8")).toBe("Open the Version 4.0 page");
     expect(newsLinkLabel("/version", "")).toBe("Open the Version page");
   });
 

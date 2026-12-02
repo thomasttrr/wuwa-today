@@ -186,7 +186,7 @@ export default function SaveFor40Page() {
               November 20 — Anna is Fusion with a Rectifier, Lucielle is
               Spectro with Pistols. The evidence, graded, is on our{" "}
               <Link href="/leaks">leaks page</Link> and the{" "}
-              <Link href="/version-4-0">Version 4.0 page</Link>.
+              <Link href="/version#4-0">Version 4.0 page</Link>.
             </p>
           </div>
         </Reveal>

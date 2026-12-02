@@ -74,3 +74,27 @@ describe("the Version page's files", () => {
     expect(src).not.toMatch(/nextVersionPending|leakNext|nextVersionLaunched/);
   });
 });
+
+describe("the 4.0 preview's seven", () => {
+  it("keeps Kuro's reveal order, each with its official card in public/", async () => {
+    const { SEVEN } = await import("../app/version/preview-40-data");
+    expect(SEVEN.map((c) => c.name)).toEqual(["Anna", "April", "Gordia", "Lucielle", "Cairn", "Iya", "Simulsys"]);
+    for (const c of SEVEN) expect(fs.existsSync(path.join("public", c.art ?? "missing")), c.name).toBe(true);
+  });
+
+  it("gives each card its tagline, reveal time, notes and Tacet Mark", async () => {
+    const { SEVEN } = await import("../app/version/preview-40-data");
+    for (const c of SEVEN) expect(c.lines.map((l) => l.label)).toEqual(["Tagline", "Revealed", "Notes", "Tacet Mark"]);
+    const april = SEVEN.find((c) => c.name === "April")!;
+    expect(april.lines[0].text).toBe("Truth & Illusion");
+    expect(april.lines[1].text).toBe("Nov 17, 10:10 PM ET");
+    expect(april.lines[3].text).toBe("Right eye");
+    expect(SEVEN.find((c) => c.name === "Gordia")!.lines[0].text).toBe("Silent & Honed");
+    expect(SEVEN.find((c) => c.name === "Anna")!.lines[0].text).toBe("Roses & Desires");
+  });
+
+  it("keeps the old copy's rules: no em dashes, middle dots or arrows", async () => {
+    const src = fs.readFileSync("app/version/Preview40.tsx", "utf8") + fs.readFileSync("app/version/preview-40-data.ts", "utf8");
+    expect(src).not.toMatch(/[—·→]/);
+  });
+});

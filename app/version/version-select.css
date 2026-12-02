@@ -84,6 +84,17 @@ body.rs .vr-fit:hover .vr-fit-img img { scale: 1.04; }
 .vr-fit b { margin-top: 4px; font-size: 15px; font-weight: 900; line-height: 1.3; }
 .vr-fit span:last-child { font-size: 13px; font-weight: 700; color: var(--grey-64); }
 
+/* 4.0 preview: each drip's art at its own ratio, its notes under it. */
+.vr-drip { margin: 16px 0 0; }
+.vr-drip + .vr-drip { margin-top: 24px; }
+body.rs .vr-drip-art { display: block; overflow: hidden; border-radius: 20px; border-bottom: 4px solid var(--c); background: var(--grey-11); }
+.vr-drip-art img { display: block; width: 100%; height: auto; }
+.vr-drip .gd-row { padding-bottom: 0; }
+
+/* The gameplay reveal: a 16:9 frame that never outgrows the column. */
+.vr-video { margin: 16px 0 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 20px; background: var(--grey-11); }
+.vr-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+
 /* The lead's art: desktop only (lazy, so phones never fetch it). */
 .vr-art,
 .vr-sq { display: none; }

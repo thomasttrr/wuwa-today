@@ -13,6 +13,7 @@ import { nextLaunchRow, VERSION_PREVIEWS } from "@/lib/version-page";
 import rendersData from "@/data/renders.json";
 import LaunchChecklist, { launchSectionActive } from "./LaunchChecklist";
 import VersionCodes from "./VersionCodes";
+import Preview40, { PREVIEW_40_INDEX } from "./Preview40";
 import VersionPage from "./VersionPage";
 import "../guide-select.css";
 import "./version-select.css";
@@ -327,9 +328,9 @@ export default function VersionRoute() {
       phases={hero.phases}
       cast={hero.cast}
       live={<Live />}
-      preview={hasPreview ? <></> : null}
+      preview={hasPreview ? <Preview40 /> : null}
       liveIndex={LIVE_INDEX}
-      previewIndex={[]}
+      previewIndex={hasPreview ? PREVIEW_40_INDEX : []}
       previewLead={ll && art ? { color: ll.color, art: art.art, face: art.face } : null}
       previewTitle={nextVersion && hasPreview ? (nextVersion.title ?? `Version ${nextVersion.version}`) : null}
       buildNow={BUILD_NOW}

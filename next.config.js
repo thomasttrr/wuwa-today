@@ -27,6 +27,8 @@ const nextConfig = {
       { source: "/pull-planner", destination: "/banners#afford", permanent: true },
       // The Tier list folded into Characters (faces by tier).
       { source: "/tier-list", destination: "/characters#tiers", permanent: true },
+      // The 4.0 page folded into Version as its preview tab.
+      { source: "/version-4-0", destination: "/version#4-0", permanent: true },
       // Retired /guides index -> character hub.
       { source: "/guides", destination: "/characters", permanent: true },
       // Pull guides -> character pages.

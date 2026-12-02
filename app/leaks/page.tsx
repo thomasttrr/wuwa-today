@@ -145,7 +145,7 @@ export default function LeaksPage() {
         <p style={{ margin: 0, lineHeight: 1.6 }}>
           <strong>The November 17 reveal is official.</strong> The trailer, the December 22
           date, and all seven character cards now live on the{" "}
-          <Link href="/version-4-0">Version 4.0 page</Link>. This page keeps the rumor
+          <Link href="/version#4-0">Version 4.0 page</Link>. This page keeps the rumor
           record — every claim below stays evidence-tagged, settled ones included.
         </p>
       </div>

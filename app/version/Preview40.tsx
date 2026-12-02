@@ -1,0 +1,233 @@
+import type { CSSProperties, ReactNode } from "react";
+import Link from "next/link";
+import CardStrip from "@/components/shell/CardStrip";
+import { elementColor } from "@/lib/elements";
+import { DRIPS, PREVIEW_40_INDEX, SEVEN } from "./preview-40-data";
+
+export { PREVIEW_40_INDEX, SEVEN };
+
+/* Version's 4.0 tab: everything Kuro has made official about 4.0 since the
+   Nov 17 reveal, as guide sections. Rumors live on Leaks. */
+
+function Sec({ id, title, intro, children }: { id: string; title: string; intro?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="gd-sec" aria-labelledby={id}>
+      <h2 id={id} tabIndex={-1}>
+        {title}
+      </h2>
+      {intro && <p className="gd-intro">{intro}</p>}
+      {children}
+    </section>
+  );
+}
+
+function Rows({ rows }: { rows: { lead: ReactNode; text: ReactNode }[] }) {
+  return (
+    <div className="gd-rows">
+      {rows.map((r, i) => (
+        <div key={i} className="gd-row">
+          <span className="gd-lead">
+            <b>{r.lead}</b>
+          </span>
+          <p>{r.text}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const leaks = (
+  <Link href="/leaks" prefetch={false} className="gd-link">
+    Leaks
+  </Link>
+);
+
+export default function Preview40() {
+  return (
+    <>
+      <Sec
+        id="embers"
+        title="Embers of the Everbright"
+        intro={
+          <>
+            Chapter of the Year. Kuro revealed Version 4.0 on the evening of November 17: a trailer, a launch date, and seven new Resonators
+            inside forty minutes. This tab collects every official 4.x announcement since. If it isn&apos;t official, it isn&apos;t here; the
+            rumors live on {leaks}.
+          </>
+        }
+      >
+        <Rows
+          rows={[
+            { lead: "Launches Dec 22, 2026", text: "Server time (UTC+8). The New Federation opens." },
+            { lead: "No Version 3.9", text: "The game jumps straight from 3.8 to 4.0. Version 3.8 ends on December 21, and 4.0 opens the next day." },
+            {
+              lead: "Pre-registration",
+              text: "Open since November 18. Pre-register on Kuro's official page, linked from their character posts, and claim Astrite ×100 in-game after 4.0 goes live. Each of the seven sends a welcome message as you register.",
+            },
+          ]}
+        />
+      </Sec>
+
+      <Sec id="trailer" title="The trailer" intro={<>&ldquo;Beneath Promeus&apos;s Embrace&rdquo;, the 1:44 animated reveal, first shown on November 17.</>}>
+        <Rows
+          rows={[
+            {
+              lead: "What it showed",
+              text: (
+                <>
+                  The seven Resonators below, the New Federation&apos;s city, and the version&apos;s full title on the end card:{" "}
+                  <strong>Embers of the Everbright, Chapter of the Year</strong>, coming December 22 (UTC+8).
+                </>
+              ),
+            },
+            {
+              lead: "One name with no face",
+              text: (
+                <>
+                  A spoken line in the trailer says: <em>&ldquo;This time, I&apos;ll come to you, Glenn.&rdquo;</em> Glenn is named and never
+                  shown: no face, no role, and no drip post. Whoever he is, he is the reveal&apos;s one loose thread.
+                </>
+              ),
+            },
+          ]}
+        />
+      </Sec>
+
+      <Sec
+        id="seven"
+        title="The seven"
+        intro="Kuro's character cards, posted five minutes apart on November 17, in reveal order. Tap one for its notes. Tacet Mark positions are read from the cards themselves."
+      >
+        <CardStrip cards={SEVEN} label="The seven revealed Resonators" />
+        <p className="gd-note">
+          Amethyst, the name the leaks place in Version 4.1, was <strong>not</strong> among the seven; she has no official card yet.
+        </p>
+      </Sec>
+
+      <Sec
+        id="drip"
+        title="Playable drip"
+        intro="Full art for each five-star, posted a day apart. Their elements and weapons followed on November 20: Fusion and a Rectifier for Anna, Spectro and Pistols for Lucielle."
+      >
+        {DRIPS.map((d) => (
+          <figure key={d.name} className="vr-drip" style={{ "--c": elementColor(d.element) } as CSSProperties}>
+            <a className="vr-drip-art" href={d.art} target="_blank" rel="noopener" aria-label={`Open ${d.name}'s drip art full size`}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- static export. */}
+              <img src={d.art} alt={d.alt} width={d.w} height={d.h} loading="lazy" decoding="async" />
+            </a>
+            <figcaption className="gd-row">
+              <span className="gd-lead">
+                <b>{d.name}</b>
+                <span className="gd-tag el" style={{ "--tc": elementColor(d.element) } as CSSProperties}>
+                  5-star, {d.element}
+                </span>
+                <span className="gd-tag">{d.date}</span>
+              </span>
+              <p>
+                <em>&ldquo;{d.quote}&rdquo;</em>
+              </p>
+              <p>{d.note}</p>
+              <p>
+                <Link href={`/characters/${d.slug}`} prefetch={false} className="gd-link">
+                  {d.name}&apos;s character page
+                </Link>
+              </p>
+            </figcaption>
+          </figure>
+        ))}
+      </Sec>
+
+      <Sec
+        id="gameplay"
+        title="The gameplay reveal"
+        intro="Kuro's official gameplay reveal, November 20: the first footage of Anna and Lucielle in combat, and of the machine they will ride in."
+      >
+        <figure className="vr-video">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/k8X8Gt5KhKI"
+            title="Wuthering Waves: Embers of the Everbright, Official Gameplay Reveal"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        </figure>
+        <Rows
+          rows={[
+            {
+              lead: "Anna and Lucielle, fighting",
+              text: "The video names them as Version 4.0's two new Resonators and shows both in combat for the first time. Anna sweeps a scythe-like weapon through fights; her Resonator Preview, posted the same evening, classes it as a Rectifier, and her attribute as Fusion. Lucielle fights with Pistols alongside a conjured Tacetite creature, a Glaucoros; her attribute is Spectro. Their banner order is still not stated anywhere official.",
+            },
+            {
+              lead: "The Strider Mechsuit",
+              text: "The reveal's other star is a wearable mech with full 360-degree mobility, used for both exploration and combat; the footage ranges from city streets to underwater. Kuro's own note on the video: it was captured from a test build and does not reflect the final quality.",
+            },
+          ]}
+        />
+      </Sec>
+
+      <Sec id="confirmed" title="Confirmed, and not yet announced" intro="The line between this tab and the Leaks page, kept current with every official post.">
+        <h3 className="gd-team-head">Confirmed by Kuro</h3>
+        <Rows
+          rows={[
+            { lead: "Title", text: "Embers of the Everbright, Chapter of the Year" },
+            { lead: "Launch", text: "December 22, 2026 (UTC+8)" },
+            { lead: "No Version 3.9", text: "3.8 is the last 3.x patch" },
+            { lead: "Seven Resonators", text: "Anna, April, Gordia, Lucielle, Cairn, Iya, Simulsys" },
+            { lead: "Two new five-stars", text: "Anna (drip, Nov 18) and Lucielle (drip, Nov 19), named as 4.0's new Resonators in the gameplay reveal (Nov 20)" },
+            { lead: "Anna", text: "Fusion attribute, Rectifier weapon (Resonator Preview, Nov 20)" },
+            { lead: "Lucielle", text: "Spectro attribute, Pistols (announced Nov 20)" },
+            { lead: "The Strider Mechsuit", text: "A wearable mech for exploration and combat (gameplay reveal, Nov 20)" },
+            { lead: "Designs", text: "Every design above, exactly as shown on the cards" },
+          ]}
+        />
+        <h3 className="gd-team-head">Not yet announced</h3>
+        <Rows
+          rows={[
+            { lead: "The other five", text: "Elements, weapons and kits" },
+            { lead: "Anna and Lucielle", text: "Full kits" },
+            { lead: "Banners", text: "Order and phases inside 4.0" },
+            { lead: "Events", text: "Events, codes and log-in rewards" },
+            { lead: "Glenn", text: "Who he is" },
+          ]}
+        />
+        <p className="gd-note">The rumor versions of all of these are on {leaks}; when Kuro makes any of them official, they move here.</p>
+      </Sec>
+
+      <Sec id="next" title="What happens next">
+        <Rows
+          rows={[
+            {
+              lead: "Nov 28",
+              text: (
+                <>
+                  The 4.0 closed beta opened. Kits, banners and the new region have been surfacing from it since; {leaks} tracks what has come
+                  out.
+                </>
+              ),
+            },
+            {
+              lead: "Dec 3",
+              text: (
+                <>
+                  Version 3.8 Phase 2 opens: Xuanling, Suisui and Hiyuki return.{" "}
+                  <Link href="/banners#phase-2" prefetch={false} className="gd-link">
+                    Phase 2 on Banners
+                  </Link>
+                </>
+              ),
+            },
+            { lead: "Dec 21", text: "Version 3.8 ends, the last day of the 3.x arc." },
+            { lead: "Dec 22", text: <strong>Version 4.0 launches. Embers of the Everbright opens the New Federation.</strong> },
+          ]}
+        />
+        <p className="gd-note">
+          Sources: Kuro&apos;s official @Wuthering_Waves posts of November 17 to 20, 2026 (the reveal trailer, the seven character cards,
+          both playable drips, the pre-registration announcement, the official gameplay reveal and the Resonator Previews), with the
+          attribute and weapon announcements cross-checked against Game8&apos;s character pages of November 21. Art mirrored via the
+          wiki&apos;s uploads of the same official art and shown unedited.
+        </p>
+      </Sec>
+    </>
+  );
+}
