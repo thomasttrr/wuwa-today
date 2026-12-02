@@ -14,6 +14,8 @@ export interface GuideFact {
 /** A row: a bold lead and its text. `tag` draws a pill, filled in the
  *  element's colour when `element` is set, outlined otherwise. */
 export interface GuideRow {
+  /** The row's own anchor, for pages that link to a single row. */
+  id?: string;
   lead: string;
   text: string;
   tag?: string;
@@ -151,6 +153,23 @@ export function chipScrollLeft({
   chipLeft: number;
 }): number {
   return Math.max(0, scrollLeft + chipLeft - rowLeft - 16);
+}
+
+/* ---------- chips ---------- */
+
+/**
+ * The chips and the index: consecutive sections with the same chip share one
+ * group, named by its first section's id. A guide whose chips all differ gets
+ * one group per section, as before groups existed.
+ */
+export function chipGroups(sections: readonly { id: string; chip: string }[]): { id: string; chip: string; ids: string[] }[] {
+  const out: { id: string; chip: string; ids: string[] }[] = [];
+  for (const s of sections) {
+    const last = out[out.length - 1];
+    if (last && last.chip === s.chip) last.ids.push(s.id);
+    else out.push({ id: s.id, chip: s.chip, ids: [s.id] });
+  }
+  return out;
 }
 
 /* ---------- reward tables ---------- */

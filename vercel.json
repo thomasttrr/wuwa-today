@@ -21,6 +21,26 @@
       "permanent": true
     },
     {
+      "source": "/beginner/start-here",
+      "destination": "/beginner#first-week",
+      "permanent": true
+    },
+    {
+      "source": "/beginner/convene-guide",
+      "destination": "/beginner#convene",
+      "permanent": true
+    },
+    {
+      "source": "/beginner/first-teams",
+      "destination": "/beginner#first-teams",
+      "permanent": true
+    },
+    {
+      "source": "/beginner/mistakes",
+      "destination": "/beginner#mistakes",
+      "permanent": true
+    },
+    {
       "source": "/guides",
       "destination": "/characters",
       "permanent": true

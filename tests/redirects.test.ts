@@ -9,7 +9,13 @@ const NEXT: Redirect[] = [];
 const VERCEL: Redirect[] = JSON.parse(fs.readFileSync("vercel.json", "utf8")).redirects;
 
 /* [old route, new home]: plan 8 round 1. */
-const RETIRED: [string, string][] = [["/version-4-0", "/version#4-0"]];
+const RETIRED: [string, string][] = [
+  ["/version-4-0", "/version#4-0"],
+  ["/beginner/start-here", "/beginner#first-week"],
+  ["/beginner/convene-guide", "/beginner#convene"],
+  ["/beginner/first-teams", "/beginner#first-teams"],
+  ["/beginner/mistakes", "/beginner#mistakes"],
+];
 
 describe("plan 8's redirects", () => {
   it("loads next.config.js's list", async () => {

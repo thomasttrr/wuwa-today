@@ -15,15 +15,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  const beginnerPages = ["/beginner/start-here", "/beginner/convene-guide", "/beginner/first-teams", "/beginner/mistakes"].map(
-    (p) => ({
-      url: `${BASE}${p}`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: 0.7,
-    })
-  );
-
   // Pre-farm guides have no pages of their own (they live in each character
   // page's Farming section), so they add no sitemap entries.
 
@@ -34,5 +25,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...beginnerPages, ...characterPages];
+  return [...staticPages, ...characterPages];
 }

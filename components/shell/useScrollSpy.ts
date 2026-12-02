@@ -57,10 +57,11 @@ export default function useScrollSpy(ids: readonly string[], opts?: { deskBar?: 
     };
   }, [key, deskBar]);
 
-  // The chip row scrolls sideways to keep the lit chip in view.
+  // The chip row scrolls sideways to keep the lit chip in view. A chip's
+  // data-gd lists every section it stands for.
   useEffect(() => {
     const r = rowRef.current;
-    const chip = r?.querySelector<HTMLElement>(`[data-gd="${at}"]`);
+    const chip = r?.querySelector<HTMLElement>(`[data-gd~="${at}"]`);
     if (!r || !chip) return;
     const left = chipScrollLeft({
       scrollLeft: r.scrollLeft,

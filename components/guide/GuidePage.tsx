@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import useNow from "@/components/useNow";
 import useQuestTicks from "@/components/useQuestTicks";
-import { guideTiming } from "@/lib/guide";
+import { chipGroups, guideTiming } from "@/lib/guide";
 import type { GuidePageProps } from "@/lib/guide-props";
 import SplitIndex from "@/components/shell/SplitIndex";
 import GuideSections from "./GuideSections";
@@ -63,7 +63,14 @@ export default function GuidePage({ guide, quest, faces, version, buildNow }: Gu
   const now = clock?.getTime() ?? buildNow;
   const ids = useMemo(() => guide.sections.map((s) => s.id), [guide]);
   const { at, go, barRef, rowRef } = useScrollSpy(ids, { deskBar: true });
-  const index = useMemo(() => guide.sections.map((s) => ({ id: s.id, label: s.title })), [guide]);
+  // One chip and one index row per group. Index rows read as section titles,
+  // unless the guide groups sections: then every row reads as its chip.
+  const groups = useMemo(() => chipGroups(guide.sections), [guide]);
+  const index = useMemo(() => {
+    const grouped = groups.some((g) => g.ids.length > 1);
+    return groups.map((g) => ({ id: g.id, label: grouped ? g.chip : (guide.sections.find((s) => s.id === g.id)?.title ?? g.chip) }));
+  }, [groups, guide]);
+  const lit = groups.find((g) => g.ids.includes(at))?.id ?? null;
 
   return (
     <article className="gd split">
@@ -79,23 +86,23 @@ export default function GuidePage({ guide, quest, faces, version, buildNow }: Gu
             </div>
           ))}
         </dl>
-        <SplitIndex label="On this page" rows={index} current={at} onJump={go} />
+        <SplitIndex label="On this page" rows={index} current={lit} onJump={go} />
       </header>
 
       <div className="split-body">
         <div className="gd-chips-bar" ref={barRef}>
           <nav ref={rowRef} aria-label="On this page" className="gd-chips">
-            {guide.sections.map((s) => (
+            {groups.map((g) => (
               <a
-                key={s.id}
-                href={`#${s.id}`}
-                data-gd={s.id}
+                key={g.id}
+                href={`#${g.id}`}
+                data-gd={g.ids.join(" ")}
                 data-no-wipe=""
-                aria-current={at === s.id ? "location" : undefined}
+                aria-current={lit === g.id ? "location" : undefined}
                 className="gd-chip nf-focus"
-                onClick={(e) => go(s.id, e)}
+                onClick={(e) => go(g.id, e)}
               >
-                {s.chip}
+                {g.chip}
               </a>
             ))}
           </nav>

@@ -12,6 +12,7 @@ import { characters } from "@/lib/characters";
 import { bannerMeta, events, outfits, type GameEvent } from "@/lib/data";
 import { PREVIEW_40_INDEX } from "@/app/version/preview-40-data";
 import { tabHash } from "@/lib/version-page";
+import { guide as beginner } from "@/app/beginner/guide";
 
 const item = (label: string, over: Partial<SearchItem> = {}): SearchItem => ({ kind: "character", label, href: `/x/${label}`, hint: "", ...over });
 
@@ -110,6 +111,8 @@ describe("the search index", () => {
   const LIVE = ["launch", "new", "banners", "changes", "events", "codes", "cosmetics"];
   const VERSION_ANCHORS = new Set([tabHash(bannerMeta.version), "4-0", ...LIVE, ...LIVE.map((id) => `vo-${id}`), ...PREVIEW_40_INDEX.map((r) => r.id)]);
 
+  const BEGINNER_ANCHORS = new Set(beginner.sections.flatMap((s) => [s.id, ...(s.aliases ?? [])]));
+
   /** Fails with the href when it points at a page or anchor that doesn't exist. */
   function resolves(href: string): boolean {
     const [p, hash] = href.split("#");
@@ -124,6 +127,7 @@ describe("the search index", () => {
     if (p === "/banners") return hash === "afford" || hash === "who";
     if (p === "/characters") return hash === "tiers";
     if (p === "/version") return VERSION_ANCHORS.has(hash);
+    if (p === "/beginner") return BEGINNER_ANCHORS.has(hash);
     return false;
   }
 
@@ -131,6 +135,20 @@ describe("the search index", () => {
     expect(GUIDE_PAGES).toContainEqual(expect.objectContaining({ href: "/version#4-0", label: "Version 4.0" }));
     for (const h of ["/version#3-8", "/version#4-0", "/version#vo-new", "/version#vo-codes", "/version#trailer", "/version#seven"]) expect(resolves(h), h).toBe(true);
     expect(resolves("/version-4-0")).toBe(false);
+  });
+
+  it("finds the four Beginner parts on the one Beginner guide", () => {
+    for (const [href, label] of [
+      ["/beginner#first-week", "Start here"],
+      ["/beginner#convene", "Beginner Convene guide"],
+      ["/beginner#first-teams", "Your first teams"],
+      ["/beginner#mistakes", "Beginner mistakes"],
+    ]) {
+      expect(GUIDE_PAGES).toContainEqual(expect.objectContaining({ href, label }));
+      expect(resolves(href), href).toBe(true);
+    }
+    for (const h of ["/beginner#pity", "/beginner#roster", "/beginner#rules"]) expect(resolves(h), h).toBe(true);
+    for (const old of ["/beginner/start-here", "/beginner/convene-guide", "/beginner/first-teams", "/beginner/mistakes"]) expect(resolves(old), old).toBe(false);
   });
 
   it("covers every kind of thing on the site", () => {

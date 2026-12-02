@@ -29,6 +29,11 @@ const nextConfig = {
       { source: "/tier-list", destination: "/characters#tiers", permanent: true },
       // The 4.0 page folded into Version as its preview tab.
       { source: "/version-4-0", destination: "/version#4-0", permanent: true },
+      // The four Beginner pages folded into one Beginner guide.
+      { source: "/beginner/start-here", destination: "/beginner#first-week", permanent: true },
+      { source: "/beginner/convene-guide", destination: "/beginner#convene", permanent: true },
+      { source: "/beginner/first-teams", destination: "/beginner#first-teams", permanent: true },
+      { source: "/beginner/mistakes", destination: "/beginner#mistakes", permanent: true },
       // Retired /guides index -> character hub.
       { source: "/guides", destination: "/characters", permanent: true },
       // Pull guides -> character pages.

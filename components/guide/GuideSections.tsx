@@ -92,7 +92,7 @@ function Body({ s, faces }: { s: GuideSection; faces: Record<string, Face> }) {
       return (
         <div className="gd-rows">
           {s.rows.map((r) => (
-            <div key={r.lead} className="gd-row">
+            <div key={r.lead} id={r.id} className="gd-row">
               <RowBody row={r} />
             </div>
           ))}
@@ -102,7 +102,7 @@ function Body({ s, faces }: { s: GuideSection; faces: Record<string, Face> }) {
       return (
         <ol className="gd-list" role="list">
           {s.rows.map((r, i) => (
-            <li key={r.lead}>
+            <li key={r.lead} id={r.id}>
               <span className="gd-n" aria-hidden="true">
                 {i + 1}
               </span>

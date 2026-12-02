@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { guide as beginner } from "@/app/beginner/guide";
 import { guide as effigy } from "@/app/calamity-effigy/guide";
 import { guide as matrix } from "@/app/endstate-matrix/guide";
 import { guide as lahai } from "@/app/lahai-roi-blocks/guide";
@@ -9,7 +10,7 @@ import { description as wastesDescription, guide as wastes } from "@/app/whimper
 import { characterSlugs } from "@/lib/characters";
 import { eventById, questEvents } from "@/lib/data";
 import { formatServerDate, formatServerDay } from "@/lib/dates";
-import { checkGuide, groupAstrite, groupSub, guideFaceSlugs, type Guide, type GuideSection } from "@/lib/guide";
+import { checkGuide, chipGroups, groupAstrite, groupSub, guideFaceSlugs, type Guide, type GuideSection } from "@/lib/guide";
 import { buildTeamsModel } from "@/lib/teams";
 
 /* The guides' content (app/<guide>/guide.ts), checked against the data:
@@ -34,7 +35,7 @@ const known = {
   routes,
 };
 
-const GUIDES: Record<string, Guide> = { matrix, lahai, solaris, effigy, wastes };
+const GUIDES: Record<string, Guide> = { matrix, lahai, solaris, effigy, wastes, beginner };
 
 function section<K extends GuideSection["kind"]>(g: Guide, id: string, kind: K): Extract<GuideSection, { kind: K }> {
   const s = g.sections.find((x) => x.id === id);
@@ -93,6 +94,30 @@ describe("the Endstate Matrix guide", () => {
 
   it("dates the wipe from the event's end", () => {
     expect(matrix.facts[1].value).toBe(formatServerDay(eventById("endstate-matrix-adversity-vanguard").endsAt!));
+  });
+});
+
+describe("the Beginner guide", () => {
+  it("folds its sections into four chips", () => {
+    const groups = chipGroups(beginner.sections);
+    expect(groups.map((c) => c.chip)).toEqual(["First week", "Convene", "First teams", "Mistakes"]);
+    expect(groups.map((c) => c.id)).toEqual(["first-week", "convene", "first-teams", "mistakes"]);
+  });
+
+  it("keeps every anchor the four old pages had", () => {
+    const ids = new Set(beginner.sections.flatMap((s) => [s.id, ...(s.aliases ?? [])]));
+    for (const a of ["roster", "milestones", "echoes", "flow", "new-voyage", "pity", "spend", "teams", "rules"]) expect(ids, a).toContain(a);
+  });
+
+  it("lists the Union Level milestones as a reward table", () => {
+    const m = section(beginner, "milestones", "rewards");
+    expect(m.groups[0].rows.map((r) => r.value)).toEqual(["UL 5", "UL 15", "UL 25", "UL 35", "UL 45"]);
+    expect(groupAstrite(m.groups[0])).toBe(1600);
+  });
+
+  it("has three starter teams, Baizhi healing all three", () => {
+    const t = section(beginner, "first-teams", "teams");
+    expect(t.groups.flatMap((g) => g.rows.map((r) => r.faces[2]))).toEqual(["baizhi", "baizhi", "baizhi"]);
   });
 });
 

@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { faceFor, facesFor } from "@/lib/faces";
+import { guide as effigy } from "@/app/calamity-effigy/guide";
+import { guide as matrix } from "@/app/endstate-matrix/guide";
+import { guide as lahai } from "@/app/lahai-roi-blocks/guide";
+import { guide as solaris } from "@/app/solaris-endings/guide";
+import { guide as wastes } from "@/app/whimpering-wastes/guide";
 import {
   checkGuide,
+  chipGroups,
   chipScrollLeft,
   groupAstrite,
   groupSub,
@@ -66,6 +72,27 @@ describe("spyIndex", () => {
 
   it("copes with no headings", () => {
     expect(spyIndex({ ...page, tops: [], scrollY: 300 })).toBe(0);
+  });
+});
+
+describe("chipGroups", () => {
+  it("folds consecutive sections with one chip into one chip", () => {
+    expect(
+      chipGroups([
+        { id: "first-week", chip: "First week" },
+        { id: "milestones", chip: "First week" },
+        { id: "convene", chip: "Convene" },
+      ]),
+    ).toEqual([
+      { id: "first-week", chip: "First week", ids: ["first-week", "milestones"] },
+      { id: "convene", chip: "Convene", ids: ["convene"] },
+    ]);
+  });
+  it("keeps a chip used again later as its own group", () => {
+    expect(chipGroups([{ id: "a", chip: "X" }, { id: "b", chip: "Y" }, { id: "c", chip: "X" }]).map((g) => g.id)).toEqual(["a", "b", "c"]);
+  });
+  it("leaves every existing guide with one chip per section", () => {
+    for (const g of [effigy, matrix, lahai, solaris, wastes]) expect(chipGroups(g.sections)).toHaveLength(g.sections.length);
   });
 });
 
