@@ -789,3 +789,85 @@ body.rs .split .split-row[aria-pressed="true"] { background: var(--ink); color: 
 @media (prefers-reduced-motion: reduce) {
   .nf-wrap, .nf-chev, .nf-in { transition: none; }
 }
+
+/* ---------- Skip link and the Quiet footer (app/layout.tsx) ---------- */
+
+/* Off screen until a keyboard reaches it, then an ink pill over the bar. */
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  translate: 0 -120px;
+}
+:root .skip:focus-visible {
+  translate: 0 0;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  outline: 3px solid var(--paper);
+  outline-offset: 2px;
+}
+
+/* The site index and the fan-site line, on ink, under every page. */
+.ft {
+  padding: 48px 16px 96px;
+  border-top: 2.5px solid var(--grey-18);
+  background: var(--ink);
+  color: var(--grey-64);
+}
+.ft-index {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 16px;
+}
+body.rs .ft-group h2 {
+  margin: 0 0 12px;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.ft-group ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+body.rs .ft-group a {
+  color: var(--grey-64);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+body.rs .ft-group a:hover { color: var(--paper); }
+.ft-note {
+  max-width: 60ch;
+  margin: 40px 0 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ft-note + .ft-note { margin-top: 12px; }
+.ft-note strong { color: var(--paper); }
+
+/* Desktop: under the split's right half, the four groups in one row. */
+@media (min-width: 1024px) {
+  .ft { padding: 56px 40px 48px calc(50% + 40px); }
+  .ft-index { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.rs .ft-group a { transition: none; }
+}

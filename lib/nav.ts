@@ -84,6 +84,14 @@ export function navLabel(item: NavItem, version: string): string {
   return item.label.replace("%v", version);
 }
 
+/** The footer's index: every nav page under its group, in menu order. */
+export function footerGroups(version: string): { group: NavGroup; items: { href: string; label: string }[] }[] {
+  return NAV_GROUPS.map((group) => ({
+    group,
+    items: NAV_ITEMS.filter((i) => i.group === group).map((i) => ({ href: i.href, label: navLabel(i, version) })),
+  })).filter((g) => g.items.length > 0);
+}
+
 /** A nav page's name ("Version 3.8"), or null for pages outside the nav. */
 export function pageName(pathname: string, version: string): string | null {
   const item = NAV_ITEMS.find((i) => i.href === pathname);

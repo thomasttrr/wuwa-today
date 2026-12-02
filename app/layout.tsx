@@ -5,7 +5,7 @@ import { Cormorant, Geist_Mono, Jost } from "next/font/google";
 import localFont from "next/font/local";
 import Shell from "@/components/shell/Shell";
 import { countdownBootScript } from "@/lib/countdown-boot";
-import { NAV_GROUPS, NAV_ITEMS, navLabel } from "@/lib/nav";
+import { footerGroups } from "@/lib/nav";
 import { BUILD_NOW, versionNow } from "@/lib/data";
 import { defaultPick, staleHeroScript } from "@/lib/hero";
 import { buildHero } from "@/lib/hero-data";
@@ -109,45 +109,40 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: staleHeroScript(hero.phases, BUILD_NOW) }} />
       </head>
       <body className="og rs">
-        <a className="skip-link" href="#main">
+        <a className="skip" href="#main">
           Skip to content
         </a>
         <Shell version={version} hero={hero} />
         <main id="main">
           <div className="container">{children}</div>
         </main>
-        <footer className="site-footer">
-          <div className="container">
-            {/* The Menu link's target without JavaScript. */}
-            <nav className="site-footer-nav" aria-label="Site" id="site-index">
-              {NAV_GROUPS.map((g) => (
-                <div key={g} className="site-footer-group">
-                  <h2>{g}</h2>
-                  <ul>
-                    {NAV_ITEMS.filter((i) => i.group === g).map((i) => (
-                      <li key={i.href}>
-                        <Link href={i.href} prefetch={false}>
-                          {navLabel(i, version)}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </nav>
-            <p>
-              <strong>WuWa Today</strong> is an unofficial fan project. Wuthering
-              Waves is a trademark of Kuro Games. This site is not affiliated
-              with or endorsed by Kuro Games.
-            </p>
-            <p>
-              Banner dates marked &quot;estimated&quot; come from community trackers —
-              always confirm in-game. Banner and event dates are shown in
-              server time (UTC+8); times marked &quot;your time&quot; are converted
-              to your device&apos;s time zone. Codes are verified against
-              multiple sources before publishing.
-            </p>
-          </div>
+        <footer className="ft">
+          {/* The Menu link's target without JavaScript. */}
+          <nav className="ft-index" aria-label="Site" id="site-index">
+            {footerGroups(version).map((g) => (
+              <div key={g.group} className="ft-group">
+                <h2>{g.group}</h2>
+                <ul>
+                  {g.items.map((i) => (
+                    <li key={i.href}>
+                      <Link href={i.href} prefetch={false}>
+                        {i.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+          <p className="ft-note">
+            <strong>WuWa Today</strong> is an unofficial fan project. Wuthering Waves is a trademark of Kuro Games. This site is not
+            affiliated with or endorsed by Kuro Games.
+          </p>
+          <p className="ft-note">
+            Banner dates marked &quot;estimated&quot; come from community trackers, so always confirm in-game. Banner and event dates are
+            shown in server time (UTC+8); times marked &quot;your time&quot; are converted to your device&apos;s time zone. Codes are
+            verified against multiple sources before publishing.
+          </p>
         </footer>
       </body>
     </html>
