@@ -1,27 +1,16 @@
-/** Shapes shared by the outfits page (server) and the Wardrobe (client).
+/** Shapes shared by the outfits page (server) and the Showroom (client).
  *  No JSON imports here, so nothing from data/ leaks into the client bundle. */
 
-export type ShelfKey =
-  | "outfits"
-  | "accessories"
-  | "weapons"
-  | "bikes"
-  | "echoes"
-  | "flight"
-  | "themes"
-  | "collection"
-  | "other";
+export type ShelfKey = "outfits" | "accessories" | "weapons" | "bikes" | "echoes" | "flight" | "other";
 
 export interface Shelf {
   key: ShelfKey;
   title: string;
   /** One line under the shelf title. */
   blurb: string;
-  /** Accent for the shelf's display cases (an element color). */
-  color: string;
-  /** "wide" = 4:3 cases for landscape art, "square" = 1:1 cases. */
+  /** "wide" = 4:3 tiles two across for landscape art, "square" = 1:1 tiles four across. */
   shape: "wide" | "square";
-  /** In the "All" view, show this many and a "Show all" button. */
+  /** Show this many and an "All <n>" button that opens the shelf in place. */
   preview?: number;
 }
 
@@ -33,18 +22,16 @@ export interface Cosmetic {
   kind: string;
   /** Raw version string from the data, shown as-is in the quick look. */
   version: string;
-  /** "3.8" when the version is a plain number, else null (badge hidden). */
+  /** "3.8" when the version is a plain number, else null (tag hidden). */
   versionShort: string | null;
   isNew: boolean;
   availability: string;
   description: string;
   image: string | null;
-  /** Smaller variant for rails and phones, when one was generated. */
+  /** Smaller variant for tiles and phones, when one was generated. */
   thumb: string | null;
   imageAlt: string;
   imageCredit: string;
   sources: { url: string; host: string }[];
   shelf: ShelfKey;
-  /** Character element color, or the shelf color. */
-  color: string;
 }
