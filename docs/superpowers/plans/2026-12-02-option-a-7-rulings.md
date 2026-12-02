@@ -56,6 +56,8 @@ Plan: `2026-12-02-option-a-7-desktop.md`. Built Native on `feat/option-a`, commi
 
 ## Deferred minors
 
+All six were fixed after plan 7 went live (Tom: "fix minors"), in the commit after `7bf021c`: the panel scrolls into view after a deep phase pick (`phasePickScroll`); `leakLead()` gives the 4.0 tab its art and colour; `useScrollSpy` keeps one media query and reads only the line it needs; the palette floor is 6.6:1; a pick index renders as `role="group"`; `newsTabCount` counts directly, and `useScrollSpy` moved to `components/shell` with `spyLine` and `makeFocusable` in `lib/split-index.ts`.
+
 1. Banners: a phase pick made deep in the page changes only the off-screen panel (the left half's colour, art and title do change).
 2. The 4.0 tab's art and colour come from two places; they agree today because Anna is Fusion.
 3. `useScrollSpy` reads `--bar-h` and builds a `matchMedia` on every scroll.

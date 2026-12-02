@@ -1,15 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
-import useScrollSpy from "@/components/guide/useScrollSpy";
+import useScrollSpy, { barHeight } from "@/components/shell/useScrollSpy";
 import SplitIndex from "@/components/shell/SplitIndex";
 import useNow from "@/components/useNow";
-import { bannerIndex, bannerTabs, featuredChar, headerColor, openingPhase, panelTitle, waitingAll } from "@/lib/banners-page";
-import { elementColor } from "@/lib/elements";
+import {
+  bannerIndex,
+  bannerTabs,
+  featuredChar,
+  headerColor,
+  leakLead,
+  openingPhase,
+  panelTitle,
+  phasePickScroll,
+  waitingAll,
+} from "@/lib/banners-page";
 import { HERO_KEY, readPick, type HeroChar, type HeroPhase } from "@/lib/hero";
 import type { QuestEvent } from "@/lib/quests";
 import type { RerunData, Run } from "@/lib/reruns";
-import { V4_PHASES } from "@/lib/v4-banners";
 import AffordCalc from "./AffordCalc";
 import PhasePanel from "./PhasePanel";
 import RerunList from "./RerunList";
@@ -39,7 +47,8 @@ export interface PickOne {
   pool: { name: string; pickIf: string }[];
 }
 
-const FUSION = elementColor("Fusion");
+/** The leak tab: its art and colour, from the leaked version’s first 5★. */
+const LEAD = leakLead();
 /** A row tap this soon after a swipe was the end of the swipe. */
 const SWIPE_GUARD_MS = 450;
 /** In-page sections other pages link to. */
@@ -144,11 +153,17 @@ export default function BannersPage({
   const tab = Math.min(view.chosen ?? openingPhase(pickPhase < 0 ? null : pickPhase, phases, now, tabs.length), last);
   const step = (k: number) => {
     const to = Math.max(0, Math.min(last, k));
-    if (to !== tab) setView((v) => ({ chosen: to, dir: to > tab ? 1 : -1, swap: v.swap + 1 }));
+    if (to === tab) return;
+    setView((v) => ({ chosen: to, dir: to > tab ? 1 : -1, swap: v.swap + 1 }));
+    // A pick from the desktop left half, made deep in the page: show the panel it changed.
+    const panel = document.getElementById("bn-panel");
+    if (panel && phasePickScroll({ panelTop: panel.getBoundingClientRect().top, barH: barHeight() })) {
+      panel.scrollIntoView({ block: "start", behavior: "instant" });
+    }
   };
 
   const pickChar = pick === null ? null : (cast[pick] ?? null);
-  const color = headerColor(tab, tabs, cast, pickChar, FUSION);
+  const color = headerColor(tab, tabs, cast, pickChar, LEAD.color);
   // The colour band under the phone bar follows the header.
   useEffect(() => {
     const root = document.documentElement;
@@ -226,7 +241,7 @@ export default function BannersPage({
   const slide = view.dir ? `bn-sw-${view.dir > 0 ? "r" : "l"}${view.swap % 2}` : "";
   const panelRows = rows.find((r) => r.id === t.id) ?? null;
   // On the leak tab, the leaked version's first 5-star.
-  const featured = t.leak ? (leakArt[V4_PHASES[0].five[0].name] ?? null) : featuredChar(tab, tabs, cast, pickChar);
+  const featured = t.leak ? (leakArt[LEAD.name] ?? null) : featuredChar(tab, tabs, cast, pickChar);
   const index = bannerIndex({
     title: panelTitle(t, panelRows?.title ?? null),
     fives: t.leak ? null : cast.filter((c) => c.phaseId === t.id).length,

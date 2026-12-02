@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import FaceTile from "@/components/guide/FaceTile";
 import RichText from "@/components/guide/RichText";
-import useScrollSpy from "@/components/guide/useScrollSpy";
+import useScrollSpy from "@/components/shell/useScrollSpy";
 import BackPill from "@/components/shell/BackPill";
 import useTrail from "@/components/shell/useTrail";
 import useNow from "@/components/useNow";

@@ -4,12 +4,13 @@
 
 import plansJson from "@/data/pull-plans.json";
 import { formatServerDay, formatServerWeekday, relSpan, serverDaysTo } from "./dates";
+import { elementColor } from "./elements";
 import { livePhaseIndex, type HeroChar, type HeroPhase } from "./hero";
 import { DEFAULT_INPUT, normalizeInput, pullsFor, RULES, type PullInput } from "./pulls";
 import { questLog, stillToClaim, unlocking, type QuestEvent } from "./quests";
 import { waitingRows, type RerunData, type Run, type WaitRow } from "./reruns";
 import type { IndexRow } from "./split-index";
-import { V4_VERSION, v4Leaks } from "./v4-banners";
+import { V4_PHASES, V4_VERSION, v4Leaks } from "./v4-banners";
 
 /* ---------- the phase rail ---------- */
 
@@ -105,15 +106,33 @@ export function featuredChar(tab: number, tabs: readonly BannerTab[], cast: read
   return cast.find((c) => c.phaseId === t.id) ?? null;
 }
 
-/** The header's colour: the featured Resonator's; the leak tab is Fusion. */
+/** The header's colour: the featured Resonator's; the leak tab takes its lead's (leakLead). */
 export function headerColor(
   tab: number,
   tabs: readonly BannerTab[],
   cast: readonly HeroChar[],
   pick: HeroChar | null,
-  fusion: string,
+  leakColor: string,
 ): string {
-  return featuredChar(tab, tabs, cast, pick)?.color ?? fusion;
+  return featuredChar(tab, tabs, cast, pick)?.color ?? leakColor;
+}
+
+/**
+ * The leak tab's lead: the leaked version's first 5★. The tab's art and its
+ * colour both come from here, so they can't drift apart.
+ */
+export function leakLead(): { name: string; color: string } {
+  const lead = V4_PHASES[0].five[0];
+  return { name: lead.name, color: elementColor(lead.element) };
+}
+
+/**
+ * After a phase pick, whether to bring the panel into view: yes once its top
+ * has gone under the bar (a pick from the desktop left half, made deep in the
+ * page, would otherwise change only an off-screen panel).
+ */
+export function phasePickScroll({ panelTop, barH }: { panelTop: number; barH: number }): boolean {
+  return panelTop < barH;
 }
 
 /** The phase panel's title: "Version 3.8, Phase 2", or the leaked "Version 4.0". */

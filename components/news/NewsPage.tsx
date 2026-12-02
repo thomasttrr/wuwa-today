@@ -3,6 +3,7 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { CodeTile } from "@/components/HomeCodes";
 import SplitIndex from "@/components/shell/SplitIndex";
+import { barHeight } from "@/components/shell/useScrollSpy";
 import useNow from "@/components/useNow";
 import type { RedeemCode } from "@/lib/data";
 import {
@@ -135,13 +136,13 @@ export default function NewsPage({
     visit,
   );
 
-  const kinds = NEWS_TABS.map((t) => ({ id: t.tab, label: t.label, count: newsTabCount(items, t.tab, now) }));
+  const kinds = NEWS_TABS.map((t) => ({ id: t.tab, label: t.label, count: newsTabCount(items, t.tab) }));
   // A pick in the desktop index, often made deep in the feed: the new feed
   // starts at its newest item. Instant, since the items scrolled past are gone.
   const listRef = useRef<HTMLDivElement | null>(null);
   const pick = (id: string) => {
     const listTop = listRef.current?.getBoundingClientRect().top;
-    const barH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar-h")) || 64;
+    const barH = barHeight();
     const y = listTop === undefined ? null : newsPickScroll({ listTop, barH });
     if (y !== null) window.scrollTo({ top: y, behavior: "instant" });
     setTab(id as NewsTab);

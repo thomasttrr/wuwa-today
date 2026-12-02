@@ -33,8 +33,8 @@ describe("the slate palette", () => {
     for (const [k, v] of Object.entries(TOKENS)) expect(root).toMatch(new RegExp(String.raw`${k}:\s*${v};`));
   });
 
-  it("reads every element colour against the ink at 6.5:1 or more", () => {
-    for (const c of Object.values(ELEMENT_COLORS)) expect(contrast(c, "#0e1319")).toBeGreaterThanOrEqual(6.5);
+  it("reads every element colour against the ink at 6.6:1 or more", () => {
+    for (const c of Object.values(ELEMENT_COLORS)) expect(contrast(c, "#0e1319")).toBeGreaterThanOrEqual(6.6);
   });
 
   it("gives Banners the grey tokens, not their old values", () => {

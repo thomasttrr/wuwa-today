@@ -4,3 +4,25 @@ export interface IndexRow {
   label: string;
   count?: number | null;
 }
+
+/** How far under its line a heading counts as reached. */
+export const SPY_LINE = 40;
+
+/**
+ * The reading line, in window pixels: under the sticky chips, or, on desktop
+ * pages whose chips are gone (`deskBar`), under the fixed top bar.
+ */
+export function spyLine({ chipsBottom, barH, deskBar }: { chipsBottom: number; barH: number; deskBar: boolean }): number {
+  return (deskBar ? barH : chipsBottom) + SPY_LINE;
+}
+
+type Focusable = { tabIndex: number; hasAttribute(name: string): boolean; setAttribute(name: string, value: string): void };
+
+/**
+ * Lets a jump target (a section, a panel) take focus, so keyboard focus can
+ * follow a jump to it, without putting it in the tab order. Headings that
+ * already take focus, and controls, are left alone.
+ */
+export function makeFocusable(el: Focusable): void {
+  if (el.tabIndex < 0 && !el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+}

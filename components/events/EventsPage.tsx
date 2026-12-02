@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import useScrollSpy from "@/components/guide/useScrollSpy";
+import useScrollSpy from "@/components/shell/useScrollSpy";
 import SplitIndex from "@/components/shell/SplitIndex";
 import useNow from "@/components/useNow";
 import useQuestTicks from "@/components/useQuestTicks";

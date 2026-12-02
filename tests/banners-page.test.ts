@@ -9,19 +9,23 @@ import {
   featuredChar,
   headerColor,
   idleLine,
+  leakLead,
   leakNext,
   openingPhase,
   panelTitle,
   parseAfford,
+  phasePickScroll,
   planWhen,
   PULL_PLANS,
   runningPhase,
   serializeAfford,
   type Afford,
 } from "@/lib/banners-page";
+import { elementColor } from "@/lib/elements";
 import type { HeroChar, HeroPhase } from "@/lib/hero";
 import { DEFAULT_INPUT } from "@/lib/pulls";
 import type { QuestEvent } from "@/lib/quests";
+import { V4_PHASES } from "@/lib/v4-banners";
 
 const PHASES: HeroPhase[] = [
   { id: "3.8-phase-1", label: "Phase 1", startsAt: "2026-11-12T09:41:00+08:00", endsAt: "2026-12-03T09:59:00+08:00" },
@@ -144,6 +148,16 @@ describe("headerColor", () => {
     for (const [i, pick] of [[0, cast[1]], [1, cast[1]], [0, null]] as const) {
       expect(headerColor(i, tabs, cast, pick, "#fusion")).toBe(featuredChar(i, tabs, cast, pick)!.color);
     }
+  });
+  it("takes the leak tab's art and colour from one Resonator, the leaked version's first 5★", () => {
+    const lead = V4_PHASES[0].five[0];
+    expect(leakLead()).toEqual({ name: lead.name, color: elementColor(lead.element) });
+  });
+  it("brings the panel into view after a phase pick made below it", () => {
+    expect(phasePickScroll({ panelTop: -900, barH: 64 })).toBe(true);
+    expect(phasePickScroll({ panelTop: 63, barH: 64 })).toBe(true);
+    expect(phasePickScroll({ panelTop: 64, barH: 64 })).toBe(false);
+    expect(phasePickScroll({ panelTop: 400, barH: 64 })).toBe(false);
   });
   it("titles the panel by version and phase, or the leaked version", () => {
     expect(panelTitle(tabs[1], "Version 3.8, Phase 2")).toBe("Version 3.8, Phase 2");

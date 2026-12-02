@@ -165,8 +165,8 @@ export function newsRows(items: readonly NewsItem[], tab: NewsTab, seen: NewsSee
 }
 
 /** How many items a tab shows: the count beside it in the desktop index. */
-export function newsTabCount(items: readonly NewsItem[], tab: NewsTab, now: number): number {
-  return newsRows(items, tab, null, now).filter((r) => r.type === "item").length;
+export function newsTabCount(items: readonly NewsItem[], tab: NewsTab): number {
+  return tab === "all" ? items.length : items.filter((n) => n.kind === tab).length;
 }
 
 /**

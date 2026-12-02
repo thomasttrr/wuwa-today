@@ -8,7 +8,7 @@ import type { GuidePageProps } from "@/lib/guide-props";
 import SplitIndex from "@/components/shell/SplitIndex";
 import GuideSections from "./GuideSections";
 import RichText from "./RichText";
-import useScrollSpy from "./useScrollSpy";
+import useScrollSpy from "@/components/shell/useScrollSpy";
 
 function Tick() {
   return (
