@@ -1,0 +1,183 @@
+import { describe, expect, it } from "vitest";
+import { characterSlugs, getCharacter } from "@/lib/characters";
+import type { PhaseWindow } from "@/lib/characters-page";
+import { bannerLine, erGlance, glance, headSize, levelFirst, plain, pullBadge, teamName, type PullInfo } from "@/lib/resonator-page";
+import { resonatorProps } from "@/lib/resonator-props";
+
+const P1: PhaseWindow = { startsAt: "2026-11-12T09:41:00+08:00", endsAt: "2026-12-03T09:59:00+08:00", number: 45 };
+const P2: PhaseWindow = { startsAt: "2026-12-03T10:00:00+08:00", endsAt: "2026-12-21T11:59:00+08:00", number: 46 };
+const NOW = Date.parse("2026-12-01T12:00:00+08:00");
+const base: PullInfo = { name: "Someone", rarity: 5, runs: [], phases: [P1, P2], last: null, pickOne: null, leak: null };
+const info = (over: Partial<PullInfo>): PullInfo => ({ ...base, ...over });
+
+describe("plain", () => {
+  it("takes out em dashes, arrows and middle dots", () => {
+    expect(plain("3.8 selector — Havoc carry")).toBe("3.8 selector, Havoc carry");
+    expect(plain("NW beacon → SE lakeshore")).toBe("NW beacon to SE lakeshore");
+    expect(plain("Crit · ATK")).toBe("Crit, ATK");
+  });
+});
+
+describe("levelFirst", () => {
+  const fp = (slug: string) => getCharacter(slug)!.build.fast_path;
+  it("reads the skill to level first from the fast path", () => {
+    expect(levelFirst(fp("chisa"))).toBe("Liberation");
+    expect(levelFirst(fp("hsin"))).toBe("Forte Circuit");
+    expect(levelFirst(fp("lily"))).toBe("Forte, then Liberation, then Intro, then Basic ATK, then Skill");
+    expect(levelFirst(fp("camellya"))).toBeNull();
+  });
+  it("finds one for exactly six records", () => {
+    const found = characterSlugs().filter((s) => levelFirst(fp(s)) !== null);
+    expect(found.sort()).toEqual(["chisa", "hsin", "iuno", "lily", "lynae", "suoming"]);
+  });
+});
+
+describe("erGlance", () => {
+  it("splits the target from its note", () => {
+    expect(erGlance("120%")).toEqual({ v: "120%", sub: "" });
+    expect(erGlance("150% (plus 1800+ ATK)")).toEqual({ v: "150%", sub: "Plus 1800+ ATK" });
+    expect(erGlance("128–138% (per Prydwen). Aim low.")).toEqual({ v: "128–138%", sub: "Per Prydwen. Aim low." });
+    expect(erGlance("not published; top substat priority")).toEqual({ v: "Not published", sub: "Top substat priority" });
+    expect(erGlance("No fixed target in current guides. Run a moderate amount.")).toEqual({
+      v: "No fixed target in current guides",
+      sub: "Run a moderate amount.",
+    });
+  });
+});
+
+describe("glance", () => {
+  it("gives Hsin's four lines", () => {
+    expect(resonatorProps("hsin")!.glance).toEqual([
+      { k: "Weapon", v: "Blooming Jadehaven", sub: "Signature, or Lethean Elegy" },
+      { k: "Echoes", v: "Heart of Sworn Vigil", sub: "5-piece, 4-3-3-1-1 costs" },
+      { k: "Main stats", v: "Crit DMG, Electro DMG Bonus, ATK%", sub: "For the 4-cost, 3-cost and 1-cost Echoes" },
+      { k: "Level first", v: "Forte Circuit", sub: "" },
+    ]);
+  });
+  it("falls back to Energy Regen when the fast path names no skill", () => {
+    expect(resonatorProps("camellya")!.glance[3]).toMatchObject({ k: "Energy Regen", v: "No fixed target in current guides" });
+  });
+  it("is empty without weapons", () => {
+    expect(glance(getCharacter("anna")!.build)).toEqual([]);
+  });
+});
+
+describe("resonatorProps", () => {
+  it("builds Hsin's page", () => {
+    const p = resonatorProps("hsin")!;
+    expect(p.weapons).toHaveLength(3);
+    expect(p.echoes.map((e) => e.name)).toEqual(["Heart of Sworn Vigil", "Flash of Electric Reflection"]);
+    expect(p.subs).toHaveLength(4);
+    expect(p.teams.map((t) => t.name)).toEqual(["Premium", "Alternative"]);
+    for (const t of p.teams) expect(t.faces).toHaveLength(3);
+    expect(p.chain!.stops.map((s) => s.stop)).toEqual(["S0", "S2", "S3", "S6"]);
+    expect(p.farming.map((f) => [f.head, f.sub])).toEqual([
+      ["Ascension", "Level 1 to 90"],
+      ["Forte", "Every skill to max"],
+    ]);
+    expect(p.meta).toBe("Electro, Rectifier, 5★ main DPS");
+    expect(p.tier).toEqual({ text: "SS tier", href: "/characters#tier-ss" });
+  });
+
+  it("shows a thin page for Resonators Kuro hasn't released", () => {
+    for (const slug of ["anna", "lucielle"]) {
+      const p = resonatorProps(slug)!;
+      const name = getCharacter(slug)!.name;
+      expect(p.thin).toBe(`Kuro hasn’t released ${name} yet, so there’s no build to show. Builds, teams and farming come after launch.`);
+      expect(p.glance).toEqual([]);
+      expect(p.weapons).toEqual([]);
+      expect(p.teams).toEqual([]);
+      expect(p.farming).toEqual([]);
+      expect(p.chain).toBeNull();
+      expect(p.art).toBeNull();
+      expect(p.tier.text).toBe("Not ranked yet");
+    }
+  });
+
+  it("leaves farming empty where the data has none, and the rest full", () => {
+    for (const slug of ["electro-rover", "qingxiao"]) {
+      const p = resonatorProps(slug)!;
+      expect(p.farming).toEqual([]);
+      expect(p.thin).toBeNull();
+      expect(p.weapons.length).toBeGreaterThan(0);
+      expect(p.teams.length).toBeGreaterThan(0);
+      expect(p.chain).not.toBeNull();
+    }
+  });
+
+  it("gives the Rovers no art, since their render is a shared pair", () => {
+    for (const slug of ["aero-rover", "electro-rover", "havoc-rover", "spectro-rover"]) {
+      expect(resonatorProps(slug)!.art).toBeNull();
+    }
+    expect(resonatorProps("hsin")!.art).not.toBeNull();
+  });
+
+  it("is null for a slug the data doesn't hold", () => {
+    expect(resonatorProps("nobody")).toBeNull();
+  });
+
+  it("holds no em dash, middle dot or arrow, and every team face resolves", () => {
+    const walk = (v: unknown, out: string[]) => {
+      if (typeof v === "string") out.push(v);
+      else if (Array.isArray(v)) v.forEach((x) => walk(x, out));
+      else if (v && typeof v === "object") Object.values(v).forEach((x) => walk(x, out));
+      return out;
+    };
+    for (const slug of characterSlugs()) {
+      const p = resonatorProps(slug);
+      expect(p, slug).not.toBeNull();
+      const bad = walk(p, []).filter((s) => /[—·→]/.test(s));
+      expect(bad, slug).toEqual([]);
+      for (const t of p!.teams) for (const f of t.faces) expect(p!.faces[f], `${slug} ${f}`).toBeDefined();
+    }
+  });
+});
+
+describe("headSize and teamName", () => {
+  it("sizes the name to its longest word", () => {
+    expect(headSize("Lily")).toEqual({ phone: 60, desk: 76 });
+    expect(headSize("Cartethyia")).toEqual({ phone: 39, desk: 51 });
+  });
+  it("keeps the team's name before the colon", () => {
+    expect(teamName("Premium: Hsin + Suoming + Lily")).toBe("Premium");
+    expect(teamName("Quick swap")).toBe("Quick swap");
+  });
+});
+
+describe("bannerLine", () => {
+  it("says when a run is on now or starts", () => {
+    expect(bannerLine(info({ runs: [P1] }), NOW)).toBe("On the banner now, until Thu Dec 3, 09:59.");
+    expect(bannerLine(info({ runs: [P2] }), NOW)).toBe("On the banner from Thu Dec 3, 10:00.");
+  });
+  it("reports 4.0 leaks", () => {
+    expect(bannerLine(info({ leak: { phase: "4.0 Phase 1", isNew: true } }), NOW)).toBe(
+      "New in 4.0 Phase 1, going by a repeated leak. Kuro hasn’t announced the order.",
+    );
+    expect(bannerLine(info({ leak: { phase: "4.0 Phase 2", isNew: false }, last: { phase: 39, label: "3.5 Phase 1" } }), NOW)).toBe(
+      "A rerun is leaked for 4.0 Phase 2. Last ran in 3.5 Phase 1.",
+    );
+  });
+  it("names the pick-one pool while it runs", () => {
+    const pickOne = { startsAt: P1.startsAt, endsAt: P2.endsAt, pool: ["Phoebe", "Brant", "Camellya", "Roccia"] };
+    expect(bannerLine(info({ pickOne }), NOW)).toBe("On the pick-one banner now, with Phoebe, Brant, Camellya and Roccia to choose from.");
+  });
+  it("counts phases since the last run", () => {
+    expect(bannerLine(info({ last: { phase: 39, label: "3.5 Phase 1" } }), NOW)).toBe("Last ran in 3.5 Phase 1, 6 phases ago.");
+    expect(bannerLine(info({ last: { phase: 39, label: "3.5 Phase 1", pickOne: "3.5" } }), NOW)).toBe(
+      "Last ran on the 3.5 pick-one banner, 6 phases ago.",
+    );
+    expect(bannerLine(info({ last: { phase: 44, label: "3.7 Phase 2" } }), NOW)).toBe("Last ran in 3.7 Phase 2, 1 phase ago.");
+  });
+  it("explains 4★ drops, and says nothing for a standard 5★", () => {
+    expect(bannerLine(info({ rarity: 4 }), NOW)).toBe("A 4★, so a rate-up on some phases and a random drop on the rest.");
+    expect(bannerLine(info({}), NOW)).toBe("");
+  });
+});
+
+describe("pullBadge", () => {
+  it("follows the banner state", () => {
+    expect(pullBadge(info({ runs: [P1] }), NOW)).toBe("On the banner now");
+    expect(pullBadge(info({ runs: [P2] }), NOW)).toBe("On the banner next");
+    expect(pullBadge(info({}), NOW)).toBeNull();
+  });
+});

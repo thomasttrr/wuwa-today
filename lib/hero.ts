@@ -51,7 +51,7 @@ export interface HeroChar {
 
 /** The phase whose window holds `now`. Before the first, the first; after the
  *  last, the last; in a gap between two phases, the later one. */
-export function livePhaseIndex(phases: readonly HeroPhase[], now: number): number {
+export function livePhaseIndex(phases: readonly Pick<HeroPhase, "endsAt">[], now: number): number {
   for (let i = 0; i < phases.length; i++) {
     if (now < Date.parse(phases[i].endsAt)) return i;
   }
