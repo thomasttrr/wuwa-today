@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Cormorant, Dela_Gothic_One, Geist_Mono, Jost, Zen_Kaku_Gothic_New } from "next/font/google";
+import { Cormorant, Geist_Mono, Jost } from "next/font/google";
+import localFont from "next/font/local";
 import Shell from "@/components/shell/Shell";
 import { countdownBootScript } from "@/lib/countdown-boot";
 import { NAV_GROUPS, NAV_ITEMS, navLabel } from "@/lib/nav";
@@ -39,16 +40,23 @@ const geistMono = Geist_Mono({
 
 /* Option A type (app/select.css): Dela Gothic One for display, Zen Kaku
    Gothic New for everything else. The three above stay until plan 7
-   retires the old pages. */
-const dela = Dela_Gothic_One({
+   retires the old pages. Dela and Zen are self-hosted latin subsets
+   (next/font/local): loaded through next/font/google, their full
+   Japanese unicode-range sets put ~450 KB of @font-face CSS on every
+   page for glyphs this English site never renders. */
+const dela = localFont({
+  src: "./fonts/dela-latin.woff2",
   weight: "400",
-  subsets: ["latin"],
   variable: "--font-dela",
   display: "swap",
 });
-const zen = Zen_Kaku_Gothic_New({
-  weight: ["400", "500", "700", "900"],
-  subsets: ["latin"],
+const zen = localFont({
+  src: [
+    { path: "./fonts/zen-400-latin.woff2", weight: "400" },
+    { path: "./fonts/zen-500-latin.woff2", weight: "500" },
+    { path: "./fonts/zen-700-latin.woff2", weight: "700" },
+    { path: "./fonts/zen-900-latin.woff2", weight: "900" },
+  ],
   variable: "--font-zen",
   display: "swap",
 });
