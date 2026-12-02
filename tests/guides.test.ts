@@ -5,10 +5,10 @@ import { guide as effigy } from "@/app/calamity-effigy/guide";
 import { guide as matrix } from "@/app/endstate-matrix/guide";
 import { guide as lahai } from "@/app/lahai-roi-blocks/guide";
 import { guide as solaris } from "@/app/solaris-endings/guide";
-import { guide as wastes } from "@/app/whimpering-wastes/guide";
+import { description as wastesDescription, guide as wastes } from "@/app/whimpering-wastes/guide";
 import { characterSlugs } from "@/lib/characters";
 import { eventById, questEvents } from "@/lib/data";
-import { formatServerDay } from "@/lib/dates";
+import { formatServerDate, formatServerDay } from "@/lib/dates";
 import { checkGuide, groupAstrite, groupSub, guideFaceSlugs, type Guide, type GuideSection } from "@/lib/guide";
 import { buildTeamsModel } from "@/lib/teams";
 
@@ -178,5 +178,43 @@ describe("the Whimpering Wastes guide", () => {
 
   it("has no tick, as it isn't an event", () => {
     expect(wastes.quest).toBeUndefined();
+  });
+});
+
+describe("links shared before the new layout", () => {
+  // Every section id each guide's old page had (f0ed68d).
+  const OLD: Record<string, string[]> = {
+    matrix: ["phase", "how", "rewards", "circuits", "board", "teams", "bonuses"],
+    lahai: ["how", "new", "tips", "rewards", "unknowns"],
+    solaris: ["how", "endings", "run1", "run2", "great-rover", "rewards", "mistakes", "unknowns"],
+    effigy: ["unlock", "boss", "mechanism", "stages", "teams", "tips", "unknowns"],
+    wastes: ["cycle", "how", "rewards", "tokens", "teams"],
+  };
+  for (const [name, old] of Object.entries(OLD)) {
+    it(`${name} still answers every id its old page had`, () => {
+      const ids = GUIDES[name].sections.flatMap((s) => [s.id, ...(s.aliases ?? [])]);
+      expect(old.filter((id) => !ids.includes(id))).toEqual([]);
+    });
+  }
+});
+
+describe("facts kept from the old pages", () => {
+  it("the Matrix says when Phase IV opened and when 3.8 launched", () => {
+    const text = JSON.stringify(matrix);
+    expect(text).toContain("Phase IV opened Nov 19");
+    expect(text).toContain("3.8 launched Nov 12");
+  });
+
+  it("Lahai-Roi gives the event's official name", () => {
+    expect(lahai.sub).toContain(eventById("lahai-roi-blocks-turnabout").name);
+  });
+
+  it("the Matrix names Yangyang Xuanling the way her face tile does", () => {
+    expect(JSON.stringify(matrix)).not.toContain("Yangyang: Xuanling");
+  });
+
+  it("the Whimpering Wastes description dates the cycle from the data", () => {
+    const w = buildTeamsModel().wastes;
+    expect(wastesDescription).toContain(`(${formatServerDay(w.resetStart)} – ${formatServerDate(w.resetEnd)})`);
   });
 });

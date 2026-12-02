@@ -94,10 +94,24 @@ Plan: `2026-12-01-option-a-5-guides.md`. Built Native on `feat/option-a`, commit
 
 ## Deferred minors
 
+All five were fixed on Dec 1, when Tom asked; see "Minors fixed" below.
+
+
 1. Facts dropped from the old pages: the Matrix's Phase IV open date (Nov 19) and 3.8 launch date (Nov 12), and Lahai-Roi's official name, "Turnabout".
 2. Old links from outside the site lose their section and land at the page top: `#board` (now `#bosses`), `#great-rover` (now `#rover`), and the removed `#phase`, Lahai-Roi's `#new` and Effigy's `#unknowns`. Nothing inside the site links to them.
 3. A malformed link in guide copy (`[x](http://…)`, `[x](teams)`, `mailto:`) shows as plain text with no test failure.
 4. The Matrix face name says "Yangyang Xuanling", while the note, /teams and Banners say "Yangyang: Xuanling".
 5. Whimpering Wastes' meta description hard-codes "(Nov 23 – Dec 21, 2026)", so search snippets go stale after the next reset.
+
+## Minors fixed
+
+1. **Facts back:** the Matrix's Phases row says "Phase IV opened Nov 19, 7 days after 3.8 launched Nov 12" (both from the data), and Lahai-Roi's sub names "Lahai-Roi Blocks: Turnabout" from the event's own name.
+2. **Old links land:** a section can carry `aliases`, its old ids, drawn as empty anchors with the heading's scroll margin. `#board` and `#phase` land on the Matrix's Bosses and How it works, `#great-rover` on Great Rover, Lahai-Roi's `#new` on How a stage plays (the rotation rule lives there), and Effigy's `#unknowns` on Stages V and VI (the first of the three settled gaps). Checked in the browser: each lands 14px under the chips.
+3. **Broken links fail the tests:** `checkGuide` reads every `[label](href)` in the copy and names any href that isn't a site path or `https://`.
+4. **One name on the Matrix:** its note says "Yangyang Xuanling", the character record's name, as the face tile and the character page do. /teams and Banners keep the colon form from their own data.
+   - Cost if wrong: the site still spells her two ways across pages.
+5. **The Wastes description dates itself:** `description` in `app/whimpering-wastes/guide.ts` builds "(Nov 23 – Dec 21, 2026)" from the farmed cycle.
+
+Tests: `tests/guide.test.ts` (old ids, broken links) and `tests/guides.test.ts` ("links shared before the new layout", "facts kept from the old pages"), all seen failing first; suite 439/439.
 
 Plan 3's four and plan 4's eight deferred minors are still open: see `2026-12-01-option-a-3-rulings.md` and `2026-12-01-option-a-4-rulings.md`.

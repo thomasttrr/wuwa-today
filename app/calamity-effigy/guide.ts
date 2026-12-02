@@ -62,6 +62,7 @@ export const guide: Guide = {
     },
     {
       id: "mechanism",
+      aliases: ["unknowns"],
       chip: "Mechanism",
       title: "Stages V and VI",
       intro: "The first four stages are a straight fight. The last two add Kuro's Special Mechanism.",

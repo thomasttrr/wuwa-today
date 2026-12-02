@@ -52,6 +52,9 @@ export interface TeamGroup {
 interface SectionBase {
   /** The heading's id and the chip's #link: lowercase, digits, dashes. */
   id: string;
+  /** Ids this section had on the guide's old page, so links shared before
+   *  the new layout still land on its heading. */
+  aliases?: string[];
   chip: string;
   title: string;
   /** Grey text under the heading. May hold [label](href) links, as may
@@ -224,9 +227,11 @@ export function checkGuide(
   const errors: string[] = [];
   const ids = new Set<string>();
   for (const s of g.sections) {
-    if (ids.has(s.id)) errors.push(`two sections use the id ${s.id}`);
-    ids.add(s.id);
-    if (!ID.test(s.id)) errors.push(`section id "${s.id}" must be lowercase letters, digits and dashes`);
+    for (const id of [s.id, ...(s.aliases ?? [])]) {
+      if (ids.has(id)) errors.push(`two sections use the id ${id}`);
+      ids.add(id);
+      if (!ID.test(id)) errors.push(`section id "${id}" must be lowercase letters, digits and dashes`);
+    }
     if (s.chip.length > CHIP_MAX) errors.push(`chip "${s.chip}" is over ${CHIP_MAX} characters`);
     if (s.kind !== "teams") continue;
     for (const group of s.groups) {
@@ -242,6 +247,11 @@ export function checkGuide(
     if (str.includes("—")) errors.push(`an em dash in "${str}"`);
     if (str.includes("·")) errors.push(`a middle dot in "${str}"`);
     if (str.includes("→")) errors.push(`an arrow in "${str}"`);
+    // splitLinks shows any other link as plain text, so a typo would pass quietly.
+    for (const [whole, , href] of str.matchAll(LINK)) {
+      const site = href.startsWith("/") && !href.startsWith("//");
+      if (!site && !href.startsWith("https://")) errors.push(`a link that won't work: ${whole}`);
+    }
     for (const part of splitLinks(str)) {
       if ("href" in part && !part.external && !known.routes.has(part.href.split(/[?#]/)[0])) {
         errors.push(`a link points at a page that doesn't exist: ${part.href}`);

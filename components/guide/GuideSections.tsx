@@ -124,6 +124,9 @@ function Body({ s, faces }: { s: GuideSection; faces: Record<string, Face> }) {
 export default function GuideSections({ sections, faces }: { sections: GuideSection[]; faces: Record<string, Face> }) {
   return sections.map((s) => (
     <section key={s.id} className="gd-sec" aria-labelledby={s.id}>
+      {s.aliases?.map((a) => (
+        <span key={a} id={a} className="gd-alias" aria-hidden="true" />
+      ))}
       <h2 id={s.id} tabIndex={-1}>
         {s.title}
       </h2>

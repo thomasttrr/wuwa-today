@@ -1,4 +1,4 @@
-import { formatServerDay } from "@/lib/dates";
+import { formatServerDate, formatServerDay } from "@/lib/dates";
 import type { Guide, TeamRow } from "@/lib/guide";
 import { buildTeamsModel, type Team } from "@/lib/teams";
 
@@ -17,6 +17,9 @@ const teamRow = (t: Team): TeamRow => ({
   why: plain(t.how),
   faces: t.members.map((m) => m.slug),
 });
+
+/** The page's meta description, dated from the farmed cycle. */
+export const description = `Whimpering Wastes in Wuthering Waves: the current Respawning Waters cycle (${formatServerDay(W.resetStart)} – ${formatServerDate(W.resetEnd)}), this reset's Golden Tokens, 800 Astrite per cycle, and the best Infinite Torrents teams per half.`;
 
 export const guide: Guide = {
   title: "Whimpering Wastes",

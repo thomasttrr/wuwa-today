@@ -1,4 +1,4 @@
-import { eventById } from "@/lib/data";
+import { banners, eventById } from "@/lib/data";
 import { formatServerDay } from "@/lib/dates";
 import type { Guide, TeamRow } from "@/lib/guide";
 
@@ -8,6 +8,9 @@ import type { Guide, TeamRow } from "@/lib/guide";
 
 const PHASE = eventById("endstate-matrix-adversity-vanguard");
 const END_DAY = formatServerDay(PHASE.endsAt!); // "Dec 22"
+const OPEN_DAY = formatServerDay(PHASE.startsAt); // "Nov 19"
+/** 3.8's launch: its first banner's start. */
+const LAUNCH_DAY = formatServerDay(banners.filter((b) => b.version === "3.8").map((b) => b.startsAt).sort()[0]); // "Nov 12"
 
 const team = (faces: [string, string, string], why?: string): TeamRow => (why ? { why, faces } : { faces });
 
@@ -24,6 +27,7 @@ export const guide: Guide = {
   sections: [
     {
       id: "how",
+      aliases: ["phase"],
       chip: "How it works",
       title: "How it works",
       kind: "rows",
@@ -46,7 +50,7 @@ export const guide: Guide = {
         },
         {
           lead: "Phases",
-          text: "A phase opens 7 days after a version update, at 04:00 server time, as the three before it did. Rewards and phase tasks reset with each new phase, once a version. Some seller blogs say weekly; Game8 and SenseOS, working from Kuro's own text, both say per phase.",
+          text: `A phase opens 7 days after a version update, at 04:00 server time. Phase IV opened ${OPEN_DAY}, 7 days after 3.8 launched ${LAUNCH_DAY}, as the three phases before it did. Rewards and phase tasks reset with each new phase, once a version. Some seller blogs say weekly; Game8 and SenseOS, working from Kuro's own text, both say per phase.`,
         },
       ],
       note: "New in 3.8: you can swap Resonators within your team before a challenge starts. Tower of Adversity and Whimpering Wastes got the same change.",
@@ -118,6 +122,7 @@ export const guide: Guide = {
     },
     {
       id: "bosses",
+      aliases: ["board"],
       chip: "Bosses",
       title: "Bosses",
       intro: "Both zones run these bosses in this order. This is Phase IV's board, checked against the live phase.",
@@ -208,7 +213,7 @@ export const guide: Guide = {
           ],
         },
       ],
-      note: "A recorded full clear backs the shape of these lists: 137,809 points across 9 teams in Round 3, with healers spread across them. It was Phase III's: Phrolova, Cantarella and Buling; Galbrena, Lupa and Shorekeeper; Hiyuki, Lucilla and Suisui; Luuk, Lynae and Verina; Jingran, Mortefi and Verina; Aemeath, Lynae and Mornye; Qingxiao, Denia and Mornye; Yangyang: Xuanling, Chisa and Suisui; Hsin, Suoming and Shorekeeper. The shape still holds for Phase IV. [Watch the clear](https://www.youtube.com/watch?v=RIq__HS370k)",
+      note: "A recorded full clear backs the shape of these lists: 137,809 points across 9 teams in Round 3, with healers spread across them. It was Phase III's: Phrolova, Cantarella and Buling; Galbrena, Lupa and Shorekeeper; Hiyuki, Lucilla and Suisui; Luuk, Lynae and Verina; Jingran, Mortefi and Verina; Aemeath, Lynae and Mornye; Qingxiao, Denia and Mornye; Yangyang Xuanling, Chisa and Suisui; Hsin, Suoming and Shorekeeper. The shape still holds for Phase IV. [Watch the clear](https://www.youtube.com/watch?v=RIq__HS370k)",
     },
     {
       id: "bonuses",

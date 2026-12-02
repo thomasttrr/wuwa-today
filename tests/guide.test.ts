@@ -200,6 +200,22 @@ describe("checkGuide", () => {
     expect(broken((g) => (g.sections[0].id = "How it"))).toEqual(['section id "How it" must be lowercase letters, digits and dashes']);
   });
 
+  it("catches an old id that another section already uses", () => {
+    expect(broken((g) => (g.sections[1].aliases = ["how"]))).toEqual(["two sections use the id how"]);
+  });
+
+  it("catches an old id that can't be a link target", () => {
+    expect(broken((g) => (g.sections[0].aliases = ["Great Rover"]))).toEqual(['section id "Great Rover" must be lowercase letters, digits and dashes']);
+  });
+
+  it("catches a link that won't work", () => {
+    expect(broken((g) => (g.sub = "See [x](http://example.com), [y](teams) and [z](mailto:a@b.c)."))).toEqual([
+      "a link that won't work: [x](http://example.com)",
+      "a link that won't work: [y](teams)",
+      "a link that won't work: [z](mailto:a@b.c)",
+    ]);
+  });
+
   it("catches a chip too long for the row", () => {
     expect(broken((g) => (g.sections[0].chip = "How it all works out"))).toEqual(['chip "How it all works out" is over 14 characters']);
   });

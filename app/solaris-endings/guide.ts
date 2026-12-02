@@ -150,6 +150,7 @@ export const guide: Guide = {
     },
     {
       id: "rover",
+      aliases: ["great-rover"],
       chip: "Great Rover",
       title: "The Great Rover plan",
       intro: "2,000,000 Badges is the event's grind. This is the efficient version.",

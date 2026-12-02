@@ -135,6 +135,8 @@ body.rs .gd-chip[aria-current] { background: var(--paper); color: var(--ink); }
 /* Sections. A heading reached by a chip lands under the bar and the chips. */
 .gd-sec { max-width: 640px; box-sizing: border-box; margin-inline: auto; padding: 36px 16px 0; }
 .gd-chips-bar + .gd-sec { padding-top: 30px; }
+/* An old id, so links shared before the new layout land on the heading. */
+.gd-alias { display: block; height: 0; scroll-margin-top: calc(var(--bar-h) + 71px); }
 body.rs .gd-sec h2 {
   margin: 0;
   padding-bottom: 10px;

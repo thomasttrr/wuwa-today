@@ -12,7 +12,7 @@ const OPENED = statusFromDates(EVENT) === "upcoming" ? `opens ${OPENS}` : `opene
 
 export const guide: Guide = {
   title: "Lahai-Roi Blocks",
-  sub: "Startorch Academy's block puzzle is back, and this time the pieces rotate.",
+  sub: `Startorch Academy's block puzzle is back as ${EVENT.name}, and this time the pieces rotate.`,
   quest: { id: "lahai-roi-blocks-turnabout", period: "event" },
   facts: [
     { value: "400", text: "Astrite, the headline reward. Clear Hard on every stage." },
@@ -23,6 +23,7 @@ export const guide: Guide = {
   sections: [
     {
       id: "how",
+      aliases: ["new"],
       chip: "How it plays",
       title: "How a stage plays",
       intro: "Four rules explain the whole event.",
