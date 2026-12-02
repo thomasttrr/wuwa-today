@@ -1,23 +1,27 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
-import { chipScrollLeft, spyIndex } from "@/lib/guide";
-
-const LINE = 40; // a heading counts as reached this far under the chips
+import { chipScrollLeft, spyIndex, spyLine } from "@/lib/guide";
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** The fixed desktop bar's height, from --bar-h (64 if it can't be read). */
+const barHeight = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar-h")) || 64;
 
 /**
  * The section chips: which one is lit as the page scrolls, and a tap that
  * scrolls its heading to just under the stuck chips. `ids` are the headings' ids,
  * in page order. `barRef` goes on the sticky chip bar, `rowRef` on the chip row.
+ * With `deskBar`, from 1024px the line sits under the fixed top bar instead,
+ * for split-screen pages that hide their chips there.
  */
-export default function useScrollSpy(ids: readonly string[]) {
+export default function useScrollSpy(ids: readonly string[], opts?: { deskBar?: boolean }) {
   const [at, setAt] = useState(ids[0] ?? "");
   const barRef = useRef<HTMLDivElement | null>(null);
   const rowRef = useRef<HTMLElement | null>(null);
   const lockUntil = useRef(0);
   const key = ids.join(" ");
+  const deskBar = !!opts?.deskBar;
 
   const chipsBottom = () => barRef.current?.getBoundingClientRect().bottom ?? 0;
 
@@ -30,7 +34,12 @@ export default function useScrollSpy(ids: readonly string[]) {
       const tops = list.map((id) => document.getElementById(id)?.getBoundingClientRect().top ?? Infinity);
       const i = spyIndex({
         tops,
-        line: chipsBottom() + LINE,
+        // Read on every call, so a resize across 1024px moves the line.
+        line: spyLine({
+          chipsBottom: chipsBottom(),
+          barH: barHeight(),
+          deskBar: deskBar && window.matchMedia("(min-width: 1024px)").matches,
+        }),
         scrollY: window.scrollY,
         viewH: window.innerHeight,
         docH: document.documentElement.scrollHeight,
@@ -44,7 +53,7 @@ export default function useScrollSpy(ids: readonly string[]) {
       window.removeEventListener("scroll", spy);
       window.removeEventListener("resize", spy);
     };
-  }, [key]);
+  }, [key, deskBar]);
 
   // The chip row scrolls sideways to keep the lit chip in view.
   useEffect(() => {

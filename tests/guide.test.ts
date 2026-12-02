@@ -9,6 +9,7 @@ import {
   guideTiming,
   splitLinks,
   spyIndex,
+  spyLine,
   type Guide,
   type RewardGroup,
 } from "@/lib/guide";
@@ -66,6 +67,13 @@ describe("spyIndex", () => {
 
   it("copes with no headings", () => {
     expect(spyIndex({ ...page, tops: [], scrollY: 300 })).toBe(0);
+  });
+});
+
+describe("spyLine", () => {
+  it("reads under the chips by default, and under the bar on desktop pages", () => {
+    expect(spyLine({ chipsBottom: 120, barH: 64, deskBar: false })).toBe(160);
+    expect(spyLine({ chipsBottom: 600, barH: 64, deskBar: true })).toBe(104);
   });
 });
 

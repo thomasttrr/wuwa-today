@@ -136,6 +136,17 @@ export function spyIndex({
   return at;
 }
 
+/** How far under its line a heading counts as reached. */
+export const SPY_LINE = 40;
+
+/**
+ * The reading line, in window pixels: under the sticky chips, or, on desktop
+ * pages whose chips are gone (`deskBar`), under the fixed top bar.
+ */
+export function spyLine({ chipsBottom, barH, deskBar }: { chipsBottom: number; barH: number; deskBar: boolean }): number {
+  return (deskBar ? barH : chipsBottom) + SPY_LINE;
+}
+
 /**
  * Where the chip row scrolls to put the lit chip 16px from its left edge.
  * Measured from window positions (`rowLeft`, `chipLeft`), so it doesn't
