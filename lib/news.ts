@@ -164,6 +164,11 @@ export function newsRows(items: readonly NewsItem[], tab: NewsTab, seen: NewsSee
   return rows;
 }
 
+/** How many items a tab shows: the count beside it in the desktop index. */
+export function newsTabCount(items: readonly NewsItem[], tab: NewsTab, now: number): number {
+  return newsRows(items, tab, null, now).filter((r) => r.type === "item").length;
+}
+
 /** The line under the News title. */
 export function newsSummary(newCount: number, seen: NewsSeen | null, version: string): string {
   if (!seen) return `Everything since ${version} began, newest first.`;

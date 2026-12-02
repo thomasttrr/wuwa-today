@@ -2,6 +2,7 @@
 
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { CodeTile } from "@/components/HomeCodes";
+import SplitIndex from "@/components/shell/SplitIndex";
 import useNow from "@/components/useNow";
 import type { RedeemCode } from "@/lib/data";
 import {
@@ -12,6 +13,7 @@ import {
   newsFootText,
   newsRows,
   newsSummary,
+  newsTabCount,
   nextSeen,
   parseSeen,
   serializeSeen,
@@ -43,7 +45,9 @@ function writeSeen(seen: NewsSeen): void {
  * The News page: a header in the character's colour with the kind tabs,
  * then every item since the version began under day headings that stick
  * below the top bar. The last-visit line marks where your previous visit
- * ended; it's fixed when the page opens and saved when you leave.
+ * ended; it's fixed when the page opens and saved when you leave. From
+ * 1024px the header holds the left half, the kinds (with counts) listed
+ * down its foot in place of the tabs; the feed scrolls on the right.
  */
 export default function NewsPage({
   items,
@@ -130,9 +134,11 @@ export default function NewsPage({
     visit,
   );
 
+  const kinds = NEWS_TABS.map((t) => ({ id: t.tab, label: t.label, count: newsTabCount(items, t.tab, now) }));
+
   return (
-    <div className="nw">
-      <header className="nw-head">
+    <div className="nw split">
+      <header className="nw-head split-head">
         <h1>News</h1>
         <p className="nw-sum">{newsSummary(fresh, visit, version)}</p>
         <div className="nw-tabs" role="group" aria-label="Show">
@@ -148,46 +154,49 @@ export default function NewsPage({
             </button>
           ))}
         </div>
+        <SplitIndex label="Show" rows={kinds} current={tab} onPick={(id) => setTab(id as NewsTab)} />
       </header>
 
-      <div className="nw-list">
-        {rows.map((r) => (
-          <Fragment key={r.key}>
-            {r.type === "day" && (
-              <h2 className="nw-day">
-                <span>{r.day}</span>
-                <span className="sr-only">, </span>
-                <span className="nw-day-sub">{r.sub}</span>
-              </h2>
-            )}
-            {r.type === "line" && (
-              <p className="nw-line">
-                <span>{r.label}</span>
-                <i aria-hidden="true" />
-              </p>
-            )}
-            {r.type === "item" && (
-              <NewsRow
-                item={r.item}
-                buildNow={buildNow}
-                version={version}
-                when="clock"
-                open={open.has(r.item.id)}
-                onToggle={() => toggle(r.item.id)}
-              />
-            )}
-          </Fragment>
-        ))}
-      </div>
-
-      {rows.length === 0 ? (
-        <div className="nw-empty">
-          <p>{newsEmptyText(tab, version, !!newestLiveCode(codes, now))}</p>
-          {tab === "code" && <CodeTile codes={codes} builtAt={buildNow} />}
+      <div className="split-body">
+        <div className="nw-list">
+          {rows.map((r) => (
+            <Fragment key={r.key}>
+              {r.type === "day" && (
+                <h2 className="nw-day">
+                  <span>{r.day}</span>
+                  <span className="sr-only">, </span>
+                  <span className="nw-day-sub">{r.sub}</span>
+                </h2>
+              )}
+              {r.type === "line" && (
+                <p className="nw-line">
+                  <span>{r.label}</span>
+                  <i aria-hidden="true" />
+                </p>
+              )}
+              {r.type === "item" && (
+                <NewsRow
+                  item={r.item}
+                  buildNow={buildNow}
+                  version={version}
+                  when="clock"
+                  open={open.has(r.item.id)}
+                  onToggle={() => toggle(r.item.id)}
+                />
+              )}
+            </Fragment>
+          ))}
         </div>
-      ) : (
-        <p className="nw-foot">{newsFootText(version, startedAt)}</p>
-      )}
+
+        {rows.length === 0 ? (
+          <div className="nw-empty">
+            <p>{newsEmptyText(tab, version, !!newestLiveCode(codes, now))}</p>
+            {tab === "code" && <CodeTile codes={codes} builtAt={buildNow} />}
+          </div>
+        ) : (
+          <p className="nw-foot">{newsFootText(version, startedAt)}</p>
+        )}
+      </div>
     </div>
   );
 }

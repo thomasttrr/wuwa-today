@@ -83,3 +83,9 @@ describe("Events on the split", () => {
     expect(find(rules(EVENTS), "body.rs .ev .ev-perm h2", DESK)[0].body).toMatch(/scroll-margin-top:\s*calc\(var\(--bar-h\) \+ 16px\)/);
   });
 });
+
+describe("News on the split", () => {
+  it("hides the phone's kind tabs on desktop, where the index picks the kind", () => {
+    expect(find(rules("app/news-select.css"), ".nw .nw-tabs", DESK)[0].body).toMatch(/display:\s*none/);
+  });
+});

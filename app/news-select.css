@@ -115,10 +115,17 @@ body.rs .nw-day .nw-day-sub { font-family: var(--font-body); font-size: 13px; fo
   .nw .nw-tab { font-size: 13px; }
 }
 
+/* From 1024px News splits (the Split screen kit in select.css): the summary
+   and the kinds, each with its count, hold the left half in place of the
+   tabs; the feed scrolls on the right. Day headings already stick at the bar. */
 @media (min-width: 1024px) {
   /* The header starts right under the desktop bar. */
   .nw { margin-top: -1.75rem; }
-  .nw-head { padding-top: 44px; }
+  .nw .nw-tabs { display: none; }
+  /* Text starts 28px in: the list, the empty state and the foot pad 16px inside. */
+  .nw .nw-list,
+  .nw .nw-foot,
+  .nw .nw-empty { max-width: 720px; margin-inline: 12px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

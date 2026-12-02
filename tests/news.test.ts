@@ -12,6 +12,7 @@ import {
   newsLinkLabel,
   newsRows,
   newsSummary,
+  newsTabCount,
   nextSeen,
   parseSeen,
   serializeSeen,
@@ -199,5 +200,16 @@ describe("hashTarget", () => {
   });
   it("ignores anything else", () => {
     for (const h of ["#nope", "", "#", "#%E0%A4%A"]) expect(hashTarget(h, page)).toBeNull();
+  });
+});
+
+describe("newsTabCount", () => {
+  it("counts the rows each tab shows, All being the sum of the kinds", () => {
+    const kinds = NEWS_TABS.map((t) => t.tab).filter((t) => t !== "all");
+    for (const k of kinds) {
+      expect(newsTabCount(page, k, sunEve)).toBe(newsRows(page, k, null, sunEve).filter((r) => r.type === "item").length);
+    }
+    expect(newsTabCount(page, "all", sunEve)).toBe(kinds.reduce((n, k) => n + newsTabCount(page, k, sunEve), 0));
+    expect(newsTabCount(page, "all", sunEve)).toBe(page.length);
   });
 });
