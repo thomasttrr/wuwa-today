@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { parseRoster, serializeRoster, toggled } from "@/lib/roster";
+import { readFileSync } from "node:fs";
+import { parseRoster, ROSTER_KEY, serializeRoster, toggled } from "@/lib/roster";
+
+describe("the roster's storage", () => {
+  it("keeps its key, so rosters saved before the new look still load", () => {
+    expect(ROSTER_KEY).toBe("wuwa-today:roster");
+  });
+  it("is still what Teams reads", () => {
+    expect(readFileSync("components/TeamsExplorer.tsx", "utf8")).toMatch(/useRoster\(\)/);
+  });
+});
 
 describe("parseRoster", () => {
   it("reads a stored array of slugs", () => {

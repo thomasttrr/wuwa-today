@@ -64,6 +64,9 @@ describe("hasBand", () => {
   it("and on Version, whose header is its tab's lead", () => {
     expect(hasBand("/version")).toBe(true);
   });
+  it("and on Teams, whose header is the Home pick's colour", () => {
+    expect(hasBand("/teams")).toBe(true);
+  });
   it("and on Events", () => {
     expect(hasBand("/events")).toBe(true);
   });

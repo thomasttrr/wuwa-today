@@ -1,0 +1,174 @@
+/* ---------- Teams (components/TeamsExplorer.tsx) ----------
+   The guide's header, chips, sections, rows and face tiles come from
+   app/guide-select.css; this sheet holds the four modes, the switch, the
+   team rows' extras and the Character index. */
+
+.tm-head { padding-bottom: 18px; }
+
+/* The four modes: two to a row, drawn as the rail's cards. */
+.tm-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 22px; }
+.tm .tm-mode {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 12px 11px;
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, scale 120ms ease;
+}
+.tm .tm-mode[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.tm-mode:active { scale: 0.96; }
+.tm-mode > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-mode-name { font-family: var(--font-display); font-size: 19px; line-height: 1; }
+.tm-mode-line { font-size: 12px; font-weight: 700; line-height: 1.2; }
+:root .tm-mode:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; box-shadow: none; }
+
+/* With anyone / Teams I can field. */
+.tm-switch { display: flex; gap: 3px; margin-top: 10px; padding: 3px; border: 2.5px solid var(--ink); border-radius: 999px; }
+.tm .tm-switch button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.tm .tm-switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.tm-switch small { margin-left: 6px; font-size: 13px; font-weight: 900; }
+:root .tm-switch button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: none; }
+
+/* Notes above the panel: the focus chip, and the empty roster's note. */
+.tm-wrap { max-width: 640px; box-sizing: border-box; margin-inline: auto; padding: 24px 16px 0; }
+.gd .tm-focus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 4px 4px 16px;
+  border-radius: 999px;
+  background: var(--tc);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.tm .tm-focus button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.gd .tm-ended { margin-top: 14px; }
+#tm-panel { scroll-margin-top: calc(var(--bar-h) + 71px); }
+
+/* Team rows: the guide's rows, with a variant line and tags. */
+.tm-team { scroll-margin-top: calc(var(--bar-h) + 71px); }
+.tm-team .gd-team-top { align-items: flex-start; }
+body.rs .tm-team h3 {
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--paper);
+}
+.tm-variant { display: block; margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--grey-64); }
+.tm-tags { display: flex; flex: none; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 50%; }
+.gd .tm-none { margin-top: 14px; }
+
+/* A tick on a face in your roster. */
+.tm-tick {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.tm-tick svg { width: 14px; height: 14px; }
+
+/* The Character index: face buttons by element, with their team count. */
+.tm .tm-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0 16px;
+  border: 2px solid var(--paper);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.tm .tm-pill[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+.tm-index { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.tm .tm-ix {
+  width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 5px solid var(--fc);
+  color: inherit;
+  cursor: pointer;
+}
+.tm .tm-ix[aria-pressed="true"] { outline: 3px solid var(--paper); outline-offset: 2px; }
+.tm-index[data-edit] .tm-ix[aria-pressed="false"] img { opacity: 0.4; }
+.tm-ix-n {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  min-width: 22px;
+  box-sizing: border-box;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* The endgame guides: whole rows are links. */
+body.rs .tm .tm-row-link { color: inherit; text-decoration: none; }
+body.rs .tm .tm-row-link b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+@media (min-width: 1024px) {
+  .tm .tm-wrap { max-width: 720px; margin-inline: 0; padding-inline: 28px; }
+  #tm-panel, .tm-team { scroll-margin-top: calc(var(--bar-h) + 16px); }
+  .tm-index { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm .tm-mode, .tm .tm-switch button, .tm .tm-pill { transition: none; }
+}

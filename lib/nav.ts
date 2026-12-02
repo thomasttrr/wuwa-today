@@ -65,6 +65,7 @@ const BAND_PAGES = [
   "/news",
   "/banners",
   "/version",
+  "/teams",
   "/events",
   "/endstate-matrix",
   "/lahai-roi-blocks",
