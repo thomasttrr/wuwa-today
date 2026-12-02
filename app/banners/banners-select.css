@@ -36,40 +36,6 @@ body.rs .bn-head h1 {
   letter-spacing: 0;
   color: var(--ink);
 }
-.bn-bars { display: flex; gap: 6px; margin-top: 22px; }
-.bn-bars > span {
-  position: relative;
-  flex: 1 1 0;
-  height: 10px;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  overflow: hidden;
-}
-.bn-bars i { position: absolute; inset: 0 auto 0 0; background: var(--ink); transition: width 520ms cubic-bezier(.3, .7, .3, 1); }
-.bn-tabs { display: flex; gap: 6px; margin-top: 8px; }
-.bn .bn-tab {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  padding: 10px 10px 11px;
-  border: 2.5px solid var(--ink);
-  border-radius: 16px;
-  background: var(--paper);
-  color: var(--ink);
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 200ms ease, color 200ms ease, scale 120ms ease;
-}
-.bn .bn-tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
-.bn-tab:active { scale: 0.94; }
-.bn-tab > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bn-tab-top, .bn-tab-left { font-size: 12px; line-height: 1.2; }
-.bn-tab-top { font-weight: 900; }
-.bn-tab-left { font-weight: 700; }
-.bn-tab-name { font-family: var(--font-display); font-size: 19px; line-height: 1; }
 
 /* The panel: one phase at a time. */
 .bn-panel { padding: 0 16px; overflow: hidden; touch-action: pan-y; }
@@ -406,12 +372,6 @@ body.rs .bn-sec h2 {
 .bn-wait-bar i { display: block; height: 100%; border-radius: 999px; transition: width 520ms cubic-bezier(.3, .7, .3, 1); }
 .bn-wait-source { margin: 18px 0 0; font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--grey-64); }
 
-/* Narrow phones: three tabs still fit their names. */
-@media (max-width: 359px) {
-  .bn .bn-tab { padding: 8px 7px 9px; }
-  .bn-tab-name { font-size: 15px; }
-  .bn-tab-top, .bn-tab-left { font-size: 11px; }
-}
 
 /* The featured Resonator's art: desktop only (lazy, so phones never fetch it). */
 .bn-art,
@@ -451,6 +411,6 @@ body.rs .bn-sec h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bn-head, .bn .split-index, .bn .bn-tab, .bn-bars i, .bn .bn-button, .bn .bn-seg button, .bn-knob, .bn-answer, .bn-wait-bar i { transition: none; }
+  .bn-head, .bn .split-index, .bn .bn-button, .bn .bn-seg button, .bn-knob, .bn-answer, .bn-wait-bar i { transition: none; }
   .bn-sw-r0, .bn-sw-r1, .bn-sw-l0, .bn-sw-l1 { animation: none; }
 }

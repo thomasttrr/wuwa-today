@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type PointerEvent } from "react";
 import useScrollSpy, { barHeight } from "@/components/shell/useScrollSpy";
 import SplitIndex from "@/components/shell/SplitIndex";
+import TabRail from "@/components/shell/TabRail";
 import useNow from "@/components/useNow";
 import {
   bannerIndex,
@@ -196,22 +197,6 @@ export default function BannersPage({
     if (landing.current) landOn("instant");
   }, [tab]);
 
-  // Keyboard: the tabs are one tab stop; arrows, Home and End move.
-  const focusTab = useRef<number | null>(null);
-  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const k =
-      e.key === "ArrowRight" ? tab + 1 : e.key === "ArrowLeft" ? tab - 1 : e.key === "Home" ? 0 : e.key === "End" ? last : null;
-    if (k === null) return;
-    e.preventDefault();
-    focusTab.current = Math.max(0, Math.min(last, k));
-    step(k);
-  };
-  useEffect(() => {
-    if (focusTab.current === null) return;
-    document.getElementById(`bn-tab-${focusTab.current}`)?.focus();
-    focusTab.current = null;
-  }, [tab]);
-
   // Swipe across the panel to change phase; vertical scrolls pass through.
   const down = useRef<{ x: number; y: number } | null>(null);
   const swipedAt = useRef(0);
@@ -254,32 +239,7 @@ export default function BannersPage({
       <header className="bn-head split-head">
         <FeaturedArt key={`${t.id}-${view.swap}`} char={featured} slide={slide} />
         <h1>Banners</h1>
-        <div className="bn-bars" aria-hidden="true">
-          {tabs.map((x) => (
-            <span key={x.id}>
-              <i style={{ width: `${x.fill}%` }} />
-            </span>
-          ))}
-        </div>
-        <div className="bn-tabs" role="tablist" aria-label="Banner phases" onKeyDown={onKeyDown}>
-          {tabs.map((x, i) => (
-            <button
-              key={x.id}
-              id={`bn-tab-${i}`}
-              type="button"
-              role="tab"
-              aria-selected={i === tab}
-              aria-controls="bn-panel"
-              tabIndex={i === tab ? 0 : -1}
-              className="bn-tab bn-focus"
-              onClick={() => step(i)}
-            >
-              <span className="bn-tab-top">{x.top}</span>
-              <span className="bn-tab-name">{x.name}</span>
-              <span className="bn-tab-left">{x.left}</span>
-            </button>
-          ))}
-        </div>
+        <TabRail tabs={tabs} selected={tab} onPick={step} label="Banner phases" idPrefix="bn-tab" panelId="bn-panel" />
         <SplitIndex label="On this page" rows={index} current={at} onJump={go} />
       </header>
 

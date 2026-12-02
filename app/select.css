@@ -871,3 +871,54 @@ body.rs .ft-group a:hover { color: var(--paper); }
 @media (prefers-reduced-motion: reduce) {
   body.rs .ft-group a { transition: none; }
 }
+
+/* ---------- The tab rail (components/shell/TabRail.tsx) ---------- */
+
+/* Banners' phase rail and Version's version rail: a bar per tab filling as
+   its time runs, then a row of tab cards. The page sets the colour behind. */
+.rail button { font: inherit; }
+.rail-bars { display: flex; gap: 6px; margin-top: 22px; }
+.rail-bars > span {
+  position: relative;
+  flex: 1 1 0;
+  height: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.rail-bars i { position: absolute; inset: 0 auto 0 0; background: var(--ink); transition: width 520ms cubic-bezier(.3, .7, .3, 1); }
+.rail-tabs { display: flex; gap: 6px; margin-top: 8px; }
+.rail .rail-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 10px 11px;
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, scale 120ms ease;
+}
+.rail .rail-tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.rail-tab:active { scale: 0.94; }
+.rail-tab > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rail-top, .rail-left { font-size: 12px; line-height: 1.2; }
+.rail-top { font-weight: 900; }
+.rail-left { font-weight: 700; }
+.rail-name { font-family: var(--font-display); font-size: 19px; line-height: 1; }
+:root .rail-tab:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; box-shadow: none; }
+
+/* Narrow phones: three tabs still fit their names. */
+@media (max-width: 359px) {
+  .rail .rail-tab { padding: 8px 7px 9px; }
+  .rail-name { font-size: 15px; }
+  .rail-top, .rail-left { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail .rail-tab, .rail-bars i { transition: none; }
+}
