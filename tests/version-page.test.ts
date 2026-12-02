@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { formatServerWeekday, relSpan } from "../lib/dates";
 import { nextLaunchRow, openingTab, tabHash, versionTabs } from "../lib/version-page";
@@ -56,5 +58,19 @@ describe("the version rail", () => {
     expect(openingTab(versionTabs(CURRENT, NEXT, ["4.0"], DEC2), "4-0", DEC2, NEXT)).toBe(1);
     expect(openingTab(versionTabs(CURRENT, NEXT, ["4.0"], DEC2), "nope", DEC2, NEXT)).toBe(0);
     expect(tabHash("4.0")).toBe("4-0");
+  });
+});
+
+describe("the Version page's files", () => {
+  const files = fs.readdirSync("app/version").map((f) => path.join("app/version", f));
+
+  it("drops the old stylesheet and the old classes", () => {
+    expect(fs.existsSync("app/version/version.css")).toBe(false);
+    for (const f of files.filter((x) => x.endsWith(".tsx"))) expect(fs.readFileSync(f, "utf8"), f).not.toMatch(/className="(vo|og)-/);
+  });
+
+  it("never reads the banners-gated next version, so the 4.0 tab survives Muse adding 4.0's banners early", () => {
+    const src = ["app/version/page.tsx", "app/version/VersionPage.tsx"].map((f) => fs.readFileSync(f, "utf8")).join(String.fromCharCode(10));
+    expect(src).not.toMatch(/nextVersionPending|leakNext|nextVersionLaunched/);
   });
 });

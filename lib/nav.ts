@@ -64,6 +64,7 @@ export function dockSlot(pathname: string): string {
 const BAND_PAGES = [
   "/news",
   "/banners",
+  "/version",
   "/events",
   "/endstate-matrix",
   "/lahai-roi-blocks",

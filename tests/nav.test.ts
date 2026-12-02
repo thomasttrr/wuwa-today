@@ -61,6 +61,9 @@ describe("hasBand", () => {
   it("puts it on Banners too", () => {
     expect(hasBand("/banners")).toBe(true);
   });
+  it("and on Version, whose header is its tab's lead", () => {
+    expect(hasBand("/version")).toBe(true);
+  });
   it("and on Events", () => {
     expect(hasBand("/events")).toBe(true);
   });

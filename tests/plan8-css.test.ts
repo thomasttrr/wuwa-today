@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { find, rules } from "./css-rules";
 
-const SHEETS = ["app/select.css"];
+const SHEETS = ["app/select.css", "app/version/version-select.css"];
 /* select.css holds plan 7's approved rules (the dock's inset hover, the art
    fades), so only the pieces this round adds are held to the guard there. */
 const ROUND_ONLY: Record<string, RegExp> = { "app/select.css": /\.(skip|ft|rail|sheet|cards)\b/ };

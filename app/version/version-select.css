@@ -1,0 +1,119 @@
+/* ---------- The Version page (app/version/VersionPage.tsx) ----------
+   The guide's header, chips, sections and rows, and the shared rail; this
+   sheet holds only the tab's colour, the lead's art, the spotlight, the
+   code and cosmetic lists, and the panel's spacing. */
+
+/* The header takes the selected tab's lead, not the Home pick. */
+.vr-head { padding-bottom: 18px; background: var(--vr); }
+.vr .hf-code { background: var(--vr); transition: background-color 520ms, scale 120ms ease; }
+
+/* What's new: the newcomer's render on their colour. */
+.vr-spot {
+  position: relative;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--c);
+  color: var(--ink);
+}
+.vr-spot-art { display: block; height: 380px; }
+.vr-spot-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+body.rs .vr-spot-name {
+  position: absolute;
+  left: 16px;
+  bottom: 40px;
+  margin: 0;
+  padding: 4px 12px 6px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+.gd .vr-spot-kind {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--c);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* Pill links under a section. */
+.gd .vr-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+body.rs .vr-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border: 2px solid var(--paper);
+  border-radius: 999px;
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 900;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+body.rs .vr-links a:hover { background: var(--paper); color: var(--ink); }
+
+/* A whole row that is a link. */
+body.rs .vr .vr-row-link { color: inherit; text-decoration: none; }
+body.rs .vr .vr-row-link b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+.vr-codes { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+
+/* Also new: two to a row on phones. */
+.vr-fits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+body.rs .vr-fit { display: flex; flex-direction: column; gap: 4px; color: inherit; text-decoration: none; }
+.vr-fit-img { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 16px; background: var(--grey-11); }
+.vr-fit-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 200ms ease; }
+body.rs .vr-fit:hover .vr-fit-img img { scale: 1.04; }
+.vr-fit b { margin-top: 4px; font-size: 15px; font-weight: 900; line-height: 1.3; }
+.vr-fit span:last-child { font-size: 13px; font-weight: 700; color: var(--grey-64); }
+
+/* The lead's art: desktop only (lazy, so phones never fetch it). */
+.vr-art,
+.vr-sq { display: none; }
+
+@media (min-width: 1024px) {
+  .vr .vr-art { display: block; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  /* As Banners' .bn-art-img. */
+  .vr .vr-art-img { position: absolute; right: -150px; top: 20px; width: auto; max-width: none; height: 860px; user-select: none; }
+  .vr .vr-sq {
+    display: block;
+    position: absolute;
+    right: 56px;
+    top: 236px;
+    width: 250px;
+    height: 250px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 3px solid var(--ink);
+    border-radius: 34px;
+    background: var(--grey-11);
+  }
+  .vr .vr-sq img { position: absolute; top: -17.333%; left: -12%; width: 166.667%; max-width: none; height: 166.667%; }
+  /* The title, rail and index sit over the art; index rows on solid colour. */
+  .vr .vr-head > :not(.vr-art) { position: relative; z-index: 1; }
+  .vr .split-index { background: var(--vr); transition: background-color 520ms; }
+  .vr-spot-art { height: 460px; }
+  .vr-fits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #vr-panel { scroll-margin-top: calc(var(--bar-h) + 16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vr .hf-code, .vr .split-index, .vr-links a, .vr-fit-img img { transition: none; }
+}
