@@ -6,7 +6,7 @@ import { leakNext } from "./banners-page";
 import { castRuns, knownRuns, RERUN_DATA } from "./banner-runs";
 import { characterSlugs, getCharacter, getCharacterByName } from "./characters";
 import { shortName, tierId, type PhaseWindow } from "./characters-page";
-import { nextVersion, nextVersionPending, selectors } from "./data";
+import { BUILD_NOW, nextVersion, nextVersionPending, selectors } from "./data";
 import { echoGuideHref } from "./echo-guide";
 import { elementColor } from "./elements";
 import { facesFor, type Face } from "./faces";
@@ -123,11 +123,18 @@ function sourcesLine(version: string, refs: readonly { file: string; record: str
   return links.size ? `${head} Sources: ${andList([...links.values()])}.` : head;
 }
 
-/** Every string through plain(), so data copy follows the site's rules. */
-function plainAll<T>(v: T): T {
+/** Fields that hold addresses, ids or times, not copy. The sources line is
+ *  built here from hosts and links, so it has no data copy to rewrite. */
+const NOT_COPY = new Set(["slug", "color", "src", "srcSet", "face", "href", "startsAt", "endsAt", "sources"]);
+
+/** Every copy string through plain(), so data copy follows the site's rules;
+ *  addresses, ids and times stay exactly as the data has them. */
+export function plainCopy<T>(v: T): T {
   if (typeof v === "string") return plain(v) as T;
-  if (Array.isArray(v)) return v.map(plainAll) as T;
-  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, plainAll(x)])) as T;
+  if (Array.isArray(v)) return v.map(plainCopy) as T;
+  if (v && typeof v === "object") {
+    return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, NOT_COPY.has(k) ? x : plainCopy(x)])) as T;
+  }
   return v;
 }
 
@@ -151,7 +158,7 @@ export function resonatorProps(slug: string): ResonatorProps | null {
     .filter(([, , items]) => !thin && items.length > 0)
     .map(([head, sub, items]) => ({ head, sub, items: items.map((m) => ({ name: m.name, qty: m.qty, where: m.farm })) }));
 
-  return plainAll<ResonatorProps>({
+  return plainCopy<ResonatorProps>({
     slug,
     name,
     element,
@@ -189,6 +196,6 @@ export function resonatorProps(slug: string): ResonatorProps | null {
     farming,
     pull: { label: c.pull_verdict.verdict_label, text: c.pull_verdict.verdict, info: pullInfo(slug, c.name, rarity) },
     sources: sourcesLine(c.game_version, c.sources),
-    buildNow: Date.now(),
+    buildNow: BUILD_NOW,
   });
 }

@@ -74,6 +74,10 @@ The review found no Critical issues. Five came as Important; four Minors were ra
 
 ## Deferred minors
 
-1. A `WUWA_BUILD_NOW` preview build's static HTML shows real-time badges on Resonator pages (they use `Date.now()`), until the clock ticks.
-2. The banner line has no test at the 09:59 and 10:00 flip. The reviewer probed it and it's right.
-3. `plainAll` also runs over URLs, image paths and timestamps. Harmless today; safer on copy fields only.
+None left: Tom asked to fix all three before going live.
+
+## Minors fixed
+
+1. **A preview build shows its own day on Resonator pages.** `buildNow` now reads `BUILD_NOW` (as Characters does), so `WUWA_BUILD_NOW=… npm run build` gives that day's badges and banner lines in the static HTML. Test: "is the WUWA_BUILD_NOW day on a preview build".
+2. **The banner line is pinned at the flip:** "On the banner now, until Thu Dec 3, 09:59" at 09:58, "Last ran in 3.8 Phase 1, 1 phase ago" at 09:59; the incoming Resonator reads "from … 10:00" at 09:59 and "now, until Mon Dec 21, 11:59" at 10:00. The behaviour was already right, so the test passed at once; changing `<` to `<=` in `bannerLine` made it fail, which shows it catches a one-minute slip.
+3. **The copy rules run on copy only.** `plainCopy` skips `slug`, `color`, `src`, `srcSet`, `face`, `href`, `startsAt`, `endsAt` and the built `sources` line, so an address or time with a dash in it stays as the data has it. Every page's visible copy is unchanged.

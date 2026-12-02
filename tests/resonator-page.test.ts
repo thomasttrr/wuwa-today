@@ -1,8 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { characterSlugs, getCharacter } from "@/lib/characters";
 import type { PhaseWindow } from "@/lib/characters-page";
 import { bannerLine, erGlance, glance, headSize, levelFirst, plain, pullBadge, RP_SECTIONS, teamName, type PullInfo } from "@/lib/resonator-page";
-import { resonatorProps } from "@/lib/resonator-props";
+import { plainCopy, resonatorProps } from "@/lib/resonator-props";
 
 const P1: PhaseWindow = { startsAt: "2026-11-12T09:41:00+08:00", endsAt: "2026-12-03T09:59:00+08:00", number: 45 };
 const P2: PhaseWindow = { startsAt: "2026-12-03T10:00:00+08:00", endsAt: "2026-12-21T11:59:00+08:00", number: 46 };
@@ -161,6 +161,37 @@ describe("resonatorProps", () => {
   });
 });
 
+describe("the build's clock", () => {
+  it("is the WUWA_BUILD_NOW day on a preview build, as on Characters", async () => {
+    vi.resetModules();
+    vi.stubEnv("WUWA_BUILD_NOW", "2026-12-22T12:00:00Z");
+    try {
+      const { resonatorProps: at } = await import("@/lib/resonator-props");
+      expect(at("hsin")!.buildNow).toBe(Date.parse("2026-12-22T12:00:00Z"));
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
+  });
+});
+
+describe("plainCopy", () => {
+  it("rewrites copy but leaves addresses, ids and times as they are", () => {
+    const kept = {
+      slug: "a—b",
+      href: "/echo-sets#a—b",
+      art: { src: "/images/x·y.webp", srcSet: "/images/x·y.webp 640w" },
+      info: { runs: [{ startsAt: "2026-12-03T10:00:00+08:00", endsAt: "2026-12-21T11:59:00+08:00" }] },
+      sources: "Data current as of version 3.8. Sources: [a.com](https://a.com/x—y).",
+    };
+    expect(plainCopy({ ...kept, note: "Best — by far", items: [{ where: "—" }] })).toEqual({
+      ...kept,
+      note: "Best, by far",
+      items: [{ where: "" }],
+    });
+  });
+});
+
 describe("headSize and teamName", () => {
   it("sizes the name to its longest word", () => {
     expect(headSize("Lily")).toEqual({ phone: 60, desk: 76 });
@@ -176,6 +207,15 @@ describe("bannerLine", () => {
   it("says when a run is on now or starts", () => {
     expect(bannerLine(info({ runs: [P1] }), NOW)).toBe("On the banner now, until Thu Dec 3, 09:59.");
     expect(bannerLine(info({ runs: [P2] }), NOW)).toBe("On the banner from Thu Dec 3, 10:00.");
+  });
+  it("turns over at the phase flip: Phase 1 ends 09:59, Phase 2 opens 10:00", () => {
+    const at = (hhmm: string) => Date.parse(`2026-12-03T${hhmm}:00+08:00`);
+    const leaving = info({ runs: [P1], last: { phase: 45, label: "3.8 Phase 1" } });
+    expect(bannerLine(leaving, at("09:58"))).toBe("On the banner now, until Thu Dec 3, 09:59.");
+    expect(bannerLine(leaving, at("09:59"))).toBe("Last ran in 3.8 Phase 1, 1 phase ago.");
+    const arriving = info({ runs: [P2] });
+    expect(bannerLine(arriving, at("09:59"))).toBe("On the banner from Thu Dec 3, 10:00.");
+    expect(bannerLine(arriving, at("10:00"))).toBe("On the banner now, until Mon Dec 21, 11:59.");
   });
   it("reports 4.0 leaks", () => {
     expect(bannerLine(info({ leak: { phase: "4.0 Phase 1", isNew: true } }), NOW)).toBe(
