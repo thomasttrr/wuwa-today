@@ -70,11 +70,13 @@ const BAND_PAGES = [
   "/solaris-endings",
   "/calamity-effigy",
   "/whimpering-wastes",
+  "/characters",
 ];
 
 export function hasBand(pathname: string): boolean {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-  return BAND_PAGES.includes(path);
+  // Every Resonator page has its element's colour header.
+  return BAND_PAGES.includes(path) || path.startsWith("/characters/");
 }
 
 /** An item's label with "%v" filled with the current version. */

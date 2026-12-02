@@ -64,6 +64,12 @@ describe("hasBand", () => {
       expect(hasBand(p)).toBe(true);
     }
   });
+  it("and on Characters and every Resonator page", () => {
+    expect(hasBand("/characters")).toBe(true);
+    expect(hasBand("/characters/hsin")).toBe(true);
+    expect(hasBand("/characters/hsin/")).toBe(true);
+    expect(hasBand("/charactersx")).toBe(false);
+  });
   it("leaves it off elsewhere", () => {
     expect(hasBand("/")).toBe(false);
     expect(hasBand("/banners/2")).toBe(false);
