@@ -466,10 +466,11 @@ export default function Version40Page() {
               </span>
             </div>
             <div className="v4-next-row">
-              <span className="v4-next-when">Late Nov – early Dec</span>
+              <span className="v4-next-when">Nov 28, 2026</span>
               <span className="v4-next-what">
-                The 4.0 closed beta is expected in this window — kits usually surface here
-                first. Still an expectation, not an announcement.
+                The 4.0 closed beta opened. Kits, banners and the new region have been
+                surfacing from it since. <Link href="/leaks">The Leaks page</Link> tracks
+                what has come out.
               </span>
             </div>
             <div className="v4-next-row">
