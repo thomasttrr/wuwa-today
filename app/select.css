@@ -922,3 +922,138 @@ body.rs .ft-group a:hover { color: var(--paper); }
 @media (prefers-reduced-motion: reduce) {
   .rail .rail-tab, .rail-bars i { transition: none; }
 }
+
+/* ---------- Card strip (components/shell/CardStrip.tsx) ---------- */
+
+/* Official cards, 132 wide at their own shape. Phones swipe the row;
+   from 1024px it wraps. */
+.cards {
+  display: flex;
+  gap: 10px;
+  margin: 16px -16px 0;
+  padding: 0 16px 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+  list-style: none;
+}
+.cards::-webkit-scrollbar { display: none; }
+.cards > li { flex: none; scroll-snap-align: start; }
+.card {
+  position: relative;
+  display: block;
+  width: 132px;
+  aspect-ratio: 132 / 235;
+  box-sizing: content-box;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-bottom: 4px solid var(--cc);
+  border-radius: 14px;
+  background: var(--grey-11);
+  color: var(--paper);
+  cursor: pointer;
+  transition: scale 120ms ease;
+}
+.card:active { scale: 0.95; }
+.card img,
+.card-plain { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card-name {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  max-width: calc(100% - 12px);
+  box-sizing: border-box;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:root .card:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; box-shadow: none; }
+@media (min-width: 1024px) {
+  .cards { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; overflow: visible; }
+}
+
+/* ---------- Sheet (components/shell/Sheet.tsx) ---------- */
+
+/* Ink, a paper rule on top; up from the bottom on phones, centred from 1024px. */
+.sheet {
+  inset: auto 0 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  max-height: 86dvh;
+  margin: 0;
+  padding: 0 16px 24px;
+  overflow-y: auto;
+  border: 0;
+  border-top: 2.5px solid var(--paper);
+  border-radius: 20px 20px 0 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+}
+.sheet[open] { animation: sheet-up 260ms cubic-bezier(.3, .7, .3, 1); }
+@keyframes sheet-up { from { translate: 0 40px; opacity: 0; } }
+.sheet::backdrop { background: rgb(14 19 25 / 0.72); }
+.sheet-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0 12px;
+  background: var(--ink);
+}
+body.rs .sheet-head h2 {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--paper);
+}
+.sheet-close {
+  flex: none;
+  height: 44px;
+  padding: 0 18px;
+  border: 2px solid var(--paper);
+  border-radius: 999px;
+  background: none;
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.sheet-close:active { scale: 0.94; }
+:root .sheet-close:focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; box-shadow: none; }
+.sheet-row { padding: 14px 0; }
+.sheet-rows > .sheet-row + .sheet-row { border-top: 1.5px solid var(--grey-18); }
+.sheet-row b { display: block; font-size: 16px; font-weight: 900; line-height: 1.3; }
+.sheet-row p { margin: 5px 0 0; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--grey-90); }
+@media (min-width: 1024px) {
+  .sheet {
+    inset: 0;
+    width: min(560px, calc(100% - 48px));
+    max-height: min(80vh, 720px);
+    margin: auto;
+    padding: 0 24px 28px;
+    border-top: 0;
+    border-radius: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet[open] { animation: none; }
+  .card { transition: none; }
+}
