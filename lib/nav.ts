@@ -68,6 +68,8 @@ const BAND_PAGES = [
   "/teams",
   "/beginner",
   "/outfits",
+  "/glossary",
+  "/echo-sets",
   "/events",
   "/endstate-matrix",
   "/lahai-roi-blocks",

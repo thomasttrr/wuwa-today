@@ -258,6 +258,28 @@ body.rs .gd-link { color: inherit; text-decoration: underline; text-decoration-t
   text-overflow: ellipsis;
 }
 
+/* Echo sets: a card per set, ruled apart. */
+.gd-sets { margin: 0; padding: 0; list-style: none; }
+.gd-set { padding: 20px 0; }
+.gd-set + .gd-set { border-top: 2px solid var(--grey-18); }
+/* A card or a row reached by its own #id lands under the bar and the chips. */
+.gd-set, .gd-row[id], .gd-list > li[id] { scroll-margin-top: calc(var(--bar-h) + 71px); }
+.gd-set-top { display: flex; align-items: center; gap: 14px; }
+.gd-set-top img { flex: none; width: 56px; height: 56px; border-radius: 14px; background: var(--grey-11); }
+body.rs .gd-set-top h3 { margin: 0; letter-spacing: 0; color: var(--paper); font-family: var(--font-display); font-weight: 400; font-size: 19px; line-height: 1.15; }
+.gd .gd-set-role { margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--grey-64); }
+.gd-set-rows { margin: 12px 0 0; }
+.gd-set-rows > div {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  column-gap: 12px;
+  padding: 10px 0;
+  border-top: 1.5px solid var(--grey-18);
+}
+.gd-set-rows dt { font-size: 13px; font-weight: 900; line-height: 1.45; }
+.gd-set-rows dd { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--grey-90); }
+.gd .gd-set-for { margin: 12px 0 8px; font-size: 13px; font-weight: 900; }
+.gd .gd-set-text { margin-top: 12px; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--grey-90); }
 .gd-foot { max-width: 640px; box-sizing: border-box; margin: 30px auto 0; padding: 0 16px; }
 .gd-foot p {
   padding-top: 18px;
@@ -286,7 +308,7 @@ body.rs .gd-link { color: inherit; text-decoration: underline; text-decoration-t
   .gd .gd-foot { max-width: 720px; margin-inline: 0; padding-inline: 28px; }
   /* No chips above them now: headings land 16px under the bar. */
   body.rs .gd .gd-sec h2 { scroll-margin-top: calc(var(--bar-h) + 16px); }
-  .gd .gd-alias { scroll-margin-top: calc(var(--bar-h) + 16px); }
+  .gd .gd-alias, .gd .gd-set, .gd .gd-row[id], .gd .gd-list > li[id] { scroll-margin-top: calc(var(--bar-h) + 16px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

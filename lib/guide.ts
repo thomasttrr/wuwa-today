@@ -51,6 +51,20 @@ export interface TeamGroup {
   rows: TeamRow[];
 }
 
+/** An Echo set: its icon and name, what it does, and who wears it. The card
+ *  renders at #set-<id>. `details` are extra label and text rows. */
+export interface SetCard {
+  id: string;
+  name: string;
+  icon: string;
+  role: string;
+  twoPc: string;
+  fivePc: string;
+  faces: string[];
+  text: string;
+  details?: { label: string; text: string }[];
+}
+
 interface SectionBase {
   /** The heading's id and the chip's #link: lowercase, digits, dashes. */
   id: string;
@@ -70,7 +84,8 @@ export type GuideSection =
   | (SectionBase & { kind: "rows"; rows: GuideRow[] })
   | (SectionBase & { kind: "list"; rows: GuideRow[] })
   | (SectionBase & { kind: "rewards"; groups: RewardGroup[] })
-  | (SectionBase & { kind: "teams"; groups: TeamGroup[] });
+  | (SectionBase & { kind: "teams"; groups: TeamGroup[] })
+  | (SectionBase & { kind: "sets"; sets: SetCard[] });
 
 /** A guide to a quest-log event carries its tick and countdown. The tick is
  *  the event's own, shared with Home and Events. */
@@ -215,12 +230,12 @@ export function splitLinks(text: string): RichPart[] {
 
 /* ---------- checking a guide ---------- */
 
-/** Every face slug the guide's teams use, once each, in page order. */
+/** Every face slug the guide's teams and sets use, once each, in page order. */
 export function guideFaceSlugs(g: Guide): string[] {
   const out = new Set<string>();
   for (const s of g.sections) {
-    if (s.kind !== "teams") continue;
-    for (const group of s.groups) for (const row of group.rows) row.faces.forEach((f) => out.add(f));
+    if (s.kind === "teams") for (const group of s.groups) for (const row of group.rows) row.faces.forEach((f) => out.add(f));
+    if (s.kind === "sets") for (const card of s.sets) card.faces.forEach((f) => out.add(f));
   }
   return [...out];
 }
@@ -252,6 +267,12 @@ export function checkGuide(
       if (!ID.test(id)) errors.push(`section id "${id}" must be lowercase letters, digits and dashes`);
     }
     if (s.chip.length > CHIP_MAX) errors.push(`chip "${s.chip}" is over ${CHIP_MAX} characters`);
+    if (s.kind === "sets") {
+      for (const card of s.sets) {
+        if (card.faces.length === 0) errors.push(`the set ${card.name} has no faces`);
+        for (const f of card.faces) if (!known.faces.has(f)) errors.push(`no character for the face ${f}`);
+      }
+    }
     if (s.kind !== "teams") continue;
     for (const group of s.groups) {
       for (const row of group.rows) {

@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { ELEMENT_COLORS } from "@/lib/elements";
 import type { Face } from "@/lib/faces";
-import { groupSub, type GuideRow, type GuideSection, type RewardGroup, type TeamGroup } from "@/lib/guide";
+import { groupSub, type GuideRow, type GuideSection, type RewardGroup, type SetCard, type TeamGroup } from "@/lib/guide";
 import FaceTile from "./FaceTile";
 import RichText from "./RichText";
 
@@ -86,6 +86,59 @@ function Teams({ groups, faces }: { groups: TeamGroup[]; faces: Record<string, F
   ));
 }
 
+/** Echo sets: icon and name, the role, the 2- and 5-piece bonuses, who
+ *  wears it, then the text and any extra rows. Each card at #set-<id>. */
+function Sets({ sets, faces }: { sets: SetCard[]; faces: Record<string, Face> }) {
+  return (
+    <ul className="gd-sets" role="list">
+      {sets.map((c) => {
+        const rows = [{ label: "2-piece", text: c.twoPc }, { label: "5-piece", text: c.fivePc }];
+        return (
+          <li key={c.id} id={`set-${c.id}`} className="gd-set">
+            <div className="gd-set-top">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
+              <img src={c.icon} alt="" width={56} height={56} loading="lazy" decoding="async" />
+              <div>
+                <h3>{c.name}</h3>
+                <p className="gd-set-role">{c.role}</p>
+              </div>
+            </div>
+            <dl className="gd-set-rows">
+              {rows.map((r) => (
+                <div key={r.label}>
+                  <dt>{r.label}</dt>
+                  <dd>
+                    <RichText text={r.text} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="gd-set-for">For</p>
+            <div className="gd-faces">
+              {c.faces.map((slug) => (faces[slug] ? <FaceTile key={slug} face={faces[slug]} /> : null))}
+            </div>
+            <p className="gd-set-text">
+              <RichText text={c.text} />
+            </p>
+            {c.details && c.details.length > 0 && (
+              <dl className="gd-set-rows">
+                {c.details.map((r) => (
+                  <div key={r.label}>
+                    <dt>{r.label}</dt>
+                    <dd>
+                      <RichText text={r.text} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function Body({ s, faces }: { s: GuideSection; faces: Record<string, Face> }) {
   switch (s.kind) {
     case "rows":
@@ -117,6 +170,8 @@ function Body({ s, faces }: { s: GuideSection; faces: Record<string, Face> }) {
       return <Rewards groups={s.groups} />;
     case "teams":
       return <Teams groups={s.groups} faces={faces} />;
+    case "sets":
+      return <Sets sets={s.sets} faces={faces} />;
   }
 }
 

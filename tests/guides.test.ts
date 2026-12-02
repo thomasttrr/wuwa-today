@@ -3,12 +3,16 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { guide as beginner } from "@/app/beginner/guide";
 import { guide as effigy } from "@/app/calamity-effigy/guide";
+import { guide as echoSets } from "@/app/echo-sets/guide";
+import { guide as glossary } from "@/app/glossary/guide";
 import { guide as matrix } from "@/app/endstate-matrix/guide";
 import { guide as lahai } from "@/app/lahai-roi-blocks/guide";
 import { guide as solaris } from "@/app/solaris-endings/guide";
 import { description as wastesDescription, guide as wastes } from "@/app/whimpering-wastes/guide";
 import { characterSlugs } from "@/lib/characters";
 import { eventById, questEvents } from "@/lib/data";
+import { ECHO_SETS } from "@/lib/echo-sets";
+import { GLOSSARY, termSlug } from "@/lib/glossary";
 import { formatServerDate, formatServerDay } from "@/lib/dates";
 import { checkGuide, chipGroups, groupAstrite, groupSub, guideFaceSlugs, type Guide, type GuideSection } from "@/lib/guide";
 import { buildTeamsModel } from "@/lib/teams";
@@ -35,7 +39,7 @@ const known = {
   routes,
 };
 
-const GUIDES: Record<string, Guide> = { matrix, lahai, solaris, effigy, wastes, beginner };
+const GUIDES: Record<string, Guide> = { matrix, lahai, solaris, effigy, wastes, beginner, glossary, echoSets };
 
 function section<K extends GuideSection["kind"]>(g: Guide, id: string, kind: K): Extract<GuideSection, { kind: K }> {
   const s = g.sections.find((x) => x.id === id);
@@ -118,6 +122,46 @@ describe("the Beginner guide", () => {
   it("has three starter teams, Baizhi healing all three", () => {
     const t = section(beginner, "first-teams", "teams");
     expect(t.groups.flatMap((g) => g.rows.map((r) => r.faces[2]))).toEqual(["baizhi", "baizhi", "baizhi"]);
+  });
+});
+
+describe("the Glossary", () => {
+  it("has one section per group, its chip the group's title", () => {
+    expect(chips(glossary)).toEqual(GLOSSARY.map((g) => g.title));
+  });
+  it("gives every term a row at #term-<slug>", () => {
+    glossary.sections.forEach((s, i) => {
+      if (s.kind !== "rows") throw new Error(`${s.id} is not rows`);
+      expect(s.rows.map((r) => r.id)).toEqual(GLOSSARY[i].terms.map(([t]) => `term-${termSlug(t)}`));
+      expect(s.rows.map((r) => r.lead)).toEqual(GLOSSARY[i].terms.map(([t]) => t));
+    });
+  });
+  it("keeps the old page's #glossary", () => {
+    expect(glossary.sections[0].aliases).toContain("glossary");
+  });
+});
+
+describe("the Echo sets guide", () => {
+  it("draws the five sets as cards, in order, with their old ids", () => {
+    const s = section(echoSets, "sets", "sets");
+    expect(s.sets.map((c) => c.id)).toEqual(ECHO_SETS.map((x) => x.id));
+    for (const c of s.sets) expect(c.faces.length, c.id).toBeGreaterThan(0);
+  });
+  it("names who wears each set", () => {
+    expect(ECHO_SETS.find((x) => x.id === "sworn-vigil")?.faces).toEqual(["hsin", "suoming"]);
+  });
+  it("follows the sets with the new echoes and the farming plan", () => {
+    expect(echoSets.sections.map((s) => s.id)).toEqual(["sets", "new-echoes", "farming"]);
+    expect(echoSets.sections.map((s) => s.title)).toEqual(["The five sets", "The new echoes", "The farming plan"]);
+  });
+  it("counts set faces among the guide's faces", () => {
+    expect(guideFaceSlugs(echoSets)).toEqual(expect.arrayContaining(["hsin", "suoming", "hiyuki"]));
+  });
+  it("is held to the copy rules on every set", () => {
+    const bad: Guide = { ...echoSets, sections: [{ ...section(echoSets, "sets", "sets"), sets: [{ ...section(echoSets, "sets", "sets").sets[0], text: "a — b", faces: ["nobody"] }] }] };
+    const errs = checkGuide(bad, known);
+    expect(errs.some((e) => e.includes("em dash"))).toBe(true);
+    expect(errs.some((e) => e.includes("nobody"))).toBe(true);
   });
 });
 

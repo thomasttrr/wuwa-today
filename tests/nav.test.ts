@@ -67,6 +67,10 @@ describe("hasBand", () => {
   it("and on Teams, whose header is the Home pick's colour", () => {
     expect(hasBand("/teams")).toBe(true);
   });
+  it("and on the Glossary and Echo sets guides", () => {
+    expect(hasBand("/glossary")).toBe(true);
+    expect(hasBand("/echo-sets")).toBe(true);
+  });
   it("and on the Outfits Showroom", () => {
     expect(hasBand("/outfits")).toBe(true);
   });
