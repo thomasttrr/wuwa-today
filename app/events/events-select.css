@@ -233,10 +233,19 @@ body.rs .ev-perm h2 {
 }
 .ev-btn:active { scale: 0.95; }
 
+/* From 1024px Events splits (the Split screen kit in select.css): the week
+   strip, Still to claim and an index of the days hold the left half, the
+   list scrolls on the right. */
 @media (min-width: 1024px) {
   /* The header starts right under the desktop bar. */
   .ev { margin-top: -1.75rem; }
-  .ev-head { padding-top: 44px; }
+  /* Text starts 28px in: the list's rows pad 16px inside themselves. */
+  .ev .ev-list { max-width: 720px; margin-inline: 12px 0; }
+  .ev .ev-perm,
+  .ev .ev-foot { width: auto; max-width: 688px; margin-inline: 28px; }
+  /* A day's heading sticks at the bar, so its group lands there too. */
+  .ev .ev-list > section { scroll-margin-top: var(--bar-h); }
+  body.rs .ev .ev-perm h2 { scroll-margin-top: calc(var(--bar-h) + 16px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

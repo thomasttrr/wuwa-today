@@ -7,6 +7,7 @@ import { beats, DESK, find, rules, specificity } from "./css-rules";
 
 const rs = rules("app/select.css");
 const GUIDE = "app/guide-select.css";
+const EVENTS = "app/events/events-select.css";
 
 describe("the split screen", () => {
   it("splits into two equal halves from 1024px, over each page's own root rule", () => {
@@ -69,5 +70,16 @@ describe("the guides on the split", () => {
     for (const sel of ["body.rs .gd .gd-sec h2", ".gd .gd-alias"]) {
       expect(find(rules(GUIDE), sel, DESK)[0].body).toMatch(/scroll-margin-top:\s*calc\(var\(--bar-h\) \+ 16px\)/);
     }
+  });
+});
+
+describe("Events on the split", () => {
+  it("lands a day group at the bar, where its heading sticks, and an opened row under both", () => {
+    expect(find(rules(EVENTS), ".ev .ev-list > section", DESK)[0].body).toMatch(/scroll-margin-top:\s*var\(--bar-h\);/);
+    expect(find(rules(EVENTS), ".ev-item")[0].body).toMatch(/scroll-margin-top:\s*calc\(var\(--bar-h\) \+ 58px\)/);
+  });
+
+  it("lands the no-end-date notes 16px under the bar", () => {
+    expect(find(rules(EVENTS), "body.rs .ev .ev-perm h2", DESK)[0].body).toMatch(/scroll-margin-top:\s*calc\(var\(--bar-h\) \+ 16px\)/);
   });
 });

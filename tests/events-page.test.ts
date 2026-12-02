@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import { formatServerClock, serverDaysTo } from "@/lib/dates";
 import {
   eventGroups,
+  eventIndex,
   eventHashTarget,
   eventsClaimNote,
   foldLabel,
+  groupId,
   groupPill,
   noEndNotes,
   rowTime,
@@ -12,6 +14,7 @@ import {
   trialsNote,
   versionWindow,
   weekStrip,
+  type EventGroup,
   type TrialCast,
 } from "@/lib/events-page";
 import type { QuestEvent } from "@/lib/quests";
@@ -209,5 +212,30 @@ describe("noEndNotes", () => {
       { name: "Tactical Hologram: Sparring", description: "A permanent challenge.", href: "/calamity-effigy", hrefLabel: "Calamity Effigy guide" },
       { name: "No guide", description: "Plain.", href: null, hrefLabel: null },
     ]);
+  });
+});
+
+describe("the day index", () => {
+  const g = (kind: EventGroup["kind"], at: string | null, label: string, n = 1): EventGroup => ({
+    kind,
+    label,
+    at: at === null ? null : Date.parse(at),
+    events: Array.from({ length: n }, () => ({}) as QuestEvent),
+  });
+
+  it("names each group by its kind and server day", () => {
+    expect(groupId(g("ends", "2026-12-03T09:59:00+08:00", "Ends Thu Dec 3"))).toBe("ev-ends-2026-12-03");
+    expect(groupId(g("unlocks", "2026-12-02T23:30:00Z", "Unlocks Thu Dec 3"))).toBe("ev-unlocks-2026-12-03");
+    expect(groupId(g("ends", null, "No end date"))).toBe("ev-ends-none");
+  });
+
+  it("lists each group with its count, then the no-end-date notes", () => {
+    const groups = [g("ends", "2026-12-03T09:59:00+08:00", "Ends Thu Dec 3", 2), g("unlocks", "2026-12-07T10:00:00+08:00", "Unlocks Mon Dec 7")];
+    expect(eventIndex(groups, { version: "3.8", count: 3 })).toEqual([
+      { id: "ev-ends-2026-12-03", label: "Ends Thu Dec 3", count: 2 },
+      { id: "ev-unlocks-2026-12-07", label: "Unlocks Mon Dec 7", count: 1 },
+      { id: "ev-perm", label: "New in 3.8, no end date", count: 3 },
+    ]);
+    expect(eventIndex(groups, { version: "3.8", count: 0 }).map((r) => r.id)).not.toContain("ev-perm");
   });
 });

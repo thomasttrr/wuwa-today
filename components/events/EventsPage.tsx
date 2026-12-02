@@ -2,13 +2,17 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import useScrollSpy from "@/components/guide/useScrollSpy";
+import SplitIndex from "@/components/shell/SplitIndex";
 import useNow from "@/components/useNow";
 import useQuestTicks from "@/components/useQuestTicks";
 import {
   eventGroups,
   eventHashTarget,
+  eventIndex,
   eventsClaimNote,
   foldLabel,
+  groupId,
   groupPill,
   trialsNote,
   weekStrip,
@@ -26,7 +30,8 @@ const fmt = (n: number) => n.toLocaleString("en-US");
  * character's colour with the version's week strip and what's still to
  * claim, then the events grouped by the server day they end (or unlock),
  * the ended ones folded away, and the notes. Every visit opens with rows
- * shut; only a /events#<id> link opens one.
+ * shut; only a /events#<id> link opens one. From 1024px the header holds the
+ * left half with an index of the days; the list scrolls on the right.
  */
 export default function EventsPage({
   quests,
@@ -97,6 +102,8 @@ export default function EventsPage({
   const claim = claimBox(live, upcoming, ticks);
   const note = eventsClaimNote(live, upcoming, ticks);
   const groups = eventGroups(live, upcoming);
+  const index = eventIndex(groups, { version, count: notes.length });
+  const { at, go: jumpTo } = useScrollSpy(index.map((r) => r.id), { deskBar: true });
   const trials = trialsNote(casts, now);
   const extraFor = (e: QuestEvent) => (e.trials ? trials : (e.note ?? null));
   const row = (e: QuestEvent, mode: "live" | "locked" | "ended") => (
@@ -113,8 +120,8 @@ export default function EventsPage({
   );
 
   return (
-    <div className="ev">
-      <header className="ev-head">
+    <div className="ev split">
+      <header className="ev-head split-head">
         <h1>Events</h1>
         <div className="ev-weekline">
           <span>{strip.weekLine}</span>
@@ -139,65 +146,68 @@ export default function EventsPage({
         <span className="sr-only" aria-live="polite">
           {touched ? `${claim.label}: ${fmt(claim.astrite)} Astrite` : ""}
         </span>
+        <SplitIndex label="Jump to a day" rows={index} current={at} onJump={jumpTo} />
       </header>
 
-      <div className="ev-list">
-        {groups.length === 0 && <p className="ev-none">Nothing to play right now.</p>}
-        {groups.map((g) => {
-          const pill = groupPill(g, now);
-          return (
-            <section key={`${g.kind} ${g.label}`}>
-              <h2 className="ev-day">
-                <span>{g.label}</span>
-                {pill.text && <span className={pill.urgent ? "ev-pill urgent" : "ev-pill"}>{pill.text}</span>}
-              </h2>
-              {g.events.map((e) => row(e, g.kind === "ends" ? "live" : "locked"))}
-            </section>
-          );
-        })}
-        {ended.length > 0 && (
-          <>
-            <div className="ev-fold">
-              <button
-                type="button"
-                className="ev-fold-btn nf-focus"
-                aria-expanded={showEnded}
-                aria-controls="ev-ended"
-                onClick={() => setShowEnded((s) => !s)}
-              >
-                {foldLabel(ended.length, showEnded)}
-              </button>
-            </div>
-            <div id="ev-ended" className="ev-ended">
-              {showEnded && ended.map((e) => row(e, "ended"))}
-            </div>
-          </>
+      <div className="split-body">
+        <div className="ev-list">
+          {groups.length === 0 && <p className="ev-none">Nothing to play right now.</p>}
+          {groups.map((g) => {
+            const pill = groupPill(g, now);
+            return (
+              <section key={`${g.kind} ${g.label}`} id={groupId(g)}>
+                <h2 className="ev-day">
+                  <span>{g.label}</span>
+                  {pill.text && <span className={pill.urgent ? "ev-pill urgent" : "ev-pill"}>{pill.text}</span>}
+                </h2>
+                {g.events.map((e) => row(e, g.kind === "ends" ? "live" : "locked"))}
+              </section>
+            );
+          })}
+          {ended.length > 0 && (
+            <>
+              <div className="ev-fold">
+                <button
+                  type="button"
+                  className="ev-fold-btn nf-focus"
+                  aria-expanded={showEnded}
+                  aria-controls="ev-ended"
+                  onClick={() => setShowEnded((s) => !s)}
+                >
+                  {foldLabel(ended.length, showEnded)}
+                </button>
+              </div>
+              <div id="ev-ended" className="ev-ended">
+                {showEnded && ended.map((e) => row(e, "ended"))}
+              </div>
+            </>
+          )}
+        </div>
+
+        {notes.length > 0 && (
+          <section className="ev-perm" aria-labelledby="ev-perm">
+            <h2 id="ev-perm">New in {version}, no end date</h2>
+            {notes.map((n) => (
+              <div key={n.name} className="ev-note">
+                <b>{n.name}</b>
+                <span>{n.description}</span>
+                {n.href && (
+                  <Link href={n.href} className="ev-link nf-focus">
+                    {n.hrefLabel ?? "Read the guide"}
+                  </Link>
+                )}
+              </div>
+            ))}
+          </section>
         )}
-      </div>
 
-      {notes.length > 0 && (
-        <section className="ev-perm" aria-labelledby="ev-perm">
-          <h2 id="ev-perm">New in {version}, no end date</h2>
-          {notes.map((n) => (
-            <div key={n.name} className="ev-note">
-              <b>{n.name}</b>
-              <span>{n.description}</span>
-              {n.href && (
-                <Link href={n.href} className="ev-link nf-focus">
-                  {n.hrefLabel ?? "Read the guide"}
-                </Link>
-              )}
-            </div>
-          ))}
-        </section>
-      )}
-
-      <div className="ev-foot">
-        <p>The pick-one banners and the bonus Radiant Tides for pulling on them are on Banners.</p>
-        <Link href="/banners" className="ev-btn nf-focus">
-          Open Banners
-        </Link>
-        <p className="ev-small">Times are server time (UTC+8). Your ticks save on this device and match Home’s quest log.</p>
+        <div className="ev-foot">
+          <p>The pick-one banners and the bonus Radiant Tides for pulling on them are on Banners.</p>
+          <Link href="/banners" className="ev-btn nf-focus">
+            Open Banners
+          </Link>
+          <p className="ev-small">Times are server time (UTC+8). Your ticks save on this device and match Home’s quest log.</p>
+        </div>
       </div>
     </div>
   );

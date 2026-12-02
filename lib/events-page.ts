@@ -5,6 +5,7 @@
 import type { GameEvent } from "./data";
 import { formatServerClock, formatServerDay, formatServerWeekday, relSpan, serverDaysTo } from "./dates";
 import { perRunNote, stillToClaim, unlocking, type QuestEvent } from "./quests";
+import type { IndexRow } from "./split-index";
 import { joinNames } from "./ticker";
 
 const DAY = 86_400_000;
@@ -102,6 +103,21 @@ function byDay(list: readonly QuestEvent[], kind: EventGroup["kind"], when: (e: 
  *  they unlock. Inputs come sorted from questLog; ties keep that order. */
 export function eventGroups(live: readonly QuestEvent[], upcoming: readonly QuestEvent[]): EventGroup[] {
   return [...byDay(live, "ends", (e) => e.endsAt), ...byDay(upcoming, "unlocks", (e) => e.startsAt)];
+}
+
+/** A group's anchor: its kind and server day ("ev-ends-2026-12-03"), or
+ *  "ev-ends-none" for the events with no end date. */
+export function groupId(g: EventGroup): string {
+  const day = g.at === null ? "none" : new Date(g.at + UTC8).toISOString().slice(0, 10);
+  return `ev-${g.kind}-${day}`;
+}
+
+/** The desktop index: each day group with how many events it holds, then the
+ *  no-end-date notes (the <h2 id="ev-perm"> under the list) when there are any. */
+export function eventIndex(groups: readonly EventGroup[], perm: { version: string; count: number }): IndexRow[] {
+  const rows: IndexRow[] = groups.map((g) => ({ id: groupId(g), label: g.label, count: g.events.length }));
+  if (perm.count > 0) rows.push({ id: "ev-perm", label: `New in ${perm.version}, no end date`, count: perm.count });
+  return rows;
 }
 
 const SOON = 3 * DAY;
