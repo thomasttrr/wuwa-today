@@ -6,6 +6,7 @@ import { beats, DESK, find, rules, specificity } from "./css-rules";
    on the right). */
 
 const rs = rules("app/select.css");
+const GUIDE = "app/guide-select.css";
 
 describe("the split screen", () => {
   it("splits into two equal halves from 1024px, over each page's own root rule", () => {
@@ -41,7 +42,32 @@ describe("the split screen", () => {
     }
   });
 
+  it("keeps index rows in their half's colour, over the old pages' link colour", () => {
+    // The old sheets colour every link (a { color: var(--rs-ink) }), cream on a colour band.
+    const b = find(rs, ".split-row", DESK)[0].body;
+    expect(b).toMatch(/color:\s*inherit/);
+    expect(beats(specificity(".split-row"), specificity("a"))).toBeGreaterThan(0);
+  });
+
   it("stops the row fill under reduced motion", () => {
     expect(find(rs, ".split-row", "prefers-reduced-motion")[0].body).toMatch(/transition:\s*none/);
+  });
+});
+
+describe("the guides on the split", () => {
+  it("scopes every desktop guide rule under .gd, so the Resonator page keeps its chips", () => {
+    for (const r of rules(GUIDE).filter((r) => r.media.includes(DESK))) {
+      for (const s of r.selectors) expect(s).toMatch(/^(body\.rs )?\.gd(?![\w-])/);
+    }
+  });
+
+  it("hides the guide chip bar on desktop, where the index takes over", () => {
+    expect(find(rules(GUIDE), ".gd .gd-chips-bar", DESK)[0].body).toMatch(/display:\s*none/);
+  });
+
+  it("lands guide headings and old ids under the bar on desktop", () => {
+    for (const sel of ["body.rs .gd .gd-sec h2", ".gd .gd-alias"]) {
+      expect(find(rules(GUIDE), sel, DESK)[0].body).toMatch(/scroll-margin-top:\s*calc\(var\(--bar-h\) \+ 16px\)/);
+    }
   });
 });

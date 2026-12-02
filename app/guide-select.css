@@ -272,10 +272,21 @@ body.rs .gd-link { color: inherit; text-decoration: underline; text-decoration-t
   .gd-faces { grid-template-columns: repeat(3, minmax(0, 132px)); }
 }
 
+/* From 1024px the guide splits (the Split screen kit in select.css): the
+   header and an index of the sections hold the left half, the sections
+   scroll on the right. Every rule here starts at .gd: the Resonator page
+   shares the gd- chips and keeps them. */
 @media (min-width: 1024px) {
   /* The header starts right under the desktop bar. */
   .gd { margin-top: -1.75rem; }
-  .gd-head { padding-top: 44px; }
+  .gd .gd-chips-bar { display: none; }
+  /* Guide titles run to two long words; 64px at most. */
+  body.rs .gd.split > .split-head h1 { font-size: min(64px, calc((50cqw - 80px) / 6.9)); }
+  .gd .gd-sec,
+  .gd .gd-foot { max-width: 720px; margin-inline: 0; padding-inline: 28px; }
+  /* No chips above them now: headings land 16px under the bar. */
+  body.rs .gd .gd-sec h2 { scroll-margin-top: calc(var(--bar-h) + 16px); }
+  .gd .gd-alias { scroll-margin-top: calc(var(--bar-h) + 16px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
