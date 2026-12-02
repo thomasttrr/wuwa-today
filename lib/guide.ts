@@ -133,6 +133,23 @@ export function spyIndex({
   return at;
 }
 
+/**
+ * Where the chip row scrolls to put the lit chip 16px from its left edge.
+ * Measured from window positions (`rowLeft`, `chipLeft`), so it doesn't
+ * depend on where the centred row sits on a wide window.
+ */
+export function chipScrollLeft({
+  scrollLeft,
+  rowLeft,
+  chipLeft,
+}: {
+  scrollLeft: number;
+  rowLeft: number;
+  chipLeft: number;
+}): number {
+  return Math.max(0, scrollLeft + chipLeft - rowLeft - 16);
+}
+
 /* ---------- reward tables ---------- */
 
 export const groupAstrite = (g: RewardGroup): number => g.rows.reduce((n, r) => n + r.astrite, 0);

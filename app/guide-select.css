@@ -218,6 +218,9 @@ body.rs .gd-link { color: inherit; text-decoration: underline; text-decoration-t
 .gd-face {
   position: relative;
   display: block;
+  /* The square is the picture; the 5px stripe sits below it, so the face's
+     percentages measure a square and the art isn't squashed. */
+  box-sizing: content-box;
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 16px;

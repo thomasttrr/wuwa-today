@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
-import { spyIndex } from "@/lib/guide";
+import { chipScrollLeft, spyIndex } from "@/lib/guide";
 
 const LINE = 40; // a heading counts as reached this far under the chips
 
@@ -50,7 +50,13 @@ export default function useScrollSpy(ids: readonly string[]) {
   useEffect(() => {
     const r = rowRef.current;
     const chip = r?.querySelector<HTMLElement>(`[data-gd="${at}"]`);
-    if (r && chip) r.scrollTo({ left: Math.max(0, chip.offsetLeft - 16), behavior: reduced() ? "auto" : "smooth" });
+    if (!r || !chip) return;
+    const left = chipScrollLeft({
+      scrollLeft: r.scrollLeft,
+      rowLeft: r.getBoundingClientRect().left,
+      chipLeft: chip.getBoundingClientRect().left,
+    });
+    r.scrollTo({ left, behavior: reduced() ? "auto" : "smooth" });
   }, [at]);
 
   const go = useCallback((id: string, e: MouseEvent) => {

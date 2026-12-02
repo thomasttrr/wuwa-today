@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { faceFor, facesFor } from "@/lib/faces";
 import {
   checkGuide,
+  chipScrollLeft,
   groupAstrite,
   groupSub,
   guideFaceSlugs,
@@ -65,6 +66,24 @@ describe("spyIndex", () => {
 
   it("copes with no headings", () => {
     expect(spyIndex({ ...page, tops: [], scrollY: 300 })).toBe(0);
+  });
+});
+
+describe("chipScrollLeft", () => {
+  it("brings the lit chip to 16px from the row's left edge on a phone", () => {
+    expect(chipScrollLeft({ scrollLeft: 0, rowLeft: 0, chipLeft: 200 })).toBe(184);
+  });
+  it("ignores where the centred row sits on a wide window", () => {
+    // 1280 wide: the 640px row starts at 320. The lit first chip was scrolled
+    // 115px out of view to the left; the row must come back to its start.
+    expect(chipScrollLeft({ scrollLeft: 131, rowLeft: 320, chipLeft: 205 })).toBe(0);
+    expect(chipScrollLeft({ scrollLeft: 0, rowLeft: 320, chipLeft: 620 })).toBe(284);
+  });
+  it("adds to what the row has already scrolled", () => {
+    expect(chipScrollLeft({ scrollLeft: 100, rowLeft: 0, chipLeft: 300 })).toBe(384);
+  });
+  it("never goes below 0", () => {
+    expect(chipScrollLeft({ scrollLeft: 0, rowLeft: 320, chipLeft: 330 })).toBe(0);
   });
 });
 
