@@ -28,6 +28,7 @@ import {
   type HeroChar,
   type HeroPhase,
 } from "@/lib/hero";
+import { tierId } from "@/lib/characters-page";
 
 type Tilt = "off" | "on" | "blocked";
 const TILT_LABEL: Record<Tilt, string> = { off: "Tilt", on: "Tilt on", blocked: "Tilt blocked here" };
@@ -377,7 +378,7 @@ export default function Hero({ phases, cast, buildNow }: { phases: HeroPhase[]; 
             keyed by the pick so their entrances replay. */}
         <>
           {char.tier && (
-            <Link key={`stamp-${view.pick}`} href="/tier-list" className="hs-stamp hs-focus" aria-label={`Tier ${char.tier} on the tier list`}>
+            <Link key={`stamp-${view.pick}`} href={`/characters#${tierId(char.tier)}`} className="hs-stamp hs-focus" aria-label={`Tier ${char.tier} on the tier list`}>
               <b>{char.tier}</b>
               <span>tier</span>
             </Link>

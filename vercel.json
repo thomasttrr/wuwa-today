@@ -11,6 +11,11 @@
       "permanent": true
     },
     {
+      "source": "/tier-list",
+      "destination": "/characters#tiers",
+      "permanent": true
+    },
+    {
       "source": "/guides",
       "destination": "/characters",
       "permanent": true

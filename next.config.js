@@ -25,6 +25,8 @@ const nextConfig = {
       { source: "/codes", destination: "/", permanent: true },
       // The Pull planner folded into Banners (who to pull, can you afford it).
       { source: "/pull-planner", destination: "/banners#afford", permanent: true },
+      // The Tier list folded into Characters (faces by tier).
+      { source: "/tier-list", destination: "/characters#tiers", permanent: true },
       // Retired /guides index -> character hub.
       { source: "/guides", destination: "/characters", permanent: true },
       // Pull guides -> character pages.

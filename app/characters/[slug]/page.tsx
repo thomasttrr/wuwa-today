@@ -449,7 +449,7 @@ export default async function CharacterPage({
                 Pre-farm guide
               </a>
             )}
-            <Link href="/tier-list" className="rs-btn">
+            <Link href="/characters#tiers" className="rs-btn">
               Tier list
             </Link>
           </div>

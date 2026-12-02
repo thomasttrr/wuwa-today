@@ -12,7 +12,7 @@ import { tickerLines, type TickerInput } from "@/lib/ticker";
 import QuestLog from "./QuestLog";
 
 const GUIDES = (version: string) => [
-  { href: "/tier-list", title: "Tier list", hint: `Where the ${version} cast landed` },
+  { href: "/characters#tiers", title: "Tier list", hint: `Where the ${version} cast landed` },
   { href: "/teams", title: "Teams", hint: "Who plays well together" },
   { href: "/endstate-matrix", title: "Endstate Matrix", hint: "This phase’s rewards and teams" },
   { href: "/banners#afford", title: "Pull calculator", hint: "Can you afford the next 5★?" },

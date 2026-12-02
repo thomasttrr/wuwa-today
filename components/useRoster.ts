@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { parseRoster, ROSTER_KEY, serializeRoster, toggled } from "@/lib/roster";
 
 /**
- * The visitor's roster (owned Resonators), shared by /teams and /tier-list.
+ * The visitor's roster (owned Resonators), used by /teams.
  *
  * - Restored after hydration, so the static HTML never depends on storage.
  * - Follows other tabs: a change saved in one tab shows up in the others.

@@ -14,7 +14,7 @@ describe("menuSearch", () => {
   it("puts the best match on top", () => {
     expect(menuSearch(items, "astrite").top?.href).toBe("/save-for-40");
     expect(menuSearch(items, "lil").top?.label).toBe("Lily");
-    expect(menuSearch(items, "tier").top?.href).toBe("/tier-list");
+    expect(menuSearch(items, "tier").top?.href).toBe("/characters#tiers");
   });
 
   it("finds the version page by its number", () => {

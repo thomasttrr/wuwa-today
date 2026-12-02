@@ -30,6 +30,11 @@ describe("NAV_ITEMS", () => {
     expect(NAV_ITEMS.find((i) => i.href === "/save-for-40")).toMatchObject({ label: "Save for 4.0", group: "Plan" });
   });
 
+  it("folds the Tier list into Characters", () => {
+    expect(NAV_ITEMS.some((i) => i.href === "/tier-list")).toBe(false);
+    expect(NAV_ITEMS.find((i) => i.label === "Tier list")).toMatchObject({ href: "/characters#tiers", hint: "Every Resonator by tier, on Characters" });
+  });
+
   it("fills the version into a label", () => {
     expect(navLabel(NAV_ITEMS.find((i) => i.href === "/version")!, "3.8")).toBe("Version 3.8");
     expect(navLabel(NAV_ITEMS.find((i) => i.href === "/news")!, "3.8")).toBe("News");
@@ -40,7 +45,7 @@ describe("pageName", () => {
   it("names nav pages, with the version filled in", () => {
     expect(pageName("/", "3.8")).toBe("Home");
     expect(pageName("/version", "3.8")).toBe("Version 3.8");
-    expect(pageName("/tier-list", "3.8")).toBe("Tier list");
+    expect(pageName("/tier-list", "3.8")).toBeNull();
   });
 
   it("has no name for pages outside the nav", () => {

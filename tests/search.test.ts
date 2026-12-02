@@ -117,6 +117,7 @@ describe("the search index", () => {
     if (p === "/events") return questIds.has(hash);
     if (p === "/outfits") return outfitIds.has(hash);
     if (p === "/banners") return hash === "afford" || hash === "who";
+    if (p === "/characters") return hash === "tiers";
     return false;
   }
 

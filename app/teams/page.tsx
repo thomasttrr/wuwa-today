@@ -37,7 +37,7 @@ export default function TeamsPage() {
           Teams reflect version {model.version} ({model.versionNote.toLowerCase()}). Every slot is shown
           as Main DPS, Sub-DPS, Support. For builds, weapons and echoes, open any
           Resonator&apos;s page from their portrait, or see the{" "}
-          <Link href="/tier-list">tier list</Link> for who&apos;s worth building.
+          <Link href="/characters#tiers">tier list</Link> for who&apos;s worth building.
         </p>
         <p>
           For the boss-rush endgame — phases, the 400-Astrite reward table, Power Circuit

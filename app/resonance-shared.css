@@ -297,7 +297,7 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 /* --------------------------------------------------------------------------
    Filter chip: the one frame behind the filter rows on /characters,
-   /events, /teams and /tier-list. Pages add only size and layout (and the
+   /events and /teams. Pages add only size and layout (and the
    element-tinted pressed state on character/element chips).
    -------------------------------------------------------------------------- */
 .rs-filter {

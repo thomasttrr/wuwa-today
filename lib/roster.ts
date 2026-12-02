@@ -1,6 +1,6 @@
 /**
  * lib/roster.ts — the visitor's owned-Resonator list, stored on the device
- * and shared by /teams and /tier-list. Pure helpers; the React side is
+ * and used by /teams. Pure helpers; the React side is
  * components/useRoster.ts.
  */
 
