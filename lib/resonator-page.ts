@@ -130,3 +130,13 @@ export function pullBadge(p: PullInfo, now: number): string | null {
   const state = bannerState(p.runs, p.phases, now);
   return state ? `On the banner ${state}` : null;
 }
+
+/** The page's sections in order: the chip's word, the heading, and the ids
+ *  the old page used, so links shared before still land on the heading. */
+export const RP_SECTIONS: { id: string; chip: string; title: string; aliases: string[] }[] = [
+  { id: "build", chip: "Build", title: "Build", aliases: ["plain-words"] },
+  { id: "teams", chip: "Teams", title: "Best teams", aliases: [] },
+  { id: "chain", chip: "Chain", title: "Sequences", aliases: ["resonance-chain"] },
+  { id: "farming", chip: "Farming", title: "Farming", aliases: [] },
+  { id: "pull", chip: "Pull", title: "Should you pull?", aliases: ["pull-verdict"] },
+];

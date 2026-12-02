@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { characterSlugs, getCharacter } from "@/lib/characters";
 import type { PhaseWindow } from "@/lib/characters-page";
-import { bannerLine, erGlance, glance, headSize, levelFirst, plain, pullBadge, teamName, type PullInfo } from "@/lib/resonator-page";
+import { bannerLine, erGlance, glance, headSize, levelFirst, plain, pullBadge, RP_SECTIONS, teamName, type PullInfo } from "@/lib/resonator-page";
 import { resonatorProps } from "@/lib/resonator-props";
 
 const P1: PhaseWindow = { startsAt: "2026-11-12T09:41:00+08:00", endsAt: "2026-12-03T09:59:00+08:00", number: 45 };
@@ -179,5 +179,20 @@ describe("pullBadge", () => {
     expect(pullBadge(info({ runs: [P1] }), NOW)).toBe("On the banner now");
     expect(pullBadge(info({ runs: [P2] }), NOW)).toBe("On the banner next");
     expect(pullBadge(info({}), NOW)).toBeNull();
+  });
+});
+
+describe("RP_SECTIONS", () => {
+  it("names the five sections, with the old ids as aliases", () => {
+    expect(RP_SECTIONS.map((s) => [s.id, s.chip, s.title, s.aliases])).toEqual([
+      ["build", "Build", "Build", ["plain-words"]],
+      ["teams", "Teams", "Best teams", []],
+      ["chain", "Chain", "Sequences", ["resonance-chain"]],
+      ["farming", "Farming", "Farming", []],
+      ["pull", "Pull", "Should you pull?", ["pull-verdict"]],
+    ]);
+  });
+  it("keeps #farming, where the pre-farm links land", () => {
+    expect(RP_SECTIONS.map((s) => s.id)).toContain("farming");
   });
 });

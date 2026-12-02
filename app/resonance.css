@@ -774,7 +774,7 @@ body.rs .og-char-art {
 body.rs .og-char-kicker { color: var(--am-gold-hi, var(--el)); letter-spacing: 0.01em; }
 
 /* ==========================================================================
-   View transitions: shared-element morph (tile -> hero) + page crossfade
+   View transitions: page crossfade
    ========================================================================== */
 
 /* The overlay must never swallow taps meant for the new page. */
@@ -784,39 +784,6 @@ body.rs .og-char-kicker { color: var(--am-gold-hi, var(--el)); letter-spacing: 0
   animation-duration: 560ms;
   animation-timing-function: var(--rs-spring);
 }
-/* Card morph (hub tile -> character hero panel). The card itself grows, so
-   its border and glow move with it and nothing travels over an edge. The
-   group clips to the card's corners, uses a plain ease-out (a spring would
-   overshoot the panel's size), and each snapshot is cropped to the group
-   rather than stretched across two different aspect ratios. */
-::view-transition-group(*.vt-card) {
-  animation-duration: 520ms;
-  animation-timing-function: var(--rs-ease);
-  overflow: clip;
-  border-radius: var(--rs-r-tile);
-}
-::view-transition-image-pair(*.vt-card) { border-radius: var(--rs-r-tile); overflow: clip; }
-/* A card whose partner is off screen has nothing to morph into: it leaves
-   with the page instead of lingering for the full morph. */
-::view-transition-old(*.vt-card):only-child { animation-duration: 220ms; }
-::view-transition-old(*.vt-card),
-::view-transition-new(*.vt-card) {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 0;
-}
-
-/* Figure morph (home hero art -> character hero render): same art on both
-   ends, so it simply glides and scales; ease-out, no overshoot. */
-::view-transition-group(*.vt-fig) {
-  animation-duration: 600ms;
-  animation-timing-function: var(--rs-ease);
-  /* Above the arriving hero panel, which fades in as its own layer and on
-     phones is solid where the art sits. */
-  z-index: 1;
-}
-
 /* The nav bar holds still while the page under it changes; only its
    active pill cross-fades to the new tab. */
 .rs-nav { view-transition-name: rs-nav; }

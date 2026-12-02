@@ -1,0 +1,291 @@
+/* ---------- A Resonator's page (components/characters/ResonatorPage.tsx) ----------
+   The chips, the old-id anchors and the face tiles are the guides' (guide-select.css). */
+
+/* Full-bleed pieces measure main (the window less any scrollbar). */
+main:has(.rp) { container-type: inline-size; }
+
+.rp {
+  /* Edge to edge on ink, up under main's top padding and the phone bar. */
+  width: 100cqw;
+  margin: -1rem 0 0 calc(50% - 50cqw);
+  padding-bottom: 48px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+}
+.rp p { margin-block: 0; }
+body.rs .rp a { color: inherit; text-decoration: none; }
+:root .rp-focus:focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; box-shadow: none; }
+:root .rp-head .rp-focus:focus-visible { outline-color: var(--ink); }
+
+/* ---- The header: art on the element's colour, the name, the glance ---- */
+.rp-head { background: var(--rc); color: var(--ink); }
+.rp-stage { position: relative; height: 340px; overflow: hidden; }
+.rp-art { animation: rp-art 560ms cubic-bezier(0.2, 0.9, 0.3, 1) 120ms both; }
+@keyframes rp-art { from { opacity: 0; translate: 36px 0; } to { opacity: 1; translate: 0 0; } }
+img.rp-art {
+  position: absolute;
+  right: -132px;
+  top: 30px;
+  width: auto;
+  max-width: none;
+  height: 690px;
+  pointer-events: none;
+  user-select: none;
+}
+/* No art of their own: the face, cropped from the 500px icon's square 36,52 to 336,352. */
+.rp-sq {
+  position: absolute;
+  right: 16px;
+  top: 80px;
+  width: 176px;
+  height: 176px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 28px;
+  background: var(--grey-11);
+}
+.rp-sq img {
+  position: absolute;
+  top: -17.333%;
+  left: -12%;
+  width: 166.667%;
+  max-width: none;
+  height: 166.667%;
+}
+.rp-id {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.rp-badge {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+body.rs .rp-head h1 {
+  margin: 0;
+  outline: none;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--hs);
+  line-height: 0.95;
+  letter-spacing: 0;
+  color: var(--ink);
+  /* A ring in the element's colour keeps the name clear of the art. */
+  text-shadow:
+    2.5px 0 var(--rc), -2.5px 0 var(--rc), 0 2.5px var(--rc), 0 -2.5px var(--rc),
+    2px 2px var(--rc), -2px -2px var(--rc), 2px -2px var(--rc), -2px 2px var(--rc);
+}
+.rp-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.rp-tier,
+.rp-meta {
+  padding: 2px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+body.rs .rp .rp-tier { background: var(--ink); color: var(--paper); }
+.rp-meta { background: var(--paper); color: var(--ink); }
+
+.rp-glance { padding: 0 16px 6px; }
+.rp-glance dl { margin: 0; border-top: 2.5px solid var(--ink); }
+.rp-glance dl > div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: baseline;
+  padding: 11px 0;
+}
+.rp-glance dl > div + div { border-top: 2px solid var(--ink); }
+.rp-glance dt { font-size: 14px; font-weight: 900; line-height: 1.3; }
+.rp-glance dd { display: flex; flex-direction: column; gap: 2px; min-width: 0; margin: 0; }
+.rp-glance dd b { font-size: 16px; font-weight: 900; line-height: 1.3; }
+.rp-glance dd span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.rp-thin { padding: 14px 0 10px; border-top: 2.5px solid var(--ink); font-size: 15px; font-weight: 700; line-height: 1.45; }
+
+/* ---- Sections. A heading reached by a chip lands under the bar and the chips. ---- */
+.rp-sec { max-width: 640px; box-sizing: border-box; margin-inline: auto; padding: 36px 16px 0; }
+.gd-chips-bar + .rp-sec { padding-top: 30px; }
+body.rs .rp-sec h2 {
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--paper);
+  outline: none;
+  scroll-margin-top: calc(var(--bar-h) + 71px);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--paper);
+}
+body.rs .rp-h3 { margin: 0; padding: 22px 0 6px; font-size: 16px; font-weight: 900; line-height: 1.3; }
+body.rs .rp-sec h2 + .rp-h3 { padding-top: 18px; }
+.rp-split { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.rp-lay { font-size: 13px; font-weight: 900; color: var(--rc); white-space: nowrap; }
+.rp-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.rp-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.rp-line b, .rp-link { font-size: 16px; font-weight: 900; }
+body.rs .rp-link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.rp-pill {
+  padding: 0 8px;
+  border: 2px solid var(--paper);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.5;
+}
+.rp-pill.sig { border-color: var(--rc); background: var(--rc); color: var(--ink); }
+.rp-note { font-size: 14px; font-weight: 500; line-height: 1.45; color: var(--grey-90); }
+.rp-empty { margin-top: 14px; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--grey-64); }
+
+/* Build */
+.rp-weapons, .rp-subs { margin: 0; padding: 0; list-style: none; }
+.rp-weapons li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 10px;
+  padding: 12px 0;
+  border-top: 1.5px solid var(--grey-18);
+}
+.rp-n { font-family: var(--font-display); font-weight: 400; font-size: 18px; line-height: 1.2; }
+.rp-echo { padding: 12px 0; border-top: 1.5px solid var(--grey-18); }
+.rp-echo .rp-note { margin-top: 5px; }
+.rp .rp-echo-note { margin-top: 6px; font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--grey-64); }
+.rp-main {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-top: 1.5px solid var(--grey-18);
+}
+.rp-main span { font-size: 14px; font-weight: 700; color: var(--grey-64); }
+.rp-main b { font-size: 15px; font-weight: 900; line-height: 1.35; }
+body.rs .rp-subs { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+.rp-subs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 11px 3px 4px;
+  border: 2px solid var(--paper);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+.rp-subs li span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12px;
+}
+.rp .rp-rule {
+  margin-top: 16px;
+  padding: 2px 0 2px 12px;
+  border-left: 4px solid var(--rc);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* Best teams */
+.rp-team { padding: 16px 0; }
+.rp-team + .rp-team { border-top: 1.5px solid var(--grey-18); }
+body.rs .rp-team h3 { margin: 0 0 10px; font-size: 17px; font-weight: 900; line-height: 1.25; }
+
+/* Sequences */
+.rp .rp-chain-note { margin: 14px 0 4px; font-size: 15px; }
+.rp-stop { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 10px; padding: 12px 0; }
+.rp-stop + .rp-stop { border-top: 1.5px solid var(--grey-18); }
+.rp-stop > b { font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1; }
+.rp-stop .rp-col { gap: 5px; }
+.rp-stop .rp-col > b { font-size: 15px; font-weight: 900; line-height: 1.3; }
+
+/* Farming */
+body.rs .rp-sec h2 + div > .rp-h3:first-child { padding-top: 18px; }
+.rp-farm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-top: 1.5px solid var(--grey-18);
+}
+.rp-farm .rp-col { gap: 3px; }
+.rp-farm .rp-col b { font-size: 15px; font-weight: 900; line-height: 1.3; }
+.rp-farm .rp-col span { font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--grey-64); }
+.rp-qty { font-family: var(--font-display); font-weight: 400; font-size: 16px; line-height: 1.2; white-space: nowrap; }
+
+/* Should you pull? */
+.rp-pull { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 14px; }
+.rp-verdict { font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1.15; color: var(--rc); }
+.rp-pull > p { font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--grey-90); }
+.rp-pull > .rp-banner {
+  padding: 2px 0 2px 12px;
+  border-left: 4px solid var(--paper);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--paper);
+}
+body.rs .rp .rp-open {
+  margin-top: 4px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.2;
+  transition: scale 120ms ease;
+}
+.rp-open:active { scale: 0.95; }
+
+.rp-foot { max-width: 640px; box-sizing: border-box; margin: 30px auto 0; padding: 0 16px; }
+.rp-foot p {
+  padding-top: 18px;
+  border-top: 1.5px solid var(--grey-18);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--grey-64);
+}
+
+@media (min-width: 1024px) {
+  /* The header starts right under the desktop bar. */
+  .rp { margin-top: -1.75rem; }
+  body.rs .rp-head h1 { font-size: var(--hs-desk); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-art { animation: none; }
+  .rp-open { transition: none !important; }
+}
