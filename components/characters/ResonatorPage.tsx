@@ -179,8 +179,9 @@ export default function ResonatorPage(p: ResonatorProps) {
                     <span>Main stats</span>
                     {p.layout && <span className="rp-lay">Cost layout {p.layout}</span>}
                   </h3>
-                  {p.mains.map((m) => (
-                    <div key={m.piece} className="rp-main-stat">
+                  {/* A build may list a piece twice (two 3-costs), so the row's place is its key. */}
+                  {p.mains.map((m, i) => (
+                    <div key={`${m.piece}-${i}`} className="rp-main-stat">
                       <span>{m.piece}</span>
                       <b>{m.stat}</b>
                     </div>

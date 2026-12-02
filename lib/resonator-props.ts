@@ -11,7 +11,7 @@ import { echoGuideHref } from "./echo-guide";
 import { elementColor } from "./elements";
 import { facesFor, type Face } from "./faces";
 import { fullRender } from "./renders";
-import { andList, glance, headSize, plain, teamName, type GlanceLine, type PullInfo } from "./resonator-page";
+import { andList, fullPieces, glance, headSize, plain, teamName, type GlanceLine, type PullInfo } from "./resonator-page";
 import { lastRuns, phaseLabel } from "./reruns";
 import { buildTierModel } from "./tiers";
 import { V4_PHASES } from "./v4-banners";
@@ -171,7 +171,7 @@ export function resonatorProps(slug: string): ResonatorProps | null {
           .slice(0, 2)
           .map((e) => ({
             name: e.name,
-            pieces: e.pieces.replace(/(\d)-pc\b/, "$1-piece"),
+            pieces: fullPieces(e.pieces),
             line: `${sentence(cap(e.usage))}${e.main_echo ? ` Main Echo: ${sentence(e.main_echo)}` : ""}`,
             href: echoGuideHref(e.name),
           })),

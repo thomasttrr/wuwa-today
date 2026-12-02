@@ -16,6 +16,11 @@ describe("plain", () => {
     expect(plain("NW beacon → SE lakeshore")).toBe("NW beacon to SE lakeshore");
     expect(plain("Crit · ATK")).toBe("Crit, ATK");
   });
+  it("empties a placeholder made only of dashes, so no stray comma shows", () => {
+    expect(plain("—")).toBe("");
+    expect(plain(" — ")).toBe("");
+    expect(plain("-")).toBe("");
+  });
 });
 
 describe("levelFirst", () => {
@@ -43,6 +48,14 @@ describe("erGlance", () => {
       sub: "Run a moderate amount.",
     });
   });
+  it("cuts at an em dash too, before the copy rules turn it into a comma", () => {
+    expect(erGlance("Not needed — multiple guides agree she keeps Liberation available without it")).toEqual({
+      v: "Not needed",
+      sub: "Multiple guides agree she keeps Liberation available without it",
+    });
+    expect(resonatorProps("lucilla")!.glance[3]).toMatchObject({ k: "Energy Regen", v: "Not needed" });
+    for (const slug of ["changli", "zani"]) expect(resonatorProps(slug)!.glance[3].v, slug).not.toContain(",");
+  });
 });
 
 describe("glance", () => {
@@ -59,6 +72,20 @@ describe("glance", () => {
   });
   it("is empty without weapons", () => {
     expect(glance(getCharacter("anna")!.build)).toEqual([]);
+  });
+  it("names each main stat and piece once, though a build lists two 3-costs", () => {
+    expect(resonatorProps("galbrena")!.glance[2]).toEqual({
+      k: "Main stats",
+      v: "Crit DMG, Fusion DMG, ATK%",
+      sub: "For the 4-cost, 3-cost and 1-cost Echoes",
+    });
+  });
+  it("reads every set's pieces in full", () => {
+    const pc = characterSlugs().flatMap((slug) => {
+      const p = resonatorProps(slug)!;
+      return [...p.glance.map((g) => g.sub), ...p.echoes.map((e) => e.pieces)].filter((s) => /\d-pc\b/.test(s)).map((s) => `${slug}: ${s}`);
+    });
+    expect(pc).toEqual([]);
   });
 });
 
@@ -126,7 +153,8 @@ describe("resonatorProps", () => {
     for (const slug of characterSlugs()) {
       const p = resonatorProps(slug);
       expect(p, slug).not.toBeNull();
-      const bad = walk(p, []).filter((s) => /[—·→]/.test(s));
+      // A placeholder dash must not survive as a lone comma either.
+      const bad = walk(p, []).filter((s) => /[—·→]/.test(s) || /^[\s,.;:]+$/.test(s));
       expect(bad, slug).toEqual([]);
       for (const t of p!.teams) for (const f of t.faces) expect(p!.faces[f], `${slug} ${f}`).toBeDefined();
     }

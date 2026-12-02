@@ -9,6 +9,8 @@ import { livePhaseIndex } from "./hero";
 
 /** The site's copy rules: no em dashes, arrows or middle dots. */
 export function plain(s: string): string {
+  // A placeholder made only of dashes ("farm": "—") means none: it reads as nothing.
+  if (/^[\s—–·→-]*$/.test(s)) return "";
   return s
     .replace(/\s*—\s*/g, ", ")
     .replace(/\s*→\s*/g, " to ")
@@ -18,6 +20,9 @@ export function plain(s: string): string {
 }
 
 const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+
+/** "3-pc + 2-pc" reads "3-piece + 2-piece". */
+export const fullPieces = (pieces: string) => pieces.replace(/(\d)-pc\b/g, "$1-piece");
 
 /** "a", "a and b", "a, b and c". */
 export function andList(items: readonly string[]): string {
@@ -32,9 +37,10 @@ export function levelFirst(fastPath: string): string | null {
   return priority ? cap(priority[1]) : null;
 }
 
-/** "150% (plus 1800+ ATK)" reads 150%, with "Plus 1800+ ATK" under it. */
+/** "150% (plus 1800+ ATK)" reads 150%, with "Plus 1800+ ATK" under it. It
+ *  takes the data's own words: an em dash is a cut, not a comma, here. */
 export function erGlance(er: string): { v: string; sub: string } {
-  const cuts = [" (", "; ", ". "].map((c) => [c, er.indexOf(c)] as const).filter(([, i]) => i >= 0);
+  const cuts = [" (", "; ", ". ", " — "].map((c) => [c, er.indexOf(c)] as const).filter(([, i]) => i >= 0);
   if (!cuts.length) return { v: cap(er.replace(/\.$/, "")), sub: "" };
   const [cut, at] = cuts.reduce((a, b) => (b[1] < a[1] ? b : a));
   let sub = er.slice(at + cut.length);
@@ -61,19 +67,20 @@ export function glance(build: CharacterRecordLoose["build"]): GlanceLine[] {
   ];
   const set = build.echo_sets.find((e) => e.usage !== "placeholder");
   if (set) {
-    const pieces = set.pieces.replace(/(\d)-pc\b/, "$1-piece");
-    lines.push({ k: "Echoes", v: set.name, sub: cap([pieces, build.cost_layout ? `${build.cost_layout} costs` : ""].filter(Boolean).join(", ")) });
+    lines.push({ k: "Echoes", v: set.name, sub: cap([fullPieces(set.pieces), build.cost_layout ? `${build.cost_layout} costs` : ""].filter(Boolean).join(", ")) });
   }
   if (build.stat_priorities.length) {
+    // A build may list each 3-cost on its own row: name each stat and piece once.
+    const once = (xs: string[]) => [...new Set(xs)];
     lines.push({
       k: "Main stats",
-      v: build.stat_priorities.map((s) => s.main_stat).join(", "),
-      sub: `For the ${andList(build.stat_priorities.map((s) => s.piece))} Echoes`,
+      v: once(build.stat_priorities.map((s) => s.main_stat)).join(", "),
+      sub: `For the ${andList(once(build.stat_priorities.map((s) => s.piece)))} Echoes`,
     });
   }
   const first = levelFirst(build.fast_path);
   if (first) lines.push({ k: "Level first", v: first, sub: "" });
-  else if (build.energy_regen_target) lines.push({ k: "Energy Regen", ...erGlance(plain(build.energy_regen_target)) });
+  else if (build.energy_regen_target) lines.push({ k: "Energy Regen", ...erGlance(build.energy_regen_target) });
   return lines.map((l) => ({ k: l.k, v: plain(l.v), sub: plain(l.sub) }));
 }
 
