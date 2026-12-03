@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import BannersPage, { type FiveRow, type PhaseRows, type PickOne } from "@/components/banners/BannersPage";
 import { leakNext } from "@/lib/banners-page";
+import { farmHrefs } from "@/lib/prefarm";
 import { knownRuns, liveVersions, phaseNumberOf, RERUN_DATA } from "@/lib/banner-runs";
 import { banners, bannerMeta, BUILD_NOW, nextVersion, nextVersionPending, questEvents, selectors } from "@/lib/data";
 import { buildHero, tileArtFor } from "@/lib/hero-data";
@@ -86,6 +87,7 @@ export default function BannersRoute() {
       quests={questEvents()}
       version={bannerMeta.version}
       buildNow={BUILD_NOW}
+      farm={farmHrefs(hero.cast.map((c) => c.slug))}
     />
   );
 }

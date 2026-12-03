@@ -14,6 +14,7 @@ import {
   openingPhase,
   panelTitle,
   parseAfford,
+  phaseForHash,
   phasePickScroll,
   planWhen,
   PULL_PLANS,
@@ -37,6 +38,16 @@ const NOV20 = at("2026-11-20T12:00:00+08:00");
 const DEC5 = at("2026-12-05T12:00:00+08:00");
 const GAP = at("2026-12-03T09:59:30+08:00");
 const AFTER = at("2026-12-21T12:00:00+08:00");
+
+describe("phaseForHash", () => {
+  it("opens a phase from #phase-N while it hasn't ended", () => {
+    const tabs = bannerTabs(PHASES, NEXT, NOV20);
+    expect(phaseForHash("phase-2", tabs)).toBe(1);
+    expect(phaseForHash("phase-1", bannerTabs(PHASES, NEXT, DEC5))).toBeNull();
+    expect(phaseForHash("phase-9", tabs)).toBeNull();
+    expect(phaseForHash("afford", tabs)).toBeNull();
+  });
+});
 
 describe("bannerTabs", () => {
   it("labels each phase and the leak tab", () => {

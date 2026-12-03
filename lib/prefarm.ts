@@ -69,3 +69,9 @@ export function prefarmHref(slug: string): string {
   const charSlug = g?.character_slug ?? slug;
   return getCharacter(charSlug)?.materials ? `/characters/${charSlug}#farming` : `/characters/${charSlug}`;
 }
+
+/** Each slug that has a character, mapped to its farming link (server only:
+ *  it reads character data). Banners hands the cast's to its phase panel. */
+export function farmHrefs(slugs: readonly string[]): Record<string, string> {
+  return Object.fromEntries(slugs.filter((s) => getCharacter(s)).map((s) => [s, prefarmHref(s)]));
+}

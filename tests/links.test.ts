@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { hashId, samePageHash } from "@/lib/hash";
 import { getCharacter, getCharacterByName } from "@/lib/characters";
 import { banners } from "@/lib/data";
-import { getPrefarmGuide, prefarmGuides, prefarmHref } from "@/lib/prefarm";
+import { farmHrefs, getPrefarmGuide, prefarmGuides, prefarmHref } from "@/lib/prefarm";
 
 describe("hashId", () => {
   afterEach(() => {
@@ -51,6 +51,10 @@ describe("prefarmHref", () => {
     expect(prefarmHref("lily")).toBe("/characters/lily#farming");
     expect(getCharacter("anna")?.materials).toBeFalsy();
     expect(prefarmHref("anna")).toBe("/characters/anna");
+  });
+  it("maps each cast slug to its farming link and skips unknown slugs", () => {
+    const slugs = ["hiyuki", "suisui", "nobody"];
+    expect(farmHrefs(slugs)).toEqual({ hiyuki: prefarmHref("hiyuki"), suisui: prefarmHref("suisui") });
   });
   it("falls back to the plain character page for a slug with no guide", () => {
     expect(getPrefarmGuide("no-such-character")).toBeUndefined();

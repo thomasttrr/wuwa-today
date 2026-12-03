@@ -39,6 +39,8 @@ body.rs .bn-head h1 {
 
 /* The panel: one phase at a time. */
 .bn-panel { padding: 0 16px; overflow: hidden; touch-action: pan-y; }
+/* A #phase-N link lands the panel's title just under the bar. */
+#bn-panel { scroll-margin-top: calc(var(--bar-h) + 16px); }
 .bn-sw-r0 { animation: bn-r0 420ms cubic-bezier(.2, 1.1, .35, 1) both; }
 .bn-sw-r1 { animation: bn-r1 420ms cubic-bezier(.2, 1.1, .35, 1) both; }
 .bn-sw-l0 { animation: bn-l0 420ms cubic-bezier(.2, 1.1, .35, 1) both; }
@@ -97,7 +99,23 @@ body.rs .bn-sub-head h3 { margin: 0; font-family: var(--font-body); font-size: 1
   align-items: start;
   padding: 14px 0;
 }
-.bn-five + .bn-five { border-top: 1.5px solid var(--grey-18); }
+.bn-five + .bn-five,
+.bn-farm + .bn-five { border-top: 1.5px solid var(--grey-18); }
+/* Under a 5-star: the link to their farming list, in line with the name. */
+.bn-farm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: -4px 0 0 68px;
+  padding: 0 0 14px;
+  color: var(--paper);
+  font-size: 14px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.bn-farm span { font-size: 13px; font-weight: 700; color: var(--grey-64); }
+.bn-farm b { font-weight: 900; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .bn-tile {
   position: relative;
   width: 56px;
@@ -407,7 +425,6 @@ body.rs .bn-sec h2 {
   /* Text starts 28px in: the panel and the sections pad 16px inside. */
   .bn .bn-panel > *,
   .bn .bn-sec { max-width: 720px; margin-inline: 12px 0; }
-  #bn-panel { scroll-margin-top: calc(var(--bar-h) + 16px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

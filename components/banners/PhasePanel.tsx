@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import Link from "next/link";
 import EvidenceTag from "@/components/news/EvidenceTag";
 import { panelTitle, type BannerTab } from "@/lib/banners-page";
@@ -48,6 +48,7 @@ export default function PhasePanel({
   leakBack,
   leakArt,
   launchAt,
+  farm,
   now,
 }: {
   tab: BannerTab;
@@ -58,6 +59,8 @@ export default function PhasePanel({
   /** Each leaked 5-star's tile art, by name. */
   leakArt: Record<string, Pick<HeroChar, "art" | "face">>;
   launchAt: string | null;
+  /** Each 5-star's farming link by slug; a row shows under those with one. */
+  farm: Record<string, string>;
   now: number;
 }) {
   let timer: { label: string; when: string; value: string; pct: number | null };
@@ -148,24 +151,32 @@ export default function PhasePanel({
         rows && (
           <>
             {rows.five.map(({ char: c, back }) => (
-              <Link key={c.slug} href={`/characters/${c.slug}`} className="bn-five bn-focus">
-                <Tile char={c} color={c.color} letter={c.name.charAt(0)} />
-                <span className="bn-five-main">
-                  <span className="bn-five-name">
-                    <b>{c.name}</b>
-                    <Status isNew={c.isNew} />
-                    {c.tier && <span className="bn-tier">{c.tier} tier</span>}
-                  </span>
-                  <span className="bn-five-meta">{c.meta}</span>
-                  {c.pullShort && (
-                    <span className="bn-verdict">
-                      <span>Pull?</span>
-                      <b>{c.pullShort}</b>
+              <Fragment key={c.slug}>
+                <Link href={`/characters/${c.slug}`} className="bn-five bn-focus">
+                  <Tile char={c} color={c.color} letter={c.name.charAt(0)} />
+                  <span className="bn-five-main">
+                    <span className="bn-five-name">
+                      <b>{c.name}</b>
+                      <Status isNew={c.isNew} />
+                      {c.tier && <span className="bn-tier">{c.tier} tier</span>}
                     </span>
-                  )}
-                  {back !== null && <span className="bn-five-back">{backText(back)}</span>}
-                </span>
-              </Link>
+                    <span className="bn-five-meta">{c.meta}</span>
+                    {c.pullShort && (
+                      <span className="bn-verdict">
+                        <span>Pull?</span>
+                        <b>{c.pullShort}</b>
+                      </span>
+                    )}
+                    {back !== null && <span className="bn-five-back">{backText(back)}</span>}
+                  </span>
+                </Link>
+                {farm[c.slug] && (
+                  <Link href={farm[c.slug]} className="bn-farm bn-focus">
+                    <span>What to farm</span>
+                    <b>{c.name}’s materials and echoes</b>
+                  </Link>
+                )}
+              </Fragment>
             ))}
             {rows.four.length > 0 && (
               <p className="bn-line">

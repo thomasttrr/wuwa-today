@@ -96,6 +96,15 @@ export function openingPhase(pickPhase: number | null, phases: readonly HeroPhas
   return Math.max(pickPhase ?? 0, livePhaseIndex(phases, now));
 }
 
+/** The tab a "#phase-N" link opens: the first phase N that hasn't ended,
+ *  or null for any other hash and once every phase N has ended. */
+export function phaseForHash(hash: string, tabs: readonly BannerTab[]): number | null {
+  const m = /^phase-(\d+)$/.exec(hash);
+  if (!m) return null;
+  const i = tabs.findIndex((t) => t.id.endsWith(`-phase-${m[1]}`) && t.state !== "past");
+  return i < 0 ? null : i;
+}
+
 /** The Resonator a phase tab features (its colour, and its art on desktop):
  *  the Home pick on their own phase, else the phase's first 5-star; none on
  *  the leak tab. */

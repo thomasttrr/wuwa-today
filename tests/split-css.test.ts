@@ -107,6 +107,11 @@ describe("News on the split", () => {
 describe("Banners on the split", () => {
   const BN = rules("app/banners/banners-select.css");
 
+  it("lands the phase panel 16px under the bar at every width, so a #phase-N link shows its title", () => {
+    const own = BN.filter((r) => r.media === "" && r.selectors.includes("#bn-panel"));
+    expect(own.map((r) => r.body).join(";")).toMatch(/scroll-margin-top:\s*calc\(var\(--bar-h\) \+ 16px\)/);
+  });
+
   it("draws the featured art on desktop only, cut at the half's edge", () => {
     expect(BN.find((r) => r.media === "" && r.selectors.includes(".bn-art"))!.body).toMatch(/display:\s*none/);
     const b = find(BN, ".bn .bn-art", DESK)[0].body;
@@ -114,7 +119,4 @@ describe("Banners on the split", () => {
     expect(b).toMatch(/inset:\s*0/);
   });
 
-  it("lands the phase panel 16px under the bar", () => {
-    expect(find(BN, "#bn-panel", DESK)[0].body).toMatch(/scroll-margin-top:\s*calc\(var\(--bar-h\) \+ 16px\)/);
-  });
 });

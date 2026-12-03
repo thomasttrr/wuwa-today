@@ -13,9 +13,11 @@ import {
   leakLead,
   openingPhase,
   panelTitle,
+  phaseForHash,
   phasePickScroll,
   waitingAll,
 } from "@/lib/banners-page";
+import { hashId } from "@/lib/hash";
 import { HERO_KEY, readPick, type HeroChar, type HeroPhase } from "@/lib/hero";
 import type { QuestEvent } from "@/lib/quests";
 import type { RerunData, Run } from "@/lib/reruns";
@@ -126,6 +128,7 @@ export default function BannersPage({
   quests,
   version,
   buildNow,
+  farm,
 }: {
   phases: HeroPhase[];
   cast: HeroChar[];
@@ -138,6 +141,8 @@ export default function BannersPage({
   quests: QuestEvent[];
   version: string;
   buildNow: number;
+  /** Each cast slug's farming link (lib/prefarm.ts farmHrefs). */
+  farm: Record<string, string>;
 }) {
   const clock = useNow(1000);
   const now = clock?.getTime() ?? buildNow;
@@ -162,6 +167,20 @@ export default function BannersPage({
       panel.scrollIntoView({ block: "start", behavior: "instant" });
     }
   };
+
+  // A link to #phase-N opens that phase while it hasn't ended, as a pick
+  // would, and shows its panel: on arrival and on every hashchange.
+  useEffect(() => {
+    const open = () => {
+      const to = phaseForHash(hashId(), bannerTabs(phases, next, Date.now()));
+      if (to === null) return;
+      setView((v) => ({ chosen: to, dir: 0, swap: v.swap + 1 }));
+      document.getElementById("bn-panel")?.scrollIntoView({ block: "start", behavior: "instant" });
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, [phases, next]);
 
   const pickChar = pick === null ? null : (cast[pick] ?? null);
   const color = headerColor(tab, tabs, cast, pickChar, LEAD.color);
@@ -263,6 +282,7 @@ export default function BannersPage({
               leakBack={leakBack}
               leakArt={leakArt}
               launchAt={next?.launchAt ?? null}
+              farm={farm}
               now={now}
             />
           </div>
