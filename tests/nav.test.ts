@@ -70,6 +70,7 @@ describe("hasBand", () => {
   it("and on the Glossary and Echo sets guides", () => {
     expect(hasBand("/glossary")).toBe(true);
     expect(hasBand("/echo-sets")).toBe(true);
+    expect(hasBand("/graphics-settings")).toBe(true);
   });
   it("and on the Outfits Showroom", () => {
     expect(hasBand("/outfits")).toBe(true);

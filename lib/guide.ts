@@ -65,6 +65,15 @@ export interface SetCard {
   details?: { label: string; text: string }[];
 }
 
+/** One view of a switch section: its label on the control, and its rows. */
+export interface SwitchOption {
+  id: string;
+  label: string;
+  /** One line under the control: who this view is for. */
+  sub?: string;
+  rows: GuideRow[];
+}
+
 interface SectionBase {
   /** The heading's id and the chip's #link: lowercase, digits, dashes. */
   id: string;
@@ -85,7 +94,8 @@ export type GuideSection =
   | (SectionBase & { kind: "list"; rows: GuideRow[] })
   | (SectionBase & { kind: "rewards"; groups: RewardGroup[] })
   | (SectionBase & { kind: "teams"; groups: TeamGroup[] })
-  | (SectionBase & { kind: "sets"; sets: SetCard[] });
+  | (SectionBase & { kind: "sets"; sets: SetCard[] })
+  | (SectionBase & { kind: "switch"; options: SwitchOption[] });
 
 /** A guide to a quest-log event carries its tick and countdown. The tick is
  *  the event's own, shared with Home and Events. */
@@ -267,6 +277,15 @@ export function checkGuide(
       if (!ID.test(id)) errors.push(`section id "${id}" must be lowercase letters, digits and dashes`);
     }
     if (s.chip.length > CHIP_MAX) errors.push(`chip "${s.chip}" is over ${CHIP_MAX} characters`);
+    if (s.kind === "switch") {
+      const n = s.options.length;
+      if (n < 2 || n > 4) errors.push(`the switch in ${s.title} has ${n} option${n === 1 ? "" : "s"}; it needs 2 to 4`);
+      const seen = new Set<string>();
+      for (const o of s.options) {
+        if (seen.has(o.id)) errors.push(`two options in ${s.title} use the id ${o.id}`);
+        seen.add(o.id);
+      }
+    }
     if (s.kind === "sets") {
       for (const card of s.sets) {
         if (card.faces.length === 0) errors.push(`the set ${card.name} has no faces`);

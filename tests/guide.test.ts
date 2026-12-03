@@ -247,6 +247,31 @@ describe("checkGuide", () => {
     expect(broken((g) => (g.sections[0].chip = "How it all works out"))).toEqual(['chip "How it all works out" is over 14 characters']);
   });
 
+  const withSwitch = (ids: string[]) =>
+    broken((g) => {
+      g.sections.push({
+        id: "pick",
+        chip: "What to pick",
+        title: "What to pick",
+        kind: "switch",
+        options: ids.map((id) => ({ id, label: id, rows: [{ lead: "A", text: "B." }] })),
+      });
+    });
+
+  it("passes a switch of two to four options", () => {
+    expect(withSwitch(["a", "b"])).toEqual([]);
+    expect(withSwitch(["a", "b", "c", "d"])).toEqual([]);
+  });
+
+  it("catches a switch with too few or too many options", () => {
+    expect(withSwitch(["a"])).toEqual(["the switch in What to pick has 1 option; it needs 2 to 4"]);
+    expect(withSwitch(["a", "b", "c", "d", "e"])).toEqual(["the switch in What to pick has 5 options; it needs 2 to 4"]);
+  });
+
+  it("catches two switch options with one id", () => {
+    expect(withSwitch(["a", "a"])).toEqual(["two options in What to pick use the id a"]);
+  });
+
   it("wants exactly four facts", () => {
     expect(broken((g) => g.facts.pop())).toEqual(["a guide has 4 facts, this one has 3"]);
   });

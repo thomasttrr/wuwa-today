@@ -70,6 +70,7 @@ const BAND_PAGES = [
   "/outfits",
   "/glossary",
   "/echo-sets",
+  "/graphics-settings",
   "/events",
   "/endstate-matrix",
   "/lahai-roi-blocks",

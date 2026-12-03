@@ -280,6 +280,37 @@ body.rs .gd-set-top h3 { margin: 0; letter-spacing: 0; color: var(--paper); font
 .gd-set-rows dd { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--grey-90); }
 .gd .gd-set-for { margin: 12px 0 8px; font-size: 13px; font-weight: 900; }
 .gd .gd-set-text { margin-top: 12px; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--grey-90); }
+/* A switch: a segmented control over a few views, two to a row on phones. */
+.gd-seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 14px;
+  padding: 4px;
+  border: 2px solid var(--paper);
+  border-radius: 18px;
+}
+.gd .gd-seg-tab {
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.gd .gd-seg-tab[aria-selected="true"] { background: var(--paper); color: var(--ink); }
+:root .gd-seg-tab:focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; box-shadow: none; }
+.gd .gd-switch-sub { margin-top: 14px; font-size: 14px; font-weight: 900; color: var(--el); }
+@media (min-width: 560px) {
+  .gd-seg { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 .gd-foot { max-width: 640px; box-sizing: border-box; margin: 30px auto 0; padding: 0 16px; }
 .gd-foot p {
   padding-top: 18px;
@@ -312,5 +343,5 @@ body.rs .gd-set-top h3 { margin: 0; letter-spacing: 0; color: var(--paper); font
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gd-head, .gd-box, .gd-box path, .gd-chip, .gd-face { transition: none !important; }
+  .gd-head, .gd-box, .gd-box path, .gd-chip, .gd-face, .gd-seg-tab { transition: none !important; }
 }

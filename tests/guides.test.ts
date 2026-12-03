@@ -5,6 +5,7 @@ import { guide as beginner } from "@/app/beginner/guide";
 import { guide as effigy } from "@/app/calamity-effigy/guide";
 import { guide as echoSets } from "@/app/echo-sets/guide";
 import { guide as glossary } from "@/app/glossary/guide";
+import { guide as graphics } from "@/app/graphics-settings/guide";
 import { guide as matrix } from "@/app/endstate-matrix/guide";
 import { guide as lahai } from "@/app/lahai-roi-blocks/guide";
 import { guide as solaris } from "@/app/solaris-endings/guide";
@@ -39,7 +40,7 @@ const known = {
   routes,
 };
 
-const GUIDES: Record<string, Guide> = { matrix, lahai, solaris, effigy, wastes, beginner, glossary, echoSets };
+const GUIDES: Record<string, Guide> = { matrix, lahai, solaris, effigy, wastes, beginner, glossary, echoSets, graphics };
 
 function section<K extends GuideSection["kind"]>(g: Guide, id: string, kind: K): Extract<GuideSection, { kind: K }> {
   const s = g.sections.find((x) => x.id === id);
@@ -162,6 +163,21 @@ describe("the Echo sets guide", () => {
     const errs = checkGuide(bad, known);
     expect(errs.some((e) => e.includes("em dash"))).toBe(true);
     expect(errs.some((e) => e.includes("nobody"))).toBe(true);
+  });
+});
+
+describe("the Graphics settings guide", () => {
+  it("runs the big options, Kuro's advice, then the four-way pick", () => {
+    expect(graphics.sections.map((s) => s.title)).toEqual(["The big options", "What Kuro advises", "What to pick"]);
+    const pick = section(graphics, "our-picks", "switch");
+    expect(pick.options.map((o) => o.label)).toEqual(["High-end PC", "Mid-range PC", "Older PC and phones", "Console"]);
+  });
+  it("keeps the old page's anchors", () => {
+    const ids = graphics.sections.flatMap((s) => [s.id, ...(s.aliases ?? [])]);
+    expect(ids).toEqual(expect.arrayContaining(["options", "kuro-advice", "our-picks"]));
+  });
+  it("names its sources", () => {
+    expect(graphics.sources).toMatch(/Kuro Games patch notes/);
   });
 });
 

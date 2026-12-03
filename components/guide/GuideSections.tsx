@@ -3,6 +3,7 @@ import { ELEMENT_COLORS } from "@/lib/elements";
 import type { Face } from "@/lib/faces";
 import { groupSub, type GuideRow, type GuideSection, type RewardGroup, type SetCard, type TeamGroup } from "@/lib/guide";
 import FaceTile from "./FaceTile";
+import GuideSwitch from "./GuideSwitch";
 import RichText from "./RichText";
 
 function Tag({ row }: { row: GuideRow }) {
@@ -139,18 +140,22 @@ function Sets({ sets, faces }: { sets: SetCard[]; faces: Record<string, Face> })
   );
 }
 
+function Rows({ rows }: { rows: GuideRow[] }) {
+  return (
+    <div className="gd-rows">
+      {rows.map((r) => (
+        <div key={r.lead} id={r.id} className="gd-row">
+          <RowBody row={r} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Body({ s, faces }: { s: GuideSection; faces: Record<string, Face> }) {
   switch (s.kind) {
     case "rows":
-      return (
-        <div className="gd-rows">
-          {s.rows.map((r) => (
-            <div key={r.lead} id={r.id} className="gd-row">
-              <RowBody row={r} />
-            </div>
-          ))}
-        </div>
-      );
+      return <Rows rows={s.rows} />;
     case "list":
       return (
         <ol className="gd-list" role="list">
@@ -172,6 +177,17 @@ function Body({ s, faces }: { s: GuideSection; faces: Record<string, Face> }) {
       return <Teams groups={s.groups} faces={faces} />;
     case "sets":
       return <Sets sets={s.sets} faces={faces} />;
+    case "switch":
+      return (
+        <GuideSwitch
+          sectionId={s.id}
+          label={s.title}
+          options={s.options.map(({ id, label, sub }) => ({ id, label, sub }))}
+          panels={s.options.map((o) => (
+            <Rows key={o.id} rows={o.rows} />
+          ))}
+        />
+      );
   }
 }
 
