@@ -65,11 +65,13 @@ One whole-branch review on Opus at xhigh effort (`9ca5851..254ed8b`): 0 Critical
 15. **The 4.0 header colour that flips between captures is left for its own look.** It flips pink and orange between runs of one build, so it is not CSS. It may be a real intermittent bug in `VersionPage`.
     - Cost if wrong: an occasional wrong header colour on `/version#4-0`.
 
-### Deferred minors
+### Deferred minors, then fixed
 
-1. No test pins the Try again row as a `<button>` that calls `retry()`. `old-layer.test.ts` lacks the `og-` className check and misses an unquoted `Jost`.
-2. The 404 rows put a `<p>` inside a `<button>` (`LostPage.tsx`); a block `<span>` is valid.
-3. `select.css` keeps a dead `body:not(.rs)` rule and three comments that blame deleted sheets.
-4. Style-snap captures don't reset localStorage, so the hero pick leaks between runs. `diff.mjs` doesn't count files only the second run has.
-5. The dead countdown boot (about 1.4 KB of inline script on every page) waits for its own removal.
-6. The top bar's search button probably has the same Safari opener gap.
+Tom said "Fix the minors first", so all six are fixed, each test-first:
+
+1. The Try again row is pinned as a `<button>` that calls `retry()`. `old-layer.test.ts` also catches an unquoted old font name and any `og-` class. (`e8380b0`)
+2. The 404 row hints are block `<span>`s, so the buttons hold only phrasing content. A snapshot of the 404 at all 7 sizes matches the old one. (`103bdfb`)
+3. `select.css` lost the dead `body:not(.rs)` rule and the comments that blamed deleted sheets. (`bbd9a87`)
+4. Style-snap clears localStorage and sessionStorage before each capture, and `diff.mjs` counts files only the second run has. (`2bb13b6`)
+5. The dead countdown boot is gone: the inline script on every page, `lib/countdown-boot.ts`, its CSS rule and its test. (`308a1e9`)
+6. The top bar's search link passes itself as the opener, like the 404's Search. (`7d263f4`)
