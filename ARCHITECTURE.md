@@ -13,7 +13,7 @@ Onboarding spec for AI coding sessions. Dense by design. IDs like H1/M4 refer to
 |---|---|
 | `app/` | App Router routes; one `page.tsx` per route plus route-local CSS. `layout.tsx` = fonts, global CSS, nav, footer, two inline boot scripts. |
 | `app/characters/[slug]/` | The only dynamic route: `generateStaticParams` from `characterSlugs()`, `dynamicParams = false` (63 pages). |
-| `app/search-index.json/route.ts` | `force-static` GET, emitted as a file (~350 entries, ~60 KB): Resonators, guides, live/upcoming events, signature weapons, echo sets, outfits, glossary terms. The command palette fetches it on first open. |
+| `app/search-index.json/route.ts` | `force-static` GET, emitted as a file (~350 entries, ~60 KB): Resonators, guides, live/upcoming events, signature weapons, echo sets, outfits, glossary terms. The Menu's search fetches it on first open. |
 | `app/sitemap.ts`, `robots.ts`, `manifest.ts` | Static metadata routes. The sitemap's route list is hand-maintained. |
 | Routes (Dec 3, 2026) | `/`, `/banners` (`#phase-N`, `#who`, `#afford`, `#reruns`), `/events`, `/news`, `/characters` (`#tiers`) and `/characters/<slug>`, `/version` (`#<live>`, `#4-0`), `/teams`, `/outfits`, the guides (`/beginner`, `/leaks`, `/glossary`, `/echo-sets`, `/graphics-settings`, `/solaris-endings`, `/calamity-effigy`, `/endstate-matrix`, `/lahai-roi-blocks`, `/whimpering-wastes`). Retired routes redirect in both `next.config.js` and `vercel.json`; `tests/redirects.test.ts` lists plan 8's eight and checks each lands. |
 | `app/*.css` | `select.css` is the one global sheet (tokens and base rules); page sheets (`*-select.css`) are imported by their routes; `lost.css` styles the 404 and error pages. See DESIGN.md. |
@@ -32,7 +32,7 @@ Onboarding spec for AI coding sessions. Dense by design. IDs like H1/M4 refer to
 | File | Loader | Consumed by |
 |---|---|---|
 | `banners.json` (`_meta`, `nextVersion`, `banners[]`, `selectors[]`, `history[]`) | `lib/data.ts` | home, `/banners`, `/version`, `[slug]` banner labels, the workflow |
-| `events.json` | `lib/data.ts` (`events`, `eventById`) | home, `/events` (`EventsBoard`), `/endstate-matrix`, `/lahai-roi-blocks`, the workflow |
+| `events.json` | `lib/data.ts` (`events`, `eventById`) | home, `/events` (`EventsPage`), `/endstate-matrix`, `/lahai-roi-blocks`, the workflow |
 | `codes.json` (`active[]` only) | `lib/data.ts` `activeCodes` | home and News (`CodeTile` in `components/HomeCodes.tsx`) |
 | `codes-excluded.json` (`excluded[]`, `expired[]`) | none (check-data only) | blocklist: an active code listed here fails the build |
 | `outfits.json`, `version-notes.json`, `launch.json` | `lib/data.ts` / direct import | `/outfits`; `/version`'s live tab (notes, `LaunchChecklist`, cosmetics) |
@@ -43,12 +43,12 @@ Onboarding spec for AI coding sessions. Dense by design. IDs like H1/M4 refer to
 | `prefarm.json` (`guides: []` today) | `lib/prefarm.ts` | home, `[slug]`, planner, version (`prefarmHref` → `/characters/<slug>#farming`) |
 | `convene-rules.json` | `lib/pulls.ts` | `/banners` calculator, Can you afford it? (published ceilings only; validated by check-data) |
 | `tier-order.json` | `lib/tier-rank.ts`, check-data | Prydwen tier order; an unknown tier fails the check and ranks last at runtime |
-| `characters-roster.json` | dead at runtime | none (`lib/guides.ts` is types only) |
+| `characters-roster.json` | dead at runtime | none |
 
 ## 3. `lib/` modules
 - `data.ts`: JSON → typed exports. **`BUILD_NOW`** (`WUWA_BUILD_NOW` env or `Date.now()`), `statusFromDates()`, `activeBanners`, `upcomingBanners`, `activeEvents`, `nextVersionPending`, `nextVersionLaunched()`, `versionNow()`, empty-state copy. Re-exports `dates.ts`.
 - `dates.ts`: pure, **no JSON imports**, safe for client bundles. Server-time formatters (`Asia/Shanghai`), viewer-local formatters (client-only), `formatSpan`, `nextDailyReset` / `nextWeeklyReset`, `SERVER_OPTIONS` (America −5, Europe +1, Asia +8).
-- `countdown-boot.ts`: minified inline `window.__cd` that fills countdown placeholders before first paint. Mirrors the `dates.ts` reset math.
+- `countdown-boot.ts`: minified inline `window.__cd` for `[data-cd]` countdown placeholders before first paint. No page renders one since `CdBoot` was deleted (plan 8 round 2), so it is dead until removed.
 - `characters.ts` + `character-schema.ts`: the record types, `getCharacter`, loose `getCharacterByName` (strips non-alphanumerics), `CharacterHubTile` DTO (slim client payload), `isPreRelease`.
 - `teams.ts` / `teams-wire.ts`: builds `TeamsModel` and **throws at build** on unknown member names, a member count ≠ 3, or a bad badge tone. Members are positional `[Main DPS, Sub-DPS, Support]`. The wire format dedupes characters into a `cast` map.
 - `tiers.ts`: joins Prydwen and editorial tiers; `tierFor(slug)` is the site-wide source of truth for tiers (`tier_badge` in character files is stale). Ranking lives in `tier-rank.ts` (`tierRank`, `byTier`, `bestPlacement`), used by `tiers.ts`.
@@ -57,9 +57,9 @@ Onboarding spec for AI coding sessions. Dense by design. IDs like H1/M4 refer to
 - `search.ts`: palette matching (`normalize`, `scoreItem`, `searchGrouped`, `defaultGroups`); `search-index.ts` builds the index; `site-pages.ts` lists non-nav pages.
 - `echo-sets.ts` / `glossary.ts`: the /echo-sets and /glossary content as data (pages render it; search indexes it; `echo-guide.ts` derives its anchors from it).
 - `roster.ts` + `components/useRoster.ts`: validated roster parse/serialize, cross-tab sync. `url.ts`: `sourceHost` (never throws).
-- `renders.ts`: `thumbFor` / `fullRender` srcset builders. `images.ts`: splash srcset convention.
+- `renders.ts`: `thumbFor` / `fullRender` srcset builders.
 - `nav.ts`: **single source** for nav, More sheet, footer and palette (`NAV_ITEMS`, `MOBILE_PRIMARY`, `DESKTOP_PRIMARY`, `SEARCH_EVENT`).
-- `theme-mode.ts` (+ boot script), `site-element.ts` (`--el` accent ownership), `elements.ts` (element colours), `v4-cast.ts` / `archive.ts` (hard-coded 4.0 home content), `prefarm.ts`, `echo-guide.ts`, `guides.ts` (types only in practice).
+- `elements.ts` (element colours), `v4-cast.ts` (the 4.0 cast, read by `version-page.ts`), `prefarm.ts`, `echo-guide.ts`. `--el` is owned by `Shell` (the hero pick).
 
 ## 4. End-to-end data flow
 ```
@@ -80,7 +80,7 @@ Browser: HTML paints → inline <head> scripts run while parsing:
 → hydration (useNow() returns null, so it matches the server HTML)
 → shared 1 s clock starts (components/useNow.ts; pauses when the tab is hidden)
 → islands re-derive time state on the client: countdowns, CodeTile expiry filter,
-  EventsBoard live/soon/ended, the Home hero, TeamsExplorer rotation notes
+  Events live/soon/ended, the Home hero, TeamsExplorer rotation notes
 → user state: localStorage roster / pulls / hero pick / news seen; URL hash deep links
 ```
 - **Two clocks:** the build clock decides structure (which sections and banner exist in the HTML); the view clock decides labels inside islands. Anything structural goes stale until the next rebuild. That is why the workflow exists.
@@ -142,7 +142,7 @@ $env:WUWA_BUILD_NOW="2026-12-22T12:00:00+08:00"; npm run build   # preview anoth
 | Build clock vs view clock (`lib/data.ts`, every home section) | Structural state is frozen until the next rebuild; correctness depends on the workflow firing. |
 | `.github/workflows/rebuild-at-phase-boundaries.yml` | Inline Python boundary math; bad dates are skipped with a warning instead of killing the run. Edit with care: it is the only thing that rebuilds the site at phase flips. |
 | `lib/countdown-boot.ts` | Minified duplicate of the date math; aborts the whole root if reel column count ≠ digit count (e.g. ≥100 days); silent `catch`. |
-| URL-hash handlers (`Wardrobe.tsx`, `TeamsExplorer.tsx`, `EventsBoard.tsx`) | Must read the hash through `hashId()` after hydration; `app/error.tsx` is the last-resort boundary. |
+| URL-hash handlers (`Wardrobe.tsx`, `TeamsExplorer.tsx`, `BannersPage.tsx`, `PauseMenu.tsx`) | Must read the hash through `hashId()` after hydration; `app/error.tsx` is the last-resort boundary. |
 | Name resolution | Several slug strategies; banner names like `"Yangyang: Xuanling"` need `getCharacterByName` (a test checks every banner 5-star resolves). |
 | Hard-coded version content | `lib/v4-cast.ts`, `sitemap.ts` route list. |
 | Overlapping phases | Estimated phase times can overlap (3.8: phase 2 starts 6 h before phase 1 ends). check-data warns; the site leads with the newest live phase. |

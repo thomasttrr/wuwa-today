@@ -4,7 +4,8 @@ One system, built like a game's character select. Each page opens on a
 header in the current character's element colour, and its content sits on a
 dark slate page below. Since plan 8 round 2 (Dec 3, 2026) the old
 "Resonance / Aftermath" layer is gone: no old sheet, font or component is
-left, and `tests/old-layer.test.ts` keeps it that way.
+left. `tests/old-layer.test.ts` keeps the old sheets, fonts and body class out, and
+`tests/reachable.test.ts` fails on any file nothing imports.
 
 ## Principles
 
@@ -15,7 +16,10 @@ left, and `tests/old-layer.test.ts` keeps it that way.
    sentence case; numbers sit in the text, not in big stat tiles.
 3. **Solid surfaces.** No glass (`backdrop-filter`), no gradients, no heavy
    shadows; a shadow appears only on a focus ring. `tests/plan8-css.test.ts`
-   enforces this on every Option A sheet.
+   enforces this on the plan 8 sheets and on `select.css`'s shared kit
+   (`.skip`, `.ft`, `.rail`, `.sheet`, `.cards`). One exception is kept on
+   purpose: the faint radial glow on `body.rs::before`, which Home and the
+   scrollbar gutters show.
 4. **Two fonts.** Dela Gothic One for display (`--font-display`), Zen Kaku
    Gothic New for everything else (`--font-body`). Both are self-hosted
    latin subsets (`next/font/local` in `app/layout.tsx`).
@@ -39,7 +43,9 @@ left, and `tests/old-layer.test.ts` keeps it that way.
 Under the tokens, `select.css` keeps the base rules from the old layer that
 pages still lean on (box sizing, body, links, `main` and `.container`
 padding, heading sizes, focus ring, selection, the open-dialog scroll lock,
-reduced motion, the countdown boot's `[data-cd-v]::before`).
+reduced motion). It also still has the countdown boot's
+`[data-cd-v]::before`, which is dead: no page renders a countdown
+placeholder any more.
 
 ## Sheets
 
@@ -64,6 +70,9 @@ Version's and Teams' rows), and the route folders' `*-select.css`
 
 `scripts/style-snap/` records every element's computed style on 21 routes
 at the 7 test sizes and diffs two runs (`node scripts/style-snap/diff.mjs`).
-Run `.claude/launch.json`'s `snap` server, then open `/__snap?run=<name>`.
+Build, run `node scripts/style-snap/serve.mjs out 4320 .superpowers/snaps`,
+then open `http://localhost:4320/__snap?run=<name>` (`&only=` takes an exact,
+comma-separated route list; write `#` as `%23`). Runs land in the
+git-ignored `.superpowers/snaps/`.
 Capture twice before a change to learn the timing noise (clock text, the
 Home hero's entrance, tab fades, lazy thumbnails).
