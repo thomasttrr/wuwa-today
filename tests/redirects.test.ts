@@ -15,6 +15,9 @@ const RETIRED: [string, string][] = [
   ["/beginner/convene-guide", "/beginner#convene"],
   ["/beginner/first-teams", "/beginner#first-teams"],
   ["/beginner/mistakes", "/beginner#mistakes"],
+  ["/phase-2", "/banners#phase-2"],
+  ["/save-for-40", "/banners#afford"],
+  ["/pre-farm", "/banners"],
 ];
 
 describe("plan 8's redirects", () => {

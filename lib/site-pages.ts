@@ -13,11 +13,9 @@ export interface SitePage {
 }
 
 export const GUIDE_PAGES: SitePage[] = [
-  { href: "/banners#afford", label: "Pull calculator", hint: "Can you afford it? Astrite, Tides, pity, 50/50", keywords: "gacha convene guarantee worst case budget pull planner" },
+  { href: "/banners#afford", label: "Pull calculator", hint: "Can you afford it? Astrite, Tides, pity, 50/50", keywords: "gacha convene guarantee worst case budget pull planner save for 4.0 skip" },
   { href: "/banners#who", label: "Who to pull", hint: "One pick per kind of account, new to veteran", keywords: "pull planner f2p low spend veteran recommendation" },
-  { href: "/phase-2", label: "Phase 2 reruns", hint: "Xuanling, Suisui, Hiyuki kits, weapons, pre-farm", keywords: "banner december" },
   { href: "/version#4-0", label: "Version 4.0", hint: "Embers of the Everbright: date, trailer, Resonators", keywords: "4.0 release upcoming" },
-  { href: "/save-for-40", label: "Save for 4.0", hint: "What to save and what a guarantee costs", keywords: "astrite pity skip" },
   { href: "/calamity-effigy", label: "Calamity Effigy", hint: "Tactical Hologram: Sparring — unlock, rewards, teams", keywords: "endgame mode" },
   { href: "/endstate-matrix", label: "Endstate Matrix", hint: "Adversity Vanguard phases, rewards, teams", keywords: "endgame mode" },
   { href: "/whimpering-wastes", label: "Whimpering Wastes", hint: "Current cycle, Golden Tokens, best teams", keywords: "endgame mode" },

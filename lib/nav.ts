@@ -2,7 +2,7 @@
  * Single source of truth for site sections. The nav, the More sheet, the
  * footer and the search palette all read from here so they never drift.
  */
-export type NavGroup = "Live" | "Characters & builds" | "Plan" | "Learn";
+export type NavGroup = "Live" | "Characters & builds" | "Learn";
 
 /** The five pages on the dock, by their icon. */
 export type DockIcon = "home" | "banners" | "events" | "news" | "characters";
@@ -32,13 +32,11 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/characters#tiers", label: "Tier list", group: "Characters & builds", hint: "Every Resonator by tier, on Characters" },
   { href: "/echo-sets", label: "Echo sets", group: "Characters & builds", hint: "Sonata effects and where to farm" },
   { href: "/outfits", label: "Outfits", group: "Characters & builds", hint: "Every outfit, accessory and skin" },
-  { href: "/save-for-40", label: "Save for 4.0", group: "Plan", hint: "What to save and what a guarantee costs" },
-  { href: "/pre-farm", label: "Pre-farm", group: "Plan", hint: "Materials ahead of release" },
   { href: "/beginner", label: "Beginner guide", short: "Beginner", group: "Learn", hint: "New to Solaris-3" },
   { href: "/glossary", label: "Glossary", group: "Learn", hint: "Game terms in plain words" },
 ];
 
-export const NAV_GROUPS: NavGroup[] = ["Live", "Characters & builds", "Plan", "Learn"];
+export const NAV_GROUPS: NavGroup[] = ["Live", "Characters & builds", "Learn"];
 
 export function isActiveHref(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);

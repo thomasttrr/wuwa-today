@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DOCK, NAV_ITEMS, dockSlot, hasBand, navLabel, pageName } from "@/lib/nav";
+import { DOCK, NAV_GROUPS, NAV_ITEMS, dockSlot, hasBand, navLabel, pageName } from "@/lib/nav";
 
 describe("dock", () => {
   it("has the five dock pages in order", () => {
@@ -25,9 +25,9 @@ describe("NAV_ITEMS", () => {
     expect(NAV_ITEMS.find((i) => i.href === "/news")).toMatchObject({ label: "News", group: "Live", dock: "news" });
   });
 
-  it("folds the Pull planner into Banners and plans with Save for 4.0", () => {
-    expect(NAV_ITEMS.some((i) => i.href === "/pull-planner")).toBe(false);
-    expect(NAV_ITEMS.find((i) => i.href === "/save-for-40")).toMatchObject({ label: "Save for 4.0", group: "Plan" });
+  it("has no Plan group: the Pull planner, Save for 4.0 and Pre-farm live on Banners", () => {
+    expect(NAV_GROUPS).toEqual(["Live", "Characters & builds", "Learn"]);
+    for (const href of ["/pull-planner", "/save-for-40", "/pre-farm"]) expect(NAV_ITEMS.some((i) => i.href === href), href).toBe(false);
   });
 
   it("folds the Tier list into Characters", () => {

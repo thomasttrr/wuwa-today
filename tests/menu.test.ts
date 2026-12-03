@@ -12,7 +12,7 @@ const items: SearchItem[] = [
 
 describe("menuSearch", () => {
   it("puts the best match on top", () => {
-    expect(menuSearch(items, "astrite").top?.href).toBe("/save-for-40");
+    expect(menuSearch(items, "astrite").top?.href).toBe("/banners#afford");
     expect(menuSearch(items, "lil").top?.label).toBe("Lily");
     expect(menuSearch(items, "tier").top?.href).toBe("/characters#tiers");
   });
@@ -34,7 +34,7 @@ describe("menuSearch", () => {
 describe("menuGroups", () => {
   it("lists every page under its group", () => {
     const g = menuGroups("3.8");
-    expect(g.map((x) => x.group)).toEqual(["Live", "Characters & builds", "Plan", "Learn"]);
+    expect(g.map((x) => x.group)).toEqual(["Live", "Characters & builds", "Learn"]);
     expect(g[0].items.map((i) => i.label)).toContain("Version 3.8");
     expect(g.flatMap((x) => x.items)).toHaveLength(NAV_ITEMS.length);
   });

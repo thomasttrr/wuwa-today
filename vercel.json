@@ -41,6 +41,21 @@
       "permanent": true
     },
     {
+      "source": "/phase-2",
+      "destination": "/banners#phase-2",
+      "permanent": true
+    },
+    {
+      "source": "/save-for-40",
+      "destination": "/banners#afford",
+      "permanent": true
+    },
+    {
+      "source": "/pre-farm",
+      "destination": "/banners",
+      "permanent": true
+    },
+    {
       "source": "/guides",
       "destination": "/characters",
       "permanent": true

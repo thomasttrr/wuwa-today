@@ -15,7 +15,7 @@ import {
 const input = (over: Partial<PullInput>): PullInput => ({ ...DEFAULT_INPUT, ...over });
 
 describe("the published rules", () => {
-  it("are the ones /save-for-40 states", () => {
+  it("are the ones Banners' calculator plans on", () => {
     expect(RULES.astritePerPull).toBe(160);
     expect(RULES.resonator).toMatchObject({ hardPity: 80, featuredChance: 0.5, guaranteeAfterLoss: true });
     expect(RULES.weapon).toMatchObject({ hardPity: 80, featuredChance: 1 });

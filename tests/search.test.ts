@@ -124,7 +124,7 @@ describe("the search index", () => {
     if (p === "/glossary") return termIds.has(hash.replace(/^term-/, ""));
     if (p === "/events") return questIds.has(hash);
     if (p === "/outfits") return outfitIds.has(hash);
-    if (p === "/banners") return hash === "afford" || hash === "who";
+    if (p === "/banners") return hash === "afford" || hash === "who" || /^phase-\d+$/.test(hash);
     if (p === "/characters") return hash === "tiers";
     if (p === "/version") return VERSION_ANCHORS.has(hash);
     if (p === "/beginner") return BEGINNER_ANCHORS.has(hash);
@@ -135,6 +135,14 @@ describe("the search index", () => {
     expect(GUIDE_PAGES).toContainEqual(expect.objectContaining({ href: "/version#4-0", label: "Version 4.0" }));
     for (const h of ["/version#3-8", "/version#4-0", "/version#vo-new", "/version#vo-codes", "/version#trailer", "/version#seven"]) expect(resolves(h), h).toBe(true);
     expect(resolves("/version-4-0")).toBe(false);
+  });
+
+  it("lands Banners' phase links and keeps the retired Plan pages out", () => {
+    for (const h of ["/banners#phase-1", "/banners#phase-2", "/banners#afford"]) expect(resolves(h), h).toBe(true);
+    for (const old of ["/phase-2", "/save-for-40", "/pre-farm"]) {
+      expect(resolves(old), old).toBe(false);
+      expect(GUIDE_PAGES.some((g) => g.href === old), old).toBe(false);
+    }
   });
 
   it("finds the four Beginner parts on the one Beginner guide", () => {

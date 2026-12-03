@@ -34,6 +34,10 @@ const nextConfig = {
       { source: "/beginner/convene-guide", destination: "/beginner#convene", permanent: true },
       { source: "/beginner/first-teams", destination: "/beginner#first-teams", permanent: true },
       { source: "/beginner/mistakes", destination: "/beginner#mistakes", permanent: true },
+      // The Plan pages folded into Banners: the phase rail, the calculator, the farm links.
+      { source: "/phase-2", destination: "/banners#phase-2", permanent: true },
+      { source: "/save-for-40", destination: "/banners#afford", permanent: true },
+      { source: "/pre-farm", destination: "/banners", permanent: true },
       // Retired /guides index -> character hub.
       { source: "/guides", destination: "/characters", permanent: true },
       // Pull guides -> character pages.
