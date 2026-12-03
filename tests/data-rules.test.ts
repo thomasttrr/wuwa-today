@@ -98,6 +98,15 @@ describe("checkBanners", () => {
     expect(r.errors.join()).toMatch(/nextVersion: launchAt is not a date/);
   });
 
+  it("flags a nextVersion block left at the live version", () => {
+    const r = createReport();
+    checkBanners({ _meta: { version: "4.0" }, banners: [], nextVersion: { version: "4.0", launchAt: "2026-12-22T00:00:00+08:00" } }, allFiles, r);
+    expect(r.errors.join()).toMatch(/nextVersion: version 4\.0 is already the live version; delete the nextVersion block/);
+    const ok = createReport();
+    checkBanners({ _meta: { version: "3.8" }, banners: [], nextVersion: { version: "4.0", launchAt: "2026-12-22T00:00:00+08:00" } }, allFiles, ok);
+    expect(ok.errors.join()).not.toMatch(/already the live version/);
+  });
+
   it("warns (does not fail) when phases overlap, naming the one the site leads with", () => {
     const r = createReport();
     checkBannerOverlaps(

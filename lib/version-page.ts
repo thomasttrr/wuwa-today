@@ -31,10 +31,17 @@ export const VERSION_PREVIEWS: readonly string[] = [V4_VERSION];
 /** "4.0" gives "4-0", the tab's id and hash. */
 export const tabHash = (version: string): string => version.replace(/\./g, "-");
 
+/** The next version, unless the block still names the live one: Muse moved
+ *  `_meta` to it and hasn't deleted the nextVersion block yet. */
+export function upcoming<T extends { version: string }>(next: T | null, live: string): T | null {
+  return next && next.version !== live ? next : null;
+}
+
 const hasTab = (next: Next, previews: readonly string[]): next is { version: string; launchAt: string } =>
   !!next?.launchAt && previews.includes(next.version);
 
-export function versionTabs(current: VersionSpan, next: Next, previews: readonly string[], now: number): VersionTab[] {
+export function versionTabs(current: VersionSpan, nextBlock: Next, previews: readonly string[], now: number): VersionTab[] {
+  const next = upcoming(nextBlock, current.version);
   const start = Date.parse(current.startsAt);
   const end = Date.parse(current.endsAt);
   const launch = hasTab(next, previews) ? Date.parse(next.launchAt) : Infinity;

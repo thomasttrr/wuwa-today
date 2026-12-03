@@ -117,6 +117,10 @@ export function checkBanners(file, ctx, r) {
   // nextVersion drives the home takeover, page kickers and a workflow boundary.
   const nv = file.nextVersion;
   if (nv) {
+    // Moving _meta to a version and deleting its nextVersion block go in one commit.
+    if (nv.version && nv.version === file._meta?.version) {
+      r.err("banners.json nextVersion", `version ${nv.version} is already the live version; delete the nextVersion block`);
+    }
     for (const k of ["launchAt", "revealAt"]) {
       if (nv[k] !== undefined && !isDate(nv[k])) r.err("banners.json nextVersion", `${k} is not a date: ${notDate(nv[k])}`);
     }

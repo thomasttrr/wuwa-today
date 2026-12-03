@@ -9,7 +9,7 @@ import { leakLead } from "@/lib/banners-page";
 import { buildHero, tileArtFor } from "@/lib/hero-data";
 import { getPrefarmGuide, prefarmHref } from "@/lib/prefarm";
 import type { IndexRow } from "@/lib/split-index";
-import { nextLaunchRow, VERSION_PREVIEWS } from "@/lib/version-page";
+import { nextLaunchRow, upcoming, VERSION_PREVIEWS } from "@/lib/version-page";
 import rendersData from "@/data/renders.json";
 import LaunchChecklist, { launchSectionActive } from "./LaunchChecklist";
 import VersionCodes from "./VersionCodes";
@@ -30,6 +30,9 @@ export const metadata: Metadata = {
    --------------------------------------------------------------------------- */
 
 const V = bannerMeta.version;
+/* The version after V. Null once Muse has moved `_meta` to it, even if the
+   nextVersion block hasn't been deleted yet, so there is never a second V tab. */
+const NEXT = upcoming(nextVersion ?? null, V);
 const phases = banners.filter((b) => b.version === V).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
 const versionStart = phases[0]?.startsAt ?? "";
 const versionEnd = phases[phases.length - 1]?.endsAt ?? "";
@@ -84,7 +87,7 @@ const renderSizes = render ? [...render.sizes].sort((a, b) => a.w - b.w) : [];
 const renderSrc = renderSizes[renderSizes.length - 1]?.file;
 const renderSrcSet = renderSizes.map((s) => `${s.file} ${s.w}w`).join(", ");
 
-const launchRow = nextLaunchRow(nextVersion ?? null, VERSION_PREVIEWS);
+const launchRow = nextLaunchRow(NEXT, VERSION_PREVIEWS);
 
 const LIVE_INDEX: IndexRow[] = [
   ...(launchSectionActive(BUILD_NOW) ? [{ id: "launch", label: "Launch checklist" }] : []),
@@ -315,7 +318,7 @@ function Live() {
 /** Version: the live version's sections, and the next version's preview tab while it has one. */
 export default function VersionRoute() {
   const hero = buildHero([V]);
-  const next = nextVersion ? { version: nextVersion.version, launchAt: nextVersion.launchAt } : null;
+  const next = NEXT ? { version: NEXT.version, launchAt: NEXT.launchAt } : null;
   const hasPreview = !!next?.launchAt && VERSION_PREVIEWS.includes(next.version);
   const ll = hasPreview ? leakLead() : null;
   const art = ll ? tileArtFor(ll.name) : null;
@@ -332,7 +335,7 @@ export default function VersionRoute() {
       liveIndex={LIVE_INDEX}
       previewIndex={hasPreview ? PREVIEW_40_INDEX : []}
       previewLead={ll && art ? { color: ll.color, art: art.art, face: art.face } : null}
-      previewTitle={nextVersion && hasPreview ? (nextVersion.title ?? `Version ${nextVersion.version}`) : null}
+      previewTitle={NEXT && hasPreview ? (NEXT.title ?? `Version ${NEXT.version}`) : null}
       buildNow={BUILD_NOW}
     />
   );

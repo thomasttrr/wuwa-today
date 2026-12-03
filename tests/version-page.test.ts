@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { formatServerWeekday, relSpan } from "../lib/dates";
-import { nextLaunchRow, openingTab, tabHash, versionTabs } from "../lib/version-page";
+import { nextLaunchRow, openingTab, tabHash, upcoming, versionTabs } from "../lib/version-page";
 
 const CURRENT = { version: "3.8", startsAt: "2026-11-12T09:41:00+08:00", endsAt: "2026-12-21T11:59:00+08:00" };
 const NEXT = { version: "4.0", launchAt: "2026-12-22T00:00:00+08:00" };
@@ -35,6 +35,17 @@ describe("the version rail", () => {
     const tabs = versionTabs({ version: "4.0", startsAt: NEXT.launchAt, endsAt: "2027-02-01T11:59:00+08:00" }, null, ["4.0"], LAUNCHED);
     expect(tabs).toHaveLength(1);
     expect(tabs[0]).toMatchObject({ id: "4-0", top: "Live now", preview: false });
+  });
+
+  it("after the move to 4.0, a nextVersion block left at 4.0 adds no second 4.0 tab", () => {
+    const four = { version: "4.0", startsAt: NEXT.launchAt, endsAt: "2027-02-01T11:59:00+08:00" };
+    const tabs = versionTabs(four, NEXT, ["4.0"], LAUNCHED);
+    expect(tabs).toHaveLength(1);
+    expect(tabs[0]).toMatchObject({ id: "4-0", top: "Live now", preview: false });
+    expect(upcoming(NEXT, "4.0")).toBeNull();
+    expect(upcoming(NEXT, "3.8")).toBe(NEXT);
+    expect(upcoming(null, "3.8")).toBeNull();
+    expect(nextLaunchRow(upcoming({ version: "4.1", launchAt: "2027-02-02T00:00:00+08:00" }, "4.1"), ["4.0"])).toBeNull();
   });
 
   it("never shows two Live now tabs", () => {
@@ -72,6 +83,14 @@ describe("the Version page's files", () => {
   it("never reads the banners-gated next version, so the 4.0 tab survives Muse adding 4.0's banners early", () => {
     const src = ["app/version/page.tsx", "app/version/VersionPage.tsx"].map((f) => fs.readFileSync(f, "utf8")).join(String.fromCharCode(10));
     expect(src).not.toMatch(/nextVersionPending|leakNext|nextVersionLaunched/);
+  });
+
+  it("reads the next version only through upcoming(), so a block left at the live version is ignored", () => {
+    const src = fs.readFileSync("app/version/page.tsx", "utf8");
+    // Code only: the import names it, and a comment may.
+    const code = src.replace(/^import .*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+    expect(code.match(/nextVersion[^\n)]*/g)).toEqual(["nextVersion ?? null, V"]);
+    expect(code).toMatch(/upcoming\(nextVersion \?\? null, V\)/);
   });
 });
 
