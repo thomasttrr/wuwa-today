@@ -5,6 +5,8 @@
  * (lib/echo-guide.ts) and the search palette. Each card renders at
  * /echo-sets#set-<id>.
  */
+import type { SetBuild } from "@/lib/guide";
+
 export interface MemberEcho {
   name: string;
   icon?: string;
@@ -24,7 +26,9 @@ export interface EchoSet {
   faces: string[];
   members: { cost: string; echoes: MemberEcho[] }[];
   farm: string;
-  stats: string;
+  /** The recommended loadouts, main slot first; the card finds each main
+   *  echo's icon among the members. Checked against the wearers' own pages. */
+  builds: Omit<SetBuild, "mainIcon">[];
 }
 
 export const ECHO_SETS: EchoSet[] = [
@@ -69,8 +73,21 @@ export const ECHO_SETS: EchoSet[] = [
       },
     ],
     farm: "Heart of Flames Tacet Field in the Simulacrum Nexus of Mengzhou (the 3.7 field for the two Electro sets), the Simulacrum Nexus Tacet Discord Nest, and overworld spawns of the member echoes across the Nexus. The 4-cost is the exception: Reminiscence: Suhsin the Inevitable drops from the Ordinance of the Inevitable weekly boss, unlocked through the 3.7 main story, not from any field.",
-    stats:
-      "4-3-3-1-1 layout. 4-cost: Crit DMG (Crit Rate if your weapon and substats leave the ratio short; the set, passives, and Crit weapons already supply a lot of Crit Rate). 3-costs: Electro DMG Bonus on both; the consensus member picks are Formrender and Soulfrayer. 1-costs: ATK% on both (Kernel Puppet: Joy and Fog Lionarch: Body are the usual picks). Substats: Crit Rate / Crit DMG first, then ATK% and Resonance Skill DMG, with roughly 120% Energy Regen as a comfort target on Hsin.",
+    builds: [
+      {
+        main: "Reminiscence: Suhsin the Inevitable",
+        slots: [
+          { cost: 4, stat: "Crit DMG", alt: "Crit Rate" },
+          { cost: 3, stat: "Electro DMG" },
+          { cost: 3, stat: "Electro DMG" },
+          { cost: 1, stat: "ATK%" },
+          { cost: 1, stat: "ATK%" },
+        ],
+        subs: "Crit Rate and Crit DMG first, then ATK% and Resonance Skill DMG.",
+        aim: "About 120% Energy Regen on Hsin.",
+        note: "Take Crit Rate on the 4-cost only if your weapon and substats leave the ratio short: the set, passives and Crit weapons already give a lot of it. The usual 3-costs are Formrender and Soulfrayer; the usual 1-costs are Kernel Puppet: Joy and Fog Lionarch: Body.",
+      },
+    ],
   },
   {
     id: "electric-reflection",
@@ -112,8 +129,21 @@ export const ECHO_SETS: EchoSet[] = [
       },
     ],
     farm: "The same route as Sworn Vigil: Heart of Flames Tacet Field in the Simulacrum Nexus, the Simulacrum Nexus Tacet Discord Nest, and overworld spawns in the Nexus. Farm one trip, build both Electro sets. The 4-cost again comes from the Ordinance of the Inevitable weekly boss.",
-    stats:
-      "4-3-3-1-1 layout. 4-cost: Crit Rate or Crit DMG, balanced for the wearer's own sub-DPS damage. 3-costs: Electro DMG Bonus on both. Soulfrayer is the standout main-slot-adjacent pick because its own Outro effect stacks another Electro buff on the incoming Resonator. 1-costs: ATK% on both. Aim for roughly 120% Energy Regen so the rotation never stalls.",
+    builds: [
+      {
+        main: "Reminiscence: Suhsin the Inevitable",
+        slots: [
+          { cost: 4, stat: "Crit Rate", alt: "Crit DMG" },
+          { cost: 3, stat: "Electro DMG" },
+          { cost: 3, stat: "Electro DMG" },
+          { cost: 1, stat: "ATK%" },
+          { cost: 1, stat: "ATK%" },
+        ],
+        subs: "Crit Rate and Crit DMG first, then Energy Regen, Resonance Skill DMG and ATK%.",
+        aim: "About 120% Energy Regen, so the rotation never stalls.",
+        note: "Balance Crit Rate and Crit DMG for the wearer's own sub-DPS damage. Soulfrayer is the standout 3-cost: its own Outro effect stacks another Electro buff on the incoming Resonator.",
+      },
+    ],
   },
   {
     id: "tinged-yearning",
@@ -155,8 +185,21 @@ export const ECHO_SETS: EchoSet[] = [
       },
     ],
     farm: "Heart of Stillness Tacet Field in the Simulacrum Nexus of Mengzhou, plus the Tacet Discord Nests in Mengzhou (up to 90 echoes a day without spending Waveplates, though drops are shared with Mengzhou's other Sonata Effects).",
-    stats:
-      "3-4-3-1-1 layout. Main echo: Formrender (3-cost; it headlines this set, so the 4-cost sits second). 4-cost: Healing Bonus (HP% is the alternate). 3-costs: Energy Regen on both. 1-costs: HP% on both. Aim for roughly 260% Energy Regen in total. These match the build numbers on Lily's page, checked against her live kit at the Version 3.8 launch.",
+    builds: [
+      {
+        main: "Formrender",
+        slots: [
+          { cost: 3, stat: "Energy Regen" },
+          { cost: 4, stat: "Healing Bonus", alt: "HP%" },
+          { cost: 3, stat: "Energy Regen" },
+          { cost: 1, stat: "HP%" },
+          { cost: 1, stat: "HP%" },
+        ],
+        subs: "Energy Regen first, then HP%, Crit Rate and Crit DMG.",
+        aim: "About 260% Energy Regen in total.",
+        note: "Formrender headlines this set, so the 3-cost takes the main slot and the 4-cost sits second. These match the build on [Lily's page](/characters/lily), checked against her live kit at the Version 3.8 launch.",
+      },
+    ],
   },
   {
     id: "feathered-trace",
@@ -196,8 +239,35 @@ export const ECHO_SETS: EchoSet[] = [
       },
     ],
     farm: "The Eastern Xuan Peaks and Western Fang Peaks Tacet Fields in Mengzhou (reached through the main quest \u201cThe Wind Before the Storm\u201d), plus Mengzhou's Tacet Discord Nests; the nest pool is shared with Mengzhou's other Sonata Effects.",
-    stats:
-      "Xuanling (damage): 4-3-3-1-1. 4-cost Crit Rate or Crit DMG, 3-costs Havoc DMG Bonus, 1-costs ATK%; substats Crit first, then Heavy Attack DMG and ATK%. Suisui (buffer): Energy Regen on every piece that can roll it, since her team buff scales with it and only maxes out at 250%+, with HP% comfort on the 1-costs.",
+    builds: [
+      {
+        label: "Xuanling, damage",
+        main: "Thousand-Puppet Pavilion",
+        slots: [
+          { cost: 4, stat: "Crit Rate", alt: "Crit DMG" },
+          { cost: 3, stat: "Havoc DMG" },
+          { cost: 3, stat: "Havoc DMG" },
+          { cost: 1, stat: "ATK%" },
+          { cost: 1, stat: "ATK%" },
+        ],
+        subs: "Crit Rate and Crit DMG first, then Heavy Attack DMG and ATK%.",
+        aim: "About 120% Energy Regen and a Crit ratio near 70:250.",
+      },
+      {
+        label: "Suisui, buffer",
+        main: "Forbidden Bastion",
+        slots: [
+          { cost: 3, stat: "Energy Regen" },
+          { cost: 4, stat: "Healing Bonus", alt: "HP%" },
+          { cost: 3, stat: "Energy Regen" },
+          { cost: 1, stat: "HP%" },
+          { cost: 1, stat: "HP%" },
+        ],
+        subs: "Energy Regen first, then HP% and flat HP.",
+        aim: "About 260% Energy Regen: the +25% team ATK caps at 250%.",
+        note: "Her team buff scales with Energy Regen, so every piece that can roll it does.",
+      },
+    ],
   },
   {
     id: "quiet-snowfall",
@@ -235,7 +305,19 @@ export const ECHO_SETS: EchoSet[] = [
       },
     ],
     farm: "The Mount Gjallar Tacet Field in Lahai-Roi (eastern Dimmr Plains, reached through the main quest \u201cStarlights from Yesterdays\u201d; the field also drops Reel of Spliced Memories), all Lahai-Roi Tacet Discord Nests, and overworld spawns, densest around Startorch Academy, the Upphaf Forest Ruins, and Dimmr Deep / Sealed Fissure.",
-    stats:
-      "4-3-3-1-1 layout. 4-cost: Crit Rate or Crit DMG. 3-costs: Glacio DMG Bonus on both. 1-costs: ATK% on both. Substats: Crit Rate / Crit DMG first, then ATK% and Resonance Liberation DMG.",
+    builds: [
+      {
+        main: "Reminiscence: Threnodian \u2013 Voidborne Construct",
+        slots: [
+          { cost: 4, stat: "Crit Rate", alt: "Crit DMG" },
+          { cost: 3, stat: "Glacio DMG" },
+          { cost: 3, stat: "Glacio DMG" },
+          { cost: 1, stat: "ATK%" },
+          { cost: 1, stat: "ATK%" },
+        ],
+        subs: "Crit Rate and Crit DMG first, then ATK% and Resonance Liberation DMG.",
+        aim: "About 120% to 130% Energy Regen on Hiyuki.",
+      },
+    ],
   },
 ];

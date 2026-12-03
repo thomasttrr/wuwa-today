@@ -6,7 +6,8 @@ import { ECHO_SETS, type EchoSet } from "@/lib/echo-sets";
    links and the search), each card at #set-<id>; then the new echoes and
    the farming plan. Old anchors #sets, #new-echoes and #farming stay. */
 
-const members = (s: EchoSet) => s.members.map((m) => `${m.cost}: ${m.echoes.map((e) => e.name).join(", ")}.`).join(" ");
+/** An echo's icon, found among the set's members. */
+const iconOf = (s: EchoSet, name: string) => s.members.flatMap((m) => m.echoes).find((e) => e.name === name)?.icon;
 
 const card = (s: EchoSet): SetCard => ({
   id: s.id,
@@ -17,12 +18,13 @@ const card = (s: EchoSet): SetCard => ({
   fivePc: s.fivePc,
   faces: s.faces,
   text: s.who,
-  details: [
-    { label: "Member echoes", text: members(s) },
-    { label: "Where to farm", text: s.farm },
-    { label: "Main stats", text: s.stats },
-  ],
+  builds: s.builds.map((b) => ({ ...b, mainIcon: iconOf(s, b.main) })),
+  members: s.members,
+  details: [{ label: "Where to farm", text: s.farm }],
 });
+
+/** The new echoes' icons, by name, from the sets that roll them. */
+const echoIcon = (name: string) => ECHO_SETS.map((s) => iconOf(s, name)).find(Boolean);
 
 export const guide: Guide = {
   title: "Echo sets",
@@ -52,31 +54,37 @@ export const guide: Guide = {
       rows: [
         {
           lead: "Reminiscence: Suhsin the Inevitable",
+          icon: echoIcon("Reminiscence: Suhsin the Inevitable"),
           tag: "4-cost",
           text: "Rolls Sworn Vigil or Electric Reflection. Cast to deal Electro DMG. In the main slot it grants the wearer +10% Electro DMG, plus another +10% for 30s after inflicting Electro Flare, gaining Unison, or triggering Unison Response. The main Echo for both new Electro sets: farm it from the Ordinance of the Inevitable weekly boss.",
         },
         {
           lead: "Formrender",
+          icon: echoIcon("Formrender"),
           tag: "3-cost",
           text: "Rolls Sworn Vigil or Tinged Yearning. Summons a Formrender dealing Fusion DMG; the wearer gains +10% Energy Regen while it sits in the main slot. CD 20s. The Energy Regen makes it a quiet support pick, and it is one of the two consensus 3-costs for Sworn Vigil builds.",
         },
         {
           lead: "Soulfrayer",
+          icon: echoIcon("Soulfrayer"),
           tag: "3-cost",
           text: "Rolls Sworn Vigil or Electric Reflection. Summons a Soulfrayer dealing Electro DMG 3 times. Casting Outro within 15s after summoning grants the incoming Resonator +12% Electro DMG Bonus for 15s. CD 20s. The support main-Echo pick for Electro Flare teams.",
         },
         {
           lead: "Skywatch Lancer",
+          icon: echoIcon("Skywatch Lancer"),
           tag: "3-cost",
           text: "Rolls Electric Reflection or Tinged Yearning. Summons a Skywatch Lancer to attack the target, dealing Aero DMG 6 times. CD 15s. Mostly a set piece for its two Sonatas. 3.7's new Phantom (shiny) Echo is Skywatch Lancer, for collectors.",
         },
         {
           lead: "Jade Nether Serpent",
+          icon: echoIcon("Jade Nether Serpent"),
           tag: "1-cost",
           text: "Rolls Sworn Vigil. Bombards the target with fireballs: five small Fusion DMG hits, then one larger one. CD 8s. A Sworn Vigil 1-cost filler with a fast, cheap skill.",
         },
         {
           lead: "Bloomburst Puppet",
+          icon: echoIcon("Bloomburst Puppet"),
           tag: "1-cost",
           text: "Rolls Sworn Vigil. Startles the target with a quick burst of Glacio DMG hits. CD 8s. The other new Sworn Vigil 1-cost; run whichever of the two rolls the better substats.",
         },

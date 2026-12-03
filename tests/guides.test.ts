@@ -15,7 +15,7 @@ import { eventById, questEvents } from "@/lib/data";
 import { ECHO_SETS } from "@/lib/echo-sets";
 import { GLOSSARY, termSlug } from "@/lib/glossary";
 import { formatServerDate, formatServerDay } from "@/lib/dates";
-import { checkGuide, chipGroups, groupAstrite, groupSub, guideFaceSlugs, type Guide, type GuideSection } from "@/lib/guide";
+import { buildLayout, checkGuide, chipGroups, groupAstrite, groupSub, guideFaceSlugs, type Guide, type GuideSection } from "@/lib/guide";
 import { buildTeamsModel } from "@/lib/teams";
 
 /* The guides' content (app/<guide>/guide.ts), checked against the data:
@@ -157,6 +157,51 @@ describe("the Echo sets guide", () => {
   });
   it("counts set faces among the guide's faces", () => {
     expect(guideFaceSlugs(echoSets)).toEqual(expect.arrayContaining(["hsin", "suoming", "hiyuki"]));
+  });
+  it("gives every set a build of five slots within the 12 cost cap", () => {
+    for (const c of section(echoSets, "sets", "sets").sets) {
+      expect(c.builds?.length, c.id).toBeGreaterThan(0);
+      for (const b of c.builds ?? []) {
+        expect(b.slots, c.id).toHaveLength(5);
+        expect(b.slots.reduce((n, x) => n + x.cost, 0), c.id).toBe(12);
+      }
+    }
+  });
+  it("puts a member of the set in each build's main slot, its cost first", () => {
+    for (const c of section(echoSets, "sets", "sets").sets) {
+      for (const b of c.builds ?? []) {
+        const group = c.members?.find((m) => m.echoes.some((e) => e.name === b.main));
+        expect(group, `${c.id}: ${b.main}`).toBeDefined();
+        expect(`${b.slots[0].cost}-cost`, c.id).toBe(group?.cost);
+        expect(b.mainIcon, c.id).toBe(group?.echoes.find((e) => e.name === b.main)?.icon);
+      }
+    }
+  });
+  it("writes each layout main slot first, with two builds for Feathered Trace", () => {
+    const sets = section(echoSets, "sets", "sets").sets;
+    const layouts = (id: string) => sets.find((c) => c.id === id)?.builds?.map(buildLayout);
+    expect(layouts("sworn-vigil")).toEqual(["4-3-3-1-1"]);
+    expect(layouts("tinged-yearning")).toEqual(["3-4-3-1-1"]);
+    expect(layouts("feathered-trace")).toEqual(["4-3-3-1-1", "3-4-3-1-1"]);
+    expect(sets.find((c) => c.id === "feathered-trace")?.builds?.map((b) => b.label)).toEqual(["Xuanling, damage", "Suisui, buffer"]);
+  });
+  it("shows every member echo with an icon from public/", () => {
+    for (const c of section(echoSets, "sets", "sets").sets) {
+      expect(c.members?.map((m) => m.cost), c.id).toEqual(["4-cost", "3-cost", "1-cost"]);
+      for (const e of (c.members ?? []).flatMap((m) => m.echoes)) {
+        expect(e.icon, e.name).toBeTruthy();
+        expect(fs.existsSync(path.join("public", e.icon ?? "")), e.icon).toBe(true);
+      }
+    }
+  });
+  it("keeps only the farm route as prose on a set card", () => {
+    for (const c of section(echoSets, "sets", "sets").sets) expect(c.details?.map((d) => d.label), c.id).toEqual(["Where to farm"]);
+  });
+  it("shows each new echo's icon", () => {
+    for (const r of section(echoSets, "new-echoes", "rows").rows) {
+      expect(r.icon, r.lead).toBeTruthy();
+      expect(fs.existsSync(path.join("public", r.icon ?? "")), r.icon).toBe(true);
+    }
   });
   it("is held to the copy rules on every set", () => {
     const bad: Guide = { ...echoSets, sections: [{ ...section(echoSets, "sets", "sets"), sets: [{ ...section(echoSets, "sets", "sets").sets[0], text: "a — b", faces: ["nobody"] }] }] };

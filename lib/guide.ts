@@ -20,6 +20,8 @@ export interface GuideRow {
   text: string;
   tag?: string;
   element?: string;
+  /** A small image beside the lead, from public/ (an echo's icon). */
+  icon?: string;
 }
 
 /** A reward line: "4,800 points" on the left, Astrite first on the right. */
@@ -51,8 +53,38 @@ export interface TeamGroup {
   rows: TeamRow[];
 }
 
+/** One slot of an echo loadout: its cost and the main stat to roll on it,
+ *  with the fallback drawn as "or <alt>". */
+export interface SetSlot {
+  cost: 1 | 3 | 4;
+  stat: string;
+  alt?: string;
+}
+
+/** A set's recommended loadout: five slots in order, the main slot first,
+ *  costing 12 between them. `label` names who it's for when a set carries
+ *  more than one build. */
+export interface SetBuild {
+  label?: string;
+  /** The echo for the main slot, and its icon. */
+  main: string;
+  mainIcon?: string;
+  slots: SetSlot[];
+  subs: string;
+  /** The Energy Regen or Crit target, when there is one. */
+  aim?: string;
+  note?: string;
+}
+
+/** A set's member echoes for one cost ("4-cost"), with their icons. */
+export interface SetMembers {
+  cost: string;
+  echoes: { name: string; icon?: string }[];
+}
+
 /** An Echo set: its icon and name, what it does, and who wears it. The card
- *  renders at #set-<id>. `details` are extra label and text rows. */
+ *  renders at #set-<id>. `builds` draw as slot strips, `members` as icon
+ *  rows; `details` are extra label and text rows. */
 export interface SetCard {
   id: string;
   name: string;
@@ -62,8 +94,18 @@ export interface SetCard {
   fivePc: string;
   faces: string[];
   text: string;
+  builds?: SetBuild[];
+  members?: SetMembers[];
   details?: { label: string; text: string }[];
 }
+
+/** The loadout as players write it, main slot first: "4-3-3-1-1". */
+export function buildLayout(b: SetBuild): string {
+  return b.slots.map((x) => x.cost).join("-");
+}
+
+/** The cost cap on a loadout's five echoes. */
+const BUILD_COST = 12;
 
 /** One view of a switch section: its label on the control, and its rows. */
 export interface SwitchOption {
@@ -289,6 +331,11 @@ export function checkGuide(
     if (s.kind === "sets") {
       for (const card of s.sets) {
         if (card.faces.length === 0) errors.push(`the set ${card.name} has no faces`);
+        for (const b of card.builds ?? []) {
+          if (b.slots.length !== 5) errors.push(`a build for ${card.name} has ${b.slots.length} slots; it needs 5`);
+          const cost = b.slots.reduce((n, x) => n + x.cost, 0);
+          if (cost !== BUILD_COST) errors.push(`a build for ${card.name} costs ${cost}; the cap is ${BUILD_COST}`);
+        }
         for (const f of card.faces) if (!known.faces.has(f)) errors.push(`no character for the face ${f}`);
       }
     }

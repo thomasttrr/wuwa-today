@@ -1,7 +1,17 @@
 import type { CSSProperties } from "react";
 import { ELEMENT_COLORS } from "@/lib/elements";
 import type { Face } from "@/lib/faces";
-import { groupSub, type GuideRow, type GuideSection, type RewardGroup, type SetCard, type TeamGroup } from "@/lib/guide";
+import {
+  buildLayout,
+  groupSub,
+  type GuideRow,
+  type GuideSection,
+  type RewardGroup,
+  type SetBuild,
+  type SetCard,
+  type SetMembers,
+  type TeamGroup,
+} from "@/lib/guide";
 import FaceTile from "./FaceTile";
 import GuideSwitch from "./GuideSwitch";
 import RichText from "./RichText";
@@ -22,6 +32,10 @@ function RowBody({ row }: { row: GuideRow }) {
   return (
     <>
       <span className="gd-lead">
+        {row.icon && (
+          // eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize
+          <img className="gd-lead-icon" src={row.icon} alt="" width={36} height={36} loading="lazy" decoding="async" />
+        )}
         <b>{row.lead}</b>
         <Tag row={row} />
       </span>
@@ -89,6 +103,88 @@ function Teams({ groups, faces }: { groups: TeamGroup[]; faces: Record<string, F
 
 /** Echo sets: icon and name, the role, the 2- and 5-piece bonuses, who
  *  wears it, then the text and any extra rows. Each card at #set-<id>. */
+/** A loadout as the game lays it out: five slots, the main one first and
+ *  holding the main echo's icon, then the main echo, substats and target. */
+function Build({ build, head }: { build: SetBuild; head: string }) {
+  const layout = buildLayout(build);
+  return (
+    <div className="gd-build">
+      <p className="gd-build-head">
+        <b>{head}</b>
+        <span className="gd-tag">{layout}</span>
+      </p>
+      <ol className="gd-slots" aria-label={`Echo slots, ${layout}`}>
+        {build.slots.map((x, i) => (
+          <li key={i} className={i === 0 ? "gd-slot is-main" : "gd-slot"}>
+            <span className="gd-slot-top">
+              <span className="gd-slot-cost">
+                {x.cost}
+                <span className="sr-only">-cost{i === 0 ? ", main slot" : ""}:</span>
+              </span>
+              {i === 0 && build.mainIcon && (
+                // eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize
+                <img src={build.mainIcon} alt="" width={26} height={26} loading="lazy" decoding="async" />
+              )}
+            </span>
+            <span className="gd-slot-stat">{x.stat}</span>
+            {x.alt && <span className="gd-slot-alt">or {x.alt}</span>}
+          </li>
+        ))}
+      </ol>
+      <dl className="gd-set-rows gd-build-rows">
+        <div>
+          <dt>Main echo</dt>
+          <dd>{build.main}</dd>
+        </div>
+        <div>
+          <dt>Substats</dt>
+          <dd>{build.subs}</dd>
+        </div>
+        {build.aim && (
+          <div>
+            <dt>Aim for</dt>
+            <dd>{build.aim}</dd>
+          </div>
+        )}
+      </dl>
+      {build.note && (
+        <p className="gd-build-note">
+          <RichText text={build.note} />
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** The set's member echoes, one row per cost, each echo its icon and name. */
+function Members({ groups }: { groups: SetMembers[] }) {
+  return (
+    <>
+      <p className="gd-set-for">Member echoes</p>
+      <dl className="gd-set-rows gd-members">
+        {groups.map((g) => (
+          <div key={g.cost}>
+            <dt>{g.cost}</dt>
+            <dd>
+              <ul className="gd-echoes" role="list">
+                {g.echoes.map((e) => (
+                  <li key={e.name}>
+                    {e.icon && (
+                      // eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize
+                      <img src={e.icon} alt="" width={32} height={32} loading="lazy" decoding="async" />
+                    )}
+                    <span>{e.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  );
+}
+
 function Sets({ sets, faces }: { sets: SetCard[]; faces: Record<string, Face> }) {
   return (
     <ul className="gd-sets" role="list">
@@ -121,6 +217,11 @@ function Sets({ sets, faces }: { sets: SetCard[]; faces: Record<string, Face> })
             <p className="gd-set-text">
               <RichText text={c.text} />
             </p>
+            {c.builds && c.builds.length > 1 && <p className="gd-set-for">Main stats</p>}
+            {c.builds?.map((b, i) => (
+              <Build key={b.label ?? i} build={b} head={c.builds!.length > 1 ? (b.label ?? `Build ${i + 1}`) : "Main stats"} />
+            ))}
+            {c.members && c.members.length > 0 && <Members groups={c.members} />}
             {c.details && c.details.length > 0 && (
               <dl className="gd-set-rows">
                 {c.details.map((r) => (

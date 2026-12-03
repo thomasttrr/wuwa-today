@@ -6,6 +6,7 @@ import { guide as lahai } from "@/app/lahai-roi-blocks/guide";
 import { guide as solaris } from "@/app/solaris-endings/guide";
 import { guide as wastes } from "@/app/whimpering-wastes/guide";
 import {
+  buildLayout,
   checkGuide,
   chipGroups,
   chipScrollLeft,
@@ -270,6 +271,44 @@ describe("checkGuide", () => {
 
   it("catches two switch options with one id", () => {
     expect(withSwitch(["a", "a"])).toEqual(["two options in What to pick use the id a"]);
+  });
+
+  const withBuild = (costs: number[]) =>
+    broken((g) => {
+      g.sections.push({
+        id: "sets",
+        chip: "Sets",
+        title: "Sets",
+        kind: "sets",
+        sets: [
+          {
+            id: "a",
+            name: "Set A",
+            icon: "/a.webp",
+            role: "Carry",
+            twoPc: "One.",
+            fivePc: "Two.",
+            faces: ["hsin"],
+            text: "Who.",
+            builds: [{ main: "Echo", slots: costs.map((cost) => ({ cost: cost as 1 | 3 | 4, stat: "ATK%" })), subs: "Crit." }],
+          },
+        ],
+      });
+    });
+
+  it("passes a set build of five slots that costs 12", () => {
+    expect(withBuild([4, 3, 3, 1, 1])).toEqual([]);
+    expect(withBuild([3, 4, 3, 1, 1])).toEqual([]);
+  });
+
+  it("catches a set build with the wrong slots or cost", () => {
+    expect(withBuild([4, 3, 3, 1])).toEqual(["a build for Set A has 4 slots; it needs 5", "a build for Set A costs 11; the cap is 12"]);
+    expect(withBuild([4, 4, 3, 1, 1])).toEqual(["a build for Set A costs 13; the cap is 12"]);
+  });
+
+  it("writes a build's layout main slot first", () => {
+    const slots = [3, 4, 3, 1, 1].map((cost) => ({ cost: cost as 1 | 3 | 4, stat: "ATK%" }));
+    expect(buildLayout({ main: "Formrender", slots, subs: "Crit." })).toBe("3-4-3-1-1");
   });
 
   it("wants exactly four facts", () => {

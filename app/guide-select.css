@@ -280,6 +280,43 @@ body.rs .gd-set-top h3 { margin: 0; letter-spacing: 0; color: var(--paper); font
 .gd-set-rows dd { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--grey-90); }
 .gd .gd-set-for { margin: 12px 0 8px; font-size: 13px; font-weight: 900; }
 .gd .gd-set-text { margin-top: 12px; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--grey-90); }
+/* A set's build: the five echo slots in the game's order. The main slot is
+   ruled in paper and holds the main echo's icon. */
+.gd-build { margin-top: 16px; }
+.gd-set-for + .gd-build { margin-top: 0; }
+.gd .gd-build-head { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 13px; line-height: 1.4; }
+.gd-build-head b { font-weight: 900; }
+.gd-slots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gd-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px 8px 10px;
+  border: 1.5px solid var(--grey-18);
+  border-radius: 10px;
+}
+.gd-slot.is-main { padding: 7.5px 7.5px 9.5px; border: 2px solid var(--paper); }
+.gd-slot-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 26px; }
+.gd-slot-cost { font-family: var(--font-display); font-size: 20px; line-height: 1; }
+.gd-slot-top img { flex: none; width: 26px; height: 26px; border-radius: 7px; background: var(--grey-11); }
+.gd-slot-stat { font-size: 13px; font-weight: 900; line-height: 1.25; overflow-wrap: break-word; }
+.gd-slot-alt { font-size: 12px; font-weight: 700; line-height: 1.25; color: var(--grey-64); }
+.gd-build-rows { margin-top: 10px; }
+.gd .gd-build-note { margin-top: 8px; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--grey-64); }
+/* Member echoes: each one its icon and its name, wrapping. */
+.gd-members { margin-top: 0; }
+.gd-echoes { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; }
+.gd-echoes li { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; line-height: 1.3; }
+.gd-echoes img { flex: none; width: 32px; height: 32px; border-radius: 8px; background: var(--grey-11); }
+.gd-lead-icon { flex: none; width: 36px; height: 36px; border-radius: 9px; background: var(--grey-11); }
 /* A switch: a segmented control over a few views, two to a row on phones. */
 .gd-seg {
   display: grid;
