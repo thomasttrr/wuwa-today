@@ -17,6 +17,8 @@ describe("the 404 and error pages", () => {
       expect(src, f).not.toMatch(/[—·→]/);
     }
     expect(fs.readFileSync("app/error.tsx", "utf8")).toMatch(/retry=\{/);
+    // Try again is a button that calls retry, not a link that reloads.
+    expect(fs.readFileSync("components/LostPage.tsx", "utf8")).toMatch(/<button type="button"[^>]*onClick=\{\(\) => retry\(\)\}[^>]*>\s*<b>Try again<\/b>/);
     const lost = fs.readFileSync("components/LostPage.tsx", "utf8");
     expect(lost).toMatch(/openSiteSearch\(e\.currentTarget\)/);
     expect(lost).toMatch(/className="lost"/);

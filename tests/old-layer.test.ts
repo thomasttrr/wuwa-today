@@ -73,6 +73,19 @@ describe("the old fonts and body class", () => {
     }
   });
 
+  const files = (dir: string, ext: RegExp): string[] =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(`${dir}/${e.name}`, ext) : ext.test(e.name) ? [`${dir}/${e.name}`] : []));
+
+  it("are named in no font-family, quoted or not", () => {
+    for (const f of [...files("app", /\.(css|tsx?)$/), ...files("components", /\.(css|tsx?)$/)])
+      expect(fs.readFileSync(f, "utf8"), f).not.toMatch(/font-?family["']?\s*:[^;}\n]*\b(Jost|Cormorant|Geist)/i);
+  });
+
+  it("leave no og- class on any element", () => {
+    for (const f of [...files("app", /\.tsx$/), ...files("components", /\.tsx$/)])
+      expect(fs.readFileSync(f, "utf8"), f).not.toMatch(/className=[^>]*\bog-[a-z]/);
+  });
+
   it("leave the base text in the site's own two fonts", () => {
     const css = rules("app/select.css");
     const font = (sel: string) => /font-family:\s*([^;]+)/.exec(find(css, sel).map((r) => r.body).join(";"))?.[1].trim();
