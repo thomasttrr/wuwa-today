@@ -1,18 +1,14 @@
-import fs from "node:fs";
-import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { defaultGroups, normalize, scoreItem, searchGrouped, type SearchItem } from "@/lib/search";
 import { buildEventSearchItems, buildSearchIndex } from "@/lib/search-index";
 import { NAV_ITEMS } from "@/lib/nav";
 import { GUIDE_PAGES } from "@/lib/site-pages";
+import { appRoutes, resolves } from "./resolves";
 import { ECHO_SETS } from "@/lib/echo-sets";
 import { ECHO_GUIDE_ANCHORS, echoGuideHref } from "@/lib/echo-guide";
 import { GLOSSARY, termSlug } from "@/lib/glossary";
 import { characters } from "@/lib/characters";
-import { bannerMeta, events, outfits, type GameEvent } from "@/lib/data";
-import { PREVIEW_40_INDEX } from "@/app/version/preview-40-data";
-import { tabHash } from "@/lib/version-page";
-import { guide as beginner } from "@/app/beginner/guide";
+import { outfits, type GameEvent } from "@/lib/data";
 
 const item = (label: string, over: Partial<SearchItem> = {}): SearchItem => ({ kind: "character", label, href: `/x/${label}`, hint: "", ...over });
 
@@ -89,47 +85,6 @@ describe("searchGrouped", () => {
 
 describe("the search index", () => {
   const index = buildSearchIndex();
-  const appRoutes = new Set<string>();
-  (function walk(dir: string, route: string) {
-    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (!ent.isDirectory()) {
-        if (ent.name === "page.tsx") appRoutes.add(route || "/");
-        continue;
-      }
-      if (ent.name.startsWith("[") || ent.name.startsWith("(") || ent.name.startsWith("_")) continue;
-      walk(path.join(dir, ent.name), `${route}/${ent.name}`);
-    }
-  })(path.resolve("app"), "");
-
-  const slugs = new Set(characters.map((c) => c.slug));
-  // Only quest events have a row on /events to land on.
-  const questIds = new Set(events.filter((e) => e.quest).map((e) => e.id));
-  const outfitIds = new Set(outfits.map((o) => o.id));
-  const setIds = new Set(ECHO_SETS.map((s) => s.id));
-  const termIds = new Set(GLOSSARY.flatMap((g) => g.terms.map(([t]) => termSlug(t))));
-  // Version: its tabs, the live sections (and their old vo- ids), the 4.0 preview's sections.
-  const LIVE = ["launch", "new", "banners", "changes", "events", "codes", "cosmetics"];
-  const VERSION_ANCHORS = new Set([tabHash(bannerMeta.version), "4-0", ...LIVE, ...LIVE.map((id) => `vo-${id}`), ...PREVIEW_40_INDEX.map((r) => r.id)]);
-
-  const BEGINNER_ANCHORS = new Set(beginner.sections.flatMap((s) => [s.id, ...(s.aliases ?? [])]));
-
-  /** Fails with the href when it points at a page or anchor that doesn't exist. */
-  function resolves(href: string): boolean {
-    const [p, hash] = href.split("#");
-    const char = /^\/characters\/([^/]+)$/.exec(p);
-    if (char) return slugs.has(char[1]) && (!hash || ["build", "teams", "farming", "pull-verdict"].includes(hash));
-    if (!appRoutes.has(p)) return false;
-    if (!hash) return true;
-    if (p === "/echo-sets") return setIds.has(hash.replace(/^set-/, ""));
-    if (p === "/glossary") return termIds.has(hash.replace(/^term-/, ""));
-    if (p === "/events") return questIds.has(hash);
-    if (p === "/outfits") return outfitIds.has(hash);
-    if (p === "/banners") return hash === "afford" || hash === "who" || /^phase-\d+$/.test(hash);
-    if (p === "/characters") return hash === "tiers";
-    if (p === "/version") return VERSION_ANCHORS.has(hash);
-    if (p === "/beginner") return BEGINNER_ANCHORS.has(hash);
-    return false;
-  }
 
   it("finds the 4.0 preview on Version, and the old Version anchors land", () => {
     expect(GUIDE_PAGES).toContainEqual(expect.objectContaining({ href: "/version#4-0", label: "Version 4.0" }));

@@ -5,7 +5,7 @@ Onboarding spec for AI coding sessions. Dense by design. IDs like H1/M4 refer to
 ## 0. Read first
 - **Next.js 16.4.6 / React 19.3.1 / TypeScript 5.9.3 (strict).** APIs differ from older training data. Per `AGENTS.md`, read `node_modules/next/dist/docs/` before writing Next code. `next dev` rewrites the `AGENTS.md` block and `next-env.d.ts`; that diff is expected.
 - **Static export** (`next.config.js: output: "export"`, `images.unoptimized`). No server runtime, no DB, no API routes at request time. Hosted on Vercel as static files from `out/`.
-- **Content is data:** game facts live in `data/*.json`, imported at build time. Editorial pages (leaks, version-4-0, phase-2, glossary, graphics-settings, echo-sets, solaris-endings, calamity-effigy) keep their copy inline in TSX.
+- **Content is data:** game facts live in `data/*.json`, imported at build time. Guide pages (beginner, leaks, glossary, graphics-settings, echo-sets, solaris-endings, calamity-effigy, endstate-matrix, lahai-roi-blocks, whimpering-wastes) keep their copy in `app/<route>/guide.ts`, drawn by `components/guide/GuidePage.tsx`; `checkGuide` in `lib/guide.ts` holds the copy rules. Version's 4.0 preview is hand-written in `app/version/Preview40.tsx`.
 - Product rules live in `README.md` (trust rules), `UPDATE_PLAYBOOK.md` (ops runbook), `DESIGN.md` (visual system), `data/README.md` (schemas, partly stale), `data/SOURCES.md` (provenance).
 
 ## 1. Directory map
@@ -15,6 +15,7 @@ Onboarding spec for AI coding sessions. Dense by design. IDs like H1/M4 refer to
 | `app/characters/[slug]/` | The only dynamic route: `generateStaticParams` from `characterSlugs()`, `dynamicParams = false` (63 pages). |
 | `app/search-index.json/route.ts` | `force-static` GET, emitted as a file (~350 entries, ~60 KB): Resonators, guides, live/upcoming events, signature weapons, echo sets, outfits, glossary terms. The command palette fetches it on first open. |
 | `app/sitemap.ts`, `robots.ts`, `manifest.ts` | Static metadata routes. The sitemap's route list is hand-maintained. |
+| Routes (Dec 3, 2026) | `/`, `/banners` (`#phase-N`, `#who`, `#afford`, `#reruns`), `/events`, `/news`, `/characters` (`#tiers`) and `/characters/<slug>`, `/version` (`#<live>`, `#4-0`), `/teams`, `/outfits`, the guides (`/beginner`, `/leaks`, `/glossary`, `/echo-sets`, `/graphics-settings`, `/solaris-endings`, `/calamity-effigy`, `/endstate-matrix`, `/lahai-roi-blocks`, `/whimpering-wastes`). Retired routes redirect in both `next.config.js` and `vercel.json`; `tests/redirects.test.ts` lists plan 8's eight and checks each lands. |
 | `app/*.css` | Global layers, imported by the layout in this order: `content` → `resonance` → `resonance-shared` → `guide-kit` → `theme-dark` → `aftermath` (last wins; Aftermath is the current look). |
 | `components/` | Shared UI. `"use client"` islands: countdowns, explorers, nav/palette, theme. Server components otherwise. |
 | `components/home/` | Home-only sections (`Am*` = Aftermath home): hero, sky/embers canvas, glance strip, events, timeline, archive. |
@@ -30,17 +31,17 @@ Onboarding spec for AI coding sessions. Dense by design. IDs like H1/M4 refer to
 ## 2. Data files → loaders → surfaces
 | File | Loader | Consumed by |
 |---|---|---|
-| `banners.json` (`_meta`, `nextVersion`, `banners[]`, `selectors[]`, `history[]`) | `lib/data.ts` | home, `/banners`, `/version`, `/pull-planner`, `[slug]` banner labels, the workflow |
+| `banners.json` (`_meta`, `nextVersion`, `banners[]`, `selectors[]`, `history[]`) | `lib/data.ts` | home, `/banners`, `/version`, `[slug]` banner labels, the workflow |
 | `events.json` | `lib/data.ts` (`events`, `eventById`) | home, `/events` (`EventsBoard`), `/endstate-matrix`, `/lahai-roi-blocks`, the workflow |
 | `codes.json` (`active[]` only) | `lib/data.ts` `activeCodes` | home (`AmGlance`, `HomeCodes`) |
 | `codes-excluded.json` (`excluded[]`, `expired[]`) | none (check-data only) | blocklist: an active code listed here fails the build |
-| `outfits.json`, `version-notes.json`, `launch.json` | `lib/data.ts` / direct import | `/outfits`; `/version` (notes, `LaunchCountdown`, `LaunchChecklist`) |
+| `outfits.json`, `version-notes.json`, `launch.json` | `lib/data.ts` / direct import | `/outfits`; `/version`'s live tab (notes, `LaunchChecklist`, cosmetics) |
 | `characters/*.json` (63) | `lib/characters.ts` (explicit import **and** `ALL[]` entry each) | hub, `[slug]`, search index, teams, tiers, planner, sitemap |
 | `renders.json` | `lib/renders.ts` (server-only) and `[slug]/page.tsx` | thumbs and full-body art everywhere |
 | `teams.json` | `lib/teams.ts` → `lib/teams-wire.ts` pack | `/teams` (`TeamsExplorer` unpacks) |
-| `tier-list-prydwen.json` + `tier-list.json` | `lib/tiers.ts` | `/tier-list`, `/banners`, `[slug]` |
+| `tier-list-prydwen.json` + `tier-list.json` | `lib/tiers.ts` | `/characters#tiers`, `/banners`, `[slug]` |
 | `prefarm.json` (`guides: []` today) | `lib/prefarm.ts` | home, `[slug]`, planner, version (`prefarmHref` → `/characters/<slug>#farming`) |
-| `convene-rules.json` | `lib/pulls.ts` | `/pull-planner` calculator (published ceilings only; validated by check-data) |
+| `convene-rules.json` | `lib/pulls.ts` | `/banners` calculator, Can you afford it? (published ceilings only; validated by check-data) |
 | `tier-order.json` | `lib/tier-rank.ts`, check-data | Prydwen tier order; an unknown tier fails the check and ranks last at runtime |
 | `characters-roster.json` | dead at runtime | none (`lib/guides.ts` is types only) |
 
@@ -133,8 +134,8 @@ $env:WUWA_BUILD_NOW="2026-12-22T12:00:00+08:00"; npm run build   # preview anoth
 - **New event:** append to `events.json` (offset timestamps, unique `id`) → art in `public/images/events/` → `npm run thumbs:events` (check-data fails on a missing thumb) → `npm run check`.
 - **Banner flip / new version:** follow `UPDATE_PLAYBOOK.md` §2–3 and "Between versions". Also update the code-pinned pieces: `lib/v4-cast.ts` (`V4_VERSION` gates the home takeover), and `app/pull-planner/page.tsx` `PLAN_VERSION` / `FIVE_STARS` / plans / `Availability` window.
 - **New route:** add `app/<route>/page.tsx`; add it to `lib/nav.ts` if navigable, otherwise to `lib/site-pages.ts` (a test fails if it's in neither), and to `app/sitemap.ts` (manual list).
-- **New convene rule change:** edit `data/convene-rules.json` (two sources, `checked` date) and the `/save-for-40` table; `tests/pulls.test.ts` pins the numbers.
-- **New redirect:** add it to both `next.config.js` and `vercel.json`.
+- **New convene rule change:** edit `data/convene-rules.json` (two sources, `checked` date); Banners' calculator reads it, and `tests/pulls.test.ts` pins the numbers.
+- **New redirect:** add it to both `next.config.js` and `vercel.json` (check-data fails when they disagree).
 
 ## 9. Fragile areas (touch with care)
 | Area | Why |
