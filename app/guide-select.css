@@ -214,7 +214,7 @@ body.rs .gd-link { color: inherit; text-decoration: underline; text-decoration-t
 .gd-team { padding: 14px 0; }
 .gd-team + .gd-team { border-top: 1.5px solid var(--grey-18); }
 .gd-team-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-.gd-team-top h4 { margin: 0; font-size: 17px; font-weight: 900; line-height: 1.25; }
+.gd-team-top h3, .gd-team-top h4 { margin: 0; font-size: 17px; font-weight: 900; line-height: 1.25; }
 .gd .gd-why { margin-bottom: 10px; font-size: 14px; font-weight: 500; line-height: 1.45; color: var(--grey-64); }
 .gd-faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .gd-face {

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMeta, websiteLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import { preload } from "react-dom";
 import Hero from "../components/home/Hero";
 import HomeFeed from "../components/home/HomeFeed";
@@ -7,12 +9,11 @@ import { defaultPick, heroArtSizes } from "../lib/hero";
 import { buildHero } from "../lib/hero-data";
 import "./home-select.css";
 
-export const metadata: Metadata = {
-  title: "WuWa Today — Wuthering Waves banners, codes & events",
-  description:
-    "Today in Wuthering Waves: live banners with countdowns, working redeem codes, active events, and daily/weekly reset timers. Updated daily.",
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMeta({
+  path: "/",
+  title: "WuWa Today: Wuthering Waves banners, codes, events",
+  description: "Today in Wuthering Waves: live banners with countdowns, working redeem codes, active events, and daily and weekly reset timers. Updated daily.", absolute: true,
+});
 
 /** Home: the character select, then the feed under it. Build time seeds
  *  every clock so the HTML matches on first paint. */
@@ -25,6 +26,7 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd data={websiteLd()} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

@@ -14,5 +14,11 @@ export default function PageError({ error, retry }: { error: unknown; retry: () 
     console.error(error);
   }, [error]);
 
-  return <LostPage title="This page hit a snag" sub="Something on it failed to load. Try again, or pick a page below." retry={retry} />;
+  return (
+    <>
+      {/* React hoists this into <head>: a failed render is never indexed. */}
+      <meta name="robots" content="noindex" />
+      <LostPage title="This page hit a snag" sub="Something on it failed to load. Try again, or pick a page below." retry={retry} />
+    </>
+  );
 }

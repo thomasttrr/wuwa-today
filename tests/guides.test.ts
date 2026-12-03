@@ -393,6 +393,6 @@ describe("facts kept from the old pages", () => {
 
   it("the Whimpering Wastes description dates the cycle from the data", () => {
     const w = buildTeamsModel().wastes;
-    expect(wastesDescription).toContain(`(${formatServerDay(w.resetStart)} – ${formatServerDate(w.resetEnd)})`);
+    expect(wastesDescription).toContain(`(${formatServerDay(w.resetStart)} to ${formatServerDate(w.resetEnd)})`);
   });
 });

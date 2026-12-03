@@ -46,11 +46,14 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://wuwa-today.vercel.app"),
   title: {
-    default: "WuWa Today — Wuthering Waves Banners, Codes & Events",
+    default: "WuWa Today: Wuthering Waves banners, codes, events",
     template: "%s | WuWa Today",
   },
   description:
-    "Your daily Wuthering Waves dashboard: current banners with countdowns, working redeem codes, active events, reset timers, and pull guides — updated every day.",
+    "Your daily Wuthering Waves dashboard: current banners with countdowns, working redeem codes, active events, reset timers and pull guides, updated every day.",
+  applicationName: "WuWa Today",
+  openGraph: { type: "website", siteName: "WuWa Today", locale: "en_US", images: [{ url: "/images/hsin-splash-1200.webp" }] },
+  twitter: { card: "summary_large_image", images: [{ url: "/images/hsin-splash-1200.webp" }] },
   keywords: ["Wuthering Waves", "WuWa", "banners", "redeem codes", "events", "pull guide", "countdown"],
   robots: { index: true, follow: true },
 };

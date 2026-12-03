@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import { bannerMeta, BUILD_NOW } from "@/lib/data";
 import { formatServerDay } from "@/lib/dates";
@@ -35,11 +37,11 @@ import VersionPage from "./VersionPage";
 import "../guide-select.css";
 import "./version-select.css";
 
-export const metadata: Metadata = {
-  title: `Wuthering Waves ${bannerMeta.version} overview, ${bannerMeta.versionTitle}: events, codes and what's new`,
+export const metadata: Metadata = pageMeta({
+  path: "/version",
+  title: `Wuthering Waves ${bannerMeta.version}: events, codes, what's new`,
   description: `Everything in Wuthering Waves Version ${bannerMeta.version}: the new Resonator, what changed, every event, the preview codes and the new cosmetics, on one page.`,
-  alternates: { canonical: "/version" },
-};
+});
 
 /* The live version's data (and which sections it draws) is assembled at
    build time in ./live-data.ts. Only the site's current version is built. */
@@ -269,19 +271,22 @@ export default function VersionRoute() {
   const art = ll ? tileArtFor(ll.name) : null;
 
   return (
-    <VersionPage
-      current={{ version: V, startsAt: versionStart, endsAt: versionEnd }}
-      title={bannerMeta.versionTitle}
-      next={next}
-      phases={hero.phases}
-      cast={hero.cast}
-      live={<Live />}
-      preview={hasPreview ? <Preview40 /> : null}
-      liveIndex={LIVE_INDEX}
-      previewIndex={hasPreview ? PREVIEW_40_INDEX : []}
-      previewLead={ll && art ? { color: ll.color, art: art.art, face: art.face } : null}
-      previewTitle={NEXT && hasPreview ? (NEXT.title ?? `Version ${NEXT.version}`) : null}
-      buildNow={BUILD_NOW}
-    />
+    <>
+      <JsonLd data={breadcrumbLd([{ name: "Version", path: "/version" }])} />
+      <VersionPage
+        current={{ version: V, startsAt: versionStart, endsAt: versionEnd }}
+        title={bannerMeta.versionTitle}
+        next={next}
+        phases={hero.phases}
+        cast={hero.cast}
+        live={<Live />}
+        preview={hasPreview ? <Preview40 /> : null}
+        liveIndex={LIVE_INDEX}
+        previewIndex={hasPreview ? PREVIEW_40_INDEX : []}
+        previewLead={ll && art ? { color: ll.color, art: art.art, face: art.face } : null}
+        previewTitle={NEXT && hasPreview ? (NEXT.title ?? `Version ${NEXT.version}`) : null}
+        buildNow={BUILD_NOW}
+      />
+    </>
   );
 }
