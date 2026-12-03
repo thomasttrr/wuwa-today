@@ -89,7 +89,7 @@ export default function TopBar({
   menuOpen = false,
 }: {
   onMenu(): void;
-  onSearch(): void;
+  onSearch(opener?: HTMLElement): void;
   menuOpen?: boolean;
 }) {
   const pathname = usePathname();
@@ -119,7 +119,7 @@ export default function TopBar({
           aria-haspopup="dialog"
           onClick={(e) => {
             e.preventDefault();
-            onSearch();
+            onSearch(e.currentTarget);
           }}
         >
           <Icon name="search" size={18} stroke={2.6} />

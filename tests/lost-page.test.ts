@@ -72,6 +72,12 @@ describe("the 404's Search button", () => {
     expect(got).toBe(button);
   });
 
+  it("works the same way for the top bar's search link", () => {
+    const bar = fs.readFileSync("components/shell/TopBar.tsx", "utf8");
+    expect(bar).toMatch(/onSearch\(e\.currentTarget\)/);
+    expect(bar).toMatch(/onSearch\(opener\?: HTMLElement\): void/);
+  });
+
   it("is wired from the row to the Shell's focus return", () => {
     expect(fs.readFileSync("components/LostPage.tsx", "utf8")).toMatch(/openSiteSearch\(e\.currentTarget\)/);
     expect(fs.readFileSync("components/shell/Shell.tsx", "utf8")).toMatch(/\.detail\??\.opener/);
