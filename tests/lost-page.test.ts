@@ -38,6 +38,15 @@ describe("the 404 and error pages", () => {
     expect(fs.readFileSync("app/guide-select.css", "utf8")).not.toMatch(/\.lost\b/);
   });
 
+  // A button may hold only phrasing content, so a row's hint is a span.
+  it("put only phrasing content inside a row", () => {
+    const lost = fs.readFileSync("components/LostPage.tsx", "utf8");
+    expect(lost.match(/<p[\s>]/g)?.length).toBe(1); // the header's sub line only
+    expect(lost.match(/<span className="lost-hint">/g)?.length).toBe(3);
+    const hint = rules("app/lost.css").filter((r) => r.selectors.includes(".lost .lost-row .lost-hint"));
+    expect(hint.map((r) => r.body).join(";")).toMatch(/display:\s*block/);
+  });
+
   it("let the Shell open search from a page", () => {
     expect(fs.readFileSync("components/shell/Shell.tsx", "utf8")).toMatch(/SITE_SEARCH_EVENT/);
   });

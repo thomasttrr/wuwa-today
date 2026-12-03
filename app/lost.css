@@ -59,7 +59,7 @@ body.rs .lost .lost-head h1 {
   text-underline-offset: 3px;
 }
 .lost .lost-row:hover b { text-decoration-thickness: 3px; }
-.lost .lost-row p { margin-top: 5px; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--grey-90); }
+.lost .lost-row .lost-hint { display: block; margin-top: 5px; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--grey-90); }
 
 @media (min-width: 1024px) {
   .lost { margin-top: -1.75rem; }

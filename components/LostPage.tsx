@@ -17,18 +17,18 @@ export default function LostPage({ title, sub, retry }: { title: string; sub: st
           {retry && (
             <button type="button" className="lost-row nf-focus" onClick={() => retry()}>
               <b>Try again</b>
-              <p>Load this page again</p>
+              <span className="lost-hint">Load this page again</span>
             </button>
           )}
           {lostLinks().map((l) => (
             <Link key={l.href} href={l.href} prefetch={false} className="lost-row nf-focus">
               <b>{l.label}</b>
-              <p>{l.hint}</p>
+              <span className="lost-hint">{l.hint}</span>
             </Link>
           ))}
           <button type="button" className="lost-row nf-focus" onClick={(e) => openSiteSearch(e.currentTarget)}>
             <b>Search</b>
-            <p>Every page and Resonator</p>
+            <span className="lost-hint">Every page and Resonator</span>
           </button>
         </div>
       </div>
