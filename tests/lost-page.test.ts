@@ -18,7 +18,7 @@ describe("the 404 and error pages", () => {
     }
     expect(fs.readFileSync("app/error.tsx", "utf8")).toMatch(/retry=\{/);
     const lost = fs.readFileSync("components/LostPage.tsx", "utf8");
-    expect(lost).toMatch(/openSiteSearch\(\)/);
+    expect(lost).toMatch(/openSiteSearch\(e\.currentTarget\)/);
     expect(lost).toMatch(/className="lost"/);
     expect(lost).not.toMatch(/[—·→]/);
   });
@@ -38,5 +38,31 @@ describe("the 404 and error pages", () => {
 
   it("let the Shell open search from a page", () => {
     expect(fs.readFileSync("components/shell/Shell.tsx", "utf8")).toMatch(/SITE_SEARCH_EVENT/);
+  });
+});
+
+describe("the 404's Search button", () => {
+  // Safari does not focus a button on click, so the Shell can't read the
+  // opener from document.activeElement; the button passes itself.
+  it("hands the Shell the button that opened search", async () => {
+    const { openSiteSearch, SITE_SEARCH_EVENT } = await import("../components/shell/site-search");
+    const target = new EventTarget();
+    const g = globalThis as { window?: unknown };
+    const before = g.window;
+    g.window = target;
+    let got: unknown;
+    target.addEventListener(SITE_SEARCH_EVENT, (e) => (got = (e as CustomEvent).detail?.opener));
+    const button = { id: "search-row" };
+    try {
+      openSiteSearch(button as unknown as HTMLElement);
+    } finally {
+      g.window = before;
+    }
+    expect(got).toBe(button);
+  });
+
+  it("is wired from the row to the Shell's focus return", () => {
+    expect(fs.readFileSync("components/LostPage.tsx", "utf8")).toMatch(/openSiteSearch\(e\.currentTarget\)/);
+    expect(fs.readFileSync("components/shell/Shell.tsx", "utf8")).toMatch(/\.detail\??\.opener/);
   });
 });

@@ -84,8 +84,8 @@ export default function Shell({
     returnTo.current = menuLink();
     setMenu((m) => ({ open: !(m.open && m.path === pathname), search: false, path: pathname }));
   }, [pathname]);
-  const openSearch = useCallback(() => {
-    const a = document.activeElement;
+  const openSearch = useCallback((opener?: HTMLElement | null) => {
+    const a = opener ?? document.activeElement;
     // Already open: the menu moves focus to its own search box.
     if (!(a instanceof HTMLElement && a.closest(".pm"))) {
       returnTo.current = a instanceof HTMLElement && a !== document.body ? a : menuLink();
@@ -96,8 +96,9 @@ export default function Shell({
   useMenuShortcut(openSearch);
   // A page's own Search button (the 404) asks for the menu's search.
   useEffect(() => {
-    window.addEventListener(SITE_SEARCH_EVENT, openSearch);
-    return () => window.removeEventListener(SITE_SEARCH_EVENT, openSearch);
+    const onAsk = (e: Event) => openSearch((e as CustomEvent<{ opener?: HTMLElement }>).detail?.opener);
+    window.addEventListener(SITE_SEARCH_EVENT, onAsk);
+    return () => window.removeEventListener(SITE_SEARCH_EVENT, onAsk);
   }, [openSearch]);
 
   // Where you were: the last scroll position, and whether a dock tap is

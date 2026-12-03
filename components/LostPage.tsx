@@ -26,7 +26,7 @@ export default function LostPage({ title, sub, retry }: { title: string; sub: st
               <p>{l.hint}</p>
             </Link>
           ))}
-          <button type="button" className="lost-row nf-focus" onClick={() => openSiteSearch()}>
+          <button type="button" className="lost-row nf-focus" onClick={(e) => openSiteSearch(e.currentTarget)}>
             <b>Search</b>
             <p>Every page and Resonator</p>
           </button>
