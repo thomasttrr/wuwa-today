@@ -65,7 +65,7 @@ body {
 body.rs {
   background: #15171d;
   color: #ece6da;
-  font-family: var(--font-jost), "Jost", "Futura", system-ui, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   font-variant-numeric: lining-nums;
   transition: --el 900ms cubic-bezier(0.22, 1, 0.36, 1), background-color 600ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -103,12 +103,12 @@ h1 { font-size: clamp(2.1rem, 1.6rem + 2vw, 3.1rem); margin: 0 0 0.5rem; font-we
 h2 { font-size: clamp(1.55rem, 1.3rem + 1vw, 2rem); margin: 2.25rem 0 0.9rem; font-weight: 600; }
 h3 { font-size: 1rem; margin: 1.25rem 0 0.5rem; font-weight: 700; }
 body.rs h1, body.rs h2 {
-  font-family: var(--font-cormorant), "Cormorant", Garamond, Georgia, serif;
+  font-family: var(--font-display);
   font-stretch: normal;
   letter-spacing: -0.005em;
 }
 body.rs h3, body.rs h4 {
-  font-family: var(--font-jost), "Jost", "Futura", system-ui, sans-serif;
+  font-family: var(--font-body);
   font-stretch: normal;
   letter-spacing: 0;
 }

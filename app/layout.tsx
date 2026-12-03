@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Cormorant, Geist_Mono, Jost } from "next/font/google";
 import localFont from "next/font/local";
 import Shell from "@/components/shell/Shell";
 import { countdownBootScript } from "@/lib/countdown-boot";
@@ -11,30 +10,8 @@ import { defaultPick, staleHeroScript } from "@/lib/hero";
 import { buildHero } from "@/lib/hero-data";
 import "./select.css";
 
-/* Aftermath type system (app/aftermath.css): Cormorant for display, Jost
-   for reading and every number, Geist Mono for record-style details. */
-const cormorant = Cormorant({
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-const jost = Jost({
-  subsets: ["latin"],
-  variable: "--font-jost",
-  display: "swap",
-});
-const geistMono = Geist_Mono({
-  weight: ["400", "500"],
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap",
-});
-
 /* Option A type (app/select.css): Dela Gothic One for display, Zen Kaku
-   Gothic New for everything else. The three above stay until plan 7
-   retires the old pages. Dela and Zen are self-hosted latin subsets
+   Gothic New for everything else. Both are self-hosted latin subsets
    (next/font/local): loaded through next/font/google, their full
    Japanese unicode-range sets put ~450 KB of @font-face CSS on every
    page for glyphs this English site never renders. */
@@ -89,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jost.variable} ${geistMono.variable} ${dela.variable} ${zen.variable}`}
+      className={`${dela.variable} ${zen.variable}`}
       style={first ? ({ "--el": first.color } as CSSProperties) : undefined}
       /* The old pages scroll smoothly; this tells Next.js to jump to the top
          of a new page instead of gliding there. */
@@ -102,7 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             would show Home's hero the wrong character until it mounts. */}
         <script dangerouslySetInnerHTML={{ __html: staleHeroScript(hero.phases, BUILD_NOW) }} />
       </head>
-      <body className="og rs">
+      <body className="rs">
         <a className="skip" href="#main">
           Skip to content
         </a>

@@ -56,3 +56,28 @@ describe("select.css keeps the base rules", () => {
     expect(r?.body).toMatch(/animation:\s*none !important/);
   });
 });
+
+describe("the old fonts and body class", () => {
+  const layout = fs.readFileSync("app/layout.tsx", "utf8");
+
+  it("are gone from the layout", () => {
+    expect(layout).not.toMatch(/Cormorant|Jost|Geist_Mono|--font-cormorant|--font-jost|--font-geist-mono/);
+    expect(layout).toMatch(/<body className="rs">/);
+  });
+
+  it("are named by no stylesheet or class", () => {
+    const sheets = (dir: string): string[] =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? sheets(`${dir}/${e.name}`) : e.name.endsWith(".css") ? [`${dir}/${e.name}`] : []));
+    for (const f of [...sheets("app"), ...sheets("components")]) {
+      expect(fs.readFileSync(f, "utf8"), f).not.toMatch(/--font-(cormorant|jost|geist-mono)|"(Cormorant|Jost)"|\.og\b/);
+    }
+  });
+
+  it("leave the base text in the site's own two fonts", () => {
+    const css = rules("app/select.css");
+    const font = (sel: string) => /font-family:\s*([^;]+)/.exec(find(css, sel).map((r) => r.body).join(";"))?.[1].trim();
+    expect(font("body.rs")).toBe("var(--font-body)");
+    expect(font("body.rs h1")).toBe("var(--font-display)");
+    expect(font("body.rs h3")).toBe("var(--font-body)");
+  });
+});
