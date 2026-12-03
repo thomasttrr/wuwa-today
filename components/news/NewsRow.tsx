@@ -33,6 +33,7 @@ export default function NewsRow({
   open: openProp,
   onToggle,
   when = "ago",
+  fresh = false,
 }: {
   item: NewsItem;
   buildNow: number;
@@ -40,6 +41,8 @@ export default function NewsRow({
   open?: boolean;
   onToggle?: () => void;
   when?: "ago" | "clock";
+  /** You haven't seen it: the News page tags it New. */
+  fresh?: boolean;
 }) {
   const [openSelf, setOpenSelf] = useState(false);
   const open = openProp ?? openSelf;
@@ -67,6 +70,7 @@ export default function NewsRow({
           </svg>
         </span>
         <span className="nf-meta">
+          {fresh && <span className="nf-new">New</span>}
           <EvidenceTag tag={item.tag} />
           {item.spoiler && (
             <span className="nf-spoiler">

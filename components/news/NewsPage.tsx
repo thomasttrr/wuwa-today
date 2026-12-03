@@ -131,10 +131,7 @@ export default function NewsPage({
 
   const visit = seen ?? null;
   const rows = newsRows(items, tab, visit, now);
-  const fresh = countNew(
-    items.map((n) => n.publishedAt),
-    visit,
-  );
+  const fresh = countNew(items, visit);
 
   const kinds = NEWS_TABS.map((t) => ({ id: t.tab, label: t.label, count: newsTabCount(items, t.tab) }));
   // A pick in the desktop index, often made deep in the feed: the new feed
@@ -192,6 +189,7 @@ export default function NewsPage({
                   buildNow={buildNow}
                   version={version}
                   when="clock"
+                  fresh={r.fresh}
                   open={open.has(r.item.id)}
                   onToggle={() => toggle(r.item.id)}
                 />

@@ -89,11 +89,17 @@ export const NEWS_TABS: readonly { tab: NewsTab; label: string }[] = [
 ];
 
 /** Your last visit to the News page, saved on the phone when you leave it:
-    the newest item's publishedAt then (ms), and when you left (ms). */
+    the newest item's publishedAt then (ms), when you left (ms), and the ids
+    of the items you were shown. Visits saved before ids were kept have none
+    and go by date. */
 export interface NewsSeen {
   upTo: number;
   on: number;
+  ids?: string[];
 }
+
+/** How many seen ids a visit keeps: a few versions' worth of news. */
+const SEEN_IDS_MAX = 400;
 
 export const NEWS_SEEN_KEY = "wuwa-news-seen";
 
@@ -106,51 +112,65 @@ export function parseSeen(raw: string | null): NewsSeen | null {
   try {
     const v: unknown = JSON.parse(raw);
     if (!v || typeof v !== "object" || Array.isArray(v)) return null;
-    const { upTo, on } = v as Record<string, unknown>;
-    return isTime(upTo) && isTime(on) ? { upTo, on } : null;
+    const { upTo, on, ids } = v as Record<string, unknown>;
+    if (!isTime(upTo) || !isTime(on)) return null;
+    return Array.isArray(ids) && ids.every((x) => typeof x === "string") ? { upTo, on, ids } : { upTo, on };
   } catch {
     return null;
   }
 }
 
-export const serializeSeen = (s: NewsSeen): string => JSON.stringify({ upTo: s.upTo, on: s.on });
+export const serializeSeen = (s: NewsSeen): string => JSON.stringify(s.ids ? { upTo: s.upTo, on: s.on, ids: s.ids } : { upTo: s.upTo, on: s.on });
 
-/** The visit to save on leaving: everything listed now counts as seen. */
+/** The visit to save on leaving: everything listed now counts as seen, and
+    the ids from earlier visits stay, newest first, up to SEEN_IDS_MAX. */
 export function nextSeen(prev: NewsSeen | null, items: readonly NewsItem[], now: number): NewsSeen {
   const newest = items.reduce((m, n) => Math.max(m, Date.parse(n.publishedAt) || 0), 0);
-  return { upTo: Math.max(prev?.upTo ?? 0, newest), on: now };
+  const ids = [...new Set([...items.map((n) => n.id), ...(prev?.ids ?? [])])].slice(0, SEEN_IDS_MAX);
+  return { upTo: Math.max(prev?.upTo ?? 0, newest), on: now, ids };
 }
 
-/** Items newer than your last visit; none before a first visit. */
-export function countNew(publishedAt: readonly string[], seen: NewsSeen | null): number {
-  if (!seen) return 0;
-  return publishedAt.filter((t) => Date.parse(t) > seen.upTo).length;
+type Seeable = Pick<NewsItem, "id" | "publishedAt">;
+
+/** Whether you haven't seen an item: never before a first visit. With saved
+    ids, any item the visit didn't show you, so one Muse adds late with an
+    earlier date still counts; without, anything dated after the visit. */
+export function isNewItem(item: Seeable, seen: NewsSeen | null): boolean {
+  if (!seen) return false;
+  return seen.ids ? !seen.ids.includes(item.id) : Date.parse(item.publishedAt) > seen.upTo;
+}
+
+/** Items you haven't seen; none before a first visit. */
+export function countNew(items: readonly Seeable[], seen: NewsSeen | null): number {
+  return items.filter((n) => isNewItem(n, seen)).length;
 }
 
 export type NewsPageRow =
   | { type: "day"; key: string; day: string; sub: string }
   | { type: "line"; key: "line"; label: string }
-  | { type: "item"; key: string; item: NewsItem };
+  | { type: "item"; key: string; item: NewsItem; fresh: boolean };
 
 /**
  * The page's list for one tab: a heading per server day ("Today",
  * "Yesterday", then the date, with how long ago on the right), the items,
- * and the last-visit line above the first item you'd already seen. The
- * line only shows when this tab has something new and something older.
+ * the items (each marked `fresh` if you haven't seen it), and the last-visit
+ * line above the first item you'd already seen. The line only shows when
+ * this tab has something new above it and nothing new under it (an item
+ * Muse added late, with an earlier date, sits under it with its tag).
  * `items` arrive newest first.
  */
 export function newsRows(items: readonly NewsItem[], tab: NewsTab, seen: NewsSeen | null, now: number): NewsPageRow[] {
   const list = items.filter((n) => tab === "all" || n.kind === tab);
-  const hasNew = !!seen && list.some((n) => Date.parse(n.publishedAt) > seen.upTo);
+  const fresh = list.map((n) => isNewItem(n, seen));
+  const firstSeen = fresh.indexOf(false);
+  const hasLine = !!seen && firstSeen > 0 && !fresh.slice(firstSeen).includes(true);
   const today = serverDay(now);
   const rows: NewsPageRow[] = [];
   let lastDay: number | null = null;
-  let lined = false;
-  for (const item of list) {
+  list.forEach((item, i) => {
     const t = Date.parse(item.publishedAt);
-    if (hasNew && seen && !lined && t <= seen.upTo) {
+    if (hasLine && seen && i === firstSeen) {
       rows.push({ type: "line", key: "line", label: `Your last visit, ${formatServerWeekday(new Date(seen.on).toISOString())}` });
-      lined = true;
     }
     const d = serverDay(t);
     if (d !== lastDay) {
@@ -159,8 +179,8 @@ export function newsRows(items: readonly NewsItem[], tab: NewsTab, seen: NewsSee
       rows.push({ type: "day", key: `day-${d}`, day: k <= 0 ? "Today" : k === 1 ? "Yesterday" : date, sub: k <= 1 ? date : `${k} days ago` });
       lastDay = d;
     }
-    rows.push({ type: "item", key: item.id, item });
-  }
+    rows.push({ type: "item", key: item.id, item, fresh: fresh[i] });
+  });
   return rows;
 }
 

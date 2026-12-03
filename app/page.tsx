@@ -39,7 +39,7 @@ export default function HomePage() {
         )}
         <HomeFeed
           news={news.slice(0, 5)}
-          newsAt={news.map((n) => n.publishedAt)}
+          newsSeen={news.map(({ id, publishedAt }) => ({ id, publishedAt }))}
           quests={questEvents()}
           codes={activeCodes.map(({ code, expiresAt, addedAt }) => ({ code, expiresAt, addedAt }))}
           version={bannerMeta.version}

@@ -808,6 +808,17 @@ body.rs .split .split-row[aria-pressed="true"] { background: var(--ink); color: 
 .nf-fix { margin: 0; padding: 2px 0 2px 12px; border-left: 4px solid var(--paper); color: var(--paper); font-size: 14px; font-weight: 700; line-height: 1.45; }
 .nf-fix b { font-weight: 900; }
 .nf-updated { font-size: 13px; font-weight: 900; color: var(--grey-90); }
+/* An item you haven't seen (the News page): filled like Outfits' New tag. */
+.nf-new {
+  border-radius: 999px;
+  padding: 1px 9px;
+  background: var(--el);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.5;
+  white-space: nowrap;
+}
 .nf-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 13px; font-weight: 700; color: var(--grey-64); }
 .nf-list .nf-foot a,
 .nf-list .nf-foot a:hover,

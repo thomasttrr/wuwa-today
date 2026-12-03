@@ -46,7 +46,7 @@ function Ticker({ input, buildNow }: { input: TickerInput; buildNow: number }) {
 /** Everything under Home's hero: ticker, news, quest log, code, guides. */
 export default function HomeFeed({
   news,
-  newsAt,
+  newsSeen,
   quests,
   codes,
   version,
@@ -54,8 +54,8 @@ export default function HomeFeed({
   ticker,
 }: {
   news: NewsItem[];
-  /** Every item's publishedAt, for the "N new" pill. */
-  newsAt: string[];
+  /** Every item's id and publishedAt, for the "N new" pill. */
+  newsSeen: Pick<NewsItem, "id" | "publishedAt">[];
   quests: QuestEvent[];
   codes: Pick<RedeemCode, "code" | "expiresAt" | "addedAt">[];
   version: string;
@@ -72,7 +72,7 @@ export default function HomeFeed({
             <h2 id="news" className="hf-h2">
               News
             </h2>
-            <NewPill publishedAt={newsAt} />
+            <NewPill items={newsSeen} />
           </div>
           <div className="nf-list">
             {news.map((item) => (

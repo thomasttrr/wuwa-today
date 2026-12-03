@@ -93,7 +93,7 @@ Browser: HTML paints → inline <head> scripts run while parsing:
 | Owned roster | `localStorage["wuwa-today:roster"]`, read by `TeamsExplorer` via `useRoster` | Toggle re-reads storage first; `storage` events sync other tabs; bad values parse to empty. |
 | Pull calculator | `localStorage["wuwa-today:pulls"]` (`components/banners/AffordCalc.tsx`) | Read as an external store after hydration; written only on a visitor's change. |
 | Hero pick | `localStorage["wuwa-today-hero"]` (Home `Hero`) | Sets `--el` site-wide through `Shell`; Banners and Version read it for their header colour. |
-| News seen | `localStorage["wuwa-news-seen"]` (`NewsPage`, `NewPill`) | Counts unread items for the dock pill. |
+| News seen | `localStorage["wuwa-news-seen"]` (`NewsPage`, `NewPill`) | Your last News visit and the ids it showed you (`lib/news.ts`). Counts unread items for Home's pill and tags them New on the News page, including items Muse adds late with an earlier date. |
 | Menu and search open | `Shell` state; opened by ⌘/Ctrl-K, the top bar, or `openSiteSearch()` (`components/shell/site-search.ts`, used by the 404) | Focus returns to the opener on close. |
 | Deep links | URL hash (`/teams`, `/outfits`, `/events`, `/echo-sets#set-*`, `/glossary#term-*`) | `lib/hash.ts` `hashId()` (guarded decode). The palette sets `location.hash` for same-page results so hashchange handlers run. |
 | External I/O | Build: fs reads only (`app/page.tsx` `fs.existsSync` for weapon splashes). Client: one `fetch("/search-index.json")`, memoised, retried on failure. CI: one `curl POST` to the deploy hook. | No timeouts are needed in-app; nothing else talks to the network. |

@@ -4,6 +4,7 @@ import {
   clockLabel,
   countNew,
   hashTarget,
+  isNewItem,
   NEWS_TABS,
   NEWS_TAGS,
   newestFirst,
@@ -114,21 +115,48 @@ describe("saved visits", () => {
     for (const raw of ['{"upTo":1795924800000,"on":1e20}', '{"upTo":1e20,"on":1}', '{"upTo":-1,"on":1}']) expect(parseSeen(raw)).toBeNull();
   });
   it("moves up to the newest item when you leave", () => {
-    expect(nextSeen(null, page, 99)).toEqual({ upTo: at("2026-11-29T12:00:00+08:00"), on: 99 });
+    expect(nextSeen(null, page, 99)).toMatchObject({ upTo: at("2026-11-29T12:00:00+08:00"), on: 99 });
   });
   it("never moves back", () => {
     const later = at("2026-12-05T12:00:00+08:00");
-    expect(nextSeen({ upTo: later, on: 1 }, page, 99)).toEqual({ upTo: later, on: 99 });
+    expect(nextSeen({ upTo: later, on: 1 }, page, 99)).toMatchObject({ upTo: later, on: 99 });
   });
   it("starts at zero with no items", () => {
-    expect(nextSeen(null, [], 99)).toEqual({ upTo: 0, on: 99 });
+    expect(nextSeen(null, [], 99)).toEqual({ upTo: 0, on: 99, ids: [] });
+  });
+  it("remembers every item you were shown, and the ones from visits before", () => {
+    expect(nextSeen({ upTo: 1, on: 1, ids: ["old"] }, page, 99).ids).toEqual(["showcases", "weapons", "date", "gameplay", "old"]);
+    expect(nextSeen({ upTo: 1, on: 1, ids: ["date"] }, page, 99).ids).toEqual(["showcases", "weapons", "date", "gameplay"]);
+  });
+  it("keeps the ids it remembers to a few hundred", () => {
+    const many = Array.from({ length: 900 }, (_, i) => `x${i}`);
+    expect(nextSeen({ upTo: 1, on: 1, ids: many }, page, 99).ids).toHaveLength(400);
+  });
+  it("round-trips the ids, and drops ids that aren't a list of strings", () => {
+    expect(parseSeen(serializeSeen({ upTo: 1, on: 2, ids: ["a", "b"] }))).toEqual({ upTo: 1, on: 2, ids: ["a", "b"] });
+    expect(parseSeen('{"upTo":1,"on":2,"ids":[1,2]}')).toEqual({ upTo: 1, on: 2 });
+    expect(parseSeen('{"upTo":1,"on":2,"ids":"a"}')).toEqual({ upTo: 1, on: 2 });
+  });
+});
+
+/* Muse sometimes adds an item days after the date it carries. A visit saved
+   with ids counts anything it never showed you as new, whatever its date. */
+const seenIds = { upTo: at("2026-11-28T12:00:00+08:00"), on: at("2026-11-28T21:00:00+08:00"), ids: ["weapons", "date"] };
+
+describe("isNewItem", () => {
+  it("is never new before a first visit", () => expect(isNewItem(page[0], null)).toBe(false));
+  it("goes by date for a visit saved before ids were kept", () => {
+    expect(page.map((n) => isNewItem(n, seenFri))).toEqual([true, false, false, false]);
+  });
+  it("goes by id when the visit has them, so a late, back-dated item still counts", () => {
+    expect(page.map((n) => isNewItem(n, seenIds))).toEqual([true, false, false, true]);
   });
 });
 
 describe("countNew", () => {
-  const times = page.map((n) => n.publishedAt);
-  it("is zero with no saved visit", () => expect(countNew(times, null)).toBe(0));
-  it("counts only items after the visit", () => expect(countNew(times, seenFri)).toBe(1));
+  it("is zero with no saved visit", () => expect(countNew(page, null)).toBe(0));
+  it("counts only items after the visit", () => expect(countNew(page, seenFri)).toBe(1));
+  it("counts a late, back-dated item you never saw", () => expect(countNew(page, seenIds)).toBe(2));
 });
 
 describe("newsRows", () => {
@@ -148,6 +176,21 @@ describe("newsRows", () => {
     expect(none(null)).toBe(false);
     expect(none({ upTo: at("2026-11-30T12:00:00+08:00"), on: 1 })).toBe(false);
     expect(none({ upTo: at("2026-11-01T12:00:00+08:00"), on: 1 })).toBe(false);
+  });
+  it("marks each item you haven't seen", () => {
+    const fresh = newsRows(page, "all", seenIds, sunEve).flatMap((r) => (r.type === "item" ? [[r.item.id, r.fresh]] : []));
+    expect(fresh).toEqual([
+      ["showcases", true],
+      ["weapons", false],
+      ["date", false],
+      ["gameplay", true],
+    ]);
+  });
+  it("drops the line when a new item sits under it", () => {
+    expect(newsRows(page, "all", seenIds, sunEve).some((r) => r.type === "line")).toBe(false);
+    // Only the dated-new item is new on the Leaks tab: the line stays.
+    const leaks = newsRows(page, "leak", seenIds, sunEve);
+    expect(leaks.map((r) => r.type)).toEqual(["day", "item", "line", "day", "item"]);
   });
   it("filters by kind", () => {
     const rows = newsRows(page, "notice", seenFri, sunEve);
