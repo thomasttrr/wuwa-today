@@ -132,7 +132,7 @@ $env:WUWA_BUILD_NOW="2026-12-22T12:00:00+08:00"; npm run build   # preview anoth
 ## 8. Common change recipes
 - **New character:** add `data/characters/<slug>.json` → `import c_x from "@/data/characters/<slug>.json"` **and** add it to `ALL[]` in `lib/characters.ts` → portrait `public/images/chars/<slug>.webp` → optional render in `renders.json` plus `npm run thumbs` → `npm run check`.
 - **New event:** append to `events.json` (offset timestamps, unique `id`) → art in `public/images/events/` → `npm run thumbs:events` (check-data fails on a missing thumb) → `npm run check`.
-- **Banner flip / new version:** follow `UPDATE_PLAYBOOK.md` §2–3 and "Between versions". Also update the code-pinned pieces: `lib/v4-cast.ts` (`V4_VERSION` gates the home takeover), and `app/pull-planner/page.tsx` `PLAN_VERSION` / `FIVE_STARS` / plans / `Availability` window.
+- **Banner flip / new version:** follow `UPDATE_PLAYBOOK.md` §2–3 and "Between versions". Also update the code-pinned pieces: `lib/v4-cast.ts` (`V4_VERSION` gates the home takeover), and `data/pull-plans.json` (Banners' Who to pull: its `version` and one pick per account).
 - **New route:** add `app/<route>/page.tsx`; add it to `lib/nav.ts` if navigable, otherwise to `lib/site-pages.ts` (a test fails if it's in neither), and to `app/sitemap.ts` (manual list).
 - **New convene rule change:** edit `data/convene-rules.json` (two sources, `checked` date); Banners' calculator reads it, and `tests/pulls.test.ts` pins the numbers.
 - **New redirect:** add it to both `next.config.js` and `vercel.json` (check-data fails when they disagree).

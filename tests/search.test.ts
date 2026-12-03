@@ -201,3 +201,9 @@ describe("glossary anchors", () => {
     expect(new Set(all).size).toBe(all.length);
   });
 });
+
+describe("the guide pages' search copy", () => {
+  it("keeps the copy rules: no em dashes in a label or hint", () => {
+    for (const p of GUIDE_PAGES) expect(`${p.label} ${p.hint ?? ""}`, p.href).not.toMatch(/—/);
+  });
+});

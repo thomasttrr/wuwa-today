@@ -71,10 +71,12 @@ its own:
 
 - Home: the hero shows the next-version slide (countdown to launch day, then
   "Out now"); the New Federation section stays up.
-- /banners and the pull planner: the timeline slot shows the title and launch
+- /banners: the timeline slot shows the title and launch
   day, never a headliner; the empty-state line says when it launches or that
   it has arrived.
-- /version: once the version ends, the clock links to the next version's page.
+- /version: on the next version's launch day its tab opens first and the live
+  tab reads Ended. Then move `_meta.version` and delete the `nextVersion` block
+  (check-data flags a block left at the live version).
 - Page kickers (events, characters, social card) switch to the next version
   on launch day (`versionNow()` in `lib/data.ts`).
 
