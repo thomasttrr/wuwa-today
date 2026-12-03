@@ -123,14 +123,6 @@ body.rs :is(time, td) { font-variant-numeric: lining-nums tabular-nums; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-/* Old Aftermath pages keep body.rs (and its cream ink) until plan 7 replaces
-   them; everything else starts from ink and paper. */
-body:not(.rs) {
-  background: var(--ink);
-  color: var(--paper);
-  font-family: var(--font-body);
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -459,7 +451,7 @@ body:not(.rs) {
     align-items: baseline;
     margin: 0 -12px;
     padding: 11px 12px;
-    /* The half's own colour, over the old sheets' a { color: var(--rs-ink) }. */
+    /* The half's own colour, over the base `a { color }` above. */
     color: inherit;
     text-decoration: none;
     transition: background-color 160ms ease, color 160ms ease;
@@ -483,7 +475,7 @@ body.rs .split .split-row[aria-current="location"],
 body.rs .split .split-row[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
 @media (hover: hover) {
-  /* No underline either: the old sheets' a:hover outranks .split-row's reset. */
+  /* No underline either: the base `a:hover` outranks .split-row's reset. */
   body.rs .split .split-row:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
 }
 
@@ -590,7 +582,7 @@ body.rs .split .split-row[aria-pressed="true"] { background: var(--ink); color: 
   column-gap: 18px;
 }
 .pm-group + .pm-group { margin-top: 20px; }
-/* .pm .pm-head outranks the old pages' `body.rs h2` serif. */
+/* .pm .pm-head outranks the base `body.rs h2` display type. */
 .pm .pm-head {
   flex: 0 0 100%;
   margin: 0 0 2px;

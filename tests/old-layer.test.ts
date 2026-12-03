@@ -27,6 +27,11 @@ describe("select.css keeps the base rules", () => {
 
   it("keeps the page container", () => expect(find(css, ".container").length).toBeGreaterThan(0));
 
+  it("drops rules and notes written for the deleted sheets", () => {
+    expect(withSel((s) => s.includes("body:not(.rs)"))).toEqual([]);
+    expect(fs.readFileSync("app/select.css", "utf8")).not.toMatch(/old sheets'|old pages'|(?<!sans-)\bserif\b/);
+  });
+
   it("draws a focus ring on anything focused by keyboard", () => {
     const r = withSel((s) => /^(body\.rs )?:focus-visible$/.test(s));
     expect(r.length).toBeGreaterThan(0);
