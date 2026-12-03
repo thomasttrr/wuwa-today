@@ -195,6 +195,7 @@ export function questEvents(): QuestEvent[] {
             ...e.quest,
             ...(e.href ? { href: e.href } : {}),
             ...(e.hrefLabel ? { hrefLabel: e.hrefLabel } : {}),
+            ...(e.timeNote ? { timeNote: e.timeNote } : {}),
           },
         ]
       : [],

@@ -22,6 +22,11 @@ describe("questEvents", () => {
     expect(q[0]).toMatchObject({ id: "ascendant-aces-3-8", astrite: null, reward: "20 Astrite", more: "per trial" });
     expect(q.find((e) => e.id === "lahai-roi-blocks-turnabout")).toMatchObject({ astrite: 400, href: "/lahai-roi-blocks" });
   });
+  // The Events page prints each event's source note when its row opens.
+  it("carries each event's time note, written in the site's plain copy", () => {
+    expect(q.find((e) => e.id === "dreamfield-odyssey")?.timeNote).toMatch(/Times verify in-game/);
+    for (const e of q) if (e.timeNote) expect(e.timeNote, e.id).not.toMatch(/[—·→]/);
+  });
 });
 
 describe("questLog", () => {

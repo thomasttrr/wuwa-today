@@ -20,6 +20,9 @@ export interface QuestEvent {
   note?: string;
   /** The opened row names the running phase's trial cast. */
   trials?: boolean;
+  /** Where the dates and times come from (events.json timeNote), often
+      "verify in-game": printed under the opened row's dates on Events. */
+  timeNote?: string;
   href?: string;
   hrefLabel?: string;
 }

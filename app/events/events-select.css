@@ -173,6 +173,8 @@ body.rs .ev-day .ev-pill.urgent { background: var(--paper); color: var(--ink); }
   color: var(--paper);
 }
 .ev-dates { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 13px; font-weight: 700; color: var(--grey-64); }
+/* Where the dates and times come from: read with the dates line above it. */
+.ev-body .ev-src { margin-top: -6px; font-size: 13px; font-weight: 500; line-height: 1.45; color: var(--grey-64); }
 .ev-dates a,
 .ev-link { color: var(--paper); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 

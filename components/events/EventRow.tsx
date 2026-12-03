@@ -103,6 +103,7 @@ export default function EventRow({
                 </Link>
               )}
             </span>
+            {e.timeNote && <p className="ev-src">{e.timeNote}</p>}
           </div>
         </div>
       </div>

@@ -471,7 +471,7 @@
       "rewards": "400 Astrite per phase, plus materials, medals and Encrypted Data toward the cycle rewards",
       "startsAt": "2026-11-19T04:00:00+08:00",
       "status": "upcoming",
-      "timeNote": "Phase IV opens Nov 19, 2026 at 04:00 server time \u2014 Matrix phases open seven days after a version update, the pattern every earlier phase of the cycle followed. The cycle end (Dec 22, 03:59 UTC+8) is from Kuro's official Version 3.8 patch notes.",
+      "timeNote": "Phase IV opens Nov 19, 2026 at 04:00 server time. Matrix phases open seven days after a version update, the pattern every earlier phase of the cycle followed. The cycle end (Dec 22, 03:59 UTC+8) is from Kuro's official Version 3.8 patch notes.",
       "type": "recurring"
     }
   ]
