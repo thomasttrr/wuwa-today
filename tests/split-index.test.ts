@@ -2,7 +2,46 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import SplitIndex from "@/components/shell/SplitIndex";
-import { makeFocusable, spyLine } from "@/lib/split-index";
+import fs from "node:fs";
+import { makeFocusable, spyLine, watchHeadHeight } from "@/lib/split-index";
+
+describe("watchHeadHeight", () => {
+  function fakes(height: number) {
+    const props = new Map<string, string>();
+    const head = {
+      getBoundingClientRect: () => ({ height }),
+      style: { setProperty: (n: string, v: string) => void props.set(n, v), removeProperty: (n: string) => void props.delete(n) },
+    };
+    let fire = () => {};
+    let watched: unknown = null;
+    let off = false;
+    class Observer {
+      constructor(cb: () => void) {
+        fire = cb;
+      }
+      observe(el: unknown) {
+        watched = el;
+      }
+      disconnect() {
+        off = true;
+      }
+    }
+    return { props, head, Observer, fire: () => fire(), watched: () => watched, off: () => off };
+  }
+
+  it("writes the half's height to --head-h now and on every resize", () => {
+    const f = fakes(987.4);
+    const stop = watchHeadHeight(f.head, f.Observer);
+    expect(f.watched()).toBe(f.head);
+    expect(f.props.get("--head-h")).toBe("988px");
+    f.head.getBoundingClientRect = () => ({ height: 700 });
+    f.fire();
+    expect(f.props.get("--head-h")).toBe("700px");
+    stop();
+    expect(f.off()).toBe(true);
+    expect(f.props.has("--head-h")).toBe(false);
+  });
+});
 
 /* The split-screen kit's shared pieces: the index, the reading line and the
    jump targets (Banners, Events, News, the guides; the line also serves the
@@ -19,6 +58,12 @@ describe("SplitIndex", () => {
     expect(html).toMatch(/^<nav class="split-index" aria-label="On this page">/);
     expect(html).toContain('href="#a"');
     expect(html).toContain('aria-current="location"');
+  });
+
+  it("tells its left half how tall it is, so the half can stick by its foot", () => {
+    const src = fs.readFileSync("components/shell/SplitIndex.tsx", "utf8");
+    expect(src).toMatch(/closest(<\w+>)?\(["']\.split-head["']\)/);
+    expect(src).toMatch(/watchHeadHeight(<\w+>)?\(/);
   });
 
   it("renders a pick index as a group of toggles, not navigation", () => {

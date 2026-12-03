@@ -26,3 +26,28 @@ type Focusable = { tabIndex: number; hasAttribute(name: string): boolean; setAtt
 export function makeFocusable(el: Focusable): void {
   if (el.tabIndex < 0 && !el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
 }
+
+type Sized = {
+  getBoundingClientRect(): { height: number };
+  style: { setProperty(name: string, value: string): void; removeProperty(name: string): void };
+};
+
+/**
+ * Keeps `--head-h` on a split page's left half at its height, now and on
+ * every resize. select.css sticks the half at min(bar, window - --head-h),
+ * so a half taller than the window scrolls with the page until its foot
+ * shows, then holds. Returns the clean-up.
+ */
+export function watchHeadHeight<T extends Sized>(
+  head: T,
+  Observer: new (cb: () => void) => { observe(el: T): void; disconnect(): void },
+): () => void {
+  const write = () => head.style.setProperty("--head-h", `${Math.ceil(head.getBoundingClientRect().height)}px`);
+  const ro = new Observer(write);
+  ro.observe(head);
+  write();
+  return () => {
+    ro.disconnect();
+    head.style.removeProperty("--head-h");
+  };
+}

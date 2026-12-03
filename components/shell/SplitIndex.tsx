@@ -1,7 +1,7 @@
 "use client";
 
-import type { MouseEvent } from "react";
-import type { IndexRow } from "@/lib/split-index";
+import { useEffect, useRef, type MouseEvent } from "react";
+import { watchHeadHeight, type IndexRow } from "@/lib/split-index";
 
 /**
  * The index at the foot of a split-screen page's left half (desktop only; the
@@ -22,6 +22,13 @@ export default function SplitIndex({
   onJump?: (id: string, e: MouseEvent<HTMLAnchorElement>) => void;
   onPick?: (id: string) => void;
 }) {
+  // Every split page's left half holds one index: it tells the half how tall it is.
+  const ref = useRef<HTMLElement & HTMLDivElement>(null);
+  useEffect(() => {
+    const head = ref.current?.closest<HTMLElement>(".split-head");
+    if (!head || typeof ResizeObserver === "undefined") return;
+    return watchHeadHeight<HTMLElement>(head, ResizeObserver);
+  }, []);
   const list = rows.map((r) => {
     const inner = (
       <>
@@ -47,11 +54,11 @@ export default function SplitIndex({
     );
   });
   return onPick ? (
-    <div className="split-index" role="group" aria-label={label}>
+    <div ref={ref} className="split-index" role="group" aria-label={label}>
       {list}
     </div>
   ) : (
-    <nav className="split-index" aria-label={label}>
+    <nav ref={ref} className="split-index" aria-label={label}>
       {list}
     </nav>
   );

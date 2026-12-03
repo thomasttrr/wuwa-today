@@ -18,11 +18,16 @@ describe("the split screen", () => {
     expect(beats(specificity("main .split"), specificity(".bn"))).toBeGreaterThan(0);
   });
 
-  it("holds the left half under the bar and lets it scroll inside itself", () => {
+  // A half taller than the window used to scroll inside itself: a second
+  // scrollbar down the middle on Windows, and the index's last rows out of
+  // sight. Now it grows, scrolls with the page until its foot shows, and holds.
+  it("holds the left half under the bar, or by its foot when it's taller than the window", () => {
     const b = find(rs, ".split > .split-head", DESK)[0].body;
-    for (const d of [/position:\s*sticky/, /top:\s*var\(--bar-h\)/, /height:\s*calc\(100vh - var\(--bar-h\)\)/, /overflow-y:\s*auto/]) {
-      expect(b).toMatch(d);
-    }
+    expect(b).toMatch(/position:\s*sticky/);
+    expect(b).toMatch(/top:\s*min\(var\(--bar-h\), calc\(100vh - var\(--head-h, 0px\)\)\)/);
+    expect(b).toMatch(/min-height:\s*calc\(100vh - var\(--bar-h\)\)/);
+    expect(b).not.toMatch(/(^|[;\s])height:/);
+    expect(b).not.toMatch(/overflow/);
   });
 
   it("shows the index on desktop only", () => {

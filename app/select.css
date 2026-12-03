@@ -411,14 +411,17 @@ body.rs :is(time, td) { font-variant-numeric: lining-nums tabular-nums; }
     align-items: start;
     padding-bottom: 0;
   }
+  /* The half fills the window under the bar and holds there. Taller than
+     that, it grows instead of scrolling inside itself (a second scrollbar
+     down the middle on Windows): SplitIndex writes its height to --head-h,
+     so it scrolls with the page until its foot shows, then holds. */
   .split > .split-head {
     position: sticky;
-    top: var(--bar-h);
+    top: min(var(--bar-h), calc(100vh - var(--head-h, 0px)));
     display: flex;
     flex-direction: column;
-    height: calc(100vh - var(--bar-h));
+    min-height: calc(100vh - var(--bar-h));
     box-sizing: border-box;
-    overflow-y: auto;
     padding: 40px 40px 32px;
   }
   /* Undo each page's centred 608px header column; the half is the column now. */
