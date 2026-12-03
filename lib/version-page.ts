@@ -46,15 +46,17 @@ export function versionTabs(current: VersionSpan, nextBlock: Next, previews: rea
   const end = Date.parse(current.endsAt);
   const launch = hasTab(next, previews) ? Date.parse(next.launchAt) : Infinity;
   const stop = Math.min(end, launch);
-  const ended = now >= stop;
+  // No phases for the live version yet: no dates to count from.
+  const dated = Number.isFinite(start) && Number.isFinite(end);
+  const ended = dated && now >= stop;
   const live: VersionTab = {
     id: tabHash(current.version),
     version: current.version,
     preview: false,
     top: ended ? "Ended" : "Live now",
     name: current.version,
-    left: ended ? formatServerDay(current.endsAt) : `${relSpan(stop - now)} left`,
-    fill: ended ? 100 : Math.max(0, Math.min(100, ((now - start) / (stop - start)) * 100)),
+    left: !dated ? "Dates not in yet" : ended ? formatServerDay(current.endsAt) : `${relSpan(stop - now)} left`,
+    fill: !dated ? 0 : ended ? 100 : Math.max(0, Math.min(100, ((now - start) / (stop - start)) * 100)),
   };
   if (!hasTab(next, previews)) return [live];
 
@@ -81,6 +83,12 @@ export function openingTab(tabs: readonly VersionTab[], hash: string, now: numbe
   const preview = tabs.findIndex((t) => t.preview);
   if (preview >= 0 && next?.launchAt && now >= Date.parse(next.launchAt)) return preview;
   return 0;
+}
+
+/** Where a landing hash scrolls: a section on the page shows its heading;
+ *  a tab's own hash, or a section that isn't rendered, shows the top. */
+export function landingScroll(hash: string, tabIds: readonly string[], found: boolean): "top" | "section" {
+  return !tabIds.includes(hash) && found ? "section" : "top";
 }
 
 /** For a next version with a launch day but no written preview: one line on the live tab. */

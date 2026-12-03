@@ -15,7 +15,7 @@ import useNow from "@/components/useNow";
 import { bannerTabs, featuredChar } from "@/lib/banners-page";
 import { HERO_KEY, livePhaseIndex, readPick, type HeroArt, type HeroChar, type HeroPhase } from "@/lib/hero";
 import type { IndexRow } from "@/lib/split-index";
-import { openingTab, versionTabs, type VersionSpan } from "@/lib/version-page";
+import { landingScroll, openingTab, versionTabs, type VersionSpan } from "@/lib/version-page";
 
 export interface Lead {
   color: string;
@@ -119,8 +119,10 @@ export default function VersionPage({
   // of the page, a section's hash its heading (it may not have existed until now).
   useEffect(() => {
     if (!landing?.hash) return;
-    if (tabs.some((t) => t.id === landing.hash)) window.scrollTo({ top: 0, behavior: "instant" });
-    else document.getElementById(landing.hash)?.scrollIntoView({ behavior: "instant" });
+    const el = document.getElementById(landing.hash);
+    const ids = tabs.map((t) => t.id);
+    if (landingScroll(landing.hash, ids, !!el) === "section") el?.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
     // Only a new landing moves the page; the clock's ticks don't.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [landing]);

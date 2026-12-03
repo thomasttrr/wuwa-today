@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { formatServerWeekday, relSpan } from "../lib/dates";
-import { nextLaunchRow, openingTab, tabHash, upcoming, versionTabs } from "../lib/version-page";
+import { landingScroll, nextLaunchRow, openingTab, tabHash, upcoming, versionTabs } from "../lib/version-page";
 
 const CURRENT = { version: "3.8", startsAt: "2026-11-12T09:41:00+08:00", endsAt: "2026-12-21T11:59:00+08:00" };
 const NEXT = { version: "4.0", launchAt: "2026-12-22T00:00:00+08:00" };
@@ -63,6 +63,19 @@ describe("the version rail", () => {
     expect(nextLaunchRow(n41, ["4.0"])).toBe(`Version 4.1 launches ${formatServerWeekday(n41.launchAt)}`);
     expect(nextLaunchRow(NEXT, ["4.0"])).toBeNull();
     expect(nextLaunchRow({ version: "4.1" }, ["4.0"])).toBeNull();
+  });
+
+  it("with no phases for the live version, says the dates aren't in yet instead of NaN", () => {
+    const [now, next] = versionTabs({ version: "3.8", startsAt: "", endsAt: "" }, NEXT, ["4.0"], DEC2);
+    expect(now).toMatchObject({ top: "Live now", left: "Dates not in yet", fill: 0 });
+    expect(next).toMatchObject({ id: "4-0", left: "in 20 days" });
+    expect(JSON.stringify(versionTabs({ version: "3.8", startsAt: "", endsAt: "" }, null, [], DEC2))).not.toMatch(/NaN/);
+  });
+
+  it("a hash whose section isn't on the page lands at the top", () => {
+    expect(landingScroll("vo-events", ["3-8", "4-0"], true)).toBe("section");
+    expect(landingScroll("vo-codes", ["3-8", "4-0"], false)).toBe("top");
+    expect(landingScroll("4-0", ["3-8", "4-0"], true)).toBe("top");
   });
 
   it("opens a tab from its hash", () => {
