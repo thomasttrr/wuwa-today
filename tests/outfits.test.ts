@@ -29,8 +29,9 @@ describe("the Outfits Showroom", () => {
     ).toEqual(outfits.map((o) => o.id).sort());
   });
 
-  it("keeps the long shelves folded to 12 until opened", () => {
-    expect(SHELVES.find((s) => s.key === "bikes")?.preview).toBe(12);
+  it("folds the long shelves to two or three rows until opened", () => {
+    // Bikes are wide cases, two across: 4 is two rows. Echo skins are four across: 12 is three.
+    expect(SHELVES.find((s) => s.key === "bikes")?.preview).toBe(4);
     expect(SHELVES.find((s) => s.key === "echoes")?.preview).toBe(12);
   });
 

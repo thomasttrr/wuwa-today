@@ -56,6 +56,9 @@ describe("prefarmHref", () => {
     const slugs = ["hiyuki", "suisui", "nobody"];
     expect(farmHrefs(slugs)).toEqual({ hiyuki: prefarmHref("hiyuki"), suisui: prefarmHref("suisui") });
   });
+  it("gives no \"What to farm\" link to a character with nothing to farm yet", () => {
+    expect(farmHrefs(["anna", "lily"])).toEqual({ lily: "/characters/lily#farming" });
+  });
   it("falls back to the plain character page for a slug with no guide", () => {
     expect(getPrefarmGuide("no-such-character")).toBeUndefined();
     expect(prefarmHref("no-such-character")).toBe("/characters/no-such-character");

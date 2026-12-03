@@ -8,7 +8,7 @@ export const SHELVES: Shelf[] = [
   { key: "weapons", title: "Weapon skins", blurb: "New looks for a Resonator's weapon. Stats stay the same.", shape: "square" },
   { key: "flight", title: "Gliders and wings", blurb: "Traversal cosmetics for gliding and flight.", shape: "square" },
   { key: "echoes", title: "Echo skins", blurb: "Alternate looks for the Echoes you summon in combat.", shape: "square", preview: 12 },
-  { key: "bikes", title: "Bike skins", blurb: "Liveries for the Expedition Motorbike.", shape: "wide", preview: 12 },
+  { key: "bikes", title: "Bike skins", blurb: "Liveries for the Expedition Motorbike.", shape: "wide", preview: 4 },
   { key: "other", title: "Everything else", blurb: "Display themes, keepsakes and one-offs.", shape: "square" },
 ];
 

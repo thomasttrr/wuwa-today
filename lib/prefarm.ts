@@ -70,8 +70,9 @@ export function prefarmHref(slug: string): string {
   return getCharacter(charSlug)?.materials ? `/characters/${charSlug}#farming` : `/characters/${charSlug}`;
 }
 
-/** Each slug that has a character, mapped to its farming link (server only:
- *  it reads character data). Banners hands the cast's to its phase panel. */
+/** Each slug whose character has materials to farm, mapped to its Farming
+ *  section (server only: it reads character data). Banners hands the cast's
+ *  to its phase panel; a cast member with nothing to farm gets no link. */
 export function farmHrefs(slugs: readonly string[]): Record<string, string> {
-  return Object.fromEntries(slugs.filter((s) => getCharacter(s)).map((s) => [s, prefarmHref(s)]));
+  return Object.fromEntries(slugs.filter((s) => getCharacter(s)?.materials).map((s) => [s, prefarmHref(s)]));
 }
