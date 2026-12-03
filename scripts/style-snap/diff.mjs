@@ -12,6 +12,21 @@ import { fileURLToPath } from "node:url";
  * @typedef {{ path: string; prop: string; before: string | null; after: string | null }} Diff
  */
 
+/* Geometry that a ticking clock or a fade nudges: these may drift by up to
+   2px per number. Every other prop must match exactly. */
+const GEOMETRY = new Set(["width", "height", "top", "left", "margin", "rect"]);
+const SLACK = 2;
+
+/** @param {string} prop @param {string | undefined} a @param {string | undefined} b */
+function same(prop, a, b) {
+  if (a === b) return true;
+  if (!GEOMETRY.has(prop) || a === undefined || b === undefined) return false;
+  const na = a.match(/-?[\d.]+/g) ?? [];
+  const nb = b.match(/-?[\d.]+/g) ?? [];
+  if (na.length !== nb.length || a.replace(/-?[\d.]+/g, "#") !== b.replace(/-?[\d.]+/g, "#")) return false;
+  return na.every((x, i) => Math.abs(Number(x) - Number(nb[i])) <= SLACK);
+}
+
 /**
  * @param {Snap} before
  * @param {Snap} after
@@ -32,7 +47,7 @@ export function diffSnaps(before, after, noise = new Set()) {
     const a = before[p];
     const b = after[p];
     for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
-      if (a[k] !== b[k]) keep({ path: p, prop: k, before: a[k] ?? null, after: b[k] ?? null });
+      if (!same(k, a[k], b[k])) keep({ path: p, prop: k, before: a[k] ?? null, after: b[k] ?? null });
     }
   }
   for (const p of Object.keys(after)) if (!(p in before)) keep({ path: p, prop: "*", before: null, after: "present" });

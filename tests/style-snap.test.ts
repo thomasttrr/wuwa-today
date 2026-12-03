@@ -17,6 +17,13 @@ describe("diffSnaps", () => {
   it("reports an extra element once", () =>
     expect(diffSnaps({}, a)).toEqual([{ path: "body>main>h1", prop: "*", before: null, after: "present" }]));
 
+  it("lets geometry drift by up to 2px, but not style", () => {
+    const b = { "body>p": { width: "58.2188px", rect: "339,259,51,14", margin: "0px 0px 0px 235.719px", padding: "4px" } };
+    expect(diffSnaps(b, { "body>p": { width: "57.7344px", rect: "339,259,52,14", margin: "0px 0px 0px 235.297px", padding: "4px" } })).toEqual([]);
+    expect(diffSnaps(b, { "body>p": { ...b["body>p"], width: "61px" } })).toHaveLength(1);
+    expect(diffSnaps(b, { "body>p": { ...b["body>p"], padding: "5px" } })).toHaveLength(1);
+  });
+
   it("ignores noise", () =>
     expect(diffSnaps(a, { "body>main>h1": { color: "red", "font-size": "48px" } }, new Set(["body>main>h1|color"]))).toEqual([]));
 });
