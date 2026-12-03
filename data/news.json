@@ -5,6 +5,22 @@
   },
   "items": [
     {
+      "id": "2026-12-03-v40-broadcast",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-12-03T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Version 4.0 preview broadcast airs December 11",
+      "body": "Kuro will air the Version 4.0 Preview Special Broadcast on December 11, 2026 at 19:00 (UTC+8). Expect the confirmed banner order, the full Anna and Lucielle kits, and the usual stream redeem codes.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Wuthering Waves on YouTube",
+          "url": "https://www.youtube.com/watch?v=Kb8wSnPD7FE"
+        }
+      ]
+    },
+    {
       "id": "2026-12-01-pizza-hut-collab",
       "kind": "notice",
       "tag": "Official",

@@ -217,6 +217,10 @@ export default function Preview40() {
                 </>
               ),
             },
+            {
+              lead: "Dec 11",
+              text: "The Version 4.0 Preview Special Broadcast airs at 19:00 (UTC+8). Expect the confirmed banner order, the full Anna and Lucielle kits, and the stream redeem codes.",
+            },
             { lead: "Dec 21", text: "Version 3.8 ends, the last day of the 3.x arc." },
             { lead: "Dec 22", text: <strong>Version 4.0 launches. Embers of the Everbright opens the New Federation.</strong> },
           ]}
@@ -224,7 +228,8 @@ export default function Preview40() {
         <p className="gd-note">
           Sources: Kuro&apos;s official @Wuthering_Waves posts of November 17 to 20, 2026 (the reveal trailer, the seven character cards,
           both playable drips, the pre-registration announcement, the official gameplay reveal and the Resonator Previews), with the
-          attribute and weapon announcements cross-checked against Game8&apos;s character pages of November 21. Art mirrored via the
+          attribute and weapon announcements cross-checked against Game8&apos;s character pages of November 21. The broadcast date comes
+          from the Version 4.0 Preview Special Broadcast premiere page on Kuro&apos;s official YouTube channel. Art mirrored via the
           wiki&apos;s uploads of the same official art and shown unedited.
         </p>
       </Sec>

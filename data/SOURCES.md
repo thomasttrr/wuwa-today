@@ -1291,3 +1291,16 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   lore and Lucielle's early profile (both spoiler-flagged),
   Tower S44/S45 buffs, Tunnel armor, Special Circuit UI,
   animated namecards. Nothing else waiting for Tom.
+
+## 2026-12-03 — news.json: 4.0 preview broadcast notice
+- Added one notice (Official): the Version 4.0 Preview
+  Special Broadcast airs Dec 11, 2026 at 19:00 (UTC+8).
+  Source: the premiere page on Kuro's official YouTube
+  channel (youtube.com/watch?v=Kb8wSnPD7FE); the date was
+  also spotted independently by the Dec 3 competitor
+  watch. Exact announcement time not shown, so the item
+  is dated Dec 3 server time with timeKnown false.
+- Same fact added to the /version-4-0 "What happens
+  next" timeline as the Dec 11 row.
+- Codes unchanged: WUTHERINGGIFT remains the only
+  active code (Dec 3 scout).
