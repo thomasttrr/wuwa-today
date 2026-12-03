@@ -29,6 +29,13 @@ describe("select.css keeps the base rules", () => {
 
   it("keeps the page container", () => expect(find(css, ".container").length).toBeGreaterThan(0));
 
+  // Tom dropped the last gradient: every page sits on flat ink.
+  it("paints no glow behind the page", () => {
+    expect(find(css, "body.rs::before")).toEqual([]);
+    // Art edge fades (mask-image) and the hatched placeholder stay: plan 7 approved them.
+    expect(fs.readFileSync("app/select.css", "utf8")).not.toMatch(/radial-gradient/);
+  });
+
   it("drops rules and notes written for the deleted sheets", () => {
     expect(withSel((s) => s.includes("body:not(.rs)"))).toEqual([]);
     expect(fs.readFileSync("app/select.css", "utf8")).not.toMatch(/old sheets'|old pages'|(?<!sans-)\bserif\b/);

@@ -62,6 +62,7 @@ One whole-branch review on Opus at xhigh effort (`9ca5851..254ed8b`): 0 Critical
 
 14. **The `body.rs::before` glow stays.** This round had to be invisible; whether it goes is Tom's call.
     - Cost if wrong: a faint glow Tom may dislike stays.
+    - Resolved after release: Tom said "drop the glow". The rule is gone and every page sits on flat ink.
 15. **The 4.0 header colour that flips between captures is left for its own look.** It flips pink and orange between runs of one build, so it is not CSS. It may be a real intermittent bug in `VersionPage`.
     - Cost if wrong: an occasional wrong header colour on `/version#4-0`.
     - Resolved after release: not a site bug. The page paints the live tab first (static HTML), then opens 4.0 and eases the header to orange in 0.52s. A hidden tab or pane pauses that transition, so a capture there read its start. The live site opens 4.0 in orange every time. `snap.html` now switches transitions and animations off in each capture, and a front-tab run and a background-tab run match with 0 diffs (Home and Aalto too, which were the other "timing noise").

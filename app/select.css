@@ -71,18 +71,6 @@ body.rs {
   font-variant-numeric: lining-nums;
   transition: --el 900ms cubic-bezier(0.22, 1, 0.36, 1), background-color 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* The canvas glow behind pages that leave the canvas showing (Home). */
-body.rs::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    radial-gradient(80% 42% at 88% 0%, rgb(35 55 69 / 0.55), transparent 70%),
-    radial-gradient(60% 34% at 0% 52%, rgb(35 55 69 / 0.3), transparent 70%),
-    radial-gradient(55% 28% at 100% 96%, rgb(118 45 59 / 0.14), transparent 70%);
-}
 ::selection { background: rgb(185 155 104 / 0.45); color: #fff; }
 body.rs :focus-visible { outline: 2px solid var(--el); outline-offset: 3px; }
 

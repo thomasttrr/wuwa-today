@@ -17,9 +17,10 @@ left. `tests/old-layer.test.ts` keeps the old sheets, fonts and body class out, 
 3. **Solid surfaces.** No glass (`backdrop-filter`), no gradients, no heavy
    shadows; a shadow appears only on a focus ring. `tests/plan8-css.test.ts`
    enforces this on the plan 8 sheets and on `select.css`'s shared kit
-   (`.skip`, `.ft`, `.rail`, `.sheet`, `.cards`). One exception is kept on
-   purpose: the faint radial glow on `body.rs::before`, which Home and the
-   scrollbar gutters show.
+   (`.skip`, `.ft`, `.rail`, `.sheet`, `.cards`). Every page sits on flat
+   ink; the old glow behind the page is gone (Dec 3, 2026). The only
+   gradients left are art edge fades (`mask-image`) and the hatched
+   placeholder.
 4. **Two fonts.** Dela Gothic One for display (`--font-display`), Zen Kaku
    Gothic New for everything else (`--font-body`). Both are self-hosted
    latin subsets (`next/font/local` in `app/layout.tsx`).
