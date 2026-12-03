@@ -174,3 +174,29 @@ Then `origin/main` (Muse's Suisui pull guide, `06d6bce`) was merged into the bra
 10. Echo set and echo slugs could clash, and the " or " split could cut a real name.
 11. A faint light fringe on the cleaned item icons.
 12. Suisui's farming layout.
+
+## Deferred minors fixed (Dec 3, after round 1 went live)
+
+Tom said "Fix the minors". Each fix had a test that failed first. Suite 728/728, build 89 pages. Commits `882a720..ff644b7`.
+
+1. **NaN phase span:** with no phases, the live tab reads "Dates not in yet" (`versionTabs`).
+2. **"What to farm" with no materials:** `farmHrefs` skips a character with no materials, so the link doesn't show.
+3. **Bike shelf:** the preview is 4 (two rows of two). Echo skins keep 12 (three rows of four).
+4. **Teams reduced motion:** both smooth scrolls go through `glide()`, which is instant under reduced motion.
+5. **Stale docs:** fixed UPDATE_PLAYBOOK (launch-day Version tabs), SOURCES.md (calculator now on /banners#afford) and ARCHITECTURE.md (`data/pull-plans.json`). `LaunchCountdown.tsx` is deleted.
+6. **Test gaps:**
+   - The Version page's data moved to `app/version/live-data.ts`, so `resolves()` reads the sections the page actually draws.
+   - `resolves()` learned `/teams` and every guide page's anchors.
+   - `checkGuide` takes a `lands` check, which the guide tests pass (a mutation to `/teams#wastez` failed it).
+7. **Version hash with no section:** lands at the top (`landingScroll`).
+8. **Dropped anchors:**
+   - Every guide footer is `#sources` unless a section owns it (Leaks does).
+   - Old `#tw-<id>` links land on `#tower-<id>`.
+   - Found while fixing: `#tower-<id>`, `#keep-out`, `#buffs` and `#half-N` hadn't switched Teams to their mode. Now they do.
+9. **Search hint em dash:** "Tactical Hologram: Sparring. Unlock, rewards, teams". A test now checks every guide page's search copy.
+10. **Set icons:** only names in `SONATA_SETS` take an icon, so a set can't pick up an echo's art. `setNames()` keeps a set called "X or Y" whole.
+11. **Icon fringe:**
+    - The 18 cleaned icons lost the specks of the frame's dot texture (tested) and the light tint on their outline.
+    - 14 also lost the frame's grey lower band.
+    - Ruling: Howler Core, Forged Empyrean's Sigh, Rimewisp and Reverie Lily keep that band, because the grey fill ate their own dark art. Cost if wrong: a faint band under those four, visible only on light backgrounds.
+12. **Suisui farming:** Ruling: no change. Her rows are built exactly like Hiyuki's (checked in the browser). Flowborne Dream's location line is 147 characters of real farming spots, so it wraps to two lines. Cost if wrong: one taller row until Muse shortens the line.
