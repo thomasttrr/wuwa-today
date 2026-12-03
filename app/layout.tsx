@@ -9,12 +9,6 @@ import { footerGroups } from "@/lib/nav";
 import { BUILD_NOW, versionNow } from "@/lib/data";
 import { defaultPick, staleHeroScript } from "@/lib/hero";
 import { buildHero } from "@/lib/hero-data";
-import "./content.css";
-import "./resonance.css";
-import "./resonance-shared.css";
-import "./guide-kit.css";
-import "./theme-dark.css";
-import "./aftermath.css";
 import "./select.css";
 
 /* Aftermath type system (app/aftermath.css): Cormorant for display, Jost

@@ -28,6 +28,100 @@
   --grey-11: #181d22; /* raised rows on ink */
 }
 
+/* Base: kept from the old layer (plan 8 round 2) */
+/* The base rules new-look pages still lean on, moved here when content.css,
+   resonance.css, resonance-shared.css, guide-kit.css, theme-dark.css and
+   aftermath.css went. Selectors keep their old weight (the page sheets beat
+   them with body.rs prefixes), and values are what the old cascade ended
+   on. The fonts go in the next task. */
+
+/* --el is a registered colour, so a change of hero eases across the page. */
+@property --el {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b28cf6;
+}
+
+:root { color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  /* Anchor jumps and focus scrolling clear the phone dock. */
+  scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  html { scroll-padding-bottom: 0; }
+}
+/* The Wardrobe's quick-look sheet is a <dialog>: the page behind stays put. */
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
+body {
+  margin: 0;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+body.rs {
+  background: #15171d;
+  color: #ece6da;
+  font-family: var(--font-jost), "Jost", "Futura", system-ui, sans-serif;
+  font-size: 16px;
+  font-variant-numeric: lining-nums;
+  transition: --el 900ms cubic-bezier(0.22, 1, 0.36, 1), background-color 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* The canvas glow behind pages that leave the canvas showing (Home). */
+body.rs::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(80% 42% at 88% 0%, rgb(35 55 69 / 0.55), transparent 70%),
+    radial-gradient(60% 34% at 0% 52%, rgb(35 55 69 / 0.3), transparent 70%),
+    radial-gradient(55% 28% at 100% 96%, rgb(118 45 59 / 0.14), transparent 70%);
+}
+::selection { background: rgb(185 155 104 / 0.45); color: #fff; }
+body.rs :focus-visible { outline: 2px solid var(--el); outline-offset: 3px; }
+
+a { color: #ece6da; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+main { min-height: 60vh; }
+body.rs main { padding-top: 1rem; padding-bottom: 2rem; overflow-x: clip; }
+@media (min-width: 1024px) {
+  body.rs main { padding-top: calc(64px + 1.75rem); padding-bottom: 4rem; }
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 max(1.25rem, env(safe-area-inset-right)) 0 max(1.25rem, env(safe-area-inset-left));
+}
+
+h1 { font-size: clamp(2.1rem, 1.6rem + 2vw, 3.1rem); margin: 0 0 0.5rem; font-weight: 600; }
+h2 { font-size: clamp(1.55rem, 1.3rem + 1vw, 2rem); margin: 2.25rem 0 0.9rem; font-weight: 600; }
+h3 { font-size: 1rem; margin: 1.25rem 0 0.5rem; font-weight: 700; }
+body.rs h1, body.rs h2 {
+  font-family: var(--font-cormorant), "Cormorant", Garamond, Georgia, serif;
+  font-stretch: normal;
+  letter-spacing: -0.005em;
+}
+body.rs h3, body.rs h4 {
+  font-family: var(--font-jost), "Jost", "Futura", system-ui, sans-serif;
+  font-stretch: normal;
+  letter-spacing: 0;
+}
+body.rs :is(time, td) { font-variant-numeric: lining-nums tabular-nums; }
+
+/* Countdown digits before hydration (lib/countdown-boot.ts writes data-cd-v). */
+[data-cd-v]::before { content: attr(data-cd-v); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
 /* Old Aftermath pages keep body.rs (and its cream ink) until plan 7 replaces
    them; everything else starts from ink and paper. */
 body:not(.rs) {
@@ -51,8 +145,8 @@ body:not(.rs) {
 /* ---------- Shell: dock, top bars, back pill (components/shell) ---------- */
 
 /* Two-tone focus ring: the black ring shows on white pills, the white halo
-   on the black bar and on dark art. `:root` outranks the old pages'
-   `body.rs :focus-visible` (resonance.css) while they're still around. */
+   on the black bar and on dark art. `:root` outranks the
+   base `body.rs :focus-visible` ring (the base section above). */
 :root .sh-focus:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 2px;

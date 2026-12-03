@@ -6,7 +6,7 @@
  * page is still parsing, before first paint.
  *
  * __cd only writes what React does not compare when hydrating: the
- * data-v attribute (shown by CSS through ::before, see resonance.css) and
+ * data-v attribute (shown by CSS through ::before, see app/select.css) and
  * the reel transforms. So hydration still matches the server HTML, and the
  * first clock tick replaces the placeholder with the real render.
  *

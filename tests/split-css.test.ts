@@ -51,7 +51,7 @@ describe("the split screen", () => {
   });
 
   it("never underlines a hovered row, over the old sheets' a:hover", () => {
-    // content.css: a:hover { text-decoration: underline } is (0,1,1), over .split-row's (0,1,0).
+    // select.css base: a:hover { text-decoration: underline } is (0,1,1), over .split-row's (0,1,0).
     const sel = "body.rs .split .split-row:hover";
     expect(find(rs, sel, "(hover: hover)")[0].body).toMatch(/text-decoration:\s*none/);
     expect(beats(specificity(sel), specificity("a:hover"))).toBeGreaterThan(0);
