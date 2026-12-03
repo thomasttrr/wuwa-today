@@ -19,7 +19,7 @@ const teamRow = (t: Team): TeamRow => ({
 });
 
 /** The page's meta description, dated from the farmed cycle. */
-export const description = `Whimpering Wastes in Wuthering Waves: the current Respawning Waters cycle (${formatServerDay(W.resetStart)} – ${formatServerDate(W.resetEnd)}), this reset's Golden Tokens, 800 Astrite per cycle, and the best Infinite Torrents teams per half.`;
+export const description = `Wuthering Waves Whimpering Wastes: the Respawning Waters cycle (${formatServerDay(W.resetStart)} – ${formatServerDate(W.resetEnd)}), Golden Tokens, 800 Astrite per cycle, and best Infinite Torrents teams.`;
 
 export const guide: Guide = {
   title: "Whimpering Wastes",
