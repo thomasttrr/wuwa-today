@@ -12,7 +12,7 @@ import "./banners-select.css";
 export const metadata: Metadata = {
   title: "Wuthering Waves banners — current, upcoming & who to pull",
   description:
-    "Current Wuthering Waves banners with live countdowns: who is featured, who to pull for your account, whether you can afford it, and who is waiting longest for a rerun.",
+    "Current Wuthering Waves banners with live countdowns: who is featured, who to pull for your account, and who is waiting longest for a rerun.",
   alternates: { canonical: "/banners" },
 };
 
