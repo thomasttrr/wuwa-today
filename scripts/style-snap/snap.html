@@ -1,0 +1,79 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>style snap</title>
+<style>
+  body { font: 14px system-ui; margin: 8px; }
+  iframe { border: 0; display: block; }
+</style>
+<p id="log">starting</p>
+<div id="stage"></div>
+<script>
+  /* Loads each route at each size in a same-origin iframe and posts every
+     element's computed style to /__snap/save. Paths are tag:nth-of-type
+     chains from body. See scripts/style-snap/diff.mjs. */
+  const PROPS = ["display", "position", "top", "left", "width", "height", "margin", "padding", "border-width", "border-style",
+    "border-color", "border-radius", "color", "background-color", "background-image", "font-family", "font-size", "font-weight",
+    "line-height", "letter-spacing", "text-transform", "text-decoration-line", "opacity", "transform", "box-shadow", "outline-style",
+    "gap", "grid-template-columns", "flex-direction", "align-items", "justify-content", "overflow", "visibility", "z-index"];
+  const SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE"]);
+  const run = new URLSearchParams(location.search).get("run") || "snap";
+  const only = new URLSearchParams(location.search).get("only");
+  const log = (t) => (document.getElementById("log").textContent = t);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function walk(doc) {
+    const win = doc.defaultView;
+    const out = {};
+    const visit = (el, p) => {
+      const cs = win.getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      const row = { rect: [r.x, r.y, r.width, r.height].map(Math.round).join(",") };
+      for (const k of PROPS) row[k] = cs.getPropertyValue(k);
+      for (const pe of ["::before", "::after"]) {
+        const c = win.getComputedStyle(el, pe).getPropertyValue("content");
+        if (c && c !== "none" && c !== "normal") row[pe] = c;
+      }
+      out[p] = row;
+      if (el.namespaceURI === "http://www.w3.org/2000/svg") return;
+      const seen = {};
+      for (const k of el.children) {
+        if (SKIP.has(k.tagName)) continue;
+        const t = k.tagName.toLowerCase();
+        seen[t] = (seen[t] || 0) + 1;
+        visit(k, `${p}>${t}:${seen[t]}`);
+      }
+    };
+    visit(doc.body, "body");
+    return out;
+  }
+
+  (async () => {
+    const { routes, sizes } = await (await fetch("/__snap/routes.json")).json();
+    const stage = document.getElementById("stage");
+    let n = 0;
+    for (const route of routes) {
+      if (only && !route.includes(only)) continue;
+      for (const [w, h] of sizes) {
+        log(`${run}: ${route} @ ${w}x${h} (${n} done)`);
+        const f = document.createElement("iframe");
+        f.width = w;
+        f.height = h;
+        stage.replaceChildren(f);
+        await new Promise((r) => {
+          f.onload = r;
+          f.src = route;
+        });
+        await f.contentDocument.fonts.ready;
+        await wait(1500);
+        const name = `${route === "/" ? "home" : route.slice(1).replace(/[/#]/g, "_")}@${w}x${h}`;
+        await fetch(`/__snap/save?run=${encodeURIComponent(run)}&file=${encodeURIComponent(name)}`, {
+          method: "POST",
+          body: JSON.stringify(walk(f.contentDocument)),
+        });
+        n++;
+      }
+    }
+    stage.replaceChildren();
+    log(`done ${n}`);
+  })().catch((e) => log(`error ${e && e.message}`));
+</script>

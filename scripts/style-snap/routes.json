@@ -1,0 +1,4 @@
+{
+  "routes": ["/", "/banners", "/version", "/version#4-0", "/events", "/news", "/characters", "/characters/xuanling", "/characters/aalto", "/teams", "/outfits", "/echo-sets", "/beginner", "/glossary", "/graphics-settings", "/leaks", "/calamity-effigy", "/endstate-matrix", "/whimpering-wastes", "/solaris-endings", "/lahai-roi-blocks"],
+  "sizes": [[375, 812], [669, 951], [466, 678], [890, 626], [1024, 768], [1280, 800], [1280, 600]]
+}

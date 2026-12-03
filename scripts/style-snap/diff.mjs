@@ -1,0 +1,80 @@
+/* Compares two style snapshots (see snap.html). A snapshot maps an element's
+   path to its computed props; a run is a folder of them, one per route and
+   size. Usage: node scripts/style-snap/diff.mjs <runA> <runB> [--noise <runC>]
+   Noise is every path|prop that differs between runA and runC (clocks, the
+   carousel), captured from the same build. Exits 1 on any other difference. */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+/**
+ * @typedef {Record<string, Record<string, string>>} Snap
+ * @typedef {{ path: string; prop: string; before: string | null; after: string | null }} Diff
+ */
+
+/**
+ * @param {Snap} before
+ * @param {Snap} after
+ * @param {Set<string>} [noise] keys "path|prop"; "path|*" for a whole element
+ * @returns {Diff[]}
+ */
+export function diffSnaps(before, after, noise = new Set()) {
+  /** @type {Diff[]} */
+  const out = [];
+  const keep = (/** @type {Diff} */ d) => {
+    if (!noise.has(`${d.path}|${d.prop}`) && !noise.has(`${d.path}|*`)) out.push(d);
+  };
+  for (const p of Object.keys(before)) {
+    if (!(p in after)) {
+      keep({ path: p, prop: "*", before: "present", after: null });
+      continue;
+    }
+    const a = before[p];
+    const b = after[p];
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      if (a[k] !== b[k]) keep({ path: p, prop: k, before: a[k] ?? null, after: b[k] ?? null });
+    }
+  }
+  for (const p of Object.keys(after)) if (!(p in before)) keep({ path: p, prop: "*", before: null, after: "present" });
+  return out;
+}
+
+const ROOT = ".superpowers/snaps";
+/** @param {string} run */
+const files = (run) => fs.readdirSync(path.join(ROOT, run)).filter((f) => f.endsWith(".json")).sort();
+/** @param {string} run @param {string} f @returns {Snap} */
+const load = (run, f) => JSON.parse(fs.readFileSync(path.join(ROOT, run, f), "utf8"));
+
+function main() {
+  const [runA, runB, flag, runC] = process.argv.slice(2);
+  if (!runA || !runB || (flag && flag !== "--noise")) {
+    console.error("usage: diff.mjs <runA> <runB> [--noise <runC>]");
+    process.exit(2);
+  }
+  const fa = files(runA);
+  const fb = new Set(files(runB));
+  let total = 0;
+  let shown = 0;
+  for (const f of fa) {
+    if (!fb.has(f)) {
+      console.log(`${f}: missing in ${runB}`);
+      total++;
+      continue;
+    }
+    const a = load(runA, f);
+    const noise = new Set(runC && files(runC).includes(f) ? diffSnaps(a, load(runC, f)).map((d) => `${d.path}|${d.prop}`) : []);
+    const ds = diffSnaps(a, load(runB, f), noise);
+    if (!ds.length) continue;
+    total += ds.length;
+    console.log(`${f}: ${ds.length}`);
+    for (const d of ds) {
+      if (shown++ >= 20) break;
+      console.log(`  ${d.path} ${d.prop}: ${d.before} -> ${d.after}`);
+    }
+  }
+  for (const f of fb) if (!fa.includes(f)) console.log(`${f}: extra in ${runB}`);
+  console.log(`${fa.length} files, ${total} diffs`);
+  process.exit(total ? 1 : 0);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
