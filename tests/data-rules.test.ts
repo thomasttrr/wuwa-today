@@ -386,11 +386,46 @@ describe("checkPrydwenTiers", () => {
 });
 
 describe("checkCodes", () => {
-  it("rejects an active code on the dead list (any case) and warns on missing sources", () => {
+  it("rejects an active code on the dead list (any case) and enforces the two-source rule", () => {
     const r = createReport();
     checkCodes({ active: [{ code: "WUWA2026", expiresAt: null }, { code: "live1", expiresAt: "2026-12-01", verifiedBy: ["a"] }] }, { expired: [{ code: "wuwa2026" }] }, r);
-    expect(r.errors).toEqual(["codes.json WUWA2026: is active but also listed in codes-excluded.json", "codes.json live1: expiresAt is not a date: 2026-12-01 (needs a UTC offset, e.g. +08:00)"]);
-    expect(r.warnings).toEqual(["codes.json WUWA2026: no verifiedBy sources"]);
+    expect(r.errors).toEqual([
+      "codes.json WUWA2026: is active but also listed in codes-excluded.json",
+      "codes.json WUWA2026: active codes need at least 2 verifiedBy sources, or 1 official Kuro source (two-source rule)",
+      "codes.json live1: expiresAt is not a date: 2026-12-01 (needs a UTC offset, e.g. +08:00)",
+      "codes.json live1: active codes need at least 2 verifiedBy sources, or 1 official Kuro source (two-source rule)",
+    ]);
+    expect(r.warnings).toEqual([]);
+  });
+
+  it("accepts two independent sources, or one official Kuro source", () => {
+    const r = createReport();
+    checkCodes(
+      {
+        _meta: { updatedAt: "2026-12-01T00:00:00+08:00" },
+        active: [
+          { code: "TWO", expiresAt: null, verifiedBy: ["https://example.com/a", "https://example.org/b"] },
+          { code: "OFFICIAL", expiresAt: null, verifiedBy: ["https://wutheringwaves.kurogames.com/en/main/news"] },
+        ],
+      },
+      {},
+      r,
+      Date.parse("2026-12-03T00:00:00+08:00"),
+    );
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual([]);
+  });
+
+  it("warns, without failing, when the active list has gone 30 days without a re-check", () => {
+    const r = createReport();
+    checkCodes(
+      { _meta: { updatedAt: "2026-10-01T00:00:00+08:00" }, active: [{ code: "OLD", expiresAt: null, verifiedBy: ["https://example.com/a", "https://example.org/b"] }] },
+      {},
+      r,
+      Date.parse("2026-12-03T00:00:00+08:00"),
+    );
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual(["codes.json: active codes were last re-verified on 2026-10-01T00:00:00+08:00, over 30 days ago: re-check they still work"]);
   });
 });
 

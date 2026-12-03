@@ -1,66 +1,14 @@
 # ARCHITECTURE — wuwa-today
 
-Onboarding spec for AI coding sessions. Dense by design. IDs like H1/M4 refer to the Nov 2026 audit (`AUDIT_REPORT.md`, added in 9cae1d8 and later removed from the tree). All four HIGHs and all eleven MEDIUMs are fixed; §9 lists what is still fragile.
+Onboarding spec for AI coding sessions. Kept lean by the Dec 2026 context audit: anything the code, types or tests already say was deleted (directory map, data/loader tables, lib module list, state table, command list — read the code and `package.json` instead). What remains is what an agent cannot derive: the data flow, the invariants, change recipes and the fragile areas. IDs like H1/M4 refer to the Nov 2026 audit (`AUDIT_REPORT.md`, added in 9cae1d8 and later removed from the tree). All four HIGHs and all eleven MEDIUMs are fixed; §4 lists what is still fragile.
 
 ## 0. Read first
-- **Next.js 16.4.6 / React 19.3.1 / TypeScript 5.9.3 (strict).** APIs differ from older training data. Per `AGENTS.md`, read `node_modules/next/dist/docs/` before writing Next code. `next dev` rewrites the `AGENTS.md` block and `next-env.d.ts`; that diff is expected.
+- **Next.js 16.4.6 / React 19.3.1 / TypeScript 5.9.3 (strict).** APIs differ from older training data. Read `node_modules/next/dist/docs/` before writing Next code. `next dev` rewrites the `AGENTS.md` block and `next-env.d.ts`; that diff is expected.
 - **Static export** (`next.config.js: output: "export"`, `images.unoptimized`). No server runtime, no DB, no API routes at request time. Hosted on Vercel as static files from `out/`.
 - **Content is data:** game facts live in `data/*.json`, imported at build time. Guide pages (beginner, leaks, glossary, graphics-settings, echo-sets, solaris-endings, calamity-effigy, endstate-matrix, lahai-roi-blocks, whimpering-wastes) keep their copy in `app/<route>/guide.ts`, drawn by `components/guide/GuidePage.tsx`; `checkGuide` in `lib/guide.ts` holds the copy rules. Version's 4.0 preview is hand-written in `app/version/Preview40.tsx`.
-- Product rules live in `README.md` (trust rules), `UPDATE_PLAYBOOK.md` (ops runbook), `DESIGN.md` (visual system), `data/README.md` (schemas, partly stale), `data/SOURCES.md` (provenance).
+- Standing rules for agents live in `AGENTS.md`. Product rules live in `README.md` (trust rules), `UPDATE_PLAYBOOK.md` (ops runbook), `DESIGN.md` (visual system), `data/SOURCES.md` (provenance).
 
-## 1. Directory map
-| Path | Responsibility |
-|---|---|
-| `app/` | App Router routes; one `page.tsx` per route plus route-local CSS. `layout.tsx` = fonts, global CSS, nav, footer, two inline boot scripts. |
-| `app/characters/[slug]/` | The only dynamic route: `generateStaticParams` from `characterSlugs()`, `dynamicParams = false` (63 pages). |
-| `app/search-index.json/route.ts` | `force-static` GET, emitted as a file (~350 entries, ~60 KB): Resonators, guides, live/upcoming events, signature weapons, echo sets, outfits, glossary terms. The Menu's search fetches it on first open. |
-| `app/sitemap.ts`, `robots.ts`, `manifest.ts` | Static metadata routes. The sitemap's route list is hand-maintained. |
-| Routes (Dec 3, 2026) | `/`, `/banners` (`#phase-N`, `#who`, `#afford`, `#reruns`), `/events`, `/news`, `/characters` (`#tiers`) and `/characters/<slug>`, `/version` (`#<live>`, `#4-0`), `/teams`, `/outfits`, the guides (`/beginner`, `/leaks`, `/glossary`, `/echo-sets`, `/graphics-settings`, `/solaris-endings`, `/calamity-effigy`, `/endstate-matrix`, `/lahai-roi-blocks`, `/whimpering-wastes`). Retired routes redirect in both `next.config.js` and `vercel.json`; `tests/redirects.test.ts` lists plan 8's eight and checks each lands. |
-| `app/*.css` | `select.css` is the one global sheet (tokens and base rules); page sheets (`*-select.css`) are imported by their routes; `lost.css` styles the 404 and error pages. See DESIGN.md. |
-| `components/` | Shared UI. `"use client"` islands: countdowns, explorers, nav/palette, theme. Server components otherwise. |
-| `components/home/` | Home-only sections: the hero (swipe and tilt), the feed and the quest log. |
-| `lib/` | Data loading, view models, pure helpers. Details in §3. |
-| `data/` | All game data as JSON (§2). `data/characters/<slug>.json` = one file per Resonator. |
-| `public/images/` | Art (~1000 files): `chars/` portraits, `renders/` full-body art plus `-w240/-w480` thumbs, `weapons/`, `echoes/`, `events/` plus `events/thumbs/`, `outfits/`, `leaks/`, `items/`. |
-| `scripts/` | `check-data.mjs` (build gate; a thin runner over the pure rules in `data-rules.mjs`) and three `sharp` thumbnail generators sharing `thumb-utils.mjs` (atomic writes, stale/empty rebuilds). |
-| `tests/` | Vitest (node environment), `@/` alias via `vitest.config.mts`. Pure-module tests plus "the real data passes every rule" and "every search link resolves". |
-| `.github/workflows/rebuild-at-phase-boundaries.yml` | Hourly and daily Vercel deploy-hook trigger (§4). |
-| `vercel.json` | Production redirects (mirror of `next.config.js`) and 30-day cache headers for `/images`, `/icons`. |
-| Untracked: `docs/`, `reports/`, `research_notes/`, `.claude/`, `.superpowers/`, `out/`, `.next/` | Working notes and build output. Not part of the app. |
-
-## 2. Data files → loaders → surfaces
-| File | Loader | Consumed by |
-|---|---|---|
-| `banners.json` (`_meta`, `nextVersion`, `banners[]`, `selectors[]`, `history[]`) | `lib/data.ts` | home, `/banners`, `/version`, `[slug]` banner labels, the workflow |
-| `events.json` | `lib/data.ts` (`events`, `eventById`) | home, `/events` (`EventsPage`), `/endstate-matrix`, `/lahai-roi-blocks`, the workflow |
-| `codes.json` (`active[]` only) | `lib/data.ts` `activeCodes` | home and News (`CodeTile` in `components/HomeCodes.tsx`) |
-| `codes-excluded.json` (`excluded[]`, `expired[]`) | none (check-data only) | blocklist: an active code listed here fails the build |
-| `outfits.json`, `version-notes.json`, `launch.json` | `lib/data.ts` / direct import | `/outfits`; `/version`'s live tab (notes, `LaunchChecklist`, cosmetics) |
-| `characters/*.json` (63) | `lib/characters.ts` (explicit import **and** `ALL[]` entry each) | hub, `[slug]`, search index, teams, tiers, planner, sitemap |
-| `renders.json` | `lib/renders.ts` (server-only) and `[slug]/page.tsx` | thumbs and full-body art everywhere |
-| `teams.json` | `lib/teams.ts` → `lib/teams-wire.ts` pack | `/teams` (`TeamsExplorer` unpacks) |
-| `tier-list-prydwen.json` + `tier-list.json` | `lib/tiers.ts` | `/characters#tiers`, `/banners`, `[slug]` |
-| `prefarm.json` (`guides: []` today) | `lib/prefarm.ts` | home, `[slug]`, planner, version (`prefarmHref` → `/characters/<slug>#farming`) |
-| `convene-rules.json` | `lib/pulls.ts` | `/banners` calculator, Can you afford it? (published ceilings only; validated by check-data) |
-| `tier-order.json` | `lib/tier-rank.ts`, check-data | Prydwen tier order; an unknown tier fails the check and ranks last at runtime |
-| `characters-roster.json` | dead at runtime | none |
-
-## 3. `lib/` modules
-- `data.ts`: JSON → typed exports. **`BUILD_NOW`** (`WUWA_BUILD_NOW` env or `Date.now()`), `statusFromDates()`, `activeBanners`, `upcomingBanners`, `activeEvents`, `nextVersionPending`, `nextVersionLaunched()`, `versionNow()`, empty-state copy. Re-exports `dates.ts`.
-- `dates.ts`: pure, **no JSON imports**, safe for client bundles. Server-time formatters (`Asia/Shanghai`), viewer-local formatters (client-only), `formatSpan`, `nextDailyReset` / `nextWeeklyReset`, `SERVER_OPTIONS` (America −5, Europe +1, Asia +8).
-- `characters.ts` + `character-schema.ts`: the record types, `getCharacter`, loose `getCharacterByName` (strips non-alphanumerics), `CharacterHubTile` DTO (slim client payload), `isPreRelease`.
-- `teams.ts` / `teams-wire.ts`: builds `TeamsModel` and **throws at build** on unknown member names, a member count ≠ 3, or a bad badge tone. Members are positional `[Main DPS, Sub-DPS, Support]`. The wire format dedupes characters into a `cast` map.
-- `tiers.ts`: joins Prydwen and editorial tiers; `tierFor(slug)` is the site-wide source of truth for tiers (`tier_badge` in character files is stale). Ranking lives in `tier-rank.ts` (`tierRank`, `byTier`, `bestPlacement`), used by `tiers.ts`.
-- `status.ts`: pure `statusAt(x, now)`, `liveNewestFirst`, `codesLiveAt`, `parseBuildNow` (throws on a bad `WUWA_BUILD_NOW`). `data.ts` wraps these with `BUILD_NOW`.
-- `pulls.ts`: pull-calculator math (worst case and every-50/50-won case, Tide/Astrite split, input clamping, storage parse).
-- `search.ts`: palette matching (`normalize`, `scoreItem`, `searchGrouped`, `defaultGroups`); `search-index.ts` builds the index; `site-pages.ts` lists non-nav pages.
-- `echo-sets.ts` / `glossary.ts`: the /echo-sets and /glossary content as data (pages render it; search indexes it; `echo-guide.ts` derives its anchors from it).
-- `roster.ts` + `components/useRoster.ts`: validated roster parse/serialize, cross-tab sync. `url.ts`: `sourceHost` (never throws).
-- `renders.ts`: `thumbFor` / `fullRender` srcset builders.
-- `nav.ts`: **single source** for nav, More sheet, footer and palette (`NAV_ITEMS`, `MOBILE_PRIMARY`, `DESKTOP_PRIMARY`, `SEARCH_EVENT`).
-- `elements.ts` (element colours), `v4-cast.ts` (the 4.0 cast, read by `version-page.ts`), `prefarm.ts`, `echo-guide.ts`. `--el` is owned by `Shell` (the hero pick).
-
-## 4. End-to-end data flow
+## 1. End-to-end data flow
 ```
 data/*.json ──(static import at build)──► lib/*.ts view models
       │                                         │
@@ -84,22 +32,8 @@ Browser: HTML paints → inline <head> scripts run while parsing:
 - **Two clocks:** the build clock decides structure (which sections and banner exist in the HTML); the view clock decides labels inside islands. Anything structural goes stale until the next rebuild. That is why the workflow exists.
 - **Accent pipeline:** `html[style --el]` is set at build time to the live phase's hero colour. `Shell` switches it to the saved hero pick (`localStorage["wuwa-today-hero"]`); `--el` is a registered `<color>`, so the change eases.
 
-## 5. State ownership & side-effect boundaries
-| State | Owner | Mutation boundary |
-|---|---|---|
-| Game facts | `data/*.json` (git) | Hand or agent edits → commit → rebuild. Never mutated at runtime. |
-| "Is X live?" (structural) | `BUILD_NOW` in `lib/data.ts` | Rebuild only. |
-| "Is X live?" (labels) | `useNow()` shared store | 1 s interval, bucketed per consumer; `null` on server and during hydration. |
-| Owned roster | `localStorage["wuwa-today:roster"]`, read by `TeamsExplorer` via `useRoster` | Toggle re-reads storage first; `storage` events sync other tabs; bad values parse to empty. |
-| Pull calculator | `localStorage["wuwa-today:pulls"]` (`components/banners/AffordCalc.tsx`) | Read as an external store after hydration; written only on a visitor's change. |
-| Hero pick | `localStorage["wuwa-today-hero"]` (Home `Hero`) | Sets `--el` site-wide through `Shell`; Banners and Version read it for their header colour. |
-| News seen | `localStorage["wuwa-news-seen"]` (`NewsPage`, `NewPill`) | Your last News visit and the ids it showed you (`lib/news.ts`). Counts unread items for Home's pill and tags them New on the News page, including items Muse adds late with an earlier date. |
-| Menu and search open | `Shell` state; opened by ⌘/Ctrl-K, the top bar, or `openSiteSearch()` (`components/shell/site-search.ts`, used by the 404) | Focus returns to the opener on close. |
-| Deep links | URL hash (`/teams`, `/outfits`, `/events`, `/echo-sets#set-*`, `/glossary#term-*`) | `lib/hash.ts` `hashId()` (guarded decode). The palette sets `location.hash` for same-page results so hashchange handlers run. |
-| External I/O | Build: fs reads only (`app/page.tsx` `fs.existsSync` for weapon splashes). Client: one `fetch("/search-index.json")`, memoised, retried on failure. CI: one `curl POST` to the deploy hook. | No timeouts are needed in-app; nothing else talks to the network. |
-
-## 6. Invariants — never violate
-1. **Never show an unverified or expired redeem code.** `active` needs ≥2 independent sources or one official Kuro post; dead codes go to `codes-excluded.json`. Every surface that shows a code must re-check `expiresAt` against the view clock (`CodeTile` in `HomeCodes` does; the build uses `codesLiveAt(BUILD_NOW)`).
+## 2. Invariants — never violate
+1. **Never show an unverified or expired redeem code.** `active` needs ≥2 independent sources or one official Kuro post (enforced by check-data); dead codes go to `codes-excluded.json`. Every surface that shows a code must re-check `expiresAt` against the view clock (`CodeTile` in `HomeCodes` does; the build uses `codesLiveAt(BUILD_NOW)`).
 2. **Status comes from dates, never from the stored `status` field** (`statusFromDates`). Stored `status` is legacy.
 3. **Every timestamp in data carries a UTC offset** (`+08:00` server time, or `Z`). An offset-less value shifts by the build machine's timezone and breaks the workflow's boundary math (it now warns and assumes +08:00; check-data fails it first). Date-only strings are allowed only for `published_at` / `addedAt` style fields.
 4. **Hydration safety:** client components never read `Date.now()`, `localStorage`, `location` or `window` during render. Use `useNow()` (null first) and effects. Countdowns render from `useNow()` after hydration.
@@ -111,21 +45,7 @@ Browser: HTML paints → inline <head> scripts run while parsing:
 10. **Honesty labels:** estimates carry `timeNote` plus `uncertainFields` (rendered as "estimated"); leaks are never presented as fact; nothing is invented (unknown fields are omitted).
 11. **Navigation entries live only in `lib/nav.ts`.**
 
-## 7. Commands
-```powershell
-npm run dev            # next dev on :3000 (.claude/launch.json "dev")
-npm run check          # scripts/check-data.mjs only
-npm run build          # prebuild check-data, then next build → out/
-npm run lint           # eslint (next core-web-vitals + typescript); baseline 0 errors / 7 img warnings
-npm run typecheck      # tsc --noEmit; baseline clean
-npm test               # vitest run (npm run test:watch to watch)
-npm run verify         # check + typecheck + lint + test: run before every commit
-npm run thumbs         # render thumbs (rewrites data/renders.json "thumbs"); also thumbs:events, thumbs:outfits
-$env:WUWA_BUILD_NOW="2026-12-22T12:00:00+08:00"; npm run build   # preview another day (always use an offset)
-```
-- The deploy hook needs the GitHub secret `VERCEL_DEPLOY_HOOK_URL`; without it the workflow logs a notice and exits 0.
-
-## 8. Common change recipes
+## 3. Common change recipes
 - **New character:** add `data/characters/<slug>.json` → `import c_x from "@/data/characters/<slug>.json"` **and** add it to `ALL[]` in `lib/characters.ts` → portrait `public/images/chars/<slug>.webp` → optional render in `renders.json` plus `npm run thumbs` → `npm run check`.
 - **New event:** append to `events.json` (offset timestamps, unique `id`) → art in `public/images/events/` → `npm run thumbs:events` (check-data fails on a missing thumb) → `npm run check`.
 - **Banner flip / new version:** follow `UPDATE_PLAYBOOK.md` §2–3 and "Between versions". Also update the code-pinned pieces: `lib/v4-cast.ts` (`V4_VERSION` gates the home takeover), and `data/pull-plans.json` (Banners' Who to pull: its `version` and one pick per account).
@@ -133,7 +53,7 @@ $env:WUWA_BUILD_NOW="2026-12-22T12:00:00+08:00"; npm run build   # preview anoth
 - **New convene rule change:** edit `data/convene-rules.json` (two sources, `checked` date); Banners' calculator reads it, and `tests/pulls.test.ts` pins the numbers.
 - **New redirect:** add it to both `next.config.js` and `vercel.json` (check-data fails when they disagree).
 
-## 9. Fragile areas (touch with care)
+## 4. Fragile areas (touch with care)
 | Area | Why |
 |---|---|
 | Build clock vs view clock (`lib/data.ts`, every home section) | Structural state is frozen until the next rebuild; correctness depends on the workflow firing. |

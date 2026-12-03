@@ -8,9 +8,9 @@ How WuWa Today stays fresh. This is the runbook for Kit's scheduled refresh jobs
 
 1. Check 2–3 aggregator sources (current rotation in `data/SOURCES.md`) for the code list.
 2. For each code listed as "active":
-   - **Verified by ≥2 independent sources (or 1 official Kuro post)?** → add to `data/codes.json → active` with `rewards`, `expiresAt` (or `null`), `addedAt`, `verifiedBy` URLs.
-   - **Only one source?** → add to `excluded` with the reason. Do NOT publish.
-3. For each code in `active` that sources now list as expired → move it to `expired` with `expiredAt` and a note.
+   - **Verified by ≥2 independent sources (or 1 official Kuro post)?** → add to `data/codes.json → active` with `rewards`, `expiresAt` (or `null`), `addedAt`, `verifiedBy` URLs. check-data enforces this: an active code with fewer sources fails the build.
+   - **Only one source?** → add to `data/codes-excluded.json → excluded` with the reason. Do NOT publish.
+3. For each code in `active` that sources now list as expired → move it to `data/codes-excluded.json → expired` with `expiredAt` and a note.
 4. Bump `data/codes.json → _meta.updatedAt` to now.
 5. Add any new verification sources to `data/SOURCES.md`.
 6. Rebuild/redeploy.
@@ -22,21 +22,21 @@ How WuWa Today stays fresh. This is the runbook for Kit's scheduled refresh jobs
 **Goal:** the home page is never showing a dead banner.
 
 1. When a phase ends (watch the countdown + community trackers):
-   - Move the ended phase: `status` → `"ended"` in `banners`, and add a row to `history`.
-   - Add the new phase as `"active"`; the previous `"upcoming"` entry becomes the source of truth — verify its lineup against the in-game Convene notice and fix anything the leaks got wrong (especially the 4-star rate-ups).
-   - Add the newly announced next phase as `"upcoming"`, labeled with `timeNote` that dates are estimates.
-2. Publish a new pull guide in `data/guides.json` for the new featured 5-star (copy the schema from the Hsin sample; verdict is editorial opinion and must read like one).
-3. Bump `_meta.updatedAt` in `banners.json` and `guides.json`; update `SOURCES.md`.
+   - Status comes from the dates, never the stored `status` field — so a flip is a dates job: check the ended phase's `endsAt` is right and add a row for it to `history`.
+   - The previous `"upcoming"` entry becomes the source of truth for the new phase — verify its lineup and dates against the in-game Convene notice and fix anything the leaks got wrong (especially the 4-star rate-ups).
+   - Add the newly announced next phase, labeled with `timeNote` that dates are estimates.
+2. Update the new featured 5-star's pull verdict on their character page and the pick in `data/pull-plans.json` (verdict is editorial opinion and must read like one).
+3. Bump `_meta.updatedAt` in `banners.json`; update `SOURCES.md`.
 4. Rebuild/redeploy.
 
-**Scheduled redeploys.** The home hero, `/banners`, the accent colour and the "ended/live" filters are decided at **build time** (`lib/data.ts`). If nobody rebuilds when a phase ends, the home page keeps showing the old banner (its countdown reads "Ended"). **Automated since 2026-11-06:** `.github/workflows/rebuild-at-phase-boundaries.yml` checks `data/banners.json` hourly and fires the Vercel Deploy Hook (repo secret `VERCEL_DEPLOY_HOOK_URL`) just after any phase `startsAt`/`endsAt`, plus one fallback rebuild daily at 09:00 UTC. Until the secret is added in GitHub, the workflow runs but skips quietly. A build with no live banner logs `[wuwa-today] No active banner at build time`.
+**Scheduled redeploys.** The home hero, `/banners`, the accent colour and the "ended/live" filters are decided at **build time** (`lib/data.ts`). If nobody rebuilds when a phase ends, the home page keeps showing the old banner (its countdown reads "Ended"). **Automated since 2026-11-06:** `.github/workflows/rebuild-at-phase-boundaries.yml` checks `data/banners.json` hourly and fires the Vercel Deploy Hook (repo secret `VERCEL_DEPLOY_HOOK_URL`, added 2026-11-18) just after any phase `startsAt`/`endsAt`, plus one fallback rebuild daily at 09:00 UTC. A build with no live banner logs `[wuwa-today] No active banner at build time`.
 
 ## 3. Patch update (~every 6 weeks)
 
 **Goal:** version-level refresh + newsletter.
 
 1. Update `data/banners.json → _meta` (`version`, `versionTitle`).
-2. Refresh `data/events.json`: retire ended events (`status` → `"ended"`, or remove), add new ones.
+2. Refresh `data/events.json`: ended events drop off by their dates on their own — remove them only when the version turns over — and add the new ones.
 3. New redeem codes from the version livestream go through the **daily code check** procedure (they usually expire in ~2–3 days — speed matters).
 4. Draft the patch digest newsletter ("what actually changed in 3 minutes") → **Tom approves before sending**. Never auto-send.
 5. Bump all `_meta.updatedAt`; update `SOURCES.md`.
@@ -45,12 +45,8 @@ How WuWa Today stays fresh. This is the runbook for Kit's scheduled refresh jobs
 ## 4. Weekly sanity pass (optional, 5 min)
 
 - Home page countdowns pointing at past dates → a phase flip was missed; run procedure 2.
-- `active` codes older than 30 days with no re-verification → re-check or move to `expired`.
+- check-data warns when the active list has gone 30 days without a re-check (it reads `codes.json → _meta.updatedAt`) → re-verify each code or move it to `expired` in `codes-excluded.json`.
 - Broken source links in `SOURCES.md` → replace.
-
-## Data check (runs on every build)
-
-`npm run build` runs `scripts/check-data.mjs` first (also `npm run check` on its own). It stops the build if a data edit would break a page: bad dates, duplicate ids, a pull verdict pointing at an unknown banner, a missing portrait or event image, an event link to a page that doesn't exist, an active code that is on the excluded list, or the redirects in `next.config.js` and `vercel.json` disagreeing. The error names the file and the field. It never judges game facts.
 
 ## Emergency: wrong data published
 

@@ -1,5 +1,12 @@
 /* Plan 8's no-slop guard: every sheet this round adds or rebuilds. Page
-   tasks append their sheet to SHEETS. */
+   tasks append their sheet to SHEETS. The "all sheets" block below extends
+   the glass/gradient/shadow guard to every stylesheet in the app (context
+   audit, Dec 2026): select.css keeps its ROUND_ONLY scoping for shadows
+   because plan 7's approved dock rules predate the guard, and gradients
+   inside mask-image are the design system's approved art edge fades, so
+   mask declarations are stripped before the gradient check. The hatched
+   placeholder (repeating-linear-gradient, hard-edged stripes rather than
+   a gradient wash) is the other approved exception and is stripped too. */
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { find, rules } from "./css-rules";
@@ -8,6 +15,39 @@ const SHEETS = ["app/select.css", "app/version/version-select.css", "app/teams/t
 /* select.css holds plan 7's approved rules (the dock's inset hover, the art
    fades), so only the pieces this round adds are held to the guard there. */
 const ROUND_ONLY: Record<string, RegExp> = { "app/select.css": /\.(skip|ft|rail|sheet|cards)\b/ };
+
+const ALL_SHEETS = [
+  "app/select.css",
+  "app/home-select.css",
+  "app/news-select.css",
+  "app/guide-select.css",
+  "app/lost.css",
+  "app/banners/banners-select.css",
+  "app/characters/roster-select.css",
+  "app/characters/[slug]/resonator-select.css",
+  "app/events/events-select.css",
+  "app/outfits/outfits-select.css",
+  "app/teams/teams-select.css",
+  "app/version/version-select.css",
+];
+
+describe("all sheets", () => {
+  it.each(ALL_SHEETS)("%s has no blur and no gradients outside mask fades", (f) => {
+    for (const r of rules(f)) {
+      const sel = r.selectors.join(", ");
+      expect(r.body, sel).not.toMatch(/backdrop-filter/);
+      const unmasked = r.body.replace(/(-webkit-)?mask-image\s*:[^;]+;?/g, "").replace(/repeating-linear-gradient\([^)]*\)/g, "");
+      expect(unmasked, sel).not.toMatch(/linear-gradient|radial-gradient/);
+    }
+  });
+
+  it.each(ALL_SHEETS.filter((f) => f !== "app/select.css"))("%s keeps shadows on focus rules only", (f) => {
+    for (const r of rules(f)) {
+      const shadow = /box-shadow:\s*([^;]+)/.exec(r.body)?.[1];
+      if (shadow && shadow.trim() !== "none") expect(r.selectors.join(", "), "shadow outside a focus rule").toMatch(/focus/);
+    }
+  });
+});
 
 describe("plan 8 sheets", () => {
   it.each(SHEETS)("%s has no blur, gradients, heavy shadows or stray fonts", (f) => {
