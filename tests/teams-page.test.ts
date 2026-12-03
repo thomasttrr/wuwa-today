@@ -1,7 +1,8 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { buildTeamsModel } from "../lib/teams";
 import { formatServerWeekday } from "../lib/dates";
-import { modeForHash, modeTabs } from "../lib/teams-page";
+import { modeForHash, modeTabs, teamsAnchor } from "../lib/teams-page";
 
 const m = buildTeamsModel();
 
@@ -37,5 +38,33 @@ describe("modeForHash", () => {
     expect(modeForHash("index", m)).toBeNull();
     expect(modeForHash("team-nope", m)).toBeNull();
     expect(modeForHash("", m)).toBeNull();
+  });
+
+  it("opens the mode that holds a section's own anchor", () => {
+    const tw = m.tower.towers[0].id;
+    expect(modeForHash(`tower-${tw}`, m)).toBe("tower");
+    expect(modeForHash("keep-out", m)).toBe("tower");
+    expect(modeForHash("buffs", m)).toBe("wastes");
+    expect(modeForHash("half-1", m)).toBe("wastes");
+    expect(modeForHash("tower-nope", m)).toBeNull();
+    expect(modeForHash(`half-${m.wastes.halves.length + 1}`, m)).toBeNull();
+  });
+
+  it("sends the old #tw-<id> tower anchors to #tower-<id>", () => {
+    const tw = m.tower.towers[0].id;
+    expect(teamsAnchor(`tw-${tw}`)).toBe(`tower-${tw}`);
+    expect(modeForHash(teamsAnchor(`tw-${tw}`), m)).toBe("tower");
+    expect(teamsAnchor("best")).toBe("best");
+  });
+});
+
+describe("the Teams page's scrolling", () => {
+  const src = readFileSync("components/TeamsExplorer.tsx", "utf8");
+  it("never smooth-scrolls without checking reduced motion", () => {
+    expect(src).not.toMatch(/behavior: "smooth"/);
+    expect(src).toMatch(/prefers-reduced-motion: reduce/);
+  });
+  it("reads the landing hash through teamsAnchor, so old #tw- links land", () => {
+    expect(src).toMatch(/teamsAnchor\(hashId\(\)\)/);
   });
 });

@@ -333,6 +333,12 @@ function strings(v: unknown, out: string[] = []): string[] {
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CHIP_MAX = 14;
 
+/** The footer's id: "sources" (the old pages' link to their sources), unless
+ *  a section already owns that id. */
+export function footerId(g: Guide): string | undefined {
+  return g.sections.some((s) => s.id === "sources" || s.aliases?.includes("sources")) ? undefined : "sources";
+}
+
 /**
  * What's wrong with a guide, as sentences; empty when it's sound. `known`
  * holds the character slugs, the quest event ids and the site's routes.

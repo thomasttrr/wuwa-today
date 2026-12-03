@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { faceFor, facesFor } from "@/lib/faces";
 import { guide as effigy } from "@/app/calamity-effigy/guide";
@@ -5,11 +6,13 @@ import { guide as matrix } from "@/app/endstate-matrix/guide";
 import { guide as lahai } from "@/app/lahai-roi-blocks/guide";
 import { guide as solaris } from "@/app/solaris-endings/guide";
 import { guide as wastes } from "@/app/whimpering-wastes/guide";
+import { guide as leaks } from "@/app/leaks/guide";
 import {
   buildLayout,
   checkGuide,
   chipGroups,
   chipScrollLeft,
+  footerId,
   groupAstrite,
   groupSub,
   guideFaceSlugs,
@@ -229,6 +232,14 @@ describe("checkGuide", () => {
 
   it("catches an id that can't be a link target", () => {
     expect(broken((g) => (g.sections[0].id = "How it"))).toEqual(['section id "How it" must be lowercase letters, digits and dashes']);
+  });
+
+  it("gives the footer #sources unless a section owns it, so old links to a guide's sources land", () => {
+    expect(footerId(valid())).toBe("sources");
+    expect(footerId({ ...valid(), sections: [{ ...valid().sections[0], aliases: ["sources"] }] })).toBeUndefined();
+    expect(footerId(leaks)).toBeUndefined();
+    const page = readFileSync("components/guide/GuidePage.tsx", "utf8");
+    expect(page).toMatch(/<footer className="gd-foot" id=\{footerId\(guide\)\}/);
   });
 
   it("catches an old id that another section already uses", () => {

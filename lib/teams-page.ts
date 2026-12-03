@@ -27,10 +27,19 @@ export function modeTabs(m: Pick<TeamsModel, "general" | "tower" | "wastes" | "b
 const holds = (teams: Team[], id: string) => teams.some((t) => t.id === id);
 
 /** The mode a hash opens: a mode's own anchor, or the mode holding a team; null for anything else. */
+/** The old page's tower anchors were #tw-<id>; today's are #tower-<id>. */
+export function teamsAnchor(hash: string): string {
+  const h = hash.replace(/^#/, "");
+  return h.startsWith("tw-") ? `tower-${h.slice(3)}` : h;
+}
+
 export function modeForHash(hash: string, m: TeamsModel): TeamsMode | null {
   const h = hash.replace(/^#/, "");
   if (h === "best" || h === "variants") return "best";
   if (h === "tower" || h === "wastes" || h === "budget") return h;
+  // A section inside a mode: its tower, Keep out, Big buffs or a half.
+  if (h === "keep-out" || m.tower.towers.some((t) => h === `tower-${t.id}`)) return "tower";
+  if (h === "buffs" || m.wastes.halves.some((_, i) => h === `half-${i + 1}`)) return "wastes";
   if (!h.startsWith("team-")) return null;
   const id = h.slice("team-".length);
   if (holds(m.general, id) || holds(m.variants, id)) return "best";

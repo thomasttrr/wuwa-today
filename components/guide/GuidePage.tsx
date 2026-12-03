@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import useNow from "@/components/useNow";
 import useQuestTicks from "@/components/useQuestTicks";
-import { chipGroups, guideTiming } from "@/lib/guide";
+import { chipGroups, footerId, guideTiming } from "@/lib/guide";
 import type { GuidePageProps } from "@/lib/guide-props";
 import SplitIndex from "@/components/shell/SplitIndex";
 import GuideSections from "./GuideSections";
@@ -110,7 +110,7 @@ export default function GuidePage({ guide, quest, faces, version, buildNow }: Gu
 
         <GuideSections sections={guide.sections} faces={faces} />
 
-        <footer className="gd-foot">
+        <footer className="gd-foot" id={footerId(guide)}>
           <p>
             <RichText text={guide.sources} />
           </p>

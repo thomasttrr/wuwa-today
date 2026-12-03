@@ -17,7 +17,7 @@ import { elementColor } from "@/lib/elements";
 import { hashId } from "@/lib/hash";
 import type { IndexRow } from "@/lib/split-index";
 import type { Team, TeamMember, TeamsModel, Tower } from "@/lib/teams";
-import { modeForHash, modeTabs, type TeamsMode } from "@/lib/teams-page";
+import { modeForHash, modeTabs, teamsAnchor, type TeamsMode } from "@/lib/teams-page";
 import { unpackTeams, type PackedTeamsModel } from "@/lib/teams-wire";
 
 const ELEMENT_ORDER = ["Fusion", "Glacio", "Aero", "Electro", "Havoc", "Spectro"];
@@ -61,6 +61,10 @@ function ElTag({ el, children }: { el: string; children?: ReactNode }) {
     </span>
   );
 }
+
+/** Smooth, unless the reader asked for reduced motion. */
+const glide = (): ScrollBehavior =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
 
 function Sec({ id, title, intro, children }: { id: string; title: string; intro?: ReactNode; children: ReactNode }) {
   return (
@@ -177,7 +181,7 @@ export default function TeamsExplorer({ data, sub, foot }: { data: PackedTeamsMo
   const [landing, setLanding] = useState<{ id: string; n: number } | null>(null);
   useEffect(() => {
     const land = () => {
-      const id = hashId();
+      const id = teamsAnchor(hashId());
       if (!id) return;
       const m = modeForHash(id, model);
       if (m) setMode(m);
@@ -279,7 +283,7 @@ export default function TeamsExplorer({ data, sub, foot }: { data: PackedTeamsMo
   const startRoster = (e?: MouseEvent) => {
     e?.preventDefault();
     setEditRoster(true);
-    document.getElementById("index")?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("index")?.scrollIntoView({ behavior: glide() });
   };
 
   const list = (teams: Team[]) => <TeamList teams={show(teams)} owned={owned} rosterOn={rosterOn} filtering={filtering} />;
@@ -530,7 +534,7 @@ export default function TeamsExplorer({ data, sub, foot }: { data: PackedTeamsMo
                           }
                           const next = focus === c.slug ? null : c.slug;
                           setFocus(next);
-                          if (next) document.getElementById("tm-panel")?.scrollIntoView({ behavior: "smooth" });
+                          if (next) document.getElementById("tm-panel")?.scrollIntoView({ behavior: glide() });
                         }}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
