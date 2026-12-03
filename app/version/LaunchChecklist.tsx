@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import launch from "@/data/launch.json";
 import { YourTime } from "../../components/LocalTime";
 import { BUILD_NOW } from "@/lib/data";
+import { launchSectionActive, T } from "./live-data";
 
 /*
  * The launch checklist, from data/launch.json (Kuro's official maintenance
@@ -13,16 +14,7 @@ import { BUILD_NOW } from "@/lib/data";
  * time added by YourTime.
  */
 
-const T = {
-  predownload: Date.parse(launch.predownloadOpensAt),
-  maintenance: Date.parse(launch.maintenanceStartsAt),
-  goLive: Date.parse(launch.goLiveAt),
-  hideAfter: Date.parse(launch.sectionHideAfter),
-};
 
-export function launchSectionActive(now: number): boolean {
-  return now < T.hideAfter;
-}
 
 const YOURS = ", ";
 

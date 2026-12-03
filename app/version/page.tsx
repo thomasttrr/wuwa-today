@@ -1,17 +1,34 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { activeCodes, bannerMeta, banners, events, outfits, versionNotesFor, type GameEvent, BUILD_NOW, nextVersion } from "@/lib/data";
+import { bannerMeta, BUILD_NOW } from "@/lib/data";
 import { formatServerDay } from "@/lib/dates";
-import { getCharacterByName } from "@/lib/characters";
 import { elementColor } from "@/lib/elements";
 import { leakLead } from "@/lib/banners-page";
 import { buildHero, tileArtFor } from "@/lib/hero-data";
-import { getPrefarmGuide, prefarmHref } from "@/lib/prefarm";
-import type { IndexRow } from "@/lib/split-index";
-import { nextLaunchRow, upcoming, VERSION_PREVIEWS } from "@/lib/version-page";
-import rendersData from "@/data/renders.json";
-import LaunchChecklist, { launchSectionActive } from "./LaunchChecklist";
+import { prefarmHref } from "@/lib/prefarm";
+import { VERSION_PREVIEWS } from "@/lib/version-page";
+import LaunchChecklist from "./LaunchChecklist";
+import {
+  V,
+  NEXT,
+  versionStart,
+  versionEnd,
+  versionNotes,
+  versionEvents,
+  eventGroups,
+  sharedEventNote,
+  versionCodes,
+  newCosmetics,
+  newcomerBanner,
+  newcomer,
+  newcomerWeapon,
+  newcomerGuide,
+  renderSrc,
+  renderSrcSet,
+  launchRow,
+  LIVE_INDEX,
+} from "./live-data";
 import VersionCodes from "./VersionCodes";
 import Preview40, { PREVIEW_40_INDEX } from "./Preview40";
 import VersionPage from "./VersionPage";
@@ -24,80 +41,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/version" },
 };
 
-/* ---------------------------------------------------------------------------
-   The live version, assembled at build time from the same files as every
-   other page. Only the site's current version (bannerMeta.version) is built.
-   --------------------------------------------------------------------------- */
-
-const V = bannerMeta.version;
-/* The version after V. Null once Muse has moved `_meta` to it, even if the
-   nextVersion block hasn't been deleted yet, so there is never a second V tab. */
-const NEXT = upcoming(nextVersion ?? null, V);
-const phases = banners.filter((b) => b.version === V).sort((a, b) => a.startsAt.localeCompare(b.startsAt));
-const versionStart = phases[0]?.startsAt ?? "";
-const versionEnd = phases[phases.length - 1]?.endsAt ?? "";
-
-const versionNotes = versionNotesFor(V);
-
-const versionEvents: GameEvent[] =
-  versionStart && versionEnd
-    ? events
-        .filter((e) => Date.parse(e.startsAt) >= Date.parse(versionStart) && Date.parse(e.startsAt) <= Date.parse(versionEnd))
-        .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
-    : [];
-
-/* Event groups, in the order a player cares about them. */
-const EVENT_GROUPS: { type: GameEvent["type"]; label: string }[] = [
-  { type: "limited", label: "Limited events and convenes" },
-  { type: "login", label: "Log-in rewards" },
-  { type: "leisure", label: "Leisure" },
-  { type: "spending", label: "Spending events" },
-  { type: "exploration", label: "Exploration" },
-  { type: "trial", label: "Trials" },
-  { type: "web", label: "Web events" },
-  { type: "community", label: "Community" },
-  { type: "permanent", label: "Permanent additions" },
-];
-const eventGroups = EVENT_GROUPS.map((g) => ({ ...g, items: versionEvents.filter((e) => e.type === g.type) })).filter((g) => g.items.length > 0);
-/* Before the in-game notice most events carry the same timing note: print
-   the most common one once under the heading, and only the notes that say
-   something different on their own rows. */
-const noteCounts = new Map<string, number>();
-for (const e of versionEvents) if (e.timeNote) noteCounts.set(e.timeNote, (noteCounts.get(e.timeNote) ?? 0) + 1);
-const [topNote, topCount] = [...noteCounts].sort((a, b) => b[1] - a[1])[0] ?? [null, 0];
-const sharedEventNote = topCount >= 2 ? topNote : null;
-
-const versionCodes = activeCodes
-  .filter((c) => (c.notes ?? "").includes(`Version ${V}`))
-  .map(({ code, rewards, expiresAt }) => ({ code, rewards, expiresAt: expiresAt ?? null }));
-
-const newCosmetics = outfits.filter((o) => o.version === V);
-
-/* The new Resonator: the version's first new 5-star. */
-const newcomerBanner = phases.find((b) => b.characters.some((c) => c.isNew && c.rarity === 5));
-const newcomerEntry = newcomerBanner?.characters.find((c) => c.isNew && c.rarity === 5);
-const newcomer = newcomerEntry ? getCharacterByName(newcomerEntry.name) : undefined;
-const newcomerWeapon = newcomerBanner?.weapons.find((w) => w.featuredFor === newcomerEntry?.name);
-const newcomerGuide = newcomer ? getPrefarmGuide(newcomer.slug) : undefined;
-
-/* The newcomer's full render, every size we have. */
-type RenderSizes = Record<string, { sizes: { file: string; w: number }[] }>;
-const render = newcomer ? (rendersData.renders as RenderSizes)[newcomer.slug] : undefined;
-const renderSizes = render ? [...render.sizes].sort((a, b) => a.w - b.w) : [];
-const renderSrc = renderSizes[renderSizes.length - 1]?.file;
-const renderSrcSet = renderSizes.map((s) => `${s.file} ${s.w}w`).join(", ");
-
-const launchRow = nextLaunchRow(NEXT, VERSION_PREVIEWS);
-
-const LIVE_INDEX: IndexRow[] = [
-  ...(launchSectionActive(BUILD_NOW) ? [{ id: "launch", label: "Launch checklist" }] : []),
-  ...(newcomer ? [{ id: "new", label: "What's new" }] : []),
-  { id: "banners", label: "Banners" },
-  ...(versionNotes.length ? [{ id: "changes", label: "What changed" }] : []),
-  ...(versionEvents.length ? [{ id: "events", label: "Events", count: versionEvents.length }] : []),
-  ...(versionCodes.length ? [{ id: "codes", label: "Codes" }] : []),
-  ...(newCosmetics.length ? [{ id: "cosmetics", label: "Cosmetics" }] : []),
-];
+/* The live version's data (and which sections it draws) is assembled at
+   build time in ./live-data.ts. Only the site's current version is built. */
 
 /** A live section: its heading, the old `vo-` anchor so old links land, then its body. */
 function Sec({ id, alias, title, intro, children }: { id: string; alias: string; title: string; intro?: string | null; children: React.ReactNode }) {

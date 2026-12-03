@@ -3,6 +3,8 @@ import { defaultGroups, normalize, scoreItem, searchGrouped, type SearchItem } f
 import { buildEventSearchItems, buildSearchIndex } from "@/lib/search-index";
 import { NAV_ITEMS } from "@/lib/nav";
 import { GUIDE_PAGES } from "@/lib/site-pages";
+import { LIVE_INDEX, versionCodes } from "@/app/version/live-data";
+import { buildTeamsModel } from "@/lib/teams";
 import { appRoutes, resolves } from "./resolves";
 import { ECHO_SETS } from "@/lib/echo-sets";
 import { ECHO_GUIDE_ANCHORS, echoGuideHref } from "@/lib/echo-guide";
@@ -88,7 +90,23 @@ describe("the search index", () => {
 
   it("finds the 4.0 preview on Version, and the old Version anchors land", () => {
     expect(GUIDE_PAGES).toContainEqual(expect.objectContaining({ href: "/version#4-0", label: "Version 4.0" }));
-    for (const h of ["/version#3-8", "/version#4-0", "/version#vo-new", "/version#vo-codes", "/version#trailer", "/version#seven"]) expect(resolves(h), h).toBe(true);
+    for (const h of ["/version#3-8", "/version#4-0", "/version#vo-new", "/version#trailer", "/version#seven"]) expect(resolves(h), h).toBe(true);
+  });
+
+  it("lands a Version section's link only when the live tab draws that section", () => {
+    const drawn = new Set(LIVE_INDEX.map((r) => r.id));
+    for (const id of ["launch", "new", "banners", "changes", "events", "codes", "cosmetics"]) {
+      expect(resolves(`/version#${id}`), id).toBe(drawn.has(id));
+      expect(resolves(`/version#vo-${id}`), `vo-${id}`).toBe(drawn.has(id));
+    }
+    expect(drawn.has("codes")).toBe(versionCodes.length > 0);
+  });
+
+  it("lands Teams' modes, sections and team rows, and nothing else", () => {
+    const m = buildTeamsModel();
+    for (const h of ["best", "variants", "tower", "keep-out", "wastes", "buffs", "half-1", "budget", "index", `tower-${m.tower.towers[0].id}`, `team-${m.general[0].id}`])
+      expect(resolves(`/teams#${h}`), h).toBe(true);
+    for (const h of ["nope", "team-nope", "tower-nope", `tw-${m.tower.towers[0].id}x`]) expect(resolves(`/teams#${h}`), h).toBe(false);
     expect(resolves("/version-4-0")).toBe(false);
   });
 

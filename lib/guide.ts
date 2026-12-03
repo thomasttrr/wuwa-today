@@ -351,6 +351,9 @@ export function checkGuide(
     routes: ReadonlySet<string>;
     /** Whether public/ holds a file; images go unchecked without it. */
     files?: (src: string) => boolean;
+    /** Whether a site link's #anchor names something its page draws;
+     *  anchors go unchecked without it. */
+    lands?: (href: string) => boolean;
   },
 ): string[] {
   const errors: string[] = [];
@@ -414,9 +417,9 @@ export function checkGuide(
       if (!site && !href.startsWith("https://")) errors.push(`a link that won't work: ${whole}`);
     }
     for (const part of splitLinks(str)) {
-      if ("href" in part && !part.external && !known.routes.has(part.href.split(/[?#]/)[0])) {
-        errors.push(`a link points at a page that doesn't exist: ${part.href}`);
-      }
+      if (!("href" in part) || part.external) continue;
+      if (!known.routes.has(part.href.split(/[?#]/)[0])) errors.push(`a link points at a page that doesn't exist: ${part.href}`);
+      else if (known.lands && part.href.includes("#") && !known.lands(part.href)) errors.push(`a link points at a spot that doesn't exist: ${part.href}`);
     }
   }
   return errors;

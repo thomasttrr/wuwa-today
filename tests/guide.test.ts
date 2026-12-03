@@ -404,4 +404,12 @@ describe("checkGuide", () => {
   it("catches a link to a page that doesn't exist", () => {
     expect(broken((g) => (g.sections[0].note = "See [Nope](/nope#x)."))).toEqual(["a link points at a page that doesn't exist: /nope#x"]);
   });
+
+  it("with a lands check, catches a link to a spot the page doesn't draw", () => {
+    const g = valid();
+    g.sections[0].note = "See [Teams](/teams#nope) and [Wastes](/teams#wastes).";
+    const lands = (href: string) => href !== "/teams#nope";
+    expect(checkGuide(g, { ...known, lands })).toEqual(["a link points at a spot that doesn't exist: /teams#nope"]);
+    expect(checkGuide(g, known)).toEqual([]);
+  });
 });

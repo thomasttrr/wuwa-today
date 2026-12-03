@@ -99,7 +99,7 @@ describe("the Version page's files", () => {
   });
 
   it("reads the next version only through upcoming(), so a block left at the live version is ignored", () => {
-    const src = fs.readFileSync("app/version/page.tsx", "utf8");
+    const src = fs.readFileSync("app/version/live-data.ts", "utf8");
     // Code only: the import names it, and a comment may.
     const code = src.replace(/^import .*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
     expect(code.match(/nextVersion[^\n)]*/g)).toEqual(["nextVersion ?? null, V"]);

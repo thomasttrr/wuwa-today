@@ -18,6 +18,7 @@ import { GLOSSARY, termSlug } from "@/lib/glossary";
 import { formatServerDate, formatServerDay } from "@/lib/dates";
 import { buildLayout, checkGuide, chipGroups, groupAstrite, groupSub, guideFaceSlugs, type Guide, type GuideSection } from "@/lib/guide";
 import { buildTeamsModel } from "@/lib/teams";
+import { resolves } from "./resolves";
 
 /* The guides' content (app/<guide>/guide.ts), checked against the data:
    every face a character, every tick a quest event, every link a page. */
@@ -40,6 +41,7 @@ const known = {
   quests: new Set(questEvents().map((e) => e.id)),
   routes,
   files: (src: string) => fs.existsSync(path.join("public", src)),
+  lands: resolves,
 };
 
 const GUIDES: Record<string, Guide> = { matrix, lahai, solaris, effigy, wastes, beginner, glossary, echoSets, graphics, leaks };
