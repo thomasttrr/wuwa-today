@@ -147,6 +147,14 @@ describe("JSON-LD", () => {
     const ld = websiteLd();
     expect(ld["@type"]).toBe("WebSite");
     expect(ld.url).toBe(SITE_URL);
+    expect(ld.alternateName).toBe("Wuthering Waves Today");
+  });
+
+  // Home used to carry a second, hand-written WebSite block beside this one.
+  it("Home describes the WebSite once", () => {
+    const home = fs.readFileSync(path.join(root, "app/page.tsx"), "utf8");
+    expect(home.match(/websiteLd\(\)/g)?.length).toBe(1);
+    expect(home).not.toMatch(/"WebSite"/);
   });
 
   it("breadcrumbs run Home then the page", () => {

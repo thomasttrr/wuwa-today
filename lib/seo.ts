@@ -38,6 +38,7 @@ export function websiteLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE_NAME,
+    alternateName: "Wuthering Waves Today",
     url: SITE_URL,
     description: "Daily Wuthering Waves dashboard: banners, redeem codes, events, characters and guides.",
     inLanguage: "en",

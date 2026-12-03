@@ -27,20 +27,6 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={websiteLd()} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: "WuWa Today",
-            alternateName: "Wuthering Waves Today",
-            url: "https://wuwa-today.vercel.app/",
-            description:
-              "Daily Wuthering Waves hub: current banners with countdowns, working redeem codes, active events, reset timers, and character build guides.",
-          }),
-        }}
-      />
       {/* One block on phones; from 1024px a split: sticky hero, feed beside it. */}
       <div className="home">
         {hero.cast.length > 0 ? (
