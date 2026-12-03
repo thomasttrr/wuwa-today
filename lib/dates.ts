@@ -118,9 +118,7 @@ export function formatSpan(ms: number): string {
 
 /**
  * "14d 6h", "5h 12m", "38m": the home page's short relative span. Unlike
- * formatSpan it keeps a zero second part ("1d 0h") and floors to "0m", and it
- * must stay identical to S() in lib/countdown-boot.ts, which paints the same
- * text before hydration (tests/countdown-boot.test.ts checks the pair).
+ * formatSpan it keeps a zero second part ("1d 0h") and floors to "0m".
  */
 export function relSpan(ms: number): string {
   const v = Math.max(0, ms);

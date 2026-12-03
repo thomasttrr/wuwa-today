@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import localFont from "next/font/local";
 import Shell from "@/components/shell/Shell";
-import { countdownBootScript } from "@/lib/countdown-boot";
 import { footerGroups } from "@/lib/nav";
 import { BUILD_NOW, versionNow } from "@/lib/data";
 import { defaultPick, staleHeroScript } from "@/lib/hero";
@@ -74,7 +73,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: countdownBootScript }} />
         {/* Before first paint: a build older than the last phase change
             would show Home's hero the wrong character until it mounts. */}
         <script dangerouslySetInnerHTML={{ __html: staleHeroScript(hero.phases, BUILD_NOW) }} />

@@ -48,7 +48,6 @@ Onboarding spec for AI coding sessions. Dense by design. IDs like H1/M4 refer to
 ## 3. `lib/` modules
 - `data.ts`: JSON → typed exports. **`BUILD_NOW`** (`WUWA_BUILD_NOW` env or `Date.now()`), `statusFromDates()`, `activeBanners`, `upcomingBanners`, `activeEvents`, `nextVersionPending`, `nextVersionLaunched()`, `versionNow()`, empty-state copy. Re-exports `dates.ts`.
 - `dates.ts`: pure, **no JSON imports**, safe for client bundles. Server-time formatters (`Asia/Shanghai`), viewer-local formatters (client-only), `formatSpan`, `nextDailyReset` / `nextWeeklyReset`, `SERVER_OPTIONS` (America −5, Europe +1, Asia +8).
-- `countdown-boot.ts`: minified inline `window.__cd` for `[data-cd]` countdown placeholders before first paint. No page renders one since `CdBoot` was deleted (plan 8 round 2), so it is dead until removed.
 - `characters.ts` + `character-schema.ts`: the record types, `getCharacter`, loose `getCharacterByName` (strips non-alphanumerics), `CharacterHubTile` DTO (slim client payload), `isPreRelease`.
 - `teams.ts` / `teams-wire.ts`: builds `TeamsModel` and **throws at build** on unknown member names, a member count ≠ 3, or a bad badge tone. Members are positional `[Main DPS, Sub-DPS, Support]`. The wire format dedupes characters into a `cast` map.
 - `tiers.ts`: joins Prydwen and editorial tiers; `tierFor(slug)` is the site-wide source of truth for tiers (`tier_badge` in character files is stale). Ranking lives in `tier-rank.ts` (`tierRank`, `byTier`, `bestPlacement`), used by `tiers.ts`.
@@ -76,7 +75,6 @@ GitHub Action (hourly :07 UTC + daily 09:00) ──► Vercel deploy hook ──
                                                 ▼
 Browser: HTML paints → inline <head> scripts run while parsing:
    staleHeroScript  (marks html[data-hero-stale] when the build is older than the last phase change)
-   window.__cd defs (countdownBootScript; no page renders a [data-cd] placeholder since CdBoot went)
 → hydration (useNow() returns null, so it matches the server HTML)
 → shared 1 s clock starts (components/useNow.ts; pauses when the tab is hidden)
 → islands re-derive time state on the client: countdowns, CodeTile expiry filter,
@@ -104,7 +102,7 @@ Browser: HTML paints → inline <head> scripts run while parsing:
 1. **Never show an unverified or expired redeem code.** `active` needs ≥2 independent sources or one official Kuro post; dead codes go to `codes-excluded.json`. Every surface that shows a code must re-check `expiresAt` against the view clock (`CodeTile` in `HomeCodes` does; the build uses `codesLiveAt(BUILD_NOW)`).
 2. **Status comes from dates, never from the stored `status` field** (`statusFromDates`). Stored `status` is legacy.
 3. **Every timestamp in data carries a UTC offset** (`+08:00` server time, or `Z`). An offset-less value shifts by the build machine's timezone and breaks the workflow's boundary math (it now warns and assumes +08:00; check-data fails it first). Date-only strings are allowed only for `published_at` / `addedAt` style fields.
-4. **Hydration safety:** client components never read `Date.now()`, `localStorage`, `location` or `window` during render. Use `useNow()` (null first) and effects. Countdowns render from `useNow()` after hydration (the `__cd` boot has no placeholder to fill).
+4. **Hydration safety:** client components never read `Date.now()`, `localStorage`, `location` or `window` during render. Use `useNow()` (null first) and effects. Countdowns render from `useNow()` after hydration.
 5. **Game dates render in server time** (`formatServerDate*`, `Asia/Shanghai`). Viewer-local time appears only after hydration and is labelled "your time".
 6. **Client bundles import from `lib/dates.ts`, never `lib/data.ts`** (keeps the JSON out of the browser). Heavy view models cross the boundary as DTOs (`CharacterHubTile`, packed teams, resolved `Thumb`s); `renders.json` stays server-only.
 7. **Character registry:** `data/characters/<slug>.json` has `slug === filename`, an import in `lib/characters.ts` **and** an entry in `ALL[]`, plus a portrait file. Weapon icons must exist.
@@ -112,7 +110,6 @@ Browser: HTML paints → inline <head> scripts run while parsing:
 9. **`eventById("…")` ids must exist** (check-data scans `app/`). `teams.json` trios are exactly 3, in role order, using names from its own `characters` index (build throws).
 10. **Honesty labels:** estimates carry `timeNote` plus `uncertainFields` (rendered as "estimated"); leaks are never presented as fact; nothing is invented (unknown fields are omitted).
 11. **Navigation entries live only in `lib/nav.ts`.**
-12. **`countdown-boot.ts` math must equal `lib/dates.ts` reset math and the React countdown output**, or first paint and the first tick disagree.
 
 ## 7. Commands
 ```powershell
@@ -141,7 +138,6 @@ $env:WUWA_BUILD_NOW="2026-12-22T12:00:00+08:00"; npm run build   # preview anoth
 |---|---|
 | Build clock vs view clock (`lib/data.ts`, every home section) | Structural state is frozen until the next rebuild; correctness depends on the workflow firing. |
 | `.github/workflows/rebuild-at-phase-boundaries.yml` | Inline Python boundary math; bad dates are skipped with a warning instead of killing the run. Edit with care: it is the only thing that rebuilds the site at phase flips. |
-| `lib/countdown-boot.ts` | Minified duplicate of the date math; aborts the whole root if reel column count ≠ digit count (e.g. ≥100 days); silent `catch`. |
 | URL-hash handlers (`Wardrobe.tsx`, `TeamsExplorer.tsx`, `BannersPage.tsx`, `PauseMenu.tsx`) | Must read the hash through `hashId()` after hydration; `app/error.tsx` is the last-resort boundary. |
 | Name resolution | Several slug strategies; banner names like `"Yangyang: Xuanling"` need `getCharacterByName` (a test checks every banner 5-star resolves). |
 | Hard-coded version content | `lib/v4-cast.ts`, `sitemap.ts` route list. |

@@ -43,9 +43,7 @@ left. `tests/old-layer.test.ts` keeps the old sheets, fonts and body class out, 
 Under the tokens, `select.css` keeps the base rules from the old layer that
 pages still lean on (box sizing, body, links, `main` and `.container`
 padding, heading sizes, focus ring, selection, the open-dialog scroll lock,
-reduced motion). It also still has the countdown boot's
-`[data-cd-v]::before`, which is dead: no page renders a countdown
-placeholder any more.
+reduced motion).
 
 ## Sheets
 

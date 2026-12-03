@@ -115,9 +115,6 @@ body.rs h3, body.rs h4 {
 }
 body.rs :is(time, td) { font-variant-numeric: lining-nums tabular-nums; }
 
-/* Countdown digits before hydration (lib/countdown-boot.ts writes data-cd-v). */
-[data-cd-v]::before { content: attr(data-cd-v); }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }

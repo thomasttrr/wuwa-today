@@ -19,10 +19,12 @@ describe("select.css keeps the base rules", () => {
   const css = rules("app/select.css");
   const withSel = (test: (s: string) => boolean) => css.filter((r) => r.selectors.some(test));
 
-  it("paints the countdown digits before hydration", () => {
-    const r = find(css, "[data-cd-v]::before");
-    expect(r.length).toBe(1);
-    expect(r[0].body).toMatch(/content:\s*attr\(data-cd-v\)/);
+  // No page renders a [data-cd] placeholder since CdBoot went, so the inline
+  // boot script and its CSS were dead weight on every page.
+  it("ships no countdown boot", () => {
+    expect(fs.existsSync("lib/countdown-boot.ts")).toBe(false);
+    expect(fs.readFileSync("app/layout.tsx", "utf8")).not.toMatch(/countdownBoot/);
+    expect(withSel((s) => s.includes("data-cd"))).toEqual([]);
   });
 
   it("keeps the page container", () => expect(find(css, ".container").length).toBeGreaterThan(0));
