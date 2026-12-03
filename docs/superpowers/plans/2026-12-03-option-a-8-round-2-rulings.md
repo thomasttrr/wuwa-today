@@ -47,3 +47,29 @@ Plan: `2026-12-03-option-a-8-round-2.md`. Built Native on `feat/option-a`, commi
 
 13. **The countdown boot is dead but stays.** `CdBoot` was the last thing that drew a countdown placeholder, and no built page has one now. The inline `__cd` script, `lib/countdown-boot.ts` and the `[data-cd-v]::before` rule still ship; the docs say so.
     - Cost if wrong: about 1 KB of inline script on every page until a follow-up removes it.
+
+## Final review
+
+One whole-branch review on Opus at xhigh effort (`9ca5851..254ed8b`): 0 Critical, 1 Important, 7 Minor, "ready to merge with fixes". It checked every class the six old sheets styled against the built pages and found nothing still rendered that lost its styling.
+
+### Fixed
+
+1. **`.superpowers/` and `.playwright-mcp/` are now git-ignored.** About 650 MB of snapshot runs sat one "stage all" away from a commit. Test: `tests/gitignore.test.ts`. (`dfe53c5`)
+2. **The 404's Search gives focus back to its own row on Safari.** Safari doesn't focus a button on click, so the Shell fell back to the dock's Menu link. `openSiteSearch` now passes the button. Re-graded from Minor because Review Focus 4 asks for exactly this, and Tom tests on an iPhone. Test: `lost-page.test.ts`, plus a browser check with focus on the page body. (`38d5073`)
+3. **ARCHITECTURE.md and DESIGN.md no longer name deleted files**, and they say what the guards actually cover. Fixed here because Task 6's own check was not met. (`a9d03ef`)
+
+### Rulings
+
+14. **The `body.rs::before` glow stays.** This round had to be invisible; whether it goes is Tom's call.
+    - Cost if wrong: a faint glow Tom may dislike stays.
+15. **The 4.0 header colour that flips between captures is left for its own look.** It flips pink and orange between runs of one build, so it is not CSS. It may be a real intermittent bug in `VersionPage`.
+    - Cost if wrong: an occasional wrong header colour on `/version#4-0`.
+
+### Deferred minors
+
+1. No test pins the Try again row as a `<button>` that calls `retry()`. `old-layer.test.ts` lacks the `og-` className check and misses an unquoted `Jost`.
+2. The 404 rows put a `<p>` inside a `<button>` (`LostPage.tsx`); a block `<span>` is valid.
+3. `select.css` keeps a dead `body:not(.rs)` rule and three comments that blame deleted sheets.
+4. Style-snap captures don't reset localStorage, so the hero pick leaks between runs. `diff.mjs` doesn't count files only the second run has.
+5. The dead countdown boot (about 1.4 KB of inline script on every page) waits for its own removal.
+6. The top bar's search button probably has the same Safari opener gap.
