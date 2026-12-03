@@ -56,11 +56,49 @@ export function diffSnaps(before, after, noise = new Set()) {
   return out;
 }
 
-const ROOT = ".superpowers/snaps";
-/** @param {string} run */
-const files = (run) => fs.readdirSync(path.join(ROOT, run)).filter((f) => f.endsWith(".json")).sort();
-/** @param {string} run @param {string} f @returns {Snap} */
-const load = (run, f) => JSON.parse(fs.readFileSync(path.join(ROOT, run, f), "utf8"));
+/**
+ * Diffs every file of two runs. A file only one run has counts as one diff.
+ * @param {string} runA @param {string} runB @param {string} [runC] noise run
+ * @param {string} [root]
+ * @returns {{ total: number; lines: string[] }}
+ */
+export function diffRuns(runA, runB, runC, root = ".superpowers/snaps") {
+  /** @param {string} run */
+  const files = (run) => fs.readdirSync(path.join(root, run)).filter((f) => f.endsWith(".json")).sort();
+  /** @param {string} run @param {string} f @returns {Snap} */
+  const load = (run, f) => JSON.parse(fs.readFileSync(path.join(root, run, f), "utf8"));
+  const fa = files(runA);
+  const fb = new Set(files(runB));
+  const fc = runC ? new Set(files(runC)) : new Set();
+  /** @type {string[]} */
+  const lines = [];
+  let total = 0;
+  let shown = 0;
+  for (const f of fa) {
+    if (!fb.has(f)) {
+      lines.push(`${f}: missing in ${runB}`);
+      total++;
+      continue;
+    }
+    const a = load(runA, f);
+    const noise = new Set(runC && fc.has(f) ? diffSnaps(a, load(runC, f)).map((d) => `${d.path}|${d.prop}`) : []);
+    const ds = diffSnaps(a, load(runB, f), noise);
+    if (!ds.length) continue;
+    total += ds.length;
+    lines.push(`${f}: ${ds.length}`);
+    for (const d of ds) {
+      if (shown++ >= 20) break;
+      lines.push(`  ${d.path} ${d.prop}: ${d.before} -> ${d.after}`);
+    }
+  }
+  for (const f of fb) {
+    if (fa.includes(f)) continue;
+    lines.push(`${f}: extra in ${runB}`);
+    total++;
+  }
+  lines.push(`${fa.length} files, ${total} diffs`);
+  return { total, lines };
+}
 
 function main() {
   const [runA, runB, flag, runC] = process.argv.slice(2);
@@ -68,29 +106,8 @@ function main() {
     console.error("usage: diff.mjs <runA> <runB> [--noise <runC>]");
     process.exit(2);
   }
-  const fa = files(runA);
-  const fb = new Set(files(runB));
-  let total = 0;
-  let shown = 0;
-  for (const f of fa) {
-    if (!fb.has(f)) {
-      console.log(`${f}: missing in ${runB}`);
-      total++;
-      continue;
-    }
-    const a = load(runA, f);
-    const noise = new Set(runC && files(runC).includes(f) ? diffSnaps(a, load(runC, f)).map((d) => `${d.path}|${d.prop}`) : []);
-    const ds = diffSnaps(a, load(runB, f), noise);
-    if (!ds.length) continue;
-    total += ds.length;
-    console.log(`${f}: ${ds.length}`);
-    for (const d of ds) {
-      if (shown++ >= 20) break;
-      console.log(`  ${d.path} ${d.prop}: ${d.before} -> ${d.after}`);
-    }
-  }
-  for (const f of fb) if (!fa.includes(f)) console.log(`${f}: extra in ${runB}`);
-  console.log(`${fa.length} files, ${total} diffs`);
+  const { total, lines } = diffRuns(runA, runB, runC);
+  for (const l of lines) console.log(l);
   process.exit(total ? 1 : 0);
 }
 

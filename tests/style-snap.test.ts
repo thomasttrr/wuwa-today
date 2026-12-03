@@ -33,3 +33,32 @@ describe("diffSnaps", () => {
   it("ignores noise", () =>
     expect(diffSnaps(a, { "body>main>h1": { color: "red", "font-size": "48px" } }, new Set(["body>main>h1|color"]))).toEqual([]));
 });
+
+describe("a snapshot run", () => {
+  it("counts a file only the second run has as a difference", async () => {
+    const fs = await import("node:fs");
+    const os = await import("node:os");
+    const path = await import("node:path");
+    const { diffRuns } = await import("../scripts/style-snap/diff.mjs");
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "snap-"));
+    try {
+      for (const r of ["a", "b"]) fs.mkdirSync(path.join(root, r));
+      fs.writeFileSync(path.join(root, "a", "home@375x812.json"), JSON.stringify(a));
+      fs.writeFileSync(path.join(root, "b", "home@375x812.json"), JSON.stringify(a));
+      expect(diffRuns("a", "b", undefined, root).total).toBe(0);
+      fs.writeFileSync(path.join(root, "b", "news@375x812.json"), JSON.stringify(a));
+      const res = diffRuns("a", "b", undefined, root);
+      expect(res.total).toBe(1);
+      expect(res.lines.join("\n")).toMatch(/news@375x812\.json: extra in b/);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("starts every capture from empty storage", async () => {
+    const fs = await import("node:fs");
+    const src = fs.readFileSync("scripts/style-snap/snap.html", "utf8");
+    // A saved hero pick or tick from an earlier check would change the page.
+    expect(src).toMatch(/localStorage\.clear\(\);\s*sessionStorage\.clear\(\);[\s\S]*?f\.src = route/);
+  });
+});

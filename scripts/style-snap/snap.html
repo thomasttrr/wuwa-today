@@ -60,6 +60,10 @@
         f.width = w;
         f.height = h;
         stage.replaceChildren(f);
+        // Same origin as the site: start each page with no saved hero pick,
+        // ticks or seen news left over from an earlier check.
+        localStorage.clear();
+        sessionStorage.clear();
         await new Promise((r) => {
           f.onload = r;
           f.src = route;
