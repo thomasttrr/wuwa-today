@@ -80,31 +80,36 @@ function Rewards({ groups }: { groups: RewardGroup[] }) {
 }
 
 function Teams({ groups, faces }: { groups: TeamGroup[]; faces: Record<string, Face> }) {
-  return groups.map((g, gi) => (
-    <div key={g.head ?? gi} className="gd-team-group">
-      {g.head && <h3 className="gd-team-head">{g.head}</h3>}
-      <ul className="gd-teams" role="list">
-        {g.rows.map((t, i) => (
-          <li key={i} className="gd-team">
-            {(t.name || t.tag) && (
-              <div className="gd-team-top">
-                {t.name && <h4>{t.name}</h4>}
-                {t.tag && <span className="gd-tag">{t.tag}</span>}
+  return groups.map((g, gi) => {
+    /* Under a group head the names sit one level down; without one they
+       follow the section's h2 directly, so no level is skipped. */
+    const Name = g.head ? "h4" : "h3";
+    return (
+      <div key={g.head ?? gi} className="gd-team-group">
+        {g.head && <h3 className="gd-team-head">{g.head}</h3>}
+        <ul className="gd-teams" role="list">
+          {g.rows.map((t, i) => (
+            <li key={i} className="gd-team">
+              {(t.name || t.tag) && (
+                <div className="gd-team-top">
+                  {t.name && <Name>{t.name}</Name>}
+                  {t.tag && <span className="gd-tag">{t.tag}</span>}
+                </div>
+              )}
+              {t.why && (
+                <p className="gd-why">
+                  <RichText text={t.why} />
+                </p>
+              )}
+              <div className="gd-faces">
+                {t.faces.map((slug, j) => (faces[slug] ? <FaceTile key={`${slug}-${j}`} face={faces[slug]} /> : null))}
               </div>
-            )}
-            {t.why && (
-              <p className="gd-why">
-                <RichText text={t.why} />
-              </p>
-            )}
-            <div className="gd-faces">
-              {t.faces.map((slug, j) => (faces[slug] ? <FaceTile key={`${slug}-${j}`} face={faces[slug]} /> : null))}
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
-  ));
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  });
 }
 
 /** Echo sets: icon and name, the role, the 2- and 5-piece bonuses, who

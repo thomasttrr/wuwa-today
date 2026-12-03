@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import BannersPage, { type FiveRow, type PhaseRows, type PickOne } from "@/components/banners/BannersPage";
 import { leakNext } from "@/lib/banners-page";
 import { farmHrefs } from "@/lib/prefarm";
@@ -9,12 +11,11 @@ import { backAfter, lastRuns, phaseNumber, type Run } from "@/lib/reruns";
 import { V4_PHASES } from "@/lib/v4-banners";
 import "./banners-select.css";
 
-export const metadata: Metadata = {
-  title: "Wuthering Waves banners — current, upcoming & who to pull",
-  description:
-    "Current Wuthering Waves banners with live countdowns: who is featured, who to pull for your account, and who is waiting longest for a rerun.",
-  alternates: { canonical: "/banners" },
-};
+export const metadata: Metadata = pageMeta({
+  path: "/banners",
+  title: "Wuthering Waves banners and who to pull",
+  description: "Current Wuthering Waves banners with live countdowns: who is featured, who to pull for your account, and who is waiting longest for a rerun.",
+});
 
 const data = RERUN_DATA;
 
@@ -75,19 +76,22 @@ export default function BannersRoute() {
   });
 
   return (
-    <BannersPage
-      phases={hero.phases}
-      cast={hero.cast}
-      rows={rows}
-      pickOne={pickOne}
-      next={next}
-      leakBack={leakBack}
-      leakArt={leakArt}
-      reruns={{ data, runs }}
-      quests={questEvents()}
-      version={bannerMeta.version}
-      buildNow={BUILD_NOW}
-      farm={farmHrefs(hero.cast.map((c) => c.slug))}
-    />
+    <>
+      <JsonLd data={breadcrumbLd([{ name: "Banners", path: "/banners" }])} />
+      <BannersPage
+        phases={hero.phases}
+        cast={hero.cast}
+        rows={rows}
+        pickOne={pickOne}
+        next={next}
+        leakBack={leakBack}
+        leakArt={leakArt}
+        reruns={{ data, runs }}
+        quests={questEvents()}
+        version={bannerMeta.version}
+        buildNow={BUILD_NOW}
+        farm={farmHrefs(hero.cast.map((c) => c.slug))}
+      />
+    </>
   );
 }

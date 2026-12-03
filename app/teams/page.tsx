@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 import TeamsExplorer from "@/components/TeamsExplorer";
 import { buildTeamsModel } from "@/lib/teams";
@@ -6,12 +8,11 @@ import { packTeams } from "@/lib/teams-wire";
 import "../guide-select.css";
 import "./teams-select.css";
 
-export const metadata: Metadata = {
-  title: "Best teams: team comps and synergies",
-  description:
-    "Wuthering Waves team comps: the best teams overall, this reset's Tower and Whimpering Wastes picks, and F2P and budget teams, with how each trio works together.",
-  alternates: { canonical: "/teams" },
-};
+export const metadata: Metadata = pageMeta({
+  path: "/teams",
+  title: "Best Wuthering Waves teams and comps",
+  description: "Wuthering Waves team comps: the best teams overall, this reset's Tower and Whimpering Wastes picks, and F2P and budget teams, with how each trio works.",
+});
 
 export default function TeamsPage() {
   const model = buildTeamsModel();
@@ -48,5 +49,10 @@ export default function TeamsPage() {
     </>
   );
 
-  return <TeamsExplorer data={packTeams(model)} sub={`Who to field together in ${model.version}, and why each trio works.`} foot={foot} />;
+  return (
+    <>
+      <JsonLd data={breadcrumbLd([{ name: "Teams", path: "/teams" }])} />
+      <TeamsExplorer data={packTeams(model)} sub={`Who to field together in ${model.version}, and why each trio works.`} foot={foot} />
+    </>
+  );
 }
