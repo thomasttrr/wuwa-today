@@ -2,6 +2,7 @@
    Resonator with no published card gets a plain card in their colour. */
 
 import { elementColor } from "./elements";
+import type { LeakTag } from "./leak-tags";
 
 export interface StripCard {
   name: string;
@@ -10,7 +11,7 @@ export interface StripCard {
   alt: string;
   element: string | null;
   /** What the sheet shows when the card is tapped. */
-  lines: { label: string; text: string }[];
+  lines: { label: string; text: string; tag?: LeakTag }[];
 }
 
 export type CardFace = { kind: "art"; src: string; alt: string } | { kind: "plain"; color: string; name: string };

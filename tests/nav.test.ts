@@ -71,6 +71,7 @@ describe("hasBand", () => {
     expect(hasBand("/glossary")).toBe(true);
     expect(hasBand("/echo-sets")).toBe(true);
     expect(hasBand("/graphics-settings")).toBe(true);
+    expect(hasBand("/leaks")).toBe(true);
   });
   it("and on the Outfits Showroom", () => {
     expect(hasBand("/outfits")).toBe(true);

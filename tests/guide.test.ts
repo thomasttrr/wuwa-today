@@ -17,8 +17,11 @@ import {
   splitLinks,
   spyIndex,
   type Guide,
+  type GuideClaim,
+  type GuideSection,
   type RewardGroup,
 } from "@/lib/guide";
+import type { LeakTag } from "@/lib/leak-tags";
 
 const at = (iso: string) => Date.parse(iso);
 const S = "2026-11-19T04:00:00+08:00";
@@ -237,7 +240,7 @@ describe("checkGuide", () => {
   });
 
   it("catches a link that won't work", () => {
-    expect(broken((g) => (g.sub = "See [x](http://example.com), [y](teams) and [z](mailto:a@b.c)."))).toEqual([
+    expect(broken((g) => (g.sources = "See [x](http://example.com), [y](teams) and [z](mailto:a@b.c)."))).toEqual([
       "a link that won't work: [x](http://example.com)",
       "a link that won't work: [y](teams)",
       "a link that won't work: [z](mailto:a@b.c)",
@@ -309,6 +312,50 @@ describe("checkGuide", () => {
   it("writes a build's layout main slot first", () => {
     const slots = [3, 4, 3, 1, 1].map((cost) => ({ cost: cost as 1 | 3 | 4, stat: "ATK%" }));
     expect(buildLayout({ main: "Formrender", slots, subs: "Crit." })).toBe("3-4-3-1-1");
+  });
+
+  const claim: GuideClaim = { lead: "She opens 4.0.", text: "Every roadmap puts her first.", tag: "Repeated leak" };
+  const media = { src: "/a.webp", alt: "A", width: 2, height: 3, spoiler: true };
+  const withSection = (s: GuideSection, files: (src: string) => boolean = () => true) => {
+    const g = valid();
+    g.sections.push(s);
+    return checkGuide(g, { ...known, files });
+  };
+  const withClaims = (claims: GuideClaim[], files?: (src: string) => boolean) =>
+    withSection({ id: "anna", chip: "Anna", title: "Anna", kind: "claims", claims }, files);
+
+  it("passes claims with a lead, a leak tag and an image that exists", () => {
+    expect(withClaims([{ ...claim, media }])).toEqual([]);
+  });
+
+  it("catches a claim with no lead", () => {
+    expect(withClaims([{ ...claim, lead: " " }])).toEqual(["a claim in Anna has no lead"]);
+  });
+
+  it("catches a claim tagged outside the leak tags", () => {
+    expect(withClaims([{ ...claim, tag: "Rumor" as LeakTag }])).toEqual(['the claim "She opens 4.0." has the tag "Rumor", not a leak tag']);
+  });
+
+  it("catches a claim's image missing from public/", () => {
+    expect(withClaims([{ ...claim, media }], () => false)).toEqual(["no file in public/ for /a.webp"]);
+  });
+
+  it("catches a card whose art is missing from public/, and lets a plain card through", () => {
+    const cards = [
+      { name: "Anna", art: "/b.webp", alt: "Anna", element: "Fusion", lines: [] },
+      { name: "Amethyst", art: null, alt: "", element: null, lines: [] },
+    ];
+    expect(withSection({ id: "cast", chip: "Cast", title: "Cast", kind: "cards", cards }, (src) => src !== "/b.webp")).toEqual([
+      "no file in public/ for /b.webp",
+    ]);
+  });
+
+  it("catches a link in the sub, which the header prints as plain text", () => {
+    expect(
+      broken((g) => {
+        g.sub = "See [Teams](/teams) first.";
+      }),
+    ).toEqual(["the sub prints plain text, so it can't hold the link [Teams](/teams)"]);
   });
 
   it("wants exactly four facts", () => {

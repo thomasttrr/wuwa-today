@@ -1,5 +1,6 @@
 /* Plan 8's no-slop guard: every sheet this round adds or rebuilds. Page
    tasks append their sheet to SHEETS. */
+import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { find, rules } from "./css-rules";
 
@@ -19,6 +20,26 @@ describe("plan 8 sheets", () => {
       const font = /font-family:\s*([^;]+)/.exec(r.body)?.[1];
       if (font) expect(font.trim(), sel).toMatch(/^var\(--font-(display|body)\)$/);
     }
+  });
+
+  it("covers a spoiler with a solid panel, never a blur", () => {
+    const tsx = fs.readFileSync("components/SpoilerCover.tsx", "utf8");
+    const classes = [...tsx.matchAll(/className="([^"]+)"/g)].flatMap((m) => m[1].split(" "));
+    expect(classes).toContain("gd-spoiler-cover");
+    const css = rules("app/guide-select.css");
+    for (const c of classes) {
+      const own = css.filter((r) => r.selectors.some((s) => s.includes(`.${c}`)));
+      expect(own.length, c).toBeGreaterThan(0);
+      for (const r of own) expect(r.body, c).not.toMatch(/backdrop-filter|filter:\s*blur/);
+    }
+    expect(find(css, ".gd-spoiler-cover")[0].body).toMatch(/background:\s*var\(--grey-15\)/);
+  });
+
+  it("rules only a section's own heading, never the title of a sheet opened inside it", () => {
+    const ruled = rules("app/guide-select.css").filter((r) => /border-bottom:\s*2px solid var\(--paper\)/.test(r.body));
+    const headings = ruled.flatMap((r) => r.selectors).filter((s) => s.includes("gd-sec") && s.includes("h2"));
+    expect(headings.length).toBeGreaterThan(0);
+    for (const s of headings) expect(s).toMatch(/\.gd-sec > h2/);
   });
 
   it("hides the skip link until it has focus, then shows an ink pill over the bar", () => {

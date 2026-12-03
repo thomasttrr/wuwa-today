@@ -3,7 +3,9 @@
    page's logic, kept free of the DOM so the tests can run them. Client-safe:
    nothing here reads the character or event data. */
 
+import type { StripCard } from "@/lib/cards";
 import { formatServerClock, formatServerWeekday, formatSpan } from "@/lib/dates";
+import { LEAK_TAG_STRENGTH, type LeakTag } from "@/lib/leak-tags";
 
 /** A big value and the one line that explains it. */
 export interface GuideFact {
@@ -107,6 +109,33 @@ export function buildLayout(b: SetBuild): string {
 /** The cost cap on a loadout's five echoes. */
 const BUILD_COST = 12;
 
+/** An image on a claim, from public/. A spoiler sits under a cover until
+ *  it's tapped; `credit` runs under it. */
+export interface ClaimMedia {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  spoiler: boolean;
+  credit?: string;
+}
+
+/** A leak or rumor: its bold lead, the rest, and News' evidence tag.
+ *  `when` is the version it points at ("4.1 Phase 1?"), drawn as a pill. */
+export interface GuideClaim {
+  lead: string;
+  text: string;
+  tag: LeakTag;
+  when?: string;
+  media?: ClaimMedia;
+}
+
+/** What joins a claim's bold lead to its text: a space, or nothing when the
+ *  text opens on punctuation (the lead is a fragment of the sentence). */
+export function claimSep(text: string): string {
+  return !text || /^[,.;:)]/.test(text) ? "" : " ";
+}
+
 /** One view of a switch section: its label on the control, and its rows. */
 export interface SwitchOption {
   id: string;
@@ -137,7 +166,9 @@ export type GuideSection =
   | (SectionBase & { kind: "rewards"; groups: RewardGroup[] })
   | (SectionBase & { kind: "teams"; groups: TeamGroup[] })
   | (SectionBase & { kind: "sets"; sets: SetCard[] })
-  | (SectionBase & { kind: "switch"; options: SwitchOption[] });
+  | (SectionBase & { kind: "switch"; options: SwitchOption[] })
+  | (SectionBase & { kind: "claims"; claims: GuideClaim[] })
+  | (SectionBase & { kind: "cards"; cards: StripCard[] });
 
 /** A guide to a quest-log event carries its tick and countdown. The tick is
  *  the event's own, shared with Home and Events. */
@@ -308,7 +339,13 @@ const CHIP_MAX = 14;
  */
 export function checkGuide(
   g: Guide,
-  known: { faces: ReadonlySet<string>; quests: ReadonlySet<string>; routes: ReadonlySet<string> },
+  known: {
+    faces: ReadonlySet<string>;
+    quests: ReadonlySet<string>;
+    routes: ReadonlySet<string>;
+    /** Whether public/ holds a file; images go unchecked without it. */
+    files?: (src: string) => boolean;
+  },
 ): string[] {
   const errors: string[] = [];
   const ids = new Set<string>();
@@ -328,6 +365,17 @@ export function checkGuide(
         seen.add(o.id);
       }
     }
+    const image = (src: string) => {
+      if (known.files && !known.files(src)) errors.push(`no file in public/ for ${src}`);
+    };
+    if (s.kind === "claims") {
+      for (const c of s.claims) {
+        if (!c.lead.trim()) errors.push(`a claim in ${s.title} has no lead`);
+        if (!(c.tag in LEAK_TAG_STRENGTH)) errors.push(`the claim "${c.lead}" has the tag "${c.tag}", not a leak tag`);
+        if (c.media) image(c.media.src);
+      }
+    }
+    if (s.kind === "cards") for (const c of s.cards) if (c.art) image(c.art);
     if (s.kind === "sets") {
       for (const card of s.sets) {
         if (card.faces.length === 0) errors.push(`the set ${card.name} has no faces`);
@@ -348,6 +396,7 @@ export function checkGuide(
     }
   }
   if (g.facts.length !== 4) errors.push(`a guide has 4 facts, this one has ${g.facts.length}`);
+  for (const [whole] of g.sub.matchAll(LINK)) errors.push(`the sub prints plain text, so it can't hold the link ${whole}`);
   if (g.quest && !known.quests.has(g.quest.id)) errors.push(`${g.quest.id} is not a quest event`);
   for (const str of strings(g)) {
     if (str.includes("—")) errors.push(`an em dash in "${str}"`);

@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { guide } from "@/app/echo-sets/guide";
+import { guide as leaks } from "@/app/leaks/guide";
 import GuideSections from "@/components/guide/GuideSections";
 
 /* The guide template's sections as markup: here, the Echo sets cards. */
@@ -33,6 +34,27 @@ describe("a set card", () => {
     expect(c).toContain('src="/images/echoes/formrender.webp"');
     expect(c).toContain('src="/images/echoes/kernel-puppet-joy.webp"');
     expect(c).toContain("Member echoes");
+  });
+});
+
+const leaksHtml = renderToStaticMarkup(createElement(GuideSections, { sections: leaks.sections, faces: {} }));
+const between = (a: string, b: string) => leaksHtml.split(`id="${a}"`)[1].split(`id="${b}"`)[0];
+
+describe("a claims section", () => {
+  it("draws each claim with News' evidence chip and its strength bars", () => {
+    const anna = between("anna", "lucille");
+    expect(count(anna, 'class="ev-tag')).toBe(11);
+    expect(count(anna, 'class="ev-bars"')).toBe(11);
+  });
+
+  it("covers the one spoiler image with a solid button until it is tapped", () => {
+    expect(count(leaksHtml, 'class="gd-spoiler-cover"')).toBe(1);
+    expect(leaksHtml).toContain("Spoiler, tap to show");
+    expect(between("cast-claims", "sources")).toContain('src="/images/leaks/vfx-skins-fanart.webp"');
+  });
+
+  it("draws the wider cast as a card strip", () => {
+    expect(count(between("wider-cast", "cast-claims"), 'class="card"')).toBe(8);
   });
 });
 

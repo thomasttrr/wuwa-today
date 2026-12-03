@@ -71,6 +71,7 @@ const BAND_PAGES = [
   "/glossary",
   "/echo-sets",
   "/graphics-settings",
+  "/leaks",
   "/events",
   "/endstate-matrix",
   "/lahai-roi-blocks",

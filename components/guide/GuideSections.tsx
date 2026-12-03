@@ -1,9 +1,15 @@
 import type { CSSProperties } from "react";
+import EvidenceTag from "@/components/news/EvidenceTag";
+import CardStrip from "@/components/shell/CardStrip";
+import SpoilerCover from "@/components/SpoilerCover";
 import { ELEMENT_COLORS } from "@/lib/elements";
 import type { Face } from "@/lib/faces";
 import {
   buildLayout,
+  claimSep,
   groupSub,
+  type ClaimMedia,
+  type GuideClaim,
   type GuideRow,
   type GuideSection,
   type RewardGroup,
@@ -241,6 +247,43 @@ function Sets({ sets, faces }: { sets: SetCard[]; faces: Record<string, Face> })
   );
 }
 
+/** A claim's image: official art plain, anything else under its cover. */
+function ClaimFigure({ media }: { media: ClaimMedia }) {
+  const img = (
+    // eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize
+    <img src={media.src} alt={media.alt} width={media.width} height={media.height} loading="lazy" decoding="async" />
+  );
+  return (
+    <figure className="gd-claim-media">
+      {media.spoiler ? <SpoilerCover label={media.alt}>{img}</SpoilerCover> : img}
+      {media.credit && <figcaption>{media.credit}</figcaption>}
+    </figure>
+  );
+}
+
+/** Leak claims: News' evidence chip and bars (and the version, when the
+ *  claim names one), then the bold lead running into the text. */
+function Claims({ claims }: { claims: GuideClaim[] }) {
+  return (
+    <ul className="gd-claims" role="list">
+      {claims.map((c, i) => (
+        <li key={i} className="gd-claim">
+          <span className="gd-claim-meta">
+            <EvidenceTag tag={c.tag} />
+            {c.when && <span className="gd-tag">{c.when}</span>}
+          </span>
+          <p>
+            <b>{c.lead}</b>
+            {claimSep(c.text)}
+            <RichText text={c.text} />
+          </p>
+          {c.media && <ClaimFigure media={c.media} />}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Rows({ rows }: { rows: GuideRow[] }) {
   return (
     <div className="gd-rows">
@@ -278,6 +321,10 @@ function Body({ s, faces }: { s: GuideSection; faces: Record<string, Face> }) {
       return <Teams groups={s.groups} faces={faces} />;
     case "sets":
       return <Sets sets={s.sets} faces={faces} />;
+    case "claims":
+      return <Claims claims={s.claims} />;
+    case "cards":
+      return <CardStrip cards={s.cards} label={s.title} />;
     case "switch":
       return (
         <GuideSwitch

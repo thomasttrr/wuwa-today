@@ -8,6 +8,7 @@ import { guide as glossary } from "@/app/glossary/guide";
 import { guide as graphics } from "@/app/graphics-settings/guide";
 import { guide as matrix } from "@/app/endstate-matrix/guide";
 import { guide as lahai } from "@/app/lahai-roi-blocks/guide";
+import { guide as leaks } from "@/app/leaks/guide";
 import { guide as solaris } from "@/app/solaris-endings/guide";
 import { description as wastesDescription, guide as wastes } from "@/app/whimpering-wastes/guide";
 import { characterSlugs } from "@/lib/characters";
@@ -38,9 +39,10 @@ const known = {
   faces: new Set(characterSlugs()),
   quests: new Set(questEvents().map((e) => e.id)),
   routes,
+  files: (src: string) => fs.existsSync(path.join("public", src)),
 };
 
-const GUIDES: Record<string, Guide> = { matrix, lahai, solaris, effigy, wastes, beginner, glossary, echoSets, graphics };
+const GUIDES: Record<string, Guide> = { matrix, lahai, solaris, effigy, wastes, beginner, glossary, echoSets, graphics, leaks };
 
 function section<K extends GuideSection["kind"]>(g: Guide, id: string, kind: K): Extract<GuideSection, { kind: K }> {
   const s = g.sections.find((x) => x.id === id);
@@ -208,6 +210,50 @@ describe("the Echo sets guide", () => {
     const errs = checkGuide(bad, known);
     expect(errs.some((e) => e.includes("em dash"))).toBe(true);
     expect(errs.some((e) => e.includes("nobody"))).toBe(true);
+  });
+});
+
+describe("the Leaks guide", () => {
+  it("runs the timeline, Anna, Lucielle, the region, the wider cast and the sources, on their old ids", () => {
+    expect(leaks.sections.map((s) => [s.id, s.kind])).toEqual([
+      ["timeline", "rows"],
+      ["anna", "claims"],
+      ["lucille", "claims"],
+      ["region", "claims"],
+      ["wider-cast", "cards"],
+      ["cast-claims", "claims"],
+      ["sources", "rows"],
+    ]);
+  });
+  it("keeps every claim from the old page: its 67 Claims and its 11 cast rows", () => {
+    const n = (id: string) => section(leaks, id, "claims").claims.length;
+    expect([n("anna"), n("lucille"), n("region")]).toEqual([11, 15, 41]);
+    expect(n("anna") + n("lucille") + n("region")).toBe(67);
+    expect(n("cast-claims")).toBe(11);
+  });
+  it("keeps the fan illustration behind its spoiler cover and the official art uncovered", () => {
+    const media = leaks.sections.flatMap((s) => (s.kind === "claims" ? s.claims : [])).flatMap((c) => (c.media ? [c.media] : []));
+    expect(media.map((m) => [m.src, m.spoiler])).toEqual([
+      ["/images/leaks/official-drip-anna.webp", false],
+      ["/images/leaks/official-drip-lucielle.webp", false],
+      ["/images/leaks/vfx-skins-fanart.webp", true],
+    ]);
+  });
+  it("shows the cast as cards, official art where Kuro published one", () => {
+    const cards = section(leaks, "wider-cast", "cards").cards;
+    expect(cards.map((c) => c.name)).toEqual(["Anna", "Lucielle", "April", "Cairn", "Gordia", "Iya", "Simulsys", "Amethyst"]);
+    expect(cards.filter((c) => c.art === null).map((c) => c.name)).toEqual(["Amethyst"]);
+  });
+  it("fills each card's sheet with that Resonator's claims, evidence tag and all", () => {
+    const cards = section(leaks, "wider-cast", "cards").cards;
+    for (const c of cards) {
+      expect(c.lines.length, c.name).toBeGreaterThan(0);
+      for (const l of c.lines) expect(l.tag, `${c.name}: ${l.label}`).toBeDefined();
+    }
+    const leads = (id: string) => section(leaks, id, "claims").claims.map((c) => c.lead);
+    expect(cards[0].lines.map((l) => l.label)).toEqual(expect.arrayContaining(leads("anna")));
+    expect(cards[1].lines.map((l) => l.label)).toEqual(expect.arrayContaining(leads("lucille")));
+    expect(cards.find((c) => c.name === "Simulsys")?.lines.map((l) => l.label)).toContain("Simulsys");
   });
 });
 
