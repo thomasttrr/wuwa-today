@@ -33,7 +33,8 @@
    resonance.css, resonance-shared.css, guide-kit.css, theme-dark.css and
    aftermath.css went. Selectors keep their old weight (the page sheets beat
    them with body.rs prefixes), and values are what the old cascade ended
-   on. The fonts go in the next task. */
+   on, except the fonts: the old Jost and Cormorant stacks became the two
+   Option A fonts when those were removed. */
 
 /* --el is a registered colour, so a change of hero eases across the page. */
 @property --el {

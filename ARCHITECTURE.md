@@ -16,9 +16,9 @@ Onboarding spec for AI coding sessions. Dense by design. IDs like H1/M4 refer to
 | `app/search-index.json/route.ts` | `force-static` GET, emitted as a file (~350 entries, ~60 KB): Resonators, guides, live/upcoming events, signature weapons, echo sets, outfits, glossary terms. The command palette fetches it on first open. |
 | `app/sitemap.ts`, `robots.ts`, `manifest.ts` | Static metadata routes. The sitemap's route list is hand-maintained. |
 | Routes (Dec 3, 2026) | `/`, `/banners` (`#phase-N`, `#who`, `#afford`, `#reruns`), `/events`, `/news`, `/characters` (`#tiers`) and `/characters/<slug>`, `/version` (`#<live>`, `#4-0`), `/teams`, `/outfits`, the guides (`/beginner`, `/leaks`, `/glossary`, `/echo-sets`, `/graphics-settings`, `/solaris-endings`, `/calamity-effigy`, `/endstate-matrix`, `/lahai-roi-blocks`, `/whimpering-wastes`). Retired routes redirect in both `next.config.js` and `vercel.json`; `tests/redirects.test.ts` lists plan 8's eight and checks each lands. |
-| `app/*.css` | Global layers, imported by the layout in this order: `content` → `resonance` → `resonance-shared` → `guide-kit` → `theme-dark` → `aftermath` (last wins; Aftermath is the current look). |
+| `app/*.css` | `select.css` is the one global sheet (tokens and base rules); page sheets (`*-select.css`) are imported by their routes; `lost.css` styles the 404 and error pages. See DESIGN.md. |
 | `components/` | Shared UI. `"use client"` islands: countdowns, explorers, nav/palette, theme. Server components otherwise. |
-| `components/home/` | Home-only sections (`Am*` = Aftermath home): hero, sky/embers canvas, glance strip, events, timeline, archive. |
+| `components/home/` | Home-only sections: the hero (swipe and tilt), the feed and the quest log. |
 | `lib/` | Data loading, view models, pure helpers. Details in §3. |
 | `data/` | All game data as JSON (§2). `data/characters/<slug>.json` = one file per Resonator. |
 | `public/images/` | Art (~1000 files): `chars/` portraits, `renders/` full-body art plus `-w240/-w480` thumbs, `weapons/`, `echoes/`, `events/` plus `events/thumbs/`, `outfits/`, `leaks/`, `items/`. |
@@ -33,7 +33,7 @@ Onboarding spec for AI coding sessions. Dense by design. IDs like H1/M4 refer to
 |---|---|---|
 | `banners.json` (`_meta`, `nextVersion`, `banners[]`, `selectors[]`, `history[]`) | `lib/data.ts` | home, `/banners`, `/version`, `[slug]` banner labels, the workflow |
 | `events.json` | `lib/data.ts` (`events`, `eventById`) | home, `/events` (`EventsBoard`), `/endstate-matrix`, `/lahai-roi-blocks`, the workflow |
-| `codes.json` (`active[]` only) | `lib/data.ts` `activeCodes` | home (`AmGlance`, `HomeCodes`) |
+| `codes.json` (`active[]` only) | `lib/data.ts` `activeCodes` | home and News (`CodeTile` in `components/HomeCodes.tsx`) |
 | `codes-excluded.json` (`excluded[]`, `expired[]`) | none (check-data only) | blocklist: an active code listed here fails the build |
 | `outfits.json`, `version-notes.json`, `launch.json` | `lib/data.ts` / direct import | `/outfits`; `/version`'s live tab (notes, `LaunchChecklist`, cosmetics) |
 | `characters/*.json` (63) | `lib/characters.ts` (explicit import **and** `ALL[]` entry each) | hub, `[slug]`, search index, teams, tiers, planner, sitemap |
@@ -51,7 +51,7 @@ Onboarding spec for AI coding sessions. Dense by design. IDs like H1/M4 refer to
 - `countdown-boot.ts`: minified inline `window.__cd` that fills countdown placeholders before first paint. Mirrors the `dates.ts` reset math.
 - `characters.ts` + `character-schema.ts`: the record types, `getCharacter`, loose `getCharacterByName` (strips non-alphanumerics), `CharacterHubTile` DTO (slim client payload), `isPreRelease`.
 - `teams.ts` / `teams-wire.ts`: builds `TeamsModel` and **throws at build** on unknown member names, a member count ≠ 3, or a bad badge tone. Members are positional `[Main DPS, Sub-DPS, Support]`. The wire format dedupes characters into a `cast` map.
-- `tiers.ts`: joins Prydwen and editorial tiers; `tierFor(slug)` is the site-wide source of truth for tiers (`tier_badge` in character files is stale). Ranking lives in `tier-rank.ts` (`tierRank`, `byTier`, `bestPlacement`), shared with `TierExplorer`.
+- `tiers.ts`: joins Prydwen and editorial tiers; `tierFor(slug)` is the site-wide source of truth for tiers (`tier_badge` in character files is stale). Ranking lives in `tier-rank.ts` (`tierRank`, `byTier`, `bestPlacement`), used by `tiers.ts`.
 - `status.ts`: pure `statusAt(x, now)`, `liveNewestFirst`, `codesLiveAt`, `parseBuildNow` (throws on a bad `WUWA_BUILD_NOW`). `data.ts` wraps these with `BUILD_NOW`.
 - `pulls.ts`: pull-calculator math (worst case and every-50/50-won case, Tide/Astrite split, input clamping, storage parse).
 - `search.ts`: palette matching (`normalize`, `scoreItem`, `searchGrouped`, `defaultGroups`); `search-index.ts` builds the index; `site-pages.ts` lists non-nav pages.
@@ -75,17 +75,16 @@ GitHub Action (hourly :07 UTC + daily 09:00) ──► Vercel deploy hook ──
   expiry or nextVersion.launchAt fell in [now−70m, now]
                                                 ▼
 Browser: HTML paints → inline <head> scripts run while parsing:
-   themeBootScript  (localStorage "wuwa-today:theme" → html[data-theme])
-   window.__cd defs → each placeholder's <CdBoot/> calls __cd(parent): writes data-cd-v / reel transforms
+   staleHeroScript  (marks html[data-hero-stale] when the build is older than the last phase change)
+   window.__cd defs (countdownBootScript; no page renders a [data-cd] placeholder since CdBoot went)
 → hydration (useNow() returns null, so it matches the server HTML)
 → shared 1 s clock starts (components/useNow.ts; pauses when the tab is hidden)
-→ islands re-derive time state on the client: countdowns, HomeCodes expiry filter,
-  EventsBoard live/soon/ended, AmHero "Out now", TeamsExplorer rotation notes
-→ user state: localStorage roster / server region / theme; URL hash deep links
+→ islands re-derive time state on the client: countdowns, CodeTile expiry filter,
+  EventsBoard live/soon/ended, the Home hero, TeamsExplorer rotation notes
+→ user state: localStorage roster / pulls / hero pick / news seen; URL hash deep links
 ```
 - **Two clocks:** the build clock decides structure (which sections and banner exist in the HTML); the view clock decides labels inside islands. Anything structural goes stale until the next rebuild. That is why the workflow exists.
-- **Accent pipeline:** `body[style --el]` is set server-side to gold `#d9c49b`. `SiteTheme` re-applies the site default (its schedule is unused: `slots=[]`). `ElementTheme` on character pages does `pushElement` / `popElement` via `body[data-el-override]`. Gold-only mode is `html[data-theme="dark"]`.
-- **Navigation morphs:** React `<ViewTransition>` shares `char-<slug>` / `fig-<slug>` between cards or the home hero and the character hero. `CharMorph.startMorph` sets `html[data-vt-land]`, and `MorphLanding` scrolls to the top inside the commit.
+- **Accent pipeline:** `html[style --el]` is set at build time to the live phase's hero colour. `Shell` switches it to the saved hero pick (`localStorage["wuwa-today-hero"]`); `--el` is a registered `<color>`, so the change eases.
 
 ## 5. State ownership & side-effect boundaries
 | State | Owner | Mutation boundary |
@@ -93,19 +92,19 @@ Browser: HTML paints → inline <head> scripts run while parsing:
 | Game facts | `data/*.json` (git) | Hand or agent edits → commit → rebuild. Never mutated at runtime. |
 | "Is X live?" (structural) | `BUILD_NOW` in `lib/data.ts` | Rebuild only. |
 | "Is X live?" (labels) | `useNow()` shared store | 1 s interval, bucketed per consumer; `null` on server and during hydration. |
-| Theme | `localStorage["wuwa-today:theme"]` + `html[data-theme]` | `setThemeMode()` dispatches the `wuwa-today:theme` event. |
-| Owned roster | `localStorage["wuwa-today:roster"]`, shared by `TeamsExplorer` and `TierExplorer` via `useRoster` | Toggle re-reads storage first; `storage` events sync other tabs; bad values parse to empty. |
-| Pull calculator | `localStorage["wuwa-today:pulls"]` (`PullCalculator`) | Restored after hydration; written only on a visitor's change; `normalizeInput` clamps everything. |
-| Server region | `localStorage["wuwa-today:server-id"]` (`AmGlance`) | Validated against `SERVER_OPTIONS`. |
-| Palette open | `ResonanceNav` state; opened by ⌘/Ctrl-K, `/`, or the `wuwa-today:search` window event | — |
+| Owned roster | `localStorage["wuwa-today:roster"]`, read by `TeamsExplorer` via `useRoster` | Toggle re-reads storage first; `storage` events sync other tabs; bad values parse to empty. |
+| Pull calculator | `localStorage["wuwa-today:pulls"]` (`components/banners/AffordCalc.tsx`) | Read as an external store after hydration; written only on a visitor's change. |
+| Hero pick | `localStorage["wuwa-today-hero"]` (Home `Hero`) | Sets `--el` site-wide through `Shell`; Banners and Version read it for their header colour. |
+| News seen | `localStorage["wuwa-news-seen"]` (`NewsPage`, `NewPill`) | Counts unread items for the dock pill. |
+| Menu and search open | `Shell` state; opened by ⌘/Ctrl-K, the top bar, or `openSiteSearch()` (`components/shell/site-search.ts`, used by the 404) | Focus returns to the opener on close. |
 | Deep links | URL hash (`/teams`, `/outfits`, `/events`, `/echo-sets#set-*`, `/glossary#term-*`) | `lib/hash.ts` `hashId()` (guarded decode). The palette sets `location.hash` for same-page results so hashchange handlers run. |
 | External I/O | Build: fs reads only (`app/page.tsx` `fs.existsSync` for weapon splashes). Client: one `fetch("/search-index.json")`, memoised, retried on failure. CI: one `curl POST` to the deploy hook. | No timeouts are needed in-app; nothing else talks to the network. |
 
 ## 6. Invariants — never violate
-1. **Never show an unverified or expired redeem code.** `active` needs ≥2 independent sources or one official Kuro post; dead codes go to `codes-excluded.json`. Every surface that shows a code must re-check `expiresAt` against the view clock (`AmGlance` and `HomeCodes` both do; the build uses `codesLiveAt(BUILD_NOW)`).
+1. **Never show an unverified or expired redeem code.** `active` needs ≥2 independent sources or one official Kuro post; dead codes go to `codes-excluded.json`. Every surface that shows a code must re-check `expiresAt` against the view clock (`CodeTile` in `HomeCodes` does; the build uses `codesLiveAt(BUILD_NOW)`).
 2. **Status comes from dates, never from the stored `status` field** (`statusFromDates`). Stored `status` is legacy.
 3. **Every timestamp in data carries a UTC offset** (`+08:00` server time, or `Z`). An offset-less value shifts by the build machine's timezone and breaks the workflow's boundary math (it now warns and assumes +08:00; check-data fails it first). Date-only strings are allowed only for `published_at` / `addedAt` style fields.
-4. **Hydration safety:** client components never read `Date.now()`, `localStorage`, `location` or `window` during render. Use `useNow()` (null first) and effects. Countdown placeholders carry `data-cd*` attributes plus `<CdBoot/>` and `suppressHydrationWarning` only where `__cd` writes.
+4. **Hydration safety:** client components never read `Date.now()`, `localStorage`, `location` or `window` during render. Use `useNow()` (null first) and effects. Countdowns render from `useNow()` after hydration (the `__cd` boot has no placeholder to fill).
 5. **Game dates render in server time** (`formatServerDate*`, `Asia/Shanghai`). Viewer-local time appears only after hydration and is labelled "your time".
 6. **Client bundles import from `lib/dates.ts`, never `lib/data.ts`** (keeps the JSON out of the browser). Heavy view models cross the boundary as DTOs (`CharacterHubTile`, packed teams, resolved `Thumb`s); `renders.json` stays server-only.
 7. **Character registry:** `data/characters/<slug>.json` has `slug === filename`, an import in `lib/characters.ts` **and** an entry in `ALL[]`, plus a portrait file. Weapon icons must exist.
@@ -145,5 +144,5 @@ $env:WUWA_BUILD_NOW="2026-12-22T12:00:00+08:00"; npm run build   # preview anoth
 | `lib/countdown-boot.ts` | Minified duplicate of the date math; aborts the whole root if reel column count ≠ digit count (e.g. ≥100 days); silent `catch`. |
 | URL-hash handlers (`Wardrobe.tsx`, `TeamsExplorer.tsx`, `EventsBoard.tsx`) | Must read the hash through `hashId()` after hydration; `app/error.tsx` is the last-resort boundary. |
 | Name resolution | Several slug strategies; banner names like `"Yangyang: Xuanling"` need `getCharacterByName` (a test checks every banner 5-star resolves). |
-| Hard-coded version content | `lib/v4-cast.ts`, `AmHero` title split, pull planner `"3.8"`, `sitemap.ts` route list, `SiteTheme slots=[]` (unused schedule). |
+| Hard-coded version content | `lib/v4-cast.ts`, `sitemap.ts` route list. |
 | Overlapping phases | Estimated phase times can overlap (3.8: phase 2 starts 6 h before phase 1 ends). check-data warns; the site leads with the newest live phase. |
