@@ -1,0 +1,69 @@
+/* ---------- 404 and error pages (components/LostPage.tsx) ----------
+   The guide look (header in the Home colour, ruled rows on ink), with every
+   rule scoped to .lost: Next bundles a root not-found's CSS into every page. */
+
+main:has(.lost) { container-type: inline-size; }
+
+.lost {
+  width: 100cqw;
+  margin: -1rem 0 0 calc(50% - 50cqw);
+  padding-bottom: 48px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+}
+.lost p { margin-block: 0; }
+
+.lost .lost-head {
+  padding: 84px 16px 28px;
+  background: var(--el);
+  color: var(--ink);
+  transition: background-color 520ms;
+}
+.lost .lost-head > * { max-width: 608px; margin-inline: auto; }
+body.rs .lost .lost-head h1 {
+  margin-top: 0;
+  margin-bottom: 0;
+  outline: none;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.lost .lost-sub { margin-top: 12px; font-size: 17px; font-weight: 700; line-height: 1.4; }
+
+.lost .lost-rows { max-width: 640px; box-sizing: border-box; margin-inline: auto; padding: 20px 16px 0; }
+.lost .lost-row {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 14px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.lost .lost-row + .lost-row { border-top: 1.5px solid var(--grey-18); }
+.lost .lost-row b {
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.lost .lost-row:hover b { text-decoration-thickness: 3px; }
+.lost .lost-row p { margin-top: 5px; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--grey-90); }
+
+@media (min-width: 1024px) {
+  .lost { margin-top: -1.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lost .lost-head { transition: none; }
+}

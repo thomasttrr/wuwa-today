@@ -8,6 +8,7 @@ import { menuOnPage, type MenuState } from "@/lib/menu";
 import { arriveTrail, HOME_Y_KEY, parseHomeY } from "@/lib/trail";
 import Dock from "./Dock";
 import PauseMenu, { useMenuShortcut } from "./PauseMenu";
+import { SITE_SEARCH_EVENT } from "./site-search";
 import TopBar from "./TopBar";
 import { backNav, readTrail, writeTrail } from "./useTrail";
 import Wipe from "./Wipe";
@@ -93,6 +94,11 @@ export default function Shell({
   }, [pathname]);
   const closeMenu = useCallback(() => setMenu((m) => ({ ...m, open: false })), []);
   useMenuShortcut(openSearch);
+  // A page's own Search button (the 404) asks for the menu's search.
+  useEffect(() => {
+    window.addEventListener(SITE_SEARCH_EVENT, openSearch);
+    return () => window.removeEventListener(SITE_SEARCH_EVENT, openSearch);
+  }, [openSearch]);
 
   // Where you were: the last scroll position, and whether a dock tap is
   // taking you Home.

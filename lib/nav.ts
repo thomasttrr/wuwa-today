@@ -51,6 +51,11 @@ export const DOCK: NavItem[] = DOCK_ORDER.map((icon) => {
   return item;
 });
 
+/** The 404 and error pages' rows: the five dock pages with their hints. */
+export function lostLinks(): { href: string; label: string; hint: string }[] {
+  return DOCK.map(({ href, label, hint }) => ({ href, label, hint }));
+}
+
 /** The dock tab a page lights up (its DOCK href), or "menu" for every other page. */
 export function dockSlot(pathname: string): string {
   return DOCK.find((d) => isActiveHref(pathname, d.href))?.href ?? "menu";
