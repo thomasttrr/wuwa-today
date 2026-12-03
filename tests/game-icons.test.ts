@@ -3,7 +3,7 @@ import path from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { characters } from "@/lib/characters";
-import { echoSetIcons, materialIcon, weaponIcon } from "@/lib/game-icons";
+import { echoSetIcons, materialIcon, setNames, SONATA_SETS, weaponIcon } from "@/lib/game-icons";
 import { iconInitials } from "@/lib/resonator-page";
 import { buildWeaponSearchItems } from "@/lib/search-index";
 
@@ -95,6 +95,20 @@ describe("echoSetIcons", () => {
     ]);
   });
 
+  it("never gives a set an echo's art from the shared folder", () => {
+    expect(exists("/images/echoes/glommoth.webp")).toBe(true);
+    expect(echoSetIcons("Glommoth")).toEqual([]);
+    expect(echoSetIcons("Molten Rift or Glommoth").map((i) => i.name)).toEqual(["Molten Rift"]);
+    for (const s of SONATA_SETS) expect(exists(`/images/echoes/${s.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-")}.webp`), s).toBe(true);
+  });
+
+  it("keeps a set whose own name holds \"or\" whole", () => {
+    const sets = new Set(["Sword or Shield", "Molten Rift"]);
+    expect(setNames("Sword or Shield (5pc) + Molten Rift", sets)).toEqual(["Sword or Shield", "Molten Rift"]);
+    expect(setNames("Molten Rift or Sword or Shield", sets)).toEqual(["Molten Rift", "Sword or Shield"]);
+    expect(setNames("Gusts of Welkin or Windward Pilgrimage", SONATA_SETS)).toEqual(["Gusts of Welkin", "Windward Pilgrimage"]);
+  });
+
   it("finds at least one icon for every set a build names", () => {
     for (const s of sets) expect(echoSetIcons(s).length, s).toBeGreaterThan(0);
   });
@@ -115,4 +129,40 @@ describe("the icons a Resonator page shows", () => {
     for (const s of srcs) if ((await frameBand(s)) > 0.9) framed.push(s);
     expect(framed).toEqual([]);
   }, 30_000);
+});
+
+/** The icons cleaned out of their in-game frames (ebf158c), then defringed. */
+const CLEANED = [
+  "items/afterlife.png", "items/dreamless-feather.png", "items/ff-exoswarm-core.png", "items/ff-howler-core.png",
+  "items/ff-mech-core.png", "items/forged-empyreans-sigh.png", "items/forget-me-not.png", "items/layered-wing-polarizer.png",
+  "weapons/lullaby.png", "items/melodic-string.png", "items/miasmic-branch.png", "items/remnant-of-the-wheel.png",
+  "items/reverb-combustor.png", "items/reverie-lily.png", "items/rimewisp.png", "items/shell-credit.png",
+  "items/suncoveters-reach.png", "items/we-who-question.png",
+];
+
+/** Visible pixels in 4-connected islands smaller than 12: the frame's dot texture left behind. */
+async function specks(src: string): Promise<number> {
+  const { data, info } = await sharp(path.join("public", "images", src)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const W = info.width, N = W * info.height;
+  const on = (i: number) => data[i * 4 + 3] > 24;
+  const seen = new Uint8Array(N);
+  let n = 0;
+  for (let s = 0; s < N; s++) {
+    if (!on(s) || seen[s]) continue;
+    const comp = [s];
+    seen[s] = 1;
+    for (let k = 0; k < comp.length; k++) {
+      const i = comp[k], x = i % W;
+      for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W])
+        if (j >= 0 && j < N && on(j) && !seen[j]) { seen[j] = 1; comp.push(j); }
+    }
+    if (comp.length < 12) n += comp.length;
+  }
+  return n;
+}
+
+describe("the cleaned item icons", () => {
+  it("keep no specks of the frame's dot texture around the art", async () => {
+    for (const src of CLEANED) expect(await specks(src), src).toBe(0);
+  });
 });

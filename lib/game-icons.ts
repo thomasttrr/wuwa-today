@@ -126,13 +126,71 @@ export function weaponIcon(name: string): string | null {
   return exists(src) ? src : null;
 }
 
+/** The Sonata sets the site's builds name. /images/echoes/ holds single
+ *  echoes' art too, so only these names may take an icon from it. */
+export const SONATA_SETS: ReadonlySet<string> = new Set([
+  "Celestial Light",
+  "Chromatic Foam",
+  "Crown of Valor",
+  "Dream of the Lost",
+  "Empyrean Anthem",
+  "Eternal Radiance",
+  "Flamewing's Shadow",
+  "Flaming Clawprint",
+  "Flash of Electric Reflection",
+  "Flower of Tinged Yearning",
+  "Freezing Frost",
+  "Frosty Resolve",
+  "Gusts of Welkin",
+  "Halo of Starry Radiance",
+  "Havoc Eclipse",
+  "Heart of Evil's Purge",
+  "Heart of Sworn Vigil",
+  "Lamp of Nether Road",
+  "Law of Harmony",
+  "Lingering Tunes",
+  "Midnight Veil",
+  "Molten Rift",
+  "Moonlit Clouds",
+  "Pact of Neonlight Leap",
+  "Reel of Spliced Memories",
+  "Rejuvenating Glow",
+  "Rite of Gilded Revelation",
+  "Shadow of Shattered Dreams",
+  "Sierra Gale",
+  "Song of Feathered Trace",
+  "Sound of True Name",
+  "Thread of Severed Fate",
+  "Tidebreaking Courage",
+  "Trailblazing Star",
+  "Void Thunder",
+  "Windward Pilgrimage",
+  "Wishes of Quiet Snowfall",
+]);
+
+/** The sets a build line names, in order. Parts joined by " + " are read
+ *  one by one; inside a part, " or " separates choices unless the words
+ *  around it make one set's name, so a set called "X or Y" stays whole.
+ *  Anything that isn't a set (a stat, an echo) is dropped. */
+export function setNames(line: string, sets: ReadonlySet<string> = SONATA_SETS): string[] {
+  const out: string[] = [];
+  for (const raw of line.split(/\s+\+\s+/)) {
+    const words = raw.replace(/\s*\([^)]*\)/g, "").trim().split(/\s+or\s+/);
+    for (let i = 0; i < words.length; ) {
+      let j = words.length;
+      while (j > i && !sets.has(words.slice(i, j).join(" or "))) j--;
+      if (j > i) out.push(words.slice(i, j).join(" or "));
+      i = Math.max(j, i + 1);
+    }
+  }
+  return out;
+}
+
 /** One icon per set a build names: "Crown of Valor + Lamp of Nether Road" gets
  *  two, "Law of Harmony (3pc) + Energy Regen (2pc)" one, since Energy Regen
  *  is a stat, not a set. */
 export function echoSetIcons(name: string): { name: string; src: string }[] {
-  return name
-    .split(/\s+\+\s+|\s+or\s+/)
-    .map((part) => part.replace(/\s*\([^)]*\)/g, "").trim())
+  return setNames(name)
     .map((part) => ({ name: part, src: `/images/echoes/${slug(part)}.webp` }))
     .filter((i) => exists(i.src));
 }
