@@ -62,3 +62,15 @@ describe("a snapshot run", () => {
     expect(src).toMatch(/localStorage\.clear\(\);\s*sessionStorage\.clear\(\);[\s\S]*?f\.src = route/);
   });
 });
+
+describe("a capture", () => {
+  // A hidden tab or pane pauses CSS transitions, so a capture there read the
+  // start of every fade (the 4.0 header stayed pink). Settled styles only.
+  it("turns off transitions and animations in the page before measuring", async () => {
+    const fs = await import("node:fs");
+    const src = fs.readFileSync("scripts/style-snap/snap.html", "utf8");
+    expect(src).toMatch(/transition:\s*none !important;\s*animation:\s*none !important/);
+    expect(src).toMatch(/contentDocument\.head\.append\(/);
+    expect(src.indexOf("contentDocument.head.append(")).toBeLessThan(src.indexOf("walk(f.contentDocument)"));
+  });
+});

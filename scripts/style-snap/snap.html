@@ -68,6 +68,12 @@
           f.onload = r;
           f.src = route;
         });
+        // A hidden tab or pane pauses CSS transitions and animations, so a
+        // capture could read the start of a fade. Cancelling them jumps
+        // every element to its settled style.
+        const still = f.contentDocument.createElement("style");
+        still.textContent = "*, *::before, *::after { transition: none !important; animation: none !important; }";
+        f.contentDocument.head.append(still);
         await f.contentDocument.fonts.ready;
         await wait(1500);
         const name = `${route === "/" ? "home" : route.slice(1).replace(/[/#]/g, "_")}@${w}x${h}`;

@@ -72,5 +72,7 @@ Build, run `node scripts/style-snap/serve.mjs out 4320 .superpowers/snaps`,
 then open `http://localhost:4320/__snap?run=<name>` (`&only=` takes an exact,
 comma-separated route list; write `#` as `%23`). Runs land in the
 git-ignored `.superpowers/snaps/`.
-Capture twice before a change to learn the timing noise (clock text, the
-Home hero's entrance, tab fades, lazy thumbnails).
+Each capture starts with empty storage and with CSS transitions and
+animations switched off, so it reads settled styles even in a hidden tab.
+Capture twice before a change to learn what noise is left (clock text,
+lazy thumbnails below the fold).
