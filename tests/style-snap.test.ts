@@ -24,6 +24,12 @@ describe("diffSnaps", () => {
     expect(diffSnaps(b, { "body>p": { ...b["body>p"], padding: "5px" } })).toHaveLength(1);
   });
 
+  it("ignores how auto margins are written when the box stays put", () => {
+    const b = { "body>s": { margin: "0px", rect: "7,7488,640,1398" } };
+    expect(diffSnaps(b, { "body>s": { margin: "0px 7px", rect: "7,7488,640,1398" } })).toEqual([]);
+    expect(diffSnaps(b, { "body>s": { margin: "0px 7px", rect: "14,7488,640,1398" } }).map((d) => d.prop).sort()).toEqual(["margin", "rect"]);
+  });
+
   it("ignores noise", () =>
     expect(diffSnaps(a, { "body>main>h1": { color: "red", "font-size": "48px" } }, new Set(["body>main>h1|color"]))).toEqual([]));
 });

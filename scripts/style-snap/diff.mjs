@@ -47,6 +47,8 @@ export function diffSnaps(before, after, noise = new Set()) {
     const a = before[p];
     const b = after[p];
     for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      // Auto margins serialise as 0px or as their used px; only a moved box matters.
+      if (k === "margin" && a.rect !== undefined && a.rect === b.rect) continue;
       if (!same(k, a[k], b[k])) keep({ path: p, prop: k, before: a[k] ?? null, after: b[k] ?? null });
     }
   }
