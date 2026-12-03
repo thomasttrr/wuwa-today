@@ -271,7 +271,7 @@
     },
     {
       "astrite": 1200,
-      "description": "School-life sim event at the Second Solaris school \u2014 a full school year of classes, jobs, and friendships, with 12 endings across two or more playthroughs. The mode is permanent; its rewards are limited-time.",
+      "description": "School-life sim event at the Second Solaris school: a full school year of classes, jobs, and friendships, with 12 endings across two or more playthroughs. The mode is permanent; its rewards are limited-time.",
       "endsAt": "2026-12-21T11:59:00+08:00",
       "href": "/solaris-endings",
       "hrefLabel": "Solaris endings",
@@ -333,7 +333,7 @@
     },
     {
       "astrite": null,
-      "description": "7-day login event during Version 3.8 \u2014 log in on seven days to claim every reward.",
+      "description": "7-day login event during Version 3.8: log in on seven days to claim every reward.",
       "endsAt": "2026-12-21T03:59:00+08:00",
       "id": "gifts-of-bygone-dreams",
       "image": "/images/events/gifts-of-bygone-dreams.webp",
@@ -371,7 +371,7 @@
     },
     {
       "astrite": 400,
-      "description": "Featured commission event with Lollo \u2014 take on commissions and earn spins for rewards.",
+      "description": "Featured commission event with Lollo: take on commissions and earn spins for rewards.",
       "endsAt": "2026-12-17T03:59:00+08:00",
       "id": "lollo-campaign-groundwork",
       "image": "/images/events/lollo-campaign-groundwork.webp",

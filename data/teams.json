@@ -257,7 +257,7 @@
         "Chisa",
         "Suisui"
       ],
-      "how": "Chisa and Suisui strip enemy defence while Xuanling builds marks \u2014 her heavy attacks then cash them in for huge damage."
+      "how": "Chisa and Suisui strip enemy defence while Xuanling builds marks; her heavy attacks then cash them in for huge damage."
     },
     {
       "name": "Glacio Chafe",
@@ -267,7 +267,7 @@
         "Lucilla",
         "Suisui"
       ],
-      "how": "Lucilla and Suisui stack freeze \u2014 Hiyuki's biggest hits land hardest on frozen enemies. Suisui also heals."
+      "how": "Lucilla and Suisui stack freeze; Hiyuki's biggest hits land hardest on frozen enemies. Suisui also heals."
     },
     {
       "name": "Tune Strain",
@@ -297,7 +297,7 @@
         "Qiuyuan",
         "Lily"
       ],
-      "how": "Qiuyuan boosts Echo Skill damage \u2014 Sigrika's main damage source. Lily heals and adds Echo Skill crit buffs of her own."
+      "how": "Qiuyuan boosts Echo Skill damage, Sigrika's main damage source. Lily heals and adds Echo Skill crit buffs of her own."
     },
     {
       "name": "Heavy Attack",
@@ -307,7 +307,7 @@
         "Iuno",
         "Shorekeeper"
       ],
-      "how": "Iuno feeds Jingran heavy-attack buffs and healing, Shorekeeper adds crit buffs \u2014 Jingran stays out doing the big damage."
+      "how": "Iuno feeds Jingran heavy-attack buffs and healing, Shorekeeper adds crit buffs; Jingran stays out doing the big damage."
     },
     {
       "name": "Electro Flare",
@@ -317,7 +317,7 @@
         "Electro Rover",
         "Suisui"
       ],
-      "how": "Electro Rover builds Hsin's Flare marks fast, Suisui boosts her skill damage and heals \u2014 then Hsin sets the marks off."
+      "how": "Electro Rover builds Hsin's Flare marks fast, Suisui boosts her skill damage and heals, then Hsin sets the marks off."
     },
     {
       "name": "Tune Rupture",
@@ -336,7 +336,7 @@
         "Iuno",
         "Shorekeeper"
       ],
-      "how": "Iuno boosts Augusta's heavy attacks and heals her, Shorekeeper raises crits \u2014 Augusta does almost all the damage."
+      "how": "Iuno boosts Augusta's heavy attacks and heals her, Shorekeeper raises crits; Augusta does almost all the damage."
     },
     {
       "name": "Tune Strain",
@@ -367,7 +367,7 @@
         "Ciaccona",
         "Chisa"
       ],
-      "how": "Ciaccona stacks wind marks (Aero Erosion) \u2014 Cartethyia's damage grows with every mark. Chisa heals and shields, so no separate healer is needed."
+      "how": "Ciaccona stacks wind marks (Aero Erosion), and Cartethyia's damage grows with every mark. Chisa heals and shields, so no separate healer is needed."
     },
     {
       "name": "Spectro Frazzle",
@@ -438,7 +438,7 @@
         "Lucilla",
         "Chisa"
       ],
-      "how": "Chisa takes Suisui's slot for more damage \u2014 she cuts defence and helps keep freeze stacked for Hiyuki."
+      "how": "Chisa takes Suisui's slot for more damage: she cuts defence and helps keep freeze stacked for Hiyuki."
     },
     {
       "name": "Spectro Frazzle",
@@ -477,7 +477,7 @@
         "Qiuyuan",
         "Cantarella"
       ],
-      "how": "Qiuyuan's buffs supercharge Echo Skill damage \u2014 exactly what Hecate and Cantarella deal. Cantarella also heals, so no separate healer is needed."
+      "how": "Qiuyuan's buffs supercharge Echo Skill damage, exactly what Hecate and Cantarella deal. Cantarella also heals, so no separate healer is needed."
     },
     {
       "name": "Sigrika Variant",
@@ -487,7 +487,7 @@
         "Qiuyuan",
         "Galbrena"
       ],
-      "how": "Galbrena doesn't buff Sigrika \u2014 she's a second damage dealer whose attacks count as Echo Skill damage. No healer; Qiuyuan's Echo buffs feed them both."
+      "how": "Galbrena doesn't buff Sigrika: she's a second damage dealer whose attacks count as Echo Skill damage. No healer; Qiuyuan's Echo buffs feed them both."
     },
     {
       "name": "Tune Hack",
@@ -515,7 +515,7 @@
         "Brant",
         "Lupa"
       ],
-      "how": "Lupa boosts team Fusion damage and lowers enemy Fusion resistance. Brant hands Jingran a Fusion boost, healing and shields \u2014 and Jingran hits harder when shielded."
+      "how": "Lupa boosts team Fusion damage and lowers enemy Fusion resistance. Brant hands Jingran a Fusion boost, healing and shields, and Jingran hits harder when shielded."
     }
   ],
   "tower": {
@@ -552,7 +552,7 @@
               "Iuno",
               "Shorekeeper"
             ],
-            "how": "Iuno feeds Jingran heavy-attack buffs and healing, Shorekeeper adds crit buffs \u2014 Jingran stays out doing the big damage."
+            "how": "Iuno feeds Jingran heavy-attack buffs and healing, Shorekeeper adds crit buffs; Jingran stays out doing the big damage."
           },
           {
             "name": "Echo Skill (Galbrena)",
@@ -579,7 +579,7 @@
               "Brant",
               "Lupa"
             ],
-            "how": "Lupa boosts team Fusion damage and lowers enemy Fusion resistance. Brant hands Jingran a Fusion boost, healing and shields \u2014 and Jingran hits harder when shielded."
+            "how": "Lupa boosts team Fusion damage and lowers enemy Fusion resistance. Brant hands Jingran a Fusion boost, healing and shields, and Jingran hits harder when shielded."
           }
         ]
       },
@@ -630,7 +630,7 @@
               "Chisa",
               "Suisui"
             ],
-            "how": "Chisa and Suisui strip enemy defence while Xuanling builds marks \u2014 her heavy attacks then cash them in for huge damage."
+            "how": "Chisa and Suisui strip enemy defence while Xuanling builds marks; her heavy attacks then cash them in for huge damage."
           },
           {
             "name": "Tune Strain (Spectro)",
@@ -676,7 +676,7 @@
               "Lucilla",
               "Suisui"
             ],
-            "how": "Lucilla and Suisui stack freeze \u2014 Hiyuki's biggest hits land hardest on frozen enemies. Suisui also heals."
+            "how": "Lucilla and Suisui stack freeze; Hiyuki's biggest hits land hardest on frozen enemies. Suisui also heals."
           },
           {
             "name": "Glacio Chafe (Chisa)",
@@ -685,7 +685,7 @@
               "Lucilla",
               "Chisa"
             ],
-            "how": "Chisa takes Suisui's slot for more damage \u2014 she cuts defence and helps keep freeze stacked for Hiyuki."
+            "how": "Chisa takes Suisui's slot for more damage: she cuts defence and helps keep freeze stacked for Hiyuki."
           },
           {
             "name": "Glacio Skill Team",
@@ -703,7 +703,7 @@
               "Iuno",
               "Shorekeeper"
             ],
-            "how": "Iuno boosts Augusta's heavy attacks and heals her, Shorekeeper raises crits \u2014 Augusta does almost all the damage."
+            "how": "Iuno boosts Augusta's heavy attacks and heals her, Shorekeeper raises crits; Augusta does almost all the damage."
           }
         ]
       },
@@ -744,7 +744,7 @@
               "Qiuyuan",
               "Shorekeeper"
             ],
-            "how": "Qiuyuan boosts Echo Skill damage \u2014 Sigrika's main damage source. Shorekeeper heals and raises crits."
+            "how": "Qiuyuan boosts Echo Skill damage, Sigrika's main damage source. Shorekeeper heals and raises crits."
           },
           {
             "name": "Phrolova Echo (Qiuyuan)",
@@ -753,7 +753,7 @@
               "Qiuyuan",
               "Cantarella"
             ],
-            "how": "Qiuyuan's buffs supercharge Echo Skill damage \u2014 exactly what Hecate and Cantarella deal. Cantarella also heals, so no separate healer is needed."
+            "how": "Qiuyuan's buffs supercharge Echo Skill damage, exactly what Hecate and Cantarella deal. Cantarella also heals, so no separate healer is needed."
           },
           {
             "name": "Echo Skill (Galbrena)",
@@ -887,7 +887,7 @@
               "Electro Rover",
               "Suisui"
             ],
-            "how": "Electro Rover builds Hsin\u2019s Flare marks fast, Suisui boosts her skill damage and heals \u2014 then Hsin sets the marks off."
+            "how": "Electro Rover builds Hsin\u2019s Flare marks fast, Suisui boosts her skill damage and heals, then Hsin sets the marks off."
           },
           {
             "name": "Havoc Bane",
@@ -900,7 +900,7 @@
               "Chisa",
               "Suisui"
             ],
-            "how": "Chisa and Suisui strip enemy defence while Xuanling builds marks \u2014 her heavy attacks then cash them in for huge damage."
+            "how": "Chisa and Suisui strip enemy defence while Xuanling builds marks; her heavy attacks then cash them in for huge damage."
           },
           {
             "name": "Echo Skill (Galbrena)",
