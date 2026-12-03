@@ -166,17 +166,47 @@ body.rs .rp .gd-link { color: inherit; text-decoration: underline; text-decorati
 .rp-note { font-size: 14px; font-weight: 500; line-height: 1.45; color: var(--grey-90); }
 .rp-empty { margin-top: 14px; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--grey-64); }
 
+/* An icon slot for a weapon, an echo set or a material, in the game's own
+   item art. A name with no icon shows its initials in the slot instead. */
+.rp-ic {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--grey-18);
+  color: var(--grey-64);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+}
+.rp-ic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.rp-ics { display: flex; flex-direction: column; gap: 4px; }
+
 /* Build */
 .rp-weapons, .rp-subs { margin: 0; padding: 0; list-style: none; }
 .rp-weapons li {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
+  grid-template-columns: 28px 40px minmax(0, 1fr);
   column-gap: 10px;
+  align-items: start;
   padding: 12px 0;
   border-top: 1.5px solid var(--grey-18);
 }
 .rp-n { font-family: var(--font-display); font-weight: 400; font-size: 18px; line-height: 1.2; }
-.rp-echo { padding: 12px 0; border-top: 1.5px solid var(--grey-18); }
+/* The rank sits level with its weapon's icon. */
+.rp-weapons .rp-n { line-height: 40px; }
+.rp-echo {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  padding: 12px 0;
+  border-top: 1.5px solid var(--grey-18);
+}
 .rp-echo .rp-note { margin-top: 5px; }
 .rp .rp-echo-note { margin-top: 6px; font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--grey-64); }
 .rp-main-stat {
@@ -238,15 +268,28 @@ body.rs .rp-team h3 { margin: 0 0 10px; font-size: 17px; font-weight: 900; line-
 body.rs .rp-sec h2 + div > .rp-h3:first-child { padding-top: 18px; }
 .rp-farm {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
   column-gap: 12px;
-  align-items: baseline;
+  align-items: center;
   padding: 11px 0;
   border-top: 1.5px solid var(--grey-18);
 }
 .rp-farm .rp-col { gap: 3px; }
-.rp-farm .rp-col b { font-size: 15px; font-weight: 900; line-height: 1.3; }
-.rp-farm .rp-col span { font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--grey-64); }
+.rp-farm .rp-col > b { font-size: 15px; font-weight: 900; line-height: 1.3; }
+.rp-farm .rp-col > span { font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--grey-64); }
+/* A tiered material: one chip per tier, so each amount sits by its tier. */
+.rp-tiers { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 1px; padding: 0; list-style: none; }
+.rp-tiers li {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--grey-18);
+  color: var(--grey-64);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.rp-tiers b { color: var(--paper); font-weight: 900; }
 .rp-qty { font-family: var(--font-display); font-weight: 400; font-size: 16px; line-height: 1.2; white-space: nowrap; }
 
 /* Should you pull? */

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { characterSlugs, getCharacter } from "@/lib/characters";
 import type { PhaseWindow } from "@/lib/characters-page";
-import { bannerLine, erGlance, glance, headSize, levelFirst, plain, pullBadge, RP_SECTIONS, teamName, type PullInfo } from "@/lib/resonator-page";
+import { bannerLine, erGlance, glance, headSize, levelFirst, materialTiers, plain, pullBadge, RP_SECTIONS, teamName, type PullInfo } from "@/lib/resonator-page";
 import { plainCopy, resonatorProps } from "@/lib/resonator-props";
 
 const P1: PhaseWindow = { startsAt: "2026-11-12T09:41:00+08:00", endsAt: "2026-12-03T09:59:00+08:00", number: 45 };
@@ -104,6 +104,76 @@ describe("resonatorProps", () => {
     ]);
     expect(p.meta).toBe("Electro, Rectifier, 5★ main DPS");
     expect(p.tier).toEqual({ text: "SS tier", href: "/characters#tier-ss" });
+  });
+
+  it("gives each weapon, echo set and material its icon, and null where there is none", () => {
+    const p = resonatorProps("hsin")!;
+    expect(p.weapons.map((w) => w.icon)).toEqual([
+      "/images/weapons/blooming-jadehaven.png",
+      "/images/weapons/lethean-elegy.png",
+      "/images/weapons/stringmaster.png",
+    ]);
+    expect(p.echoes.map((e) => e.icons.map((i) => i.src))).toEqual([
+      ["/images/echoes/heart-of-sworn-vigil.webp"],
+      ["/images/echoes/flash-of-electric-reflection.webp"],
+    ]);
+    expect(p.farming[0].items.map((m) => m.icon)).toEqual([
+      "/images/items/solidaritys-loneflame.png",
+      null,
+      "/images/items/ff-autopuppet-kernel.png",
+      "/images/items/shell-credit.png",
+    ]);
+    expect(resonatorProps("lingyang")!.weapons.find((w) => w.name === "Hollow Mirage")!.icon).toBeNull();
+  });
+
+  it("splits a tiered material into its tiers, named for what it is", () => {
+    const forte = resonatorProps("hsin")!.farming[1].items;
+    expect(forte[0]).toMatchObject({
+      name: "Autopuppet Kernel",
+      tiers: [
+        { label: "LF", qty: "25" },
+        { label: "MF", qty: "28" },
+        { label: "HF", qty: "40" },
+        { label: "FF", qty: "57" },
+      ],
+    });
+    expect(forte[1].name).toBe("Melodic String");
+    expect(forte[2]).toMatchObject({ name: "Remnant of the Wheel", qty: "26", tiers: null });
+  });
+});
+
+describe("materialTiers", () => {
+  it("reads tiers named before the material", () => {
+    expect(materialTiers("LF / MF / HF / FF Howler Core", "4 / 12 / 12 / 4")).toEqual({
+      name: "Howler Core",
+      tiers: [
+        { label: "LF", qty: "4" },
+        { label: "MF", qty: "12" },
+        { label: "HF", qty: "12" },
+        { label: "FF", qty: "4" },
+      ],
+    });
+    expect(materialTiers("Broken / Monowing / Polywing / Layered Wing Polarizer", "25 / 28 / 55 / 67")).toMatchObject({
+      name: "Layered Wing Polarizer",
+      tiers: [{ label: "Broken" }, { label: "Monowing" }, { label: "Polywing" }, { label: "Layered" }],
+    });
+  });
+
+  it("reads tiers named after the material", () => {
+    expect(materialTiers("Waveworn Residue 210 / 226 / 235 / 239", "25 / 28 / 55 / 67")).toMatchObject({
+      name: "Waveworn Residue",
+      tiers: [{ label: "210", qty: "25" }, { label: "226" }, { label: "235" }, { label: "239", qty: "67" }],
+    });
+    expect(materialTiers("Cadence Seed / Bud / Leaf / Blossom", "25 / 28 / 55 / 67")).toMatchObject({
+      name: "Cadence Blossom",
+      tiers: [{ label: "Seed" }, { label: "Bud" }, { label: "Leaf" }, { label: "Blossom" }],
+    });
+  });
+
+  it("is null for a single material, or tiers and amounts that don't pair up", () => {
+    expect(materialTiers("Shell Credits", "170,000")).toBeNull();
+    expect(materialTiers("LF / MF / HF / FF Howler Core", "4 / 12")).toBeNull();
+    expect(materialTiers("Redbell", "60 / 60")).toBeNull();
   });
 
   it("shows a thin page for Resonators Kuro hasn't released", () => {

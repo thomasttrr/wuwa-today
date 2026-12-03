@@ -24,6 +24,45 @@ const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 /** "3-pc + 2-pc" reads "3-piece + 2-piece". */
 export const fullPieces = (pieces: string) => pieces.replace(/(\d)-pc\b/g, "$1-piece");
 
+/** "LF / MF / HF / FF Howler Core" with "4 / 12 / 12 / 4": the material and
+ *  one amount per tier. Tiers named by code or number keep the plain name
+ *  ("Howler Core", "Waveworn Residue"); tiers named by word take the top
+ *  tier's ("Melodic String", "Cadence Blossom"). Null for a single material. */
+export function materialTiers(name: string, qty: string): { name: string; tiers: { label: string; qty: string }[] } | null {
+  const parts = name.split(" / ").map((s) => s.trim());
+  const qtys = qty.split(" / ").map((s) => s.trim());
+  if (parts.length < 2 || parts.length !== qtys.length) return null;
+  const first = parts[0].split(/\s+/);
+  const last = parts[parts.length - 1].split(/\s+/);
+  let base: string, labels: string[], top: string;
+  if (last.length > 1) {
+    // "LF / MF / HF / FF Howler Core": the tiers come first.
+    base = last.slice(1).join(" ");
+    labels = [...parts.slice(0, -1), last[0]];
+    top = parts[parts.length - 1];
+  } else if (first.length > 1) {
+    // "Waveworn Residue 210 / 226 / 235 / 239": the tiers come after.
+    base = first.slice(0, -1).join(" ");
+    labels = [first[first.length - 1], ...parts.slice(1)];
+    top = `${base} ${last[0]}`;
+  } else {
+    return null;
+  }
+  const coded = labels.every((l) => /^([A-Z]{2}|\d+)$/.test(l));
+  return { name: coded ? base : top, tiers: labels.map((label, i) => ({ label, qty: qtys[i] })) };
+}
+
+const SMALL = new Set(["of", "the", "and", "a", "an", "in", "to"]);
+
+/** A tile's stand-in when there's no icon: "Bloom of Hearkening" is "BH". */
+export const iconInitials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter((w) => w && !SMALL.has(w.toLowerCase()))
+    .slice(0, 2)
+    .map((w) => w.charAt(0).toUpperCase())
+    .join("");
+
 /** "a", "a and b", "a, b and c". */
 export function andList(items: readonly string[]): string {
   return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;

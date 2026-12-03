@@ -8,11 +8,29 @@ import useScrollSpy from "@/components/shell/useScrollSpy";
 import BackPill from "@/components/shell/BackPill";
 import useTrail from "@/components/shell/useTrail";
 import useNow from "@/components/useNow";
-import { bannerLine, pullBadge, RP_SECTIONS } from "@/lib/resonator-page";
+import { bannerLine, iconInitials, pullBadge, RP_SECTIONS } from "@/lib/resonator-page";
 import type { ResonatorProps } from "@/lib/resonator-props";
 
 const IDS = RP_SECTIONS.map((s) => s.id);
 const SEC = Object.fromEntries(RP_SECTIONS.map((s) => [s.id, s]));
+
+/** A weapon's, set's or material's icon in its slot; its initials when the
+ *  site has no icon for it. The name sits beside it, so the icon has no alt. */
+function Tile({ src, name }: { src: string | null; name: string }) {
+  if (!src) {
+    return (
+      <span className="rp-ic is-empty" aria-hidden="true">
+        {iconInitials(name)}
+      </span>
+    );
+  }
+  return (
+    <span className="rp-ic">
+      {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
+      <img src={src} alt="" width={40} height={40} loading="lazy" decoding="async" draggable={false} />
+    </span>
+  );
+}
 
 /** A section: the old ids first (so shared links still land), then the heading. */
 function Section({ id, children }: { id: string; children: ReactNode }) {
@@ -141,6 +159,7 @@ export default function ResonatorPage(p: ResonatorProps) {
                     <b className="rp-n" aria-hidden="true">
                       {i + 1}
                     </b>
+                    <Tile src={w.icon} name={w.name} />
                     <span className="rp-col">
                       <span className="rp-line">
                         <b>{w.name}</b>
@@ -159,17 +178,26 @@ export default function ResonatorPage(p: ResonatorProps) {
                   <h3 className="rp-h3">Echo sets</h3>
                   {p.echoes.map((e) => (
                     <div key={e.name} className="rp-echo">
-                      <span className="rp-line">
-                        {e.href ? (
-                          <Link href={e.href} prefetch={false} className="rp-link rp-focus">
-                            {e.name}
-                          </Link>
+                      <span className="rp-ics">
+                        {e.icons.length ? (
+                          e.icons.map((ic) => <Tile key={ic.src} src={ic.src} name={ic.name} />)
                         ) : (
-                          <b>{e.name}</b>
+                          <Tile src={null} name={e.name} />
                         )}
-                        <span className="rp-pill">{e.pieces}</span>
                       </span>
-                      <p className="rp-note">{e.line}</p>
+                      <div>
+                        <span className="rp-line">
+                          {e.href ? (
+                            <Link href={e.href} prefetch={false} className="rp-link rp-focus">
+                              {e.name}
+                            </Link>
+                          ) : (
+                            <b>{e.name}</b>
+                          )}
+                          <span className="rp-pill">{e.pieces}</span>
+                        </span>
+                        <p className="rp-note">{e.line}</p>
+                      </div>
                     </div>
                   ))}
                   {p.echoNote && <p className="rp-echo-note">{p.echoNote}</p>}
@@ -249,11 +277,22 @@ export default function ResonatorPage(p: ResonatorProps) {
                 </h3>
                 {g.items.map((m) => (
                   <div key={m.name} className="rp-farm">
+                    <Tile src={m.icon} name={m.name} />
                     <span className="rp-col">
                       <b>{m.name}</b>
+                      {m.tiers && (
+                        <ul className="rp-tiers" aria-label="Amount per tier">
+                          {m.tiers.map((t) => (
+                            <li key={t.label}>
+                              {`${t.label} `}
+                              <b>×{t.qty}</b>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                       {m.where && <span>{m.where}</span>}
                     </span>
-                    <b className="rp-qty">{m.qty}</b>
+                    {!m.tiers && <b className="rp-qty">{m.qty}</b>}
                   </div>
                 ))}
               </div>

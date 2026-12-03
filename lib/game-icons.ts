@@ -1,19 +1,23 @@
-import Image from "next/image";
-import type { MaterialEntry } from "@/lib/character-schema";
+/* Icons for what a Resonator page lists: weapons, echo sets and build
+   materials, all from public/images. Server side: it checks the files. */
 
-/**
- * Shared material-list rendering — the mobile-tested pattern from the
- * pre-farm guides: stacked cards with icons, per-tier chips, summed totals,
- * and full farm-location lines.
- *
- * Used by both the pre-farm guides (`app/pre-farm/[slug]/page.tsx`) and the
- * character-detail pages (`app/characters/[slug]/page.tsx`) so the two
- * render identically.
- */
+import fs from "node:fs";
+import path from "node:path";
 
-/** Base material name → item icon (Game8 item pages, verified).
- *  Tiered rows ("LF / MF / HF / FF Howler Core") use the highest-tier icon. */
-const MATERIAL_ICONS: Record<string, string> = {
+const exists = (src: string) => fs.existsSync(path.join(process.cwd(), "public", src));
+
+/** "Daybreaker's Spine" to "daybreakers-spine", "Lux & Umbra" to "lux-umbra". */
+const slug = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/** A material's base name to its item icon (Game8 item pages, checked by eye).
+ *  A tiered row ("LF / MF / HF / FF Howler Core") shows its top tier's icon.
+ *  Bloom of Hearkening has none: its old file held Bloodleaf Viburnum's art. */
+export const MATERIAL_ICONS: Record<string, string> = {
   "Howler Core": "/images/items/ff-howler-core.png",
   "Wing Polarizer": "/images/items/layered-wing-polarizer.png",
   "Forged Empyrean's Sigh": "/images/items/forged-empyreans-sigh.png",
@@ -39,7 +43,6 @@ const MATERIAL_ICONS: Record<string, string> = {
   "Blazing Bone": "/images/items/blazing-bone.png",
   "Blighted Crown of Puppet King": "/images/items/blighted-crown-of-puppet-king.png",
   "Bloodleaf Viburnum": "/images/items/bloodleaf-viburnum.png",
-  "Bloom of Hearkening": "/images/items/bloom-of-hearkening.png",
   "Burning Judgement": "/images/items/burning-judgment.png",
   "Burning Judgment": "/images/items/burning-judgment.png",
   "Cadence Seed / Bud / Leaf / Blossom": "/images/items/cadence-blossom.png",
@@ -108,112 +111,28 @@ const MATERIAL_ICONS: Record<string, string> = {
   "Wintry Bell": "/images/items/wintry-bell.png",
 };
 
-export function MaterialIcon({ name }: { name: string }) {
-  const src = MATERIAL_ICONS[name];
-  if (!src) return null;
-  return (
-    <Image
-      src={src}
-      alt=""
-      width={30}
-      height={30}
-      className="og-material-icon"
-    />
-  );
+/** The icon for a material row, tiered or not; null when there's none. */
+export function materialIcon(name: string): string | null {
+  if (Object.hasOwn(MATERIAL_ICONS, name)) return MATERIAL_ICONS[name];
+  // "Broken / Monowing / Polywing / Layered Wing Polarizer": the last tier, less its own word.
+  const last = name.split(" / ").pop()!.trim().split(/\s+/);
+  const base = last.slice(1).join(" ");
+  return name.includes(" / ") && Object.hasOwn(MATERIAL_ICONS, base) ? MATERIAL_ICONS[base] : null;
 }
 
-export type TieredMaterial = {
-  base: string;
-  tiers: { label: string; qty: string }[];
-  total: string;
-};
-
-/** "LF / MF / HF / FF Howler Core" + "4 / 12 / 12 / 4"
- *  → { base: "Howler Core", tiers: [{LF,4},{MF,12},…], total: "32" }.
- *  Returns null when the entry isn't tiered or quantities aren't numeric. */
-export function parseTiers(
-  name: string,
-  qty: string
-): TieredMaterial | null {
-  if (!name.includes(" / ") || !qty.includes(" / ")) return null;
-  const nParts = name.split(" / ").map((s) => s.trim());
-  const qParts = qty.split(" / ").map((s) => s.trim());
-  if (nParts.length !== qParts.length || nParts.length < 2) return null;
-  if (qParts.some((q) => Number.isNaN(parseInt(q.replace(/,/g, ""), 10))))
-    return null;
-  const lastTokens = nParts[nParts.length - 1].split(/\s+/);
-  if (lastTokens.length < 2) return null;
-  const base = lastTokens.slice(1).join(" ");
-  const labels = nParts.map((p, i) =>
-    i === nParts.length - 1 ? lastTokens[0] : p
-  );
-  const total = qParts
-    .reduce((s, q) => s + parseInt(q.replace(/,/g, ""), 10), 0)
-    .toLocaleString("en-US");
-  return {
-    base,
-    tiers: labels.map((label, i) => ({ label, qty: qParts[i] })),
-    total,
-  };
+/** A weapon's icon from its name; null when public/ has no file for it. */
+export function weaponIcon(name: string): string | null {
+  const src = `/images/weapons/${slug(name)}.png`;
+  return exists(src) ? src : null;
 }
 
-export function TierChips({
-  tiers,
-}: {
-  tiers: { label: string; qty: string }[];
-}) {
-  return (
-    <div className="og-material-tiers" aria-label="Per-tier quantities">
-      {tiers.map((t) => (
-        <span key={t.label} className="og-tier-chip">
-          {t.label} ×{t.qty}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-/** The inner rows of a material list — one stacked card per material with
- *  icon, name, summed quantity, tier chips, and farm location. */
-export function MaterialRows({ entries }: { entries: MaterialEntry[] }) {
-  return (
-    <>
-      {entries.map((m) => {
-        const t = parseTiers(m.name, m.qty);
-        return (
-          <li key={m.name} className="og-material">
-            <div className="og-material-top">
-              <MaterialIcon name={t ? t.base : m.name} />
-              <span className="og-material-name">
-                {t ? t.base : m.name}
-              </span>
-              <span className="og-material-qty">
-                ×{t ? t.total : m.qty}
-              </span>
-            </div>
-            {t && <TierChips tiers={t.tiers} />}
-            {m.farm !== "—" && (
-              <div className="og-material-farm">{m.farm}</div>
-            )}
-          </li>
-        );
-      })}
-    </>
-  );
-}
-
-export default function MaterialTable({
-  entries,
-}: {
-  entries: MaterialEntry[];
-}) {
-  return (
-    <div className="og-materials">
-      <div className="og-materials-group">
-        <ol className="og-materials-list">
-          <MaterialRows entries={entries} />
-        </ol>
-      </div>
-    </div>
-  );
+/** One icon per set a build names: "Crown of Valor + Lamp of Nether Road" gets
+ *  two, "Law of Harmony (3pc) + Energy Regen (2pc)" one, since Energy Regen
+ *  is a stat, not a set. */
+export function echoSetIcons(name: string): { name: string; src: string }[] {
+  return name
+    .split(/\s+\+\s+|\s+or\s+/)
+    .map((part) => part.replace(/\s*\([^)]*\)/g, "").trim())
+    .map((part) => ({ name: part, src: `/images/echoes/${slug(part)}.webp` }))
+    .filter((i) => exists(i.src));
 }

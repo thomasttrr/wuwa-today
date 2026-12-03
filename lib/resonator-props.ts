@@ -10,8 +10,9 @@ import { BUILD_NOW, nextVersion, nextVersionPending, selectors } from "./data";
 import { echoGuideHref } from "./echo-guide";
 import { elementColor } from "./elements";
 import { facesFor, type Face } from "./faces";
+import { echoSetIcons, materialIcon, weaponIcon } from "./game-icons";
 import { fullRender } from "./renders";
-import { andList, fullPieces, glance, headSize, plain, teamName, type GlanceLine, type PullInfo } from "./resonator-page";
+import { andList, fullPieces, glance, headSize, materialTiers, plain, teamName, type GlanceLine, type PullInfo } from "./resonator-page";
 import { lastRuns, phaseLabel } from "./reruns";
 import { buildTierModel } from "./tiers";
 import { V4_PHASES } from "./v4-banners";
@@ -29,8 +30,9 @@ export interface ResonatorProps {
   /** Set when Kuro hasn't released them: the page shows this instead of a build. */
   thin: string | null;
   glance: GlanceLine[];
-  weapons: { name: string; rarity: number; signature: boolean; note: string }[];
-  echoes: { name: string; pieces: string; line: string; href: string | null }[];
+  weapons: { name: string; rarity: number; signature: boolean; note: string; icon: string | null }[];
+  /** One icon per set the row names (two for a 2+3 split). */
+  echoes: { name: string; pieces: string; line: string; href: string | null; icons: { name: string; src: string }[] }[];
   echoNote: string | null;
   /** "4-3-3-1-1". */
   layout: string | null;
@@ -40,7 +42,12 @@ export interface ResonatorProps {
   teams: { name: string; faces: string[] }[];
   faces: Record<string, Face>;
   chain: { note: string; stops: { stop: string; tag: string; why: string }[] } | null;
-  farming: { head: string; sub: string; items: { name: string; qty: string; where: string }[] }[];
+  /** A tiered material carries one amount per tier; its own `qty` is then the raw "4 / 12 / 12 / 4". */
+  farming: {
+    head: string;
+    sub: string;
+    items: { name: string; qty: string; where: string; icon: string | null; tiers: { label: string; qty: string }[] | null }[];
+  }[];
   pull: { label: string; text: string; info: PullInfo };
   /** RichText: the data's version and one link per source site. */
   sources: string;
@@ -125,7 +132,7 @@ function sourcesLine(version: string, refs: readonly { file: string; record: str
 
 /** Fields that hold addresses, ids or times, not copy. The sources line is
  *  built here from hosts and links, so it has no data copy to rewrite. */
-const NOT_COPY = new Set(["slug", "color", "src", "srcSet", "face", "href", "startsAt", "endsAt", "sources"]);
+const NOT_COPY = new Set(["slug", "color", "src", "srcSet", "face", "href", "icon", "startsAt", "endsAt", "sources"]);
 
 /** Every copy string through plain(), so data copy follows the site's rules;
  *  addresses, ids and times stay exactly as the data has them. */
@@ -156,7 +163,14 @@ export function resonatorProps(slug: string): ResonatorProps | null {
     ] as const
   )
     .filter(([, , items]) => !thin && items.length > 0)
-    .map(([head, sub, items]) => ({ head, sub, items: items.map((m) => ({ name: m.name, qty: m.qty, where: m.farm })) }));
+    .map(([head, sub, items]) => ({
+      head,
+      sub,
+      items: items.map((m) => {
+        const t = materialTiers(m.name, m.qty);
+        return { name: t?.name ?? m.name, qty: m.qty, where: m.farm, icon: materialIcon(m.name), tiers: t?.tiers ?? null };
+      }),
+    }));
 
   return plainCopy<ResonatorProps>({
     slug,
@@ -170,7 +184,9 @@ export function resonatorProps(slug: string): ResonatorProps | null {
     size: headSize(name),
     thin: thin ? `Kuro hasn’t released ${name} yet, so there’s no build to show. Builds, teams and farming come after launch.` : null,
     glance: glance(b),
-    weapons: thin ? [] : b.ranked_weapons.slice(0, 3).map((w) => ({ name: w.name, rarity: w.rarity, signature: w.signature, note: w.note })),
+    weapons: thin ? [] : b.ranked_weapons
+          .slice(0, 3)
+          .map((w) => ({ name: w.name, rarity: w.rarity, signature: w.signature, note: w.note, icon: weaponIcon(w.name) })),
     echoes: thin
       ? []
       : b.echo_sets
@@ -181,6 +197,7 @@ export function resonatorProps(slug: string): ResonatorProps | null {
             pieces: fullPieces(e.pieces),
             line: `${sentence(cap(e.usage))}${e.main_echo ? ` Main Echo: ${sentence(e.main_echo)}` : ""}`,
             href: echoGuideHref(e.name),
+            icons: echoSetIcons(e.name),
           })),
     echoNote: !thin && b.echo_set_note ? b.echo_set_note : null,
     layout: !thin && b.cost_layout ? b.cost_layout : null,
