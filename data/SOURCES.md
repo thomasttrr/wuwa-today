@@ -1376,3 +1376,12 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   ("Xiangling"); Game8 writes "Xianling" once.
 - The apothecary price is deliberately not published: Game8 snippets
   disagreed (300 vs 3,000 Shell Credits).
+
+## 2026-12-04 — Lucielle PMX set and its December 3 update (Tom approved)
+
+- Lucielle's model claim on /leaks now also records the GitHub PMX set
+  (Phoshco, November 29) as fan-made with no provenance, updated on
+  December 3 with new textures and a usage note crediting the model to
+  World's Song.
+- Source: https://github.com/Phoshco/ww/commit/e225583 (December 3,
+  2026). Note only; no model files were downloaded or hosted.

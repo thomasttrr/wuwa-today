@@ -115,8 +115,8 @@ const LUCIELLE: GuideClaim[] = [
   },
   {
     tag: "Datamined",
-    lead: "Her model is downloadable from the beta database.",
-    text: "encore.moe offers the same “3D Model Download” for Lucielle: a .zip of about 30 MB (mesh, textures, materials, animations, props; format inside not labelled). Recorded here, not hosted: model files are not hosted on this site.",
+    lead: "Her model files circulate two ways.",
+    text: "encore.moe offers the same “3D Model Download” for Lucielle: a .zip of about 30 MB (mesh, textures, materials, animations, props; format inside not labelled). A GitHub PMX set (Phoshco, November 29) has no provenance and reads as fan-made; it was updated on December 3 with new textures and a usage note crediting the model to World's Song. Recorded here, not hosted: model files are not hosted on this site.",
   },
   {
     tag: "Single leak",
