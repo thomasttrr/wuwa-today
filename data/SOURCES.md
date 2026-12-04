@@ -1311,3 +1311,39 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   art and sources as the originals; phones pick them by srcset.
 - public/images/renders/*-w560.webp: 7 new 560px copies from
   npm run thumbs (now 240/480/560), recorded in renders.json thumbs.
+
+## 2026-12-03 — farming gaps #7: Qingxiao + Electro Rover materials research
+- Qingxiao (ascension + Forte) and Electro Rover (Forte
+  only) material totals researched for Claude to enter.
+  Every quantity confirmed by two independent sources.
+- Qingxiao sources: Game8 Qingxiao materials
+  https://game8.co/games/Wuthering-Waves/archives/614577
+  and LDShop Qingxiao materials
+  https://www.ldshop.gg/blog/wuthering-waves/qingxiao-materials.html
+  cross-checked with U7Buy
+  https://www.u7buy.com/blog/wuwa-qingxiao-materials-guide/
+  WuWaBuild https://www.wuwabuild.com/resonators/qingxiao/build
+  and wuwawiki https://wuwawiki.com/characters/qingxiao/
+  Boss-drop NAME disagreement: Game8 (item page
+  https://game8.co/games/Wuthering-Waves/archives/616377
+  and boss page
+  https://game8.co/games/Wuthering-Waves/archives/616369),
+  wuwawiki and LDShop's build guide say Forged Empyrean's
+  Sigh (Calamity Effigy, 46); the LDShop materials guide
+  and U7Buy say Solidarity's Loneflame, which is the
+  Myriad Snare drop other Mengzhou characters use and
+  reads as a template error in those two guides. The
+  quantity 46 is unanimous.
+- Electro Rover sources: Game8 Rover (Electro)
+  https://game8.co/games/Wuthering-Waves/archives/606967
+  and Kaption https://kaption.one/characters/wuthering-waves/rover-electro/
+  agree on every Forte number. WuWaBuild's Rover page
+  https://www.wuwabuild.com/resonators/rover-electro/build
+  disagrees on every row (and claims 46 Mysterious Code
+  for ascension against 5 everywhere else); treated as
+  a template outlier, not used.
+- New icon: public/images/items/blade-blossom.png from
+  the Wuthering Waves wiki (Fandom) item file
+  https://wutheringwaves.fandom.com/wiki/Blade_Blossom
+  (File:Item Blade Blossom.png). All other materials in
+  the two lists already had icons on file.
