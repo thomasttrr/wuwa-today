@@ -20,7 +20,7 @@ import {
   type TrialCast,
   type VersionWindow,
 } from "@/lib/events-page";
-import { claimBox, questLog, type QuestEvent } from "@/lib/quests";
+import { claimBox, noQuestsLine, questLog, type QuestEvent } from "@/lib/quests";
 import EventRow from "./EventRow";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -151,7 +151,9 @@ export default function EventsPage({
 
       <div className="split-body">
         <div className="ev-list">
-          {groups.length === 0 && <p className="ev-none">Nothing to play right now.</p>}
+          {groups.length === 0 && (
+            <p className="ev-none">{noQuestsLine(win.next ? { version: win.next, at: win.endsAt } : null, now, "Nothing to play right now.")}</p>
+          )}
           {groups.map((g) => {
             const pill = groupPill(g, now);
             return (

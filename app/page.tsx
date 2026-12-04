@@ -4,7 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { preload } from "react-dom";
 import Hero from "../components/home/Hero";
 import HomeFeed from "../components/home/HomeFeed";
-import { activeCodes, bannerMeta, BUILD_NOW, news, nextVersion, noBannerLine, questEvents } from "../lib/data";
+import { activeCodes, bannerMeta, BUILD_NOW, news, nextVersion, nextVersionPending, noBannerLine, questEvents } from "../lib/data";
 import { defaultPick, heroArtSizes } from "../lib/hero";
 import { buildHero } from "../lib/hero-data";
 import "./home-select.css";
@@ -30,7 +30,12 @@ export default function HomePage() {
       {/* One block on phones; from 1024px a split: sticky hero, feed beside it. */}
       <div className="home">
         {hero.cast.length > 0 ? (
-          <Hero phases={hero.phases} cast={hero.cast} buildNow={BUILD_NOW} />
+          <Hero
+            phases={hero.phases}
+            cast={hero.cast}
+            buildNow={BUILD_NOW}
+            nextVersion={nextVersionPending && nextVersion ? { version: nextVersion.version, launchAt: nextVersion.launchAt } : null}
+          />
         ) : (
           <section className="hf-empty" aria-labelledby="home-h1">
             <h1 id="home-h1">Wuthering Waves today</h1>

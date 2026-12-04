@@ -107,6 +107,12 @@ export function perRunNote(e: QuestEvent): string | null {
   return e.astrite === null && pay && unit ? `plus ${pay[1]} per ${e.name} ${unit[1]}` : null;
 }
 
+/** The line in an empty quest list: once the next version is out, where its
+ *  events are (they go in when Kuro posts them), else the list's own line. */
+export function noQuestsLine(next: { version: string; at: number } | null, now: number, fallback: string): string {
+  return next && now >= next.at ? `${next.version}’s events go in once Kuro posts them.` : fallback;
+}
+
 /** The box under the live quests: what's left to claim, and what to say
  *  under the total. */
 export function claimBox(

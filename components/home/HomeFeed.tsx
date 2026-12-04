@@ -85,7 +85,12 @@ export default function HomeFeed({
         </section>
       )}
 
-      <QuestLog events={quests} version={version} buildNow={buildNow} />
+      <QuestLog
+        events={quests}
+        version={version}
+        buildNow={buildNow}
+        next={ticker.nextVersion?.launchAt ? { version: ticker.nextVersion.version, at: Date.parse(ticker.nextVersion.launchAt) } : null}
+      />
 
       <CodeTile codes={codes} builtAt={buildNow} />
 

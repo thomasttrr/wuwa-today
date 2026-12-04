@@ -294,6 +294,18 @@ main:has(.home) { container-type: inline-size; }
 }
 .hs-bar { display: block; height: 6px; border-radius: 999px; background: var(--grey-20); overflow: hidden; }
 .hs-bar > span { display: block; height: 100%; }
+/* Between versions: to the leaked lineup on Banners (lib/hero versionStatus). */
+.hs .hs-link {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.2;
+}
 
 /* ---------- The thumbnail strip ---------- */
 .hs-strip {

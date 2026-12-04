@@ -30,8 +30,12 @@ export function tickerLines(input: TickerInput, now: number): string[] {
   const lines: string[] = [];
 
   const launch = input.nextVersion?.launchAt;
-  if (input.nextVersion && launch && now < Date.parse(launch)) {
-    lines.push(`Version ${input.nextVersion.version} lands ${formatServerWeekday(launch)}`);
+  if (input.nextVersion && launch) {
+    lines.push(
+      now < Date.parse(launch)
+        ? `Version ${input.nextVersion.version} lands ${formatServerWeekday(launch)}`
+        : `Version ${input.nextVersion.version} is out`,
+    );
   }
 
   const namesIn = (p: HeroPhase) => joinNames(input.cast.filter((c) => c.phaseId === p.id).map((c) => c.name));

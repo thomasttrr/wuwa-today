@@ -65,8 +65,11 @@ about the next version: version, title, reveal time, launch day (`launchAt`).
 While its real banners are missing from `banners`, the site covers the gap on
 its own:
 
-- Home: the hero shows the next-version slide (countdown to launch day, then
-  "Out now"); the New Federation section stays up.
+- Home: once the last phase ends, the hero's card counts down to launch day,
+  then says the version is out ("Banners not in yet") with a button to the
+  leaked lineup on Banners; the ticker says it's out too.
+- Events and Home's quest log: with nothing live after launch day, the empty
+  list says the new version's events go in once Kuro posts them.
 - /banners: the timeline slot shows the title and launch
   day, never a headliner; the empty-state line says when it launches or that
   it has arrived.

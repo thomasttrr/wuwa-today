@@ -5,7 +5,7 @@ import { useState } from "react";
 import useNow from "@/components/useNow";
 import useQuestTicks from "@/components/useQuestTicks";
 import { formatServerWeekday } from "@/lib/dates";
-import { claimBox, questLog, questWhen, unlocking, type QuestEvent } from "@/lib/quests";
+import { claimBox, noQuestsLine, questLog, questWhen, unlocking, type QuestEvent } from "@/lib/quests";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
@@ -23,7 +23,18 @@ function Lock() {
  * on this device (questKey); the total under the list is what's still on
  * the table. Grouped by the visitor's clock once mounted.
  */
-export default function QuestLog({ events, version, buildNow }: { events: QuestEvent[]; version: string; buildNow: number }) {
+export default function QuestLog({
+  events,
+  version,
+  buildNow,
+  next = null,
+}: {
+  events: QuestEvent[];
+  version: string;
+  buildNow: number;
+  /** The next version and its launch, for the empty list's line. */
+  next?: { version: string; at: number } | null;
+}) {
   const clock = useNow(60_000);
   const now = clock?.getTime() ?? buildNow;
   const { live, upcoming } = questLog(events, now);
@@ -58,7 +69,7 @@ export default function QuestLog({ events, version, buildNow }: { events: QuestE
         ))}
       </div>
       <div className="hf-box">
-        {live.length === 0 && <p className="ql-none">Nothing is live right now.</p>}
+        {live.length === 0 && <p className="ql-none">{noQuestsLine(next, now, "Nothing is live right now.")}</p>}
         {live.map((e) => {
           const on = ticks.has(e.id);
           const when = questWhen(e, now);

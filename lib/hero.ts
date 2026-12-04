@@ -135,6 +135,39 @@ export interface HeroStatus {
   target: number | null;
   /** How much of the phase has gone, 0 to 100. */
   pct: number;
+  /** Shown in the countdown's place when there's nothing to count to. */
+  count?: string;
+  /** A button under the card. */
+  link?: { href: string; text: string };
+}
+
+/** Between versions: once every phase has ended and the next version's
+ *  banners aren't in yet, the card counts down to its launch, then says
+ *  it's out. Null while a phase runs, or with no next version pending. */
+export function versionStatus(
+  phases: readonly Pick<HeroPhase, "endsAt">[],
+  next: { version: string; launchAt?: string | null } | null,
+  now: number,
+): HeroStatus | null {
+  if (!next?.launchAt || phases.length === 0) return null;
+  const lastEnd = Math.max(...phases.map((p) => Date.parse(p.endsAt)));
+  if (now < lastEnd) return null;
+  const launch = Date.parse(next.launchAt);
+  const when = heroWhen(next.launchAt);
+  if (now < launch) {
+    const pct = Math.round(((now - lastEnd) / Math.max(1, launch - lastEnd)) * 100);
+    return { state: "past", tag: "Banner ended", timerLabel: `Version ${next.version} lands in`, when, target: launch, pct };
+  }
+  return {
+    state: "past",
+    tag: "Banner ended",
+    timerLabel: `Version ${next.version} is out`,
+    when,
+    target: null,
+    pct: 100,
+    count: "Banners not in yet",
+    link: { href: "/banners", text: "See the leaked lineup" },
+  };
 }
 
 export function heroStatus(phase: HeroPhase, now: number): HeroStatus {

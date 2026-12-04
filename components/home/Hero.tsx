@@ -24,6 +24,7 @@ import {
   stripLabel,
   swipeStep,
   tiltOffset,
+  versionStatus,
   wrapIndex,
   type HeroChar,
   type HeroPhase,
@@ -64,7 +65,18 @@ interface View {
  * pick is remembered for the phase it was made in, and the Shell recolours
  * the site from it (HERO_EVENT).
  */
-export default function Hero({ phases, cast, buildNow }: { phases: HeroPhase[]; cast: HeroChar[]; buildNow: number }) {
+export default function Hero({
+  phases,
+  cast,
+  buildNow,
+  nextVersion = null,
+}: {
+  phases: HeroPhase[];
+  cast: HeroChar[];
+  buildNow: number;
+  /** The next version while its banners aren't in: the card counts to it. */
+  nextVersion?: { version: string; launchAt?: string } | null;
+}) {
   const ref = useRef<HTMLElement>(null);
   const [view, setView] = useState<View>(() => ({
     pick: defaultPick(cast, phases, buildNow),
@@ -268,8 +280,9 @@ export default function Hero({ phases, cast, buildNow }: { phases: HeroPhase[]; 
   if (!char) return null;
   const phaseOf = (c: HeroChar) => phases.find((p) => p.id === c.phaseId);
   const charPhase = phaseOf(char);
-  const status = charPhase ? heroStatus(charPhase, t) : null;
-  const timer = status && now && status.target !== null ? longSpan(status.target - t) : (status?.when ?? "");
+  // Between versions every card counts to the next one instead.
+  const status = versionStatus(phases, nextVersion, t) ?? (charPhase ? heroStatus(charPhase, t) : null);
+  const timer = status && now && status.target !== null ? longSpan(status.target - t) : (status?.count ?? status?.when ?? "");
   const marquee = `${char.name}  `.repeat(6);
 
   const groups = phases
@@ -428,6 +441,11 @@ export default function Hero({ phases, cast, buildNow }: { phases: HeroPhase[]; 
                   <span className="hs-bar">
                     <span style={{ width: `${status.pct}%`, background: char.color }} />
                   </span>
+                  {status.link && (
+                    <Link href={status.link.href} className="hs-link hs-focus-k">
+                      {status.link.text}
+                    </Link>
+                  )}
                 </div>
               )}
             </div>

@@ -37,7 +37,8 @@ describe("tickerLines", () => {
     expect(only(at("2026-11-25T12:00:00+08:00"))).toEqual([]);
   });
 
-  it("drops a version that has already launched", () => {
-    expect(tickerLines({ nextVersion, phases: [], cast: [], codes: [], quests: [] }, at("2026-12-22T00:00:00+08:00"))).toEqual([]);
+  // Until _meta moves to it and the nextVersion block goes (the 4.0 dry run).
+  it("says a version that has launched is out", () => {
+    expect(tickerLines({ nextVersion, phases: [], cast: [], codes: [], quests: [] }, at("2026-12-22T00:00:00+08:00"))).toEqual(["Version 4.0 is out"]);
   });
 });
