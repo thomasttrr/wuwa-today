@@ -325,14 +325,32 @@ export function checkPrydwenTiers(file, knownTiers, r) {
 }
 
 // ---------- codes ----------
-export function checkCodes(codes, dead, r) {
+const isKuroUrl = (s) => {
+  try {
+    return /(^|\.)kurogames\.com$/i.test(new URL(s).hostname);
+  } catch {
+    return false;
+  }
+};
+
+export function checkCodes(codes, dead, r, now = Date.now()) {
   const deadSet = new Set([...(dead.excluded ?? []), ...(dead.expired ?? [])].map((x) => String(x.code).toUpperCase()));
   for (const c of codes.active ?? []) {
     const w = `codes.json ${c.code}`;
     if (deadSet.has(String(c.code).toUpperCase())) r.err(w, "is active but also listed in codes-excluded.json");
     if (c.expiresAt !== null && c.expiresAt !== undefined && !isDate(c.expiresAt)) r.err(w, `expiresAt is not a date: ${notDate(c.expiresAt)}`);
-    if (!Array.isArray(c.verifiedBy) || c.verifiedBy.length === 0) r.warn(w, "no verifiedBy sources");
+    // The two-source rule, enforced: an active code needs at least two
+    // independent verifiedBy URLs, or one official Kuro Games URL.
+    const sources = (Array.isArray(c.verifiedBy) ? c.verifiedBy : []).filter(isHttpUrl);
+    if (!sources.some(isKuroUrl) && sources.length < 2)
+      r.err(w, "active codes need at least 2 verifiedBy sources, or 1 official Kuro source (two-source rule)");
   }
+  // Re-verification reminder (warning only): the playbook asks for active
+  // codes to be re-checked when the list has gone 30 days without a check,
+  // which is what codes.json _meta.updatedAt records.
+  const checkedAt = Date.parse(codes._meta?.updatedAt ?? "");
+  if (!Number.isNaN(checkedAt) && now - checkedAt > 30 * 86_400_000)
+    r.warn("codes.json", `active codes were last re-verified on ${codes._meta.updatedAt}, over 30 days ago: re-check they still work`);
 }
 
 // ---------- renders ----------

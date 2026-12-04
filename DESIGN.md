@@ -16,8 +16,8 @@ left. `tests/old-layer.test.ts` keeps the old sheets, fonts and body class out, 
    sentence case; numbers sit in the text, not in big stat tiles.
 3. **Solid surfaces.** No glass (`backdrop-filter`), no gradients, no heavy
    shadows; a shadow appears only on a focus ring. `tests/plan8-css.test.ts`
-   enforces this on the plan 8 sheets and on `select.css`'s shared kit
-   (`.skip`, `.ft`, `.rail`, `.sheet`, `.cards`). Every page sits on flat
+   enforces this on every sheet (for `select.css`'s pre-guard plan 7 rules,
+   on its shared kit: `.skip`, `.ft`, `.rail`, `.sheet`, `.cards`). Every page sits on flat
    ink; the old glow behind the page is gone (Dec 3, 2026). The only
    gradients left are art edge fades (`mask-image`) and the hatched
    placeholder.
@@ -30,21 +30,11 @@ left. `tests/old-layer.test.ts` keeps the old sheets, fonts and body class out, 
    iPhone Duo, folded and open), then 1024x768, 1280x800, 1280x600. Never a
    sideways scroll.
 
-## Tokens (`app/select.css`, `:root`)
+## Tokens
 
-| Token | Value | Use |
-|---|---|---|
-| `--ink` | `#0e1319` | Page ground, text on colour |
-| `--paper` | `#eef1f4` | Text on ink, selected pills |
-| `--el` | hero's element | Headers, accents |
-| `--grey-90` … `--grey-11` | slate-tinted steps | Soft text (90), secondary text (64), rules (18), raised rows (11) |
-| `--font-display`, `--font-body` | Dela, Zen | The only two `font-family` values a sheet may use |
-| `--bar-h` | `64px` | Top bar height, for sticky offsets |
-
-Under the tokens, `select.css` keeps the base rules from the old layer that
-pages still lean on (box sizing, body, links, `main` and `.container`
-padding, heading sizes, focus ring, selection, the open-dialog scroll lock,
-reduced motion).
+The tokens live in `app/select.css` (`:root`) — values are read there, not
+duplicated here. `tests/css-vars.test.ts` pins them, and
+`tests/fonts.test.ts` enforces the two-font rule on every sheet.
 
 ## Sheets
 
