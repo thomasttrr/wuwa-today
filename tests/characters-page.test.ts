@@ -84,9 +84,9 @@ describe("rosterProps", () => {
       ["SS", "Meta-defining", 15],
       ["S+", "Top-tier", 11],
       ["S", "Excellent", 11],
-      ["A", "Strong", 14],
-      ["B", "Situational", 6],
-      ["C", "Niche or outclassed", 4],
+      ["A", "Strong", 11],
+      ["B", "Situational", 7],
+      ["C", "Niche or outclassed", 6],
       ["4.0", "Not ranked yet", 2],
     ]);
     expect(props.groups[0].faces[0].slug).toBe("denia");
@@ -117,7 +117,7 @@ describe("rosterProps", () => {
   });
 
   it("says when the list was ranked, and how to read it", () => {
-    expect(props.sub).toBe("Ranked for 3.8 and checked Nov 19. Tap a face for the build.");
+    expect(props.sub).toBe("Ranked for 3.8 and checked Dec 4. Tap a face for the build.");
     expect(props.note).toBe(
       `${editorial.note} Within a tier, the order is the ranking. Community rankings by game mode are on [Prydwen](${buildTierModel().meta.sourceUrl}).`,
     );

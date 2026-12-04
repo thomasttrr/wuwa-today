@@ -1347,3 +1347,19 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   https://wutheringwaves.fandom.com/wiki/Blade_Blossom
   (File:Item Blade Blossom.png). All other materials in
   the two lists already had icons on file.
+
+## 2026-12-04 — tier list re-check (#8)
+- Compared data/tier-list.json with three lists: Game8's 3.8 tier list
+  https://game8.co/games/Wuthering-Waves/archives/454729 (updated Dec 3,
+  2026; identical to ours for all 61 released Resonators), Prydwen
+  https://www.prydwen.gg/wuthering-waves/tier-list (3.7 patch, updated
+  Nov 13, 2026, by mode) and wuthering.gg https://wuthering.gg/tier-list
+  (no date or version shown; no Electro Rover). Mobalytics' only list is
+  for Version 1.1 and was not used; Stevivor's 3.8 list repeats Prydwen's
+  placements, so it was not counted as independent.
+- Both other sites rated three lower than Game8. Tom chose Prydwen's
+  placement: Baizhi A -> B (Prydwen T3), Calcharo A -> C (T4), Havoc
+  Rover A -> C (T4). Their character badges moved to match.
+- Every other placement stays: where sites split, ours already sat
+  between them (Phrolova, Qiuyuan, Suoming, Aero Rover) or two of three
+  agreed with it (Chisa, Verina).
