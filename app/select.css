@@ -258,11 +258,13 @@ body.rs :is(time, td) { font-variant-numeric: lining-nums tabular-nums; }
   transition: background-color 200ms ease, color 200ms ease, scale 120ms ease;
 }
 .sh-slot:active { scale: 0.9; }
-.sh-slot.on { background: var(--ink); color: var(--paper); }
+/* The word sits low, near the pill's bottom curve: the lit slot never
+   narrows below its word plus room for the round ends. */
+.sh-slot.on { min-width: max-content; padding-inline: 14px; background: var(--ink); color: var(--paper); }
 /* Narrow phones: only the slot you're on keeps its word on screen. */
 @media (max-width: 379.98px) {
-  /* The lit slot takes the width its word needs ("Characters" is ~62px). */
-  .sh-slot.on { flex: 0 0 auto; padding-inline: 8px; }
+  /* The lit slot takes the width its word needs ("Characters" is ~54px). */
+  .sh-slot.on { flex: 0 0 auto; padding-inline: 14px; }
   .sh-slot:not(.on) .sh-word {
     position: absolute;
     width: 1px;
