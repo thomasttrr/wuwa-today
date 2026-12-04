@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { characterSlugs, getCharacter } from "@/lib/characters";
 import type { PhaseWindow } from "@/lib/characters-page";
@@ -191,15 +192,14 @@ describe("materialTiers", () => {
     }
   });
 
-  it("leaves farming empty where the data has none, and the rest full", () => {
-    for (const slug of ["electro-rover", "qingxiao"]) {
+  // Electro Rover and Qingxiao were the last released gaps (#7, Dec 2026).
+  it("gives every released Resonator a Farming section", () => {
+    const slugs = fs.readdirSync("data/characters").map((f) => f.replace(/\.json$/, ""));
+    const gaps = slugs.filter((slug) => {
       const p = resonatorProps(slug)!;
-      expect(p.farming).toEqual([]);
-      expect(p.thin).toBeNull();
-      expect(p.weapons.length).toBeGreaterThan(0);
-      expect(p.teams.length).toBeGreaterThan(0);
-      expect(p.chain).not.toBeNull();
-    }
+      return p.thin === null && p.farming.length === 0;
+    });
+    expect(gaps).toEqual([]);
   });
 
   it("gives the Rovers no art, since their render is a shared pair", () => {

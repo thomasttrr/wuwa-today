@@ -21,6 +21,7 @@ export const MATERIAL_ICONS: Record<string, string> = {
   "Howler Core": "/images/items/ff-howler-core.png",
   "Wing Polarizer": "/images/items/layered-wing-polarizer.png",
   "Forged Empyrean's Sigh": "/images/items/forged-empyreans-sigh.png",
+  "Blade Blossom": "/images/items/blade-blossom.png",
   "Miasmic Branch": "/images/items/miasmic-branch.png",
   "Remnant of the Wheel": "/images/items/remnant-of-the-wheel.png",
   "Shell Credits": "/images/items/shell-credit.png",
