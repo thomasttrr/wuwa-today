@@ -133,9 +133,9 @@ describe("toHeroChar", () => {
       { name: "Test", element: "Aero", rarity: 5, status: "rerun", weaponType: "Sword" } as GameCharacter,
       "3.8-phase-1",
       undefined,
-      { src: "/r/t-800.webp", srcSet: "/r/t-800.webp 800w", w: 800, h: 1600, fx: 0.5 },
+      { src: "/r/t-800.webp", srcSet: "/r/t-800.webp 800w", thumbSrcSet: "/r/t-800.webp 800w", w: 800, h: 1600, fx: 0.5 },
     );
-    expect(c.art).toEqual({ src: "/r/t-800.webp", srcSet: "/r/t-800.webp 800w", x: -115, y: 50, w: 620, tx: -60, ty: 0, tw: 160 });
+    expect(c.art).toEqual({ src: "/r/t-800.webp", srcSet: "/r/t-800.webp 800w", tileSrcSet: "/r/t-800.webp 800w", x: -115, y: 50, w: 620, tx: -60, ty: 0, tw: 160 });
   });
 });
 

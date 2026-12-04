@@ -82,3 +82,14 @@ const SHORT: Record<string, string> = { "yangyang-xuanling": "Xuanling" };
 
 /** The name a face or a heading shows: "Xuanling" for Yangyang Xuanling. */
 export const shortName = (slug: string, name: string): string => SHORT[slug] ?? name;
+
+/** A face's width-described files: the 280px and 400px copies (npm run
+ *  thumbs:faces) for phones, then the 500px original for desktop. */
+export function faceSrcSet(face: string): string {
+  const small = (w: number) => face.replace("/images/chars/", `/images/chars/w${w}/`);
+  return `${small(280)} 280w, ${small(400)} 400w, ${face} 500w`;
+}
+
+/** The face's shown width, measured off app/characters/roster-select.css:
+ *  four columns under 1024px, the right half's six from it. */
+export const FACE_SIZES = "(min-width: 1024px) calc((100vw - 227px) / 7.2), calc((100vw - 71px) / 2.4)";

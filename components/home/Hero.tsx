@@ -497,7 +497,7 @@ export default function Hero({
                           // eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize
                           <img
                             src={c.art.src}
-                            srcSet={c.art.srcSet}
+                            srcSet={c.art.tileSrcSet}
                             sizes={`${c.art.tw}px`}
                             style={at(c.art.tx, c.art.ty, c.art.tw)}
                             alt=""

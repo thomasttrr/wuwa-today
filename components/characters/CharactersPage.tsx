@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState, type CSSProperties } from "react";
 import RichText from "@/components/guide/RichText";
 import useNow from "@/components/useNow";
-import { bannerState, countLine, faceLabel, filterGroups, type RosterFace } from "@/lib/characters-page";
+import { bannerState, countLine, FACE_SIZES, faceLabel, faceSrcSet, filterGroups, type RosterFace } from "@/lib/characters-page";
 import type { RosterProps } from "@/lib/characters-props";
 
 function Face({ f, state }: { f: RosterFace; state: ReturnType<typeof bannerState> }) {
@@ -18,7 +18,7 @@ function Face({ f, state }: { f: RosterFace; state: ReturnType<typeof bannerStat
     >
       <span className="cr-sq">
         {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
-        <img src={f.face} alt="" width={500} height={500} loading="lazy" decoding="async" draggable={false} />
+        <img src={f.face} srcSet={faceSrcSet(f.face)} sizes={FACE_SIZES} alt="" width={500} height={500} loading="lazy" decoding="async" draggable={false} />
         {state && <span className={`cr-badge ${state}`}>{state === "now" ? "Now" : "Next"}</span>}
       </span>
       <span className="cr-name" aria-hidden="true">

@@ -1304,3 +1304,10 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   next" timeline as the Dec 11 row.
 - Codes unchanged: WUTHERINGGIFT remains the only
   active code (Dec 3 scout).
+
+## 2026-12-04 — smaller copies of existing images (no new sources)
+- public/images/chars/w280/ and w400/: 280px and 400px copies of
+  every face in public/images/chars/ (npm run thumbs:faces). Same
+  art and sources as the originals; phones pick them by srcset.
+- public/images/renders/*-w560.webp: 7 new 560px copies from
+  npm run thumbs (now 240/480/560), recorded in renders.json thumbs.

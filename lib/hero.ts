@@ -22,6 +22,8 @@ export interface HeroPhase {
 export interface HeroArt {
   src: string;
   srcSet: string;
+  /** The small copies, for the tile (FullRender.thumbSrcSet). */
+  tileSrcSet: string;
   x: number;
   y: number;
   w: number;

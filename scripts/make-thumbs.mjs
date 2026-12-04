@@ -1,4 +1,4 @@
-// Generates small thumbnail variants (240w, 480w) for every character render
+// Generates small thumbnail variants (240w, 480w, 560w) for every character render
 // in data/renders.json, and records them under each entry's `thumbs` field.
 // Safe to re-run: thumbs that exist and are newer than their source render
 // are skipped; missing, empty or stale ones are rebuilt. Files are written
@@ -11,7 +11,7 @@ import { needsBuildAt, renderAtomic, repoRoot, writeAtomic } from "./thumb-utils
 
 const ROOT = repoRoot(import.meta.url);
 const MANIFEST = path.join(ROOT, "data", "renders.json");
-const WIDTHS = [240, 480];
+const WIDTHS = [240, 480, 560];
 
 const raw = await readFile(MANIFEST, "utf8");
 const data = JSON.parse(raw);

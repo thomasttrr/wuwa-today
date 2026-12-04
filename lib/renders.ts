@@ -65,6 +65,9 @@ export interface FullRender {
   src: string;
   /** Every size, width-described; pair with a `sizes`. */
   srcSet: string;
+  /** The small copies, then the smallest full size: for pictures shown
+   *  small, such as Home's tiles. */
+  thumbSrcSet: string;
   /** Natural size of the largest file. */
   w: number;
   h: number;
@@ -84,6 +87,7 @@ export function fullRender(slug: string | null | undefined): FullRender | null {
   return {
     src: sorted[0].file,
     srcSet: sorted.map((s) => `${s.file} ${s.w}w`).join(", "),
+    thumbSrcSet: candidates(r).map((s) => `${s.file} ${s.w}w`).join(", "),
     w: big.w,
     h: big.h,
     fx: r.focusX ?? 0.5,
