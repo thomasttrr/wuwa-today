@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { pageMeta, websiteLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
-import { preload } from "react-dom";
 import Hero from "../components/home/Hero";
 import HomeFeed from "../components/home/HomeFeed";
 import { activeCodes, bannerMeta, BUILD_NOW, news, nextVersion, nextVersionPending, noBannerLine, questEvents } from "../lib/data";
-import { defaultPick, heroArtSizes } from "../lib/hero";
 import { buildHero } from "../lib/hero-data";
 import "./home-select.css";
 
@@ -19,10 +17,10 @@ export const metadata: Metadata = pageMeta({
  *  every clock so the HTML matches on first paint. */
 export default function HomePage() {
   // The character select: the build paints the live phase's first 5-star.
+  // Her render's <head> hint comes from the Hero's fetchPriority="high"
+  // image: a react-dom preload call here also rode in Home's prefetch data, so every
+  // page linking Home downloaded it.
   const hero = buildHero();
-  const first = hero.cast[defaultPick(hero.cast, hero.phases, BUILD_NOW)];
-  // LCP: start her render download from <head>.
-  if (first?.art) preload(first.art.src, { as: "image", imageSrcSet: first.art.srcSet, imageSizes: heroArtSizes(first.art.w), fetchPriority: "high" });
 
   return (
     <>

@@ -15,6 +15,7 @@ import {
   HERO_EVENT,
   HERO_KEY,
   defaultPick,
+  heroArtShown,
   heroArtSizes,
   heroStatus,
   livePhaseIndex,
@@ -85,6 +86,8 @@ export default function Hero({
     still: false,
   }));
   const [swiped, setSwiped] = useState(false);
+  // The hidden renders join the page once it has loaded (or on a switch).
+  const [warm, setWarm] = useState(false);
   const [tilt, setTilt] = useState<Tilt>("off");
   const [canTilt, setCanTilt] = useState(false);
 
@@ -111,6 +114,23 @@ export default function Hero({
     restore();
   }, [cast, phases]);
 
+  useEffect(() => {
+    const later = () => window.setTimeout(() => setWarm(true), 0);
+    if (document.readyState === "complete") {
+      const id = later();
+      return () => window.clearTimeout(id);
+    }
+    let id = 0;
+    const onLoad = () => {
+      id = later();
+    };
+    window.addEventListener("load", onLoad, { once: true });
+    return () => {
+      window.removeEventListener("load", onLoad);
+      window.clearTimeout(id);
+    };
+  }, []);
+
   const go = useCallback(
     (to: number, dir: -1 | 1, dxo = 0) => {
       const next = wrapIndex(to, cast.length);
@@ -118,6 +138,7 @@ export default function Hero({
       ref.current?.style.setProperty("--dxo", `${dxo}px`);
       setView({ pick: next, prev: view.pick, dir, still: false });
       setSwiped(true);
+      setWarm(true);
       const phase = phases[livePhaseIndex(phases, Date.now())];
       try {
         window.localStorage.setItem(HERO_KEY, serializePick(cast[next].name, phase?.id ?? ""));
@@ -324,7 +345,7 @@ export default function Hero({
       <div className="hs-col">
         <div className={swiped ? "hs-art" : "hs-art hs-nudge"} aria-hidden="true">
           {cast.map((c, i) =>
-            c.art ? (
+            !heroArtShown(i, view.pick, warm) ? null : c.art ? (
               // eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize
               <img
                 key={c.slug}
@@ -481,6 +502,7 @@ export default function Hero({
                             style={at(c.art.tx, c.art.ty, c.art.tw)}
                             alt=""
                             draggable={false}
+                            fetchPriority="low"
                           />
                         ) : c.face ? (
                           // eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize

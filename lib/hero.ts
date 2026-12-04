@@ -58,6 +58,13 @@ export function livePhaseIndex(phases: readonly Pick<HeroPhase, "endsAt">[], now
   return Math.max(0, phases.length - 1);
 }
 
+/** Whether a cast member's render is in the page: the shown one always,
+ *  the rest once `warm` (the page has loaded, or someone switched), so they
+ *  don't compete with the shown one on a slow connection. */
+export function heroArtShown(i: number, pick: number, warm: boolean): boolean {
+  return warm || i === pick;
+}
+
 /** The live phase's first 5-star (or 0 when the cast has none from it). */
 export function defaultPick(cast: readonly HeroChar[], phases: readonly HeroPhase[], now: number): number {
   const live = phases[livePhaseIndex(phases, now)];
