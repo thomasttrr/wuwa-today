@@ -405,6 +405,42 @@ body.rs :is(time, td) { font-variant-numeric: lining-nums tabular-nums; }
 .split-index { display: none; }
 
 @media (min-width: 1024px) {
+  /* The bottom of every split page (Home's .home, .split, Characters' .cr,
+     a Resonator's .rp): the page ends flush with the footer, and the left
+     half holds over the footer's empty left half instead of scrolling away
+     (Tom, Dec 2026). The section gets a last row as tall as the footer
+     (--ft-h, from the Shell) so its sticky half can hold to the end, and
+     the footer lies over that row, on top (a section's own background would
+     hide it underneath): see-through and click-through on the left, the
+     footer as before on the right. Without --ft-h it's the old layout minus
+     the grey gap main's padding left. */
+  body.rs main:has(> .container > :is(.home, .split, .cr, .rp)) { padding-bottom: 0; }
+  /* A sticky half holds only inside its section's content box (padding
+     doesn't count), so a full-width last row makes the room. */
+  main > .container > :is(.home, .split, .cr, .rp)::after {
+    content: "";
+    grid-column: 1 / -1;
+    height: var(--ft-h, 0px);
+  }
+  body.rs:has(main > .container > :is(.home, .split, .cr, .rp)) .ft {
+    position: relative;
+    z-index: 2;
+    margin-top: calc(-1 * var(--ft-h, 0px));
+    border-top: 0;
+    background: none;
+    pointer-events: none;
+  }
+  /* Its ink and top line, on the right half only (behind its text). */
+  body.rs:has(main > .container > :is(.home, .split, .cr, .rp)) .ft::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 50%;
+    z-index: -1;
+    border-top: 2.5px solid var(--grey-18);
+    background: var(--ink);
+  }
+  body.rs:has(main > .container > :is(.home, .split, .cr, .rp)) .ft > * { pointer-events: auto; }
+
   /* `main` in front outranks each page's own root rule (.bn { padding-bottom: 48px }
      and the like), whichever sheet loads last. */
   main .split {

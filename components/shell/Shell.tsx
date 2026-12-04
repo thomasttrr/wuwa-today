@@ -5,6 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { HERO_EVENT, HERO_KEY, readPick, type HeroChar, type HeroPhase } from "@/lib/hero";
 import { pageName } from "@/lib/nav";
 import { menuOnPage, type MenuState } from "@/lib/menu";
+import { watchFooterHeight } from "@/lib/split-index";
 import { arriveTrail, HOME_Y_KEY, parseHomeY } from "@/lib/trail";
 import Dock from "./Dock";
 import PauseMenu, { useMenuShortcut } from "./PauseMenu";
@@ -75,6 +76,13 @@ export default function Shell({
   useEffect(() => {
     if (char) document.documentElement.style.setProperty("--el", char.color);
   }, [char]);
+
+  // Desktop split pages size their section by the footer (app/select.css).
+  useEffect(() => {
+    const footer = document.querySelector<HTMLElement>("footer.ft");
+    if (!footer || typeof ResizeObserver === "undefined") return;
+    return watchFooterHeight(footer, document.documentElement, ResizeObserver);
+  }, []);
 
   // The menu belongs to the page it was opened on: a page change closes it.
   const [menu, setMenu] = useState<MenuState>({ open: false, search: false, path: "" });
