@@ -1,0 +1,523 @@
+{
+  "_meta": {
+    "frozen": "Frozen copy of data/banners.json as of 3.8 Phase 2 (2026-12-03), for the tests only (vitest.config.mts swaps it in). Never update it as part of a data update; refresh it on purpose and fix the tests that move.",
+    "comment": "Banner schedule. All phase boundary dates are ESTIMATES based on community trackers unless the in-game notice gives an exact time — mark them as such. Server flip happens at daily reset on the boundary day.",
+    "updatedAt": "2026-12-03T07:40:00-05:00",
+    "version": "3.8",
+    "versionTitle": "Lilies in a Dying Dream"
+  },
+  "nextVersion": {
+    "_comment": "Drives the 'next version' tab on the /banners phase rail, the home page's next-version hero slide and section, and the fallback copy used after the live version ends. Holds only what Kuro has officially announced: version, title, reveal time, launch day. No phase dates, headliner or reruns. When the real banners for this version go into `banners` below, every surface switches to them on its own and the Banners rail shows both versions' phases; delete this block when `_meta.version` moves to this version.",
+    "version": "4.0",
+    "title": "Embers of the Everbright",
+    "revealAt": "2026-11-17T22:05:00-05:00",
+    "revealLabel": "Nov 17",
+    "launchLabel": "Dec 22, 2026",
+    "launchAt": "2026-12-22T00:00:00+08:00"
+  },
+  "banners": [
+    {
+      "characters": [
+        {
+          "element": "Electro",
+          "isNew": true,
+          "name": "Hsin",
+          "rarity": 5,
+          "role": "Main DPS",
+          "status": "new",
+          "weaponType": "Rectifier",
+          "sprite": "/images/hsin-sprite.webp"
+        },
+        {
+          "element": "Aero",
+          "isNew": false,
+          "name": "Iuno",
+          "rarity": 5,
+          "role": "Support / Sub-DPS",
+          "status": "rerun",
+          "weaponType": "Gauntlets",
+          "sprite": "/images/iuno-sprite.webp"
+        },
+        {
+          "element": "Havoc",
+          "isNew": false,
+          "name": "Chisa",
+          "rarity": 5,
+          "role": "Support / Sub-DPS",
+          "status": "rerun",
+          "weaponType": "Broadblade",
+          "sprite": "/images/chisa-sprite.webp"
+        },
+        {
+          "element": "Electro",
+          "isNew": false,
+          "name": "Buling",
+          "rarity": 4,
+          "status": "rate-up",
+          "weaponType": "Rectifier"
+        },
+        {
+          "element": "Havoc",
+          "isNew": false,
+          "name": "Taoqi",
+          "rarity": 4,
+          "status": "rate-up",
+          "weaponType": "Broadblade"
+        },
+        {
+          "element": "Glacio",
+          "isNew": false,
+          "name": "Youhu",
+          "rarity": 4,
+          "status": "rate-up",
+          "weaponType": "Gauntlets"
+        }
+      ],
+      "confidence": "high",
+      "endsAt": "2026-10-22T04:00:00+08:00",
+      "id": "3.7-phase-1",
+      "phase": "Phase 1",
+      "sources": [
+        "https://gurugamer.com/pc-console/wuthering-waves-3-7-banner-value-guide-27328",
+        "https://fandomwire.com/wuthering-waves-reveals-hsin-suoming-version-3-7/",
+        "https://themagicrain.com/2026/10/wuthering-waves-version-3-7-prisms-illusion-hearts-illumination-now-available/"
+      ],
+      "startsAt": "2026-09-30T10:00:00+08:00",
+      "status": "ended",
+      "timeNote": "End date is an estimate based on community trackers (~Oct 21-22). Verify against the in-game Convene notice.",
+      "version": "3.7",
+      "weapons": [
+        {
+          "featuredFor": "Hsin",
+          "name": "Blooming Jadehaven",
+          "rarity": 5,
+          "type": "Rectifier"
+        },
+        {
+          "featuredFor": "Chisa",
+          "name": "Kumokiri",
+          "rarity": 5,
+          "type": "Broadblade"
+        },
+        {
+          "featuredFor": "Iuno",
+          "name": "Moongazer's Sigil",
+          "rarity": 5,
+          "type": "Gauntlets"
+        }
+      ],
+      "image": "/images/hsin-splash.webp",
+      "imageAlt": "Official splash art of Hsin, the featured 5-star Resonator",
+      "imageCredit": "Art: Kuro Games, via Wuthering Waves Wiki"
+    },
+    {
+      "characters": [
+        {
+          "element": "Electro",
+          "isNew": true,
+          "name": "Suoming",
+          "rarity": 5,
+          "role": "Sub-DPS / Support",
+          "status": "new",
+          "weaponType": "Sword",
+          "sprite": "/images/suoming-splash.webp"
+        },
+        {
+          "element": "Spectro",
+          "isNew": false,
+          "name": "Lynae",
+          "rarity": 5,
+          "role": "Sub-DPS / Support",
+          "status": "rerun",
+          "weaponType": "Pistols"
+        },
+        {
+          "element": "Glacio",
+          "isNew": false,
+          "name": "Lucilla",
+          "rarity": 5,
+          "role": "Sub-DPS / Support",
+          "status": "rerun",
+          "weaponType": "Rectifier"
+        },
+        {
+          "element": "Electro",
+          "isNew": false,
+          "name": "Lumi",
+          "rarity": 4,
+          "status": "rate-up",
+          "weaponType": "Broadblade"
+        },
+        {
+          "element": "Havoc",
+          "isNew": false,
+          "name": "Danjin",
+          "rarity": 4,
+          "status": "rate-up",
+          "weaponType": "Sword"
+        },
+        {
+          "element": "Fusion",
+          "isNew": false,
+          "name": "Chixia",
+          "rarity": 4,
+          "status": "rate-up",
+          "weaponType": "Pistols"
+        }
+      ],
+      "confidence": "high",
+      "endsAt": "2026-11-11T11:59:00+08:00",
+      "id": "3.7-phase-2",
+      "phase": "Phase 2",
+      "sources": [
+        "https://gurugamer.com/pc-console/wuthering-waves-3-7-banner-value-guide-27328",
+        "https://gurugamer.com/pc-console/wuthering-waves-3-7-phase-2-banner-pull-value-guide-27440",
+        "https://www.sportskeeda.com/esports/wuwa-3-7-banners-schedule-wuthering-waves",
+        "https://www.sportskeeda.com/esports/wuwa-3-7-livestream-summary-release-date-banners-codes-everything-new-wuthering-waves",
+        "https://fandomwire.com/wuthering-waves-reveals-hsin-suoming-version-3-7/",
+        "https://themagicrain.com/2026/10/wuthering-waves-version-3-7-prisms-illusion-hearts-illumination-now-available/",
+        "https://game8.co/games/Wuthering-Waves/archives/456482"
+      ],
+      "startsAt": "2026-10-22T10:00:00+08:00",
+      "status": "active",
+      "timeNote": "Phase 2 4-star rate-ups per current aggregator consensus (Game8 banner page, sportskeeda, fandomwire, gurugamer — Oct 2026): Lumi, Danjin, Chixia. An earlier Game8 wiki snapshot listed Yangyang instead; corrected Oct 15, 2026. Still awaiting the in-game Convene notice for official confirmation.",
+      "version": "3.7",
+      "weapons": [
+        {
+          "featuredFor": "Suoming",
+          "name": "Unspoken Rue",
+          "rarity": 5,
+          "type": "Sword"
+        },
+        {
+          "featuredFor": "Lucilla",
+          "name": "Freeze Frame",
+          "rarity": 5,
+          "type": "Rectifier"
+        },
+        {
+          "featuredFor": "Lynae",
+          "name": "Spectrum Blaster",
+          "rarity": 5,
+          "type": "Pistols"
+        }
+      ],
+      "image": "/images/suoming-splash.webp",
+      "imageAlt": "Official splash art of Suoming, the 5-star Resonator",
+      "imageCredit": "Art: Kuro Games, via Wuthering Waves Wiki"
+    },
+    {
+      "characters": [
+        {
+          "element": "Spectro",
+          "isNew": true,
+          "name": "Lily",
+          "rarity": 5,
+          "role": "Support",
+          "status": "new",
+          "weaponType": "Pistols"
+        },
+        {
+          "element": "Aero",
+          "isNew": false,
+          "name": "Sigrika",
+          "rarity": 5,
+          "role": "Main DPS",
+          "status": "rerun",
+          "weaponType": "Gauntlets"
+        },
+        {
+          "element": "Aero",
+          "isNew": false,
+          "name": "Qiuyuan",
+          "rarity": 5,
+          "role": "Sub-DPS",
+          "status": "rerun",
+          "weaponType": "Sword"
+        },
+        {
+          "element": "Glacio",
+          "isNew": false,
+          "name": "Youhu",
+          "rarity": 4,
+          "status": "rate-up",
+          "weaponType": "Gauntlets"
+        },
+        {
+          "element": "Aero",
+          "isNew": false,
+          "name": "Aalto",
+          "rarity": 4,
+          "status": "rate-up",
+          "weaponType": "Pistols"
+        },
+        {
+          "element": "Aero",
+          "isNew": false,
+          "name": "Yangyang",
+          "rarity": 4,
+          "status": "rate-up",
+          "weaponType": "Sword"
+        }
+      ],
+      "confidence": "high",
+      "endsAt": "2026-12-03T09:59:00+08:00",
+      "id": "3.8-phase-1",
+      "phase": "Phase 1",
+      "sources": [
+        "https://www.youtube.com/watch?v=Ic8dDOPKdlE",
+        "https://game8.co/games/Wuthering-Waves/archives/453303",
+        "https://www.sportskeeda.com/esports/wuwa-3-8-livestream-summary-release-date-banners-codes-everything-new-wuthering-waves",
+        "https://www.invenglobal.com/articles/28282/wuthering-waves-version-38-special-broadcast-teases-soul-train-to-new-federation-and-year-end-special-event"
+      ],
+      "startsAt": "2026-11-12T09:41:00+08:00",
+      "status": "upcoming",
+      "timeNote": "Lineup, featured weapons and convene titles confirmed at the Nov 6, 2026 preview broadcast: Bloom of Yesterday's Dreamsoil (Lily), When the Runes Glitter (Sigrika), Wanderer Knows No Far and Near (Qiuyuan). Titles also confirmed in Kuro Games' 3.8 press release. Phase flip times remain estimates until the in-game Convene notice.",
+      "uncertainFields": [
+        "startsAt",
+        "endsAt"
+      ],
+      "version": "3.8",
+      "weapons": [
+        {
+          "featuredFor": "Lily",
+          "name": "Lullaby",
+          "rarity": 5,
+          "type": "Pistols"
+        },
+        {
+          "featuredFor": "Sigrika",
+          "name": "Solsworn Ciphers",
+          "rarity": 5,
+          "type": "Gauntlets"
+        },
+        {
+          "featuredFor": "Qiuyuan",
+          "name": "Emerald Sentence",
+          "rarity": 5,
+          "type": "Sword"
+        }
+      ],
+      "image": "/images/lily-splash.webp",
+      "imageAlt": "Official key art for the 3.8 Phase 1 banner — Lily",
+      "imageCredit": "Art: Kuro Games, via Wuthering Waves Wiki"
+    },
+    {
+      "characters": [
+        {
+          "element": "Havoc",
+          "isNew": false,
+          "name": "Yangyang: Xuanling",
+          "rarity": 5,
+          "role": "Main DPS",
+          "status": "rerun",
+          "weaponType": "Sword"
+        },
+        {
+          "element": "Glacio",
+          "isNew": false,
+          "name": "Suisui",
+          "rarity": 5,
+          "role": "Support",
+          "status": "rerun",
+          "weaponType": "Rectifier"
+        },
+        {
+          "element": "Glacio",
+          "isNew": false,
+          "name": "Hiyuki",
+          "rarity": 5,
+          "role": "Main DPS",
+          "status": "rerun",
+          "weaponType": "Sword"
+        },
+        {
+          "element": "Havoc",
+          "isNew": false,
+          "name": "Danjin",
+          "rarity": 4,
+          "status": "rate-up",
+          "weaponType": "Sword"
+        },
+        {
+          "element": "Glacio",
+          "isNew": false,
+          "name": "Baizhi",
+          "rarity": 4,
+          "status": "rate-up",
+          "weaponType": "Rectifier"
+        },
+        {
+          "element": "Electro",
+          "isNew": false,
+          "name": "Yuanwu",
+          "rarity": 4,
+          "status": "rate-up",
+          "weaponType": "Gauntlets"
+        }
+      ],
+      "confidence": "high",
+      "endsAt": "2026-12-21T11:59:00+08:00",
+      "id": "3.8-phase-2",
+      "phase": "Phase 2",
+      "sources": [
+        "https://www.youtube.com/watch?v=Ic8dDOPKdlE",
+        "https://game8.co/games/Wuthering-Waves/archives/453303",
+        "https://www.sportskeeda.com/esports/wuwa-3-8-livestream-summary-release-date-banners-codes-everything-new-wuthering-waves",
+        "https://www.invenglobal.com/articles/28282/wuthering-waves-version-38-special-broadcast-teases-soul-train-to-new-federation-and-year-end-special-event"
+      ],
+      "startsAt": "2026-12-03T10:00:00+08:00",
+      "status": "upcoming",
+      "timeNote": "Lineup, featured weapons and convene titles confirmed at the Nov 6, 2026 preview broadcast: Voices on Azure Feathers (Yangyang: Xuanling), Blessings From Dewy Winds (Suisui), Thousand Futures Mirrored in Snow (Hiyuki). Titles also confirmed in Kuro Games' 3.8 press release. Phase dates and the 4-star lineup remain estimates until the in-game Convene notice.",
+      "uncertainFields": [
+        "startsAt",
+        "endsAt"
+      ],
+      "version": "3.8",
+      "weapons": [
+        {
+          "featuredFor": "Yangyang: Xuanling",
+          "name": "Azure Oath",
+          "rarity": 5,
+          "type": "Sword"
+        },
+        {
+          "featuredFor": "Suisui",
+          "name": "Firstlight's Herald",
+          "rarity": 5,
+          "type": "Rectifier"
+        },
+        {
+          "featuredFor": "Hiyuki",
+          "name": "Frostburn",
+          "rarity": 5,
+          "type": "Sword"
+        }
+      ],
+      "image": "/images/xuanling-splash.webp",
+      "imageAlt": "Official key art for the 3.8 Phase 2 banner — Yangyang: Xuanling",
+      "imageCredit": "Art: Kuro Games, via Wuthering Waves Wiki"
+    }
+  ],
+  "selectors": [
+    {
+      "id": "starpath-reverbs-ii",
+      "name": "Starpath Reverbs II",
+      "kind": "resonator",
+      "conveneLabel": "Reverb Resonator Convene",
+      "startsAt": "2026-11-12T10:00:00+08:00",
+      "endsAt": "2026-12-21T11:59:00+08:00",
+      "note": "Pick one of the four as your rate-up. You can change your pick at any time. The 50/50 still applies — lose it and you get a standard 5-star instead. Pity and your guarantee are shared only with other Reverb Resonator convenes. They do not carry over to the featured banners.",
+      "pool": [
+        {
+          "name": "Phoebe",
+          "pickIf": "you own Zani",
+          "reason": "She piles Spectro Frazzle stacks onto enemies, and Zani cashes them in for big damage — that pair is a finished team core. Without Zani she is a niche pick. With Zani, she is the reason to open this banner."
+        },
+        {
+          "name": "Brant",
+          "pickIf": "you own Lupa",
+          "reason": "He powers Lupa's Fusion team: she lowers enemy Fusion resistance and buffs Fusion damage, and he brings damage, healing and shields. His best build wants his signature weapon — that is what Tideforge is for."
+        },
+        {
+          "name": "Camellya",
+          "pickIf": "you need a Havoc carry",
+          "reason": "A real Havoc main DPS who works with Sanhua, who is free. Newer carries have overtaken her, so pick her for her playstyle, or as a second Havoc team for Tower and Wastes — not for raw power."
+        },
+        {
+          "name": "Roccia",
+          "pickIf": "you own Camellya",
+          "reason": "Camellya's best support: she buffs Havoc damage and pulls enemies together in one slot. Without Camellya she has no team — Sanhua covers everyone else for free."
+        }
+      ],
+      "sources": [
+        "https://game8.co/games/Wuthering-Waves/archives/606968",
+        "https://game8.co/games/Wuthering-Waves/archives/453303",
+        "https://www.facebook.com/WutheringWaves.Official/posts/pfbid033dfgrb74zTR4VdNmWQ8uJKaPkmY7tNnAdcfuoiyA88NTYmGgmiZDp8ACyfuewZ3vl"
+      ]
+    },
+    {
+      "id": "tideforge-reverbs-ii",
+      "name": "Tideforge Reverbs II",
+      "kind": "weapon",
+      "conveneLabel": "Reverb Weapon Convene",
+      "startsAt": "2026-11-12T10:00:00+08:00",
+      "endsAt": "2026-12-21T11:59:00+08:00",
+      "note": "Pick one of the four as your target. You can change your pick at any time. Pity is shared only with other Reverb Weapon convenes.",
+      "rule": "No 50/50 on weapons: the weapon you pick is guaranteed within 80 pulls. Only pull the one that matches a character you own. Each one is that character's best weapon, and only a small upgrade for anyone else.",
+      "pool": [
+        {
+          "name": "Red Spring",
+          "forCharacter": "Camellya",
+          "pickIf": "you run Camellya",
+          "reason": "Her signature sword and her biggest single upgrade — its buffs feed the Basic Attack damage her whole kit is built on, and no standard sword comes close for her. It is a one-character weapon, though: without Camellya, leave it."
+        },
+        {
+          "name": "Tragicomedy",
+          "forCharacter": "Roccia",
+          "pickIf": "you run Roccia alongside Camellya",
+          "reason": "Roccia’s signature gauntlets, giving her the Crit Rate and Heavy Attack damage her support kit wants. The narrowest pick of the four — Roccia’s only real team is Camellya’s, so this only pays off if you run that pair."
+        },
+        {
+          "name": "Luminous Hymn",
+          "forCharacter": "Phoebe",
+          "pickIf": "you run Phoebe — mainly with Zani",
+          "reason": "Phoebe’s signature rectifier, tuned for her Spectro Frazzle stacking, with extra damage against Frazzle-marked enemies. Its value rises and falls with the Zani pairing: a finished team core with her, a niche pick without."
+        },
+        {
+          "name": "Unflickering Valor",
+          "forCharacter": "Brant",
+          "pickIf": "you run Brant",
+          "reason": "The one signature here that changes the build — Brant's damage scales with Energy Regen, and this sword's huge Energy Regen bonus is how his best setup reaches it. If Brant anchors your Lupa team, this is the strongest pick of the four."
+        }
+      ],
+      "sources": [
+        "https://game8.co/games/Wuthering-Waves/archives/606976",
+        "https://game8.co/games/Wuthering-Waves/archives/453303",
+        "https://www.facebook.com/WutheringWaves.Official/posts/pfbid033dfgrb74zTR4VdNmWQ8uJKaPkmY7tNnAdcfuoiyA88NTYmGgmiZDp8ACyfuewZ3vl"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "endsAt": "2026-12-03T09:59:00+08:00",
+      "id": "3.8-phase-1",
+      "note": "Lily (new, 5★ Spectro Pistols) with Sigrika and Qiuyuan reruns.",
+      "phase": "Phase 1",
+      "startsAt": "2026-11-12T09:41:00+08:00",
+      "version": "3.8"
+    },
+    {
+      "endsAt": "2026-11-11T11:59:00+08:00",
+      "id": "3.7-phase-2",
+      "note": "Suoming (new, 5★ Electro Sword) with Lynae and Lucilla reruns.",
+      "phase": "Phase 2",
+      "startsAt": "2026-10-22T10:00:00+08:00",
+      "version": "3.7"
+    },
+    {
+      "endsAt": "2026-10-22T04:00:00+08:00",
+      "id": "3.7-phase-1",
+      "note": "Hsin (new, 5★ Electro Rectifier) with Chisa and Iuno reruns.",
+      "phase": "Phase 1",
+      "startsAt": "2026-09-30T10:00:00+08:00",
+      "version": "3.7"
+    },
+    {
+      "endsAt": "2026-09-30T10:00:00+08:00",
+      "id": "3.6-phase-2",
+      "note": "Jingran (new, 5★ Fusion Broadblade) with Hiyuki and Mornye reruns.",
+      "phase": "Phase 2",
+      "startsAt": "2026-09-10T04:00:00+08:00",
+      "version": "3.6"
+    },
+    {
+      "endsAt": "2026-09-10T04:00:00+08:00",
+      "id": "3.6-phase-1",
+      "note": "Qingxiao (new, 5★ Aero Sword) with Denia rerun.",
+      "phase": "Phase 1",
+      "startsAt": "2026-08-20T10:00:00+08:00",
+      "version": "3.6"
+    }
+  ]
+}

@@ -9,7 +9,13 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 // here renders React; browser globals a test needs are stubbed in that test.
 export default defineConfig({
   resolve: {
-    alias: [{ find: /^@\//, replacement: `${root}/` }],
+    alias: [
+      // Tests read a frozen 3.8 schedule, so a version's launch-day data edit
+      // can't fail them (tests/frozen-banners.test.ts says why). Before the
+      // @/ rule: it must see the specifier as written.
+      { find: /^(?:@\/|(?:\.\.\/)+)data\/banners\.json$/, replacement: `${root}/tests/fixtures/banners-3.8.json` },
+      { find: /^@\//, replacement: `${root}/` },
+    ],
   },
   test: {
     include: ["tests/**/*.test.ts"],
