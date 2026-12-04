@@ -1363,3 +1363,16 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
 - Every other placement stays: where sites split, ours already sat
   between them (Phrolova, Qiuyuan, Suoming, Aero Rover) or two of three
   agreed with it (Chisa, Verina).
+
+## 2026-12-04 — Cloudperch Seed farming spots (Yangyang: Xuanling)
+
+- Added the gathering spots to Cloudperch Seed's farm line on Xuanling's
+  page: Eastern Fogveil Pass (5), Boughrest Ridge (4), Xiangling Village
+  (3) and Gate of Xuanfang (5) per cycle, Huaxu Apothecary sells 15 a
+  week, and the A Glimpse of Xuanfang event also rewards them.
+- Sources: allthings.how, U7Buy and Game8 (Game8 independently totals
+  the same 17 open-world seeds and confirms 60 needed for full
+  ascension). Village spelling follows allthings.how/U7Buy
+  ("Xiangling"); Game8 writes "Xianling" once.
+- The apothecary price is deliberately not published: Game8 snippets
+  disagreed (300 vs 3,000 Shell Credits).
