@@ -113,6 +113,10 @@ body.rs .ev-day .ev-pill.urgent { background: var(--paper); color: var(--ink); }
   /* Opened from a /events#<id> link: lands below the bar and the heading. */
   scroll-margin-top: calc(var(--bar-h) + 58px);
 }
+/* Small phones: a day heading can wrap to two lines (78px). */
+@media (max-width: 374px) {
+  .ev-item { scroll-margin-top: calc(var(--bar-h) + 80px); }
+}
 .ev-item + .ev-item { border-top: 1.5px solid var(--grey-18); }
 .ev-side { display: flex; justify-content: flex-end; align-items: flex-start; }
 .ev-tick {

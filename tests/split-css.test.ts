@@ -98,6 +98,12 @@ describe("Events on the split", () => {
     expect(find(rules(EVENTS), ".ev-item")[0].body).toMatch(/scroll-margin-top:\s*calc\(var\(--bar-h\) \+ 58px\)/);
   });
 
+  // Under 375px a day heading can wrap to two lines (78px), and a linked
+  // row landed about 20px under it.
+  it("lands a linked row under a two-line day heading on small phones", () => {
+    expect(find(rules(EVENTS), ".ev-item", "(max-width: 374px)")[0]?.body).toMatch(/scroll-margin-top:\s*calc\(var\(--bar-h\) \+ 80px\)/);
+  });
+
   it("lands the no-end-date notes 16px under the bar", () => {
     expect(find(rules(EVENTS), "body.rs .ev .ev-perm h2", DESK)[0].body).toMatch(/scroll-margin-top:\s*calc\(var\(--bar-h\) \+ 16px\)/);
   });
