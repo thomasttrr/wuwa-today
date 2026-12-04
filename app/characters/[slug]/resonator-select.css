@@ -77,6 +77,8 @@ img.rp-art {
 }
 body.rs .rp-head h1 {
   margin: 0;
+  /* Set tight: this keeps a descender (the y in Hiyuki) off the pills. */
+  padding-bottom: 0.15em;
   outline: none;
   font-family: var(--font-display);
   font-weight: 400;
