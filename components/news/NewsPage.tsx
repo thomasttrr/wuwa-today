@@ -1,16 +1,21 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { CodeTile } from "@/components/HomeCodes";
 import SplitIndex from "@/components/shell/SplitIndex";
 import { barHeight } from "@/components/shell/useScrollSpy";
 import useNow from "@/components/useNow";
 import type { RedeemCode } from "@/lib/data";
 import {
+  agoLabel,
   hashTarget,
+  NEWS_HOW_TO,
   NEWS_SEEN_KEY,
   NEWS_TABS,
+  newsCodeLine,
   newsEmptyText,
+  newsLead,
+  newsWeek,
   newsFootText,
   newsPickScroll,
   newsRows,
@@ -25,6 +30,7 @@ import {
   type NewsTab,
 } from "@/lib/news";
 import { newestLiveCode } from "@/lib/status";
+import { EvidenceBars } from "./EvidenceTag";
 import NewsRow from "./NewsRow";
 
 function readSeen(): NewsSeen | null {
@@ -107,19 +113,21 @@ export default function NewsPage({
   // even when the tab and open rows already match.
   const target = useRef<string | null>(null);
   const [jump, setJump] = useState(0);
+  const openItem = useCallback((id: string) => {
+    target.current = id;
+    setTab("all");
+    setOpen((o) => (o.has(id) ? o : new Set(o).add(id)));
+    setJump((j) => j + 1);
+  }, []);
   useEffect(() => {
     const go = () => {
       const id = hashTarget(window.location.hash, items);
-      if (!id) return;
-      target.current = id;
-      setTab("all");
-      setOpen((o) => (o.has(id) ? o : new Set(o).add(id)));
-      setJump((j) => j + 1);
+      if (id) openItem(id);
     };
     go();
     window.addEventListener("hashchange", go);
     return () => window.removeEventListener("hashchange", go);
-  }, [items]);
+  }, [items, openItem]);
   useEffect(() => {
     const id = target.current;
     if (!id) return;
@@ -145,6 +153,18 @@ export default function NewsPage({
     setTab(id as NewsTab);
   };
 
+  // The left half's desktop blocks (hidden below 1024px): the newest Official
+  // story shown open, and this week counted by evidence.
+  const lead = newsLead(items);
+  const week = newsWeek(items, now);
+  // Its link opens the row in the feed even when the hash already names it.
+  const goLead = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (!lead) return;
+    e.preventDefault();
+    window.history.replaceState(null, "", `#${lead.id}`);
+    openItem(lead.id);
+  };
+
   return (
     <div className="nw split">
       <header className="nw-head split-head">
@@ -164,6 +184,38 @@ export default function NewsPage({
           ))}
         </div>
         <SplitIndex label="Show" rows={kinds} current={tab} onPick={pick} />
+        <p className="nw-how nw-desk">{NEWS_HOW_TO}</p>
+        {lead && (
+          <article className="nw-lead nw-desk" aria-labelledby="nw-lead-h">
+            <p className="nw-kick">Latest from Kuro</p>
+            <h2 id="nw-lead-h">{lead.headline}</h2>
+            <p className="nw-lead-body">{lead.body}</p>
+            <div className="nw-lead-meta">
+              {lead.sources[0] && <span>{lead.sources[0].name}</span>}
+              <time dateTime={lead.publishedAt}>{agoLabel(lead, now)}</time>
+              <a href={`#${lead.id}`} className="nw-lead-go nw-focus" onClick={goLead}>
+                Open it in the feed
+              </a>
+            </div>
+          </article>
+        )}
+        <section className="nw-week nw-desk" aria-labelledby="nw-week-h">
+          <h2 id="nw-week-h">
+            This week <small>{week.total === 1 ? "1 story" : `${week.total} stories`}</small>
+          </h2>
+          {week.tags.length > 0 && (
+            <ul>
+              {week.tags.map((t) => (
+                <li key={t.tag}>
+                  <EvidenceBars tag={t.tag} />
+                  <span>{t.tag}</span>
+                  <b>{t.count}</b>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="nw-code">{newsCodeLine(codes, now, startedAt, version)}</p>
+        </section>
       </header>
 
       <div className="split-body">

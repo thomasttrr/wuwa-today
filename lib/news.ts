@@ -6,6 +6,7 @@
 import { formatServerWeekday } from "./dates";
 import { pageName } from "./nav";
 import { GUIDE_PAGES } from "./site-pages";
+import { newestLiveCode } from "./status";
 
 export type NewsKind = "notice" | "leak" | "code" | "reveal";
 export type NewsTag = "Official" | "Datamined" | "In-game lore" | "Repeated leak" | "Single leak" | "Speculation";
@@ -236,3 +237,43 @@ export function hashTarget(hash: string, items: readonly NewsItem[]): string | n
   }
   return id && items.some((n) => n.id === id) ? id : null;
 }
+
+/* ---------- The News page's left half (desktop) ---------- */
+
+/** The desktop lead story: the newest Official item, shown open under the
+    index. A spoiler would need its cover there too, so those are skipped.
+    `items` arrive newest first. */
+export function newsLead(items: readonly NewsItem[]): NewsItem | null {
+  return items.find((n) => n.tag === "Official" && !n.spoiler) ?? null;
+}
+
+/** This week at a glance: the items from the last 7 server days, today
+    included, counted by evidence tag, strongest first; tags with none are
+    left out. */
+export function newsWeek(items: readonly NewsItem[], now: number): { total: number; tags: { tag: NewsTag; count: number }[] } {
+  const from = serverDay(now) - 6;
+  const week = items.filter((n) => serverDay(Date.parse(n.publishedAt)) >= from);
+  const tags = (Object.keys(NEWS_TAGS) as NewsTag[])
+    .map((tag) => ({ tag, count: week.filter((n) => n.tag === tag).length }))
+    .filter((t) => t.count > 0);
+  return { total: week.length, tags };
+}
+
+/** The glance's code line: a code added since the version began, else the
+    code that still works, else none. */
+export function newsCodeLine(
+  codes: readonly { code: string; expiresAt: string | null; addedAt?: string }[],
+  now: number,
+  startedAt: string | null,
+  version: string,
+): string {
+  const live = newestLiveCode(codes, now);
+  if (!live) return "No working codes right now.";
+  const since = startedAt ? Date.parse(startedAt) : NaN;
+  const added = live.addedAt ? Date.parse(live.addedAt) : NaN;
+  if (added >= since) return `New code: ${live.code}`;
+  return `No new codes since ${version} began. ${live.code} still works.`;
+}
+
+/** The how-to-read line under the desktop index. */
+export const NEWS_HOW_TO = "More bars, surer story: five is Kuro or the game files, one is a guess. Spoilers stay covered.";

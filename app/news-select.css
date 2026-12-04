@@ -110,6 +110,13 @@ body.rs .nw-day .nw-day-sub { font-family: var(--font-body); font-size: 13px; fo
 .nw .hf-code-sec { max-width: none; margin: 0; padding: 0; }
 .nw-foot { margin-top: 0; margin-bottom: 0; padding: 26px 16px 0; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--grey-64); }
 
+/* The left half's desktop blocks (the how-to line, the lead story and this
+   week): off on phones, which keep the tabs and the feed. */
+.nw-desk { display: none; }
+/* The feed's evidence bars, drawn in ink on the coloured half. */
+.nw-head .ev-bars i { background: var(--ink); opacity: 0.22; }
+.nw-head .ev-bars i.on { background: var(--ink); opacity: 1; }
+
 /* Narrow phones: the five tabs still fit on one line. */
 @media (max-width: 359px) {
   .nw .nw-tab { font-size: 13px; }
@@ -126,8 +133,73 @@ body.rs .nw-day .nw-day-sub { font-family: var(--font-body); font-size: 13px; fo
   .nw .nw-list,
   .nw .nw-foot,
   .nw .nw-empty { max-width: 720px; margin-inline: 12px 0; }
+  /* The left half fills down from the title (Tom, Dec 2026): the kinds sit
+     under the summary with a line on how to read the feed, then the newest
+     Official story, open, and this week's count at the foot. */
+  .nw-desk { display: block; }
+  .nw .split-index { margin-top: 0; padding-top: 22px; }
+  .nw-how { margin: 12px 0 0; font-size: 14px; font-weight: 600; line-height: 1.5; }
+  .nw-lead { margin-top: 18px; padding-top: 16px; border-top: 2.5px solid var(--ink); }
+  .nw-kick { margin: 0; font-size: 13px; font-weight: 900; line-height: 1.3; letter-spacing: 0.06em; text-transform: uppercase; }
+  body.rs .nw-lead h2 {
+    margin: 8px 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.1;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+  .nw-lead-body {
+    display: -webkit-box;
+    margin: 10px 0 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  .nw-lead-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 10px 0 0; font-size: 14px; font-weight: 700; }
+  body.rs .nw .nw-lead-go {
+    display: inline-block;
+    margin-left: auto;
+    padding: 5px 14px;
+    border: 2.5px solid var(--ink);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 900;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+  .nw-week { margin-top: auto; padding-top: 18px; }
+  body.rs .nw-week h2 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 0;
+    padding-bottom: 10px;
+    border-bottom: 2.5px solid var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+  .nw-week h2 small { font-size: 14px; font-weight: 700; }
+  /* Each tag's bars, name and count on one wrapping line. */
+  .nw-week ul { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 8px 0; list-style: none; }
+  .nw-week li { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; }
+  .nw-week li b { font-weight: 900; }
+  .nw-code { margin: 0; padding-top: 8px; border-top: 2px solid var(--ink); font-size: 14px; font-weight: 700; line-height: 1.45; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nw-head, .nw .nw-tab { transition: none; }
+  .nw-head, .nw .nw-tab, body.rs .nw .nw-lead-go { transition: none; }
+}
+
+@media (min-width: 1024px) and (hover: hover) {
+  body.rs .nw .nw-lead-go:hover { background: var(--ink); color: var(--el); }
 }
