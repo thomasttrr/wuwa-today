@@ -19,6 +19,7 @@ import { NAV_ITEMS, navLabel } from "@/lib/nav";
 import type { SearchItem } from "@/lib/search";
 import { prefersReducedMotion } from "./Dock";
 import Icon from "./DockIcons";
+import InstallRow from "./InstallRow";
 import { ResetChip } from "./TopBar";
 
 /* /search-index.json, fetched once on the first open. */
@@ -305,6 +306,7 @@ export default function PauseMenu({
                 {g.items.map((it) => rowLink(it.href, it.label, g.group === "Live" ? "big" : "small", it.href, n++))}
               </div>
             ))}
+            <InstallRow />
           </nav>
         )}
       </div>

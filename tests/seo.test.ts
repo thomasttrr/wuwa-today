@@ -6,6 +6,7 @@ import { characterSlugs } from "@/lib/characters";
 import { SITE_URL, breadcrumbLd, websiteLd } from "@/lib/seo";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
+import { UTILITY_ROUTES } from "./resolves";
 
 /* SEO pins: every page's title, description, canonical, Open Graph and
    Twitter tags; the sitemap lists exactly the real pages; error pages
@@ -29,7 +30,8 @@ function pageRoutes(): string[] {
     }
   };
   walk(path.join(root, "app"));
-  return out.sort();
+  // Not pages people browse (/offline): noindex, pinned in tests/offline.test.ts.
+  return out.filter((r) => !UTILITY_ROUTES.has(r)).sort();
 }
 
 type PageModule = {

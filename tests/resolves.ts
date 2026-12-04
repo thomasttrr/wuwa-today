@@ -24,6 +24,11 @@ import { buildTeamsModel } from "@/lib/teams";
 import { modeForHash, teamsAnchor } from "@/lib/teams-page";
 import { tabHash } from "@/lib/version-page";
 
+/** Routes with a page.tsx that aren't pages people browse: /offline is what
+    public/sw.js serves with no signal (noindex, out of the sitemap, nav and
+    search; tests/offline.test.ts pins it). The SEO and search checks skip them. */
+export const UTILITY_ROUTES: ReadonlySet<string> = new Set(["/offline"]);
+
 /** Every static route under app/ with a page.tsx. */
 export const appRoutes = new Set<string>();
 (function walk(dir: string, route: string) {

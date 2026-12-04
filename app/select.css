@@ -509,6 +509,48 @@ body.rs .split .split-row[aria-pressed="true"] { background: var(--ink); color: 
   .split-row { transition: none; }
 }
 
+/* ---------- Offline (components/shell/OfflineStrip.tsx) ---------- */
+
+/* With no signal, a strip across the top says the page is a saved copy.
+   Between the bar and the titles there's only 18px on phones and 21px on
+   desktop, so the strip takes the top 28px and the bar and the page move
+   down by that much; --bar-h grows by it, so sticky headings and the
+   desktop halves sit under the bar as before. */
+:root[data-offline] { --bar-h: 92px; }
+.sh-off {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* Over the bar (60), which hides upward on scroll. */
+  z-index: 61;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 16px;
+  border-bottom: 2px solid var(--el);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Phones: the floating bar, 12px down, goes 40px down; pages whose coloured
+   header runs under it drop by the strip (the others pad by --bar-h). */
+:root[data-offline] .sh-bar { top: 40px; }
+:root[data-offline] body.rs main:has(.home, .nw, .bn, .ev, .gd, .cr, .rp) { margin-top: 28px; }
+@media (min-width: 1024px) {
+  /* The bar keeps its 64px under the strip; every page drops by it. */
+  :root[data-offline] .sh-desk { top: 28px; height: 64px; }
+  :root[data-offline] body.rs main { margin-top: 28px; }
+}
+
 /* ---------- Pause menu (components/shell/PauseMenu.tsx) ---------- */
 .pm {
   position: fixed;
@@ -652,6 +694,21 @@ body.rs .split .split-row[aria-pressed="true"] { background: var(--ink); color: 
 .pm-item.here .pm-slab { background: var(--ink); }
 .pm-item.here .pm-word { color: var(--el); text-shadow: none; }
 .pm-empty { margin: 4px 0 0; font-size: 17px; font-weight: 900; line-height: 1.4; }
+/* Add to home screen (components/shell/InstallRow.tsx), under the groups. */
+.pm-install { margin-top: 24px; }
+.pm .pm-install-btn {
+  padding: 8px 18px;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.pm .pm-install-btn:active { scale: 0.96; }
+.pm-install-tip { margin: 10px 0 0; font-size: 16px; font-weight: 700; line-height: 1.4; }
 
 .pm-foot {
   position: absolute;

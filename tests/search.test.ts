@@ -5,7 +5,7 @@ import { NAV_ITEMS } from "@/lib/nav";
 import { GUIDE_PAGES } from "@/lib/site-pages";
 import { LIVE_INDEX, versionCodes } from "@/app/version/live-data";
 import { buildTeamsModel } from "@/lib/teams";
-import { appRoutes, resolves } from "./resolves";
+import { appRoutes, resolves, UTILITY_ROUTES } from "./resolves";
 import { ECHO_SETS } from "@/lib/echo-sets";
 import { ECHO_GUIDE_ANCHORS, echoGuideHref } from "@/lib/echo-guide";
 import { GLOSSARY, termSlug } from "@/lib/glossary";
@@ -152,7 +152,7 @@ describe("the search index", () => {
 
   it("makes every page findable: each page.tsx is in the nav or the guide list", () => {
     const listed = new Set([...NAV_ITEMS.map((n) => n.href), ...GUIDE_PAGES.map((g) => g.href.split("#")[0])]);
-    const missing = [...appRoutes].filter((r) => !listed.has(r));
+    const missing = [...appRoutes].filter((r) => !listed.has(r) && !UTILITY_ROUTES.has(r));
     expect(missing).toEqual([]);
   });
 

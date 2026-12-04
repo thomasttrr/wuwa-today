@@ -84,7 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Shell version={version} hero={hero} />
+        <Shell version={version} hero={hero} builtAt={BUILD_NOW} />
         <main id="main">
           <div className="container">{children}</div>
         </main>

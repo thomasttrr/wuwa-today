@@ -8,6 +8,7 @@ import { menuOnPage, type MenuState } from "@/lib/menu";
 import { watchFooterHeight } from "@/lib/split-index";
 import { arriveTrail, HOME_Y_KEY, parseHomeY } from "@/lib/trail";
 import Dock from "./Dock";
+import OfflineStrip from "./OfflineStrip";
 import PauseMenu, { useMenuShortcut } from "./PauseMenu";
 import { SITE_SEARCH_EVENT } from "./site-search";
 import TopBar from "./TopBar";
@@ -54,11 +55,24 @@ function currentLabel(pathname: string, version: string): string {
 export default function Shell({
   version,
   hero,
+  builtAt,
 }: {
   version: string;
   hero: { phases: HeroPhase[]; cast: HeroChar[] };
+  /** When this page was built: the offline strip says it's as of then. */
+  builtAt: number;
 }) {
   const pathname = usePathname();
+
+  // Pages you've visited open with no signal (public/sw.js). Production
+  // only: in dev it would serve stale pages over hot reloads.
+  useEffect(() => {
+    if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {
+        // no worker: the site works as before, online only
+      });
+    }
+  }, []);
 
   // The character's colour, site-wide: the saved pick, then each switch on Home.
   const [pick, setPick] = useState<number | null>(null);
@@ -179,6 +193,7 @@ export default function Shell({
         returnFocusTo={returnTo}
       />
       <Wipe version={version} />
+      <OfflineStrip builtAt={builtAt} />
     </>
   );
 }
