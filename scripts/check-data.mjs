@@ -25,7 +25,8 @@
  *   - renders.json entries with no sizes or a missing file
  *   - an active redeem code that is also on the excluded/expired list
  *   - next.config.js and vercel.json redirects disagreeing
- * Warnings are printed but don't fail the build (e.g. overlapping phases).
+ * Warnings are printed but don't fail the build (e.g. overlapping phases,
+ * or an unreleased character whose banner is announced or has started).
  *
  * It checks shape and references only. It never judges game facts.
  */
@@ -105,7 +106,17 @@ export async function collect(root = DEFAULT_ROOT) {
         return { name, error: e.message };
       }
     });
-  const chars = checkCharacters(charFiles, { publicFile, loaderSource: fs.readFileSync(rel("lib/characters.ts"), "utf8"), bannerIds, selectorIds, liveBannerIds, heroBanners }, r);
+  // Every banner a character is named on, for records left behind by them.
+  const bannerRuns = new Map();
+  for (const b of bannersFile.banners ?? []) {
+    for (const c of b.characters ?? []) {
+      const k = heroKey(c.name);
+      bannerRuns.set(k, [...(bannerRuns.get(k) ?? []), { id: b.id, startsAt: b.startsAt }]);
+    }
+  }
+  // The build clock: WUWA_BUILD_NOW previews another day (lib/status.ts).
+  const now = Date.parse(process.env.WUWA_BUILD_NOW ?? "") || Date.now();
+  const chars = checkCharacters(charFiles, { publicFile, loaderSource: fs.readFileSync(rel("lib/characters.ts"), "utf8"), bannerIds, selectorIds, liveBannerIds, heroBanners, bannerRuns, now }, r);
   checkTierList(readJson("data/tier-list.json"), chars, r);
   checkPrydwenTiers(readJson("data/tier-list-prydwen.json"), readJson("data/tier-order.json").prydwen, r);
   checkRenders(readJson("data/renders.json"), { publicFile }, r);

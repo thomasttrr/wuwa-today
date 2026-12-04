@@ -262,6 +262,16 @@ export function checkCharacters(files, ctx, r) {
     const preRelease = preFlags.every(Boolean) && c.tier_badge?.tier === "UNKNOWN";
     if (preFlags.some(Boolean) && !preRelease) r.err(w, "half-flagged pre-release state — either set all five uncertain_or_prerelease flags AND tier_badge.tier \"UNKNOWN\" (unlaunched), or clear every flag and fill in the launch data");
     if (preRelease) preReleaseSlugs.add(fileSlug);
+    // An unreleased record a step behind the banners (the 4.0 rehearsal):
+    // her banner is announced but the verdict says there is none, or her
+    // banner has started and the page still says she isn't out.
+    const runs = preRelease ? ctx.bannerRuns?.get(heroKey(c.name ?? "")) ?? [] : [];
+    const started = runs.find((b) => Date.parse(b.startsAt) <= (ctx.now ?? Date.now()));
+    if (started) {
+      r.warn(w, `still marked unreleased, but her banner "${started.id}" started ${started.startsAt}: fill in the launch data (role, pull verdict, build, teams, tier) and clear the uncertain_or_prerelease flags`);
+    } else if (runs.length && INTERNAL_BANNER_IDS.has(v.banner_id)) {
+      r.warn(w, `pull_verdict.banner_id is "${v.banner_id}", but she's on "${runs[0].id}" now: point the verdict at it and reword any "not announced" line`);
+    }
     if (!preRelease && (!Array.isArray(b.ranked_weapons) || b.ranked_weapons.length === 0)) r.err(w, "build.ranked_weapons is empty");
     for (const rw of b.ranked_weapons ?? []) if (rw.icon && !ctx.publicFile(rw.icon)) r.err(w, `weapon icon not found in public/: ${rw.icon}`);
     if (!preRelease && (!Array.isArray(b.echo_sets) || b.echo_sets.length === 0)) r.err(w, "build.echo_sets is empty");

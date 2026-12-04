@@ -322,6 +322,54 @@ describe("checkCharacters and checkTierList", () => {
     expect(r.warnings).toEqual([]);
   });
 
+  /* The 4.0 rehearsal (Dec 2026): with the banners entered, Anna's page still
+     said "her banner phase has not been announced", and on launch day still
+     said "not yet released". Data checks can't judge the words, but they can
+     see a record that is a step behind the banners. */
+  describe("an unreleased character the banners have caught up with", () => {
+    const annaOn = (bannerId: string) => {
+      const anna = pre("anna");
+      (anna.pull_verdict as Record<string, unknown>).banner_id = bannerId;
+      return [{ name: "anna.json", data: anna }];
+    };
+    const v4 = {
+      ...ctx("@/data/characters/anna.json"),
+      bannerIds: new Set(["3.8-phase-1", "4.0-phase-1"]),
+      bannerRuns: new Map([["anna", [{ id: "4.0-phase-1", startsAt: "2026-12-22T10:00:00+08:00" }]]]),
+    };
+    const dec11 = Date.parse("2026-12-11T22:00:00+08:00");
+    const dec22 = Date.parse("2026-12-22T12:00:00+08:00");
+
+    it("warns when her banner is announced but her verdict still points at no banner", () => {
+      const r = createReport();
+      checkCharacters(annaOn("no-active-banner"), { ...v4, now: dec11 }, r);
+      expect(r.errors).toEqual([]);
+      expect(r.warnings).toHaveLength(1);
+      expect(r.warnings[0]).toContain("4.0-phase-1");
+      expect(r.warnings[0]).toContain("pull_verdict");
+    });
+
+    it("warns once her banner has started and she is still marked unreleased", () => {
+      const r = createReport();
+      checkCharacters(annaOn("4.0-phase-1"), { ...v4, now: dec22 }, r);
+      expect(r.errors).toEqual([]);
+      expect(r.warnings).toHaveLength(1);
+      expect(r.warnings[0]).toContain("launch data");
+    });
+
+    it("stays quiet before her banner is announced", () => {
+      const r = createReport();
+      checkCharacters(annaOn("no-active-banner"), { ...v4, bannerRuns: new Map(), now: dec11 }, r);
+      expect(r.warnings).toEqual([]);
+    });
+
+    it("stays quiet when her verdict names her banner and it hasn't started", () => {
+      const r = createReport();
+      checkCharacters(annaOn("4.0-phase-1"), { ...v4, now: dec11 }, r);
+      expect(r.warnings).toEqual([]);
+    });
+  });
+
   it("rejects a half-flagged pre-release file", () => {
     const r = createReport();
     const half = pre("anna");
