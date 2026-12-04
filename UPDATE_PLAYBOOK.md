@@ -83,3 +83,44 @@ The rebuild workflow also fires at `launchAt`. Once the official banner
 notice is out: add the phases to `banners`, move `_meta` to the new version,
 then delete the `nextVersion` block. Preview any day first with
 `WUWA_BUILD_NOW=2026-12-22T12:00:00+08:00 npm run build`.
+
+## 5. New version: broadcast day, then launch day
+
+Rehearsed for 4.0 on 2026-12-04 with made-up data: the site's structure
+switched over on its own both days. What goes stale is the copy below.
+check-data names the character files that fall behind (warnings, not
+errors, so a rebuild never stalls). The tests read a frozen copy of
+`banners.json` (`tests/fixtures/`), so these edits never fail `verify`.
+
+**Broadcast day** (the preview livestream, about 11 days before launch):
+
+1. Codes first: they expire in 2–3 days. Run the daily code check (§1).
+2. `banners.json → banners`: add both phases from the broadcast, with
+   `timeNote` and `uncertainFields` for estimated times. Keep `_meta` and
+   `nextVersion` as they are. Banners shows the new phases straight away.
+3. Each new 5-star's `data/characters/<slug>.json`: role, `pull_verdict.banner_id`
+   set to her phase, and the verdict text without "not announced". Keep the
+   five `uncertain_or_prerelease` flags until launch. Run `npm run check`:
+   no "banner_id is no-active-banner" warnings left.
+4. `news.json`: the broadcast's official items.
+5. Version page, 4.0 tab: its content lives in `app/version/preview-40-data.ts`,
+   a code file. Adding broadcast facts there is a code edit: run `verify`.
+
+**Launch day** (the rebuild fires at `launchAt` on its own):
+
+1. `banners.json`: move `_meta` (`version`, `versionTitle`, `updatedAt`),
+   then delete `nextVersion`. Check the phase dates against the in-game
+   Convene notice.
+2. New 5-stars: fill in the launch data (build, teams, verdict with a
+   `short` line, tier badge) and clear every `uncertain_or_prerelease`
+   flag. Until then each one shows "Not yet released" on its page and on
+   Version, and check-data warns "still marked unreleased".
+3. `tier-list.json`: place the new characters. `pull-plans.json`: the new
+   version's picks (Banners labels the old ones "written for 3.8" until then).
+4. `events.json`: the new version's events. Home and Events say "nothing
+   live" until they're in.
+5. Renders: a new 5-star without one shows her face on Home's hero, which
+   works. Add `renders.json` + files when official art exists.
+
+Afterwards (code, not urgent): `lib/v4-banners.ts`, the leaked lineup,
+stops showing once the real phases are in. Delete it in a cleanup.
