@@ -506,7 +506,7 @@ export default function Hero({
                           />
                         ) : c.face ? (
                           // eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize
-                          <img className="hs-tile-face" src={c.face} alt="" draggable={false} />
+                          <img className="hs-tile-face" src={c.face} alt="" draggable={false} fetchPriority="low" />
                         ) : (
                           <span className="hs-tile-letter" aria-hidden="true">
                             {c.name.charAt(0)}

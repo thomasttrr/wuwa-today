@@ -48,4 +48,14 @@ describe("Home's first HTML", () => {
     expect(imgs.length).toBeGreaterThan(0);
     for (const img of imgs) expect(img).toMatch(/fetchPriority="low"|fetchpriority="low"/);
   });
+
+  // The 4.0 rehearsal: a new 5-star on launch day has a face but no render
+  // yet, and her tile's face asked at normal priority.
+  it("asks for a face tile (no render yet) after the hero render too", () => {
+    const noArt = cast.map((c, i) => (i === 0 ? { ...c, art: null } : c));
+    const html2 = renderToStaticMarkup(createElement(Hero, { phases, cast: noArt, buildNow: BUILD_NOW }));
+    const face = html2.match(/<img class="hs-tile-face"[^>]*>/)?.[0] ?? "";
+    expect(face).not.toBe("");
+    expect(face).toMatch(/fetchPriority="low"|fetchpriority="low"/);
+  });
 });
