@@ -36,6 +36,10 @@ body.rs .bn-head h1 {
   letter-spacing: 0;
   color: var(--ink);
 }
+/* Small phones: at 64px "Banners" runs past 288px. */
+@media (max-width: 374px) {
+  body.rs .bn-head h1 { font-size: 56px; }
+}
 
 /* The panel: one phase at a time. */
 .bn-panel { padding: 0 16px; overflow: hidden; touch-action: pan-y; }

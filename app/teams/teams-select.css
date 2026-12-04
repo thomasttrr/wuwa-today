@@ -25,7 +25,12 @@
 .tm .tm-mode[aria-selected="true"] { background: var(--ink); color: var(--paper); }
 .tm-mode:active { scale: 0.96; }
 .tm-mode > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tm-mode-name { font-family: var(--font-display); font-size: 19px; line-height: 1; }
+/* It clips (for the ellipsis): room for descenders, with the layout kept. */
+.tm-mode-name { padding-bottom: 0.15em; margin-bottom: -0.15em; font-family: var(--font-display); font-size: 19px; line-height: 1; }
+/* Small phones: at 19px "Best teams" is cut in its tab. */
+@media (max-width: 374px) {
+  .tm-mode-name { font-size: 15px; }
+}
 .tm-mode-line { font-size: 12px; font-weight: 700; line-height: 1.2; }
 :root .tm-mode:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; box-shadow: none; }
 

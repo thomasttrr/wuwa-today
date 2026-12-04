@@ -36,6 +36,10 @@ body.rs .cr-head h1 {
   letter-spacing: 0;
   color: var(--ink);
 }
+/* Small phones: at 44px "Characters" runs past 288px. */
+@media (max-width: 374px) {
+  body.rs .cr-head h1 { font-size: 40px; }
+}
 .cr-sub { margin-top: 12px; font-size: 17px; font-weight: 700; line-height: 1.4; }
 .cr-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 16px; }
 .cr-chip {
