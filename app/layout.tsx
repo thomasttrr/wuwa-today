@@ -113,9 +113,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <p className="ft-note">
             Banner dates marked &quot;estimated&quot; come from community trackers, so always confirm in-game. Banner and event dates are
             shown in server time (UTC+8); times marked &quot;your time&quot; are converted to your device&apos;s time zone. Codes are
-            verified against multiple sources before publishing.
+            verified against multiple sources before publishing. Visits are counted without cookies (Vercel Web Analytics).
           </p>
         </footer>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };",
+          }}
+        />
+        <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1" />
       </body>
     </html>
   );

@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { analyticsRoute } from "@/lib/analytics";
 import { HERO_EVENT, HERO_KEY, readPick, type HeroChar, type HeroPhase } from "@/lib/hero";
 import { pageName } from "@/lib/nav";
 import { menuOnPage, type MenuState } from "@/lib/menu";
@@ -73,6 +74,12 @@ export default function Shell({
       });
     }
   }, []);
+
+  // Cookieless visit counts (app/layout.tsx loads Vercel's script): one
+  // pageview per page, the first included, as @vercel/analytics/next does.
+  useEffect(() => {
+    window.va?.("pageview", { route: analyticsRoute(pathname), path: pathname });
+  }, [pathname]);
 
   // The character's colour, site-wide: the saved pick, then each switch on Home.
   const [pick, setPick] = useState<number | null>(null);
