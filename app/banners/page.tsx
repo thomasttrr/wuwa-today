@@ -9,6 +9,7 @@ import { banners, bannerMeta, BUILD_NOW, nextVersion, nextVersionPending, questE
 import { buildHero, tileArtFor } from "@/lib/hero-data";
 import { backAfter, lastRuns, phaseNumber, type Run } from "@/lib/reruns";
 import { V4_PHASES } from "@/lib/v4-banners";
+import "../guide-select.css";
 import "./banners-select.css";
 
 export const metadata: Metadata = pageMeta({

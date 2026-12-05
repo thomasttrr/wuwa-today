@@ -118,9 +118,15 @@ describe("News on the split", () => {
 describe("Banners on the split", () => {
   const BN = rules("app/banners/banners-select.css");
 
-  it("lands the phase panel 16px under the bar at every width, so a #phase-N link shows its title", () => {
+  it("lands the phase panel under the bar and the phone chip bar, so a #phase-N link shows its title", () => {
     const own = BN.filter((r) => r.media === "" && r.selectors.includes("#bn-panel"));
-    expect(own.map((r) => r.body).join(";")).toMatch(/scroll-margin-top:\s*calc\(var\(--bar-h\) \+ 16px\)/);
+    expect(own.map((r) => r.body).join(";")).toMatch(/scroll-margin-top:\s*calc\(var\(--bar-h\) \+ 71px\)/);
+    const desk = find(BN, ".bn #bn-panel", DESK);
+    expect(desk.map((r) => r.body).join(";")).toMatch(/scroll-margin-top:\s*calc\(var\(--bar-h\) \+ 16px\)/);
+  });
+
+  it("hides the phone chip bar on desktop, where the split index takes over", () => {
+    expect(find(BN, ".bn .gd-chips-bar", DESK)[0].body).toMatch(/display:\s*none/);
   });
 
   it("draws the featured art on desktop only, cut at the half's edge", () => {

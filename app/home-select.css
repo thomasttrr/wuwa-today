@@ -441,7 +441,9 @@ html[data-hero-stale] .hs .hs-col { visibility: hidden; animation: hs-unhide 0s 
 .hf-run, .hf-line { display: flex; }
 .hf-line > span:first-child { padding: 0 14px; }
 
-.hf-news { padding-top: 42px; }
+/* The first section under the slanted ticker clears it by 42px: the code
+   tile when a code is live, News when none is. */
+.hf-ticker + .hf-sec { padding-top: 42px; }
 .hf-news-top { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; }
 .hf .hf-news-top .hf-h2 { margin: 0; }
 .hf-new {
@@ -670,7 +672,7 @@ body.rs .hf-empty h1 { margin: 0; font-family: var(--font-display); font-weight:
   /* The feed half. */
   .hf-ticker { margin: 26px -24px 0; }
   .hf-sec { padding-inline: 32px; }
-  .hf-news { padding-top: 40px; }
+  .hf-ticker + .hf-sec { padding-top: 40px; }
   .hf .hf-h2 { font-size: 30px; }
 }
 

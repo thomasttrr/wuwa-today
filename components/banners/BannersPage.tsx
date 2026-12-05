@@ -251,7 +251,7 @@ export default function BannersPage({
     fives: t.leak ? null : cast.filter((c) => c.phaseId === t.id).length,
     waiting: waitingAll(phases, rows, reruns, next !== null, now).length,
   });
-  const { at, go } = useScrollSpy(index.map((r) => r.id), { deskBar: true });
+  const { at, go, barRef, rowRef } = useScrollSpy(index.map((r) => r.id), { deskBar: true });
 
   return (
     <div className="bn split" style={{ "--bn": color } as React.CSSProperties}>
@@ -263,6 +263,25 @@ export default function BannersPage({
       </header>
 
       <div className="split-body">
+        {/* Phones get the guides' sticky chip bar; from 1024px the split
+            index in the header takes over and the bar is hidden. */}
+        <div className="gd-chips-bar" ref={barRef}>
+          <nav ref={rowRef} aria-label="On this page" className="gd-chips">
+            {index.map((r) => (
+              <a
+                key={r.id}
+                href={`#${r.id}`}
+                data-gd={r.id}
+                data-no-wipe=""
+                aria-current={at === r.id ? "location" : undefined}
+                className="gd-chip nf-focus"
+                onClick={(e) => go(r.id, e)}
+              >
+                {r.label}
+              </a>
+            ))}
+          </nav>
+        </div>
         <div
           id="bn-panel"
           className="bn-panel"

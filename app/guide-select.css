@@ -286,10 +286,13 @@ body.rs .gd-set-top h3 { margin: 0; letter-spacing: 0; color: var(--paper); font
 .gd-set-for + .gd-build { margin-top: 0; }
 .gd .gd-build-head { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 13px; line-height: 1.4; }
 .gd-build-head b { font-weight: 900; }
+/* Narrow phones: the main slot takes a full row, the other four sit two
+   by two under it, so no stat name breaks mid-word. From 520px the strip
+   runs five across, as the game shows it. */
 .gd-slots {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 4px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -303,7 +306,30 @@ body.rs .gd-set-top h3 { margin: 0; letter-spacing: 0; color: var(--paper); font
   border: 1.5px solid var(--grey-18);
   border-radius: 10px;
 }
-.gd-slot.is-main { padding: 7.5px 7.5px 9.5px; border: 2px solid var(--paper); }
+.gd-slot.is-main {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 10px 12px;
+  border: 2px solid var(--paper);
+}
+.gd-slot.is-main .gd-slot-top { gap: 8px; }
+.gd-slot.is-main .gd-slot-alt { margin-left: auto; }
+@media (min-width: 520px) {
+  .gd-slots { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  .gd-slot.is-main {
+    grid-column: auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 4px;
+    padding: 7.5px 7.5px 9.5px;
+  }
+  .gd-slot.is-main .gd-slot-top { gap: 4px; }
+  .gd-slot.is-main .gd-slot-alt { margin-left: 0; }
+}
 .gd-slot-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 26px; }
 .gd-slot-cost { font-family: var(--font-display); font-size: 20px; line-height: 1; }
 .gd-slot-top img { flex: none; width: 26px; height: 26px; border-radius: 7px; background: var(--grey-11); }

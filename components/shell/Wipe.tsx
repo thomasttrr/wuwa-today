@@ -6,8 +6,8 @@ import { pageName } from "@/lib/nav";
 import { wipeTarget } from "@/lib/wipe";
 import { prefersReducedMotion } from "./Dock";
 
-const GROW_MS = 320;
-const LIFT_MS = 380;
+const GROW_MS = 180;
+const LIFT_MS = 220;
 /** A slow route still gets its curtain lifted. */
 const GIVE_UP_MS = 4000;
 
@@ -23,8 +23,9 @@ function nameFor(a: HTMLAnchorElement, path: string, version: string): string {
 
 /**
  * The colour wipe between pages: a circle in the character's colour grows
- * from the tap and shows the new page's name, the route changes behind it,
- * then the curtain lifts. About 0.7 seconds. With reduced motion, or no Web
+ * from the tap and shows the new page's name, the route starts loading at
+ * once behind it, then the curtain lifts once the circle has grown and the
+ * new page has arrived. About 0.4 seconds. With reduced motion, or no Web
  * Animations, links navigate the normal way.
  */
 export default function Wipe({ version }: { version: string }) {
@@ -32,9 +33,11 @@ export default function Wipe({ version }: { version: string }) {
   const pathname = usePathname();
   const curtainRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLSpanElement>(null);
-  /** The wipe in progress: the page it started on. */
-  const run = useRef<{ from: string; lifting: boolean } | null>(null);
-  const liftRef = useRef<() => void>(() => {});
+  /** The wipe in progress: the page it started on, whether the circle has
+   *  finished growing, and whether the new page has arrived. The curtain
+   *  lifts only when both are true, so a cached route never lifts it early. */
+  const run = useRef<{ from: string; grown: boolean; arrived: boolean; lifting: boolean } | null>(null);
+  const maybeLiftRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     const curtain = curtainRef.current;
@@ -64,7 +67,14 @@ export default function Wipe({ version }: { version: string }) {
       // browser isn't painting.
       timers.push(window.setTimeout(hide, LIFT_MS));
     };
-    liftRef.current = lift;
+    /** Lift once the circle has grown AND the new page is in; either one
+     *  alone (a fast cached route, a slow one) is not enough. */
+    const maybeLift = () => {
+      const r = run.current;
+      if (!r || r.lifting || !r.grown || !r.arrived) return;
+      lift();
+    };
+    maybeLiftRef.current = maybeLift;
 
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented) return;
@@ -90,13 +100,22 @@ export default function Wipe({ version }: { version: string }) {
       const y = e.detail === 0 ? r.top + r.height / 2 : e.clientY;
       const reach = Math.ceil(Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)));
       name.textContent = nameFor(a, to, version);
-      run.current = { from: window.location.pathname, lifting: false };
+      const thisRun = { from: window.location.pathname, grown: false, arrived: false, lifting: false };
+      run.current = thisRun;
       curtain.hidden = false;
       curtain.animate(
         [{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${reach}px at ${x}px ${y}px)` }],
         { duration: GROW_MS, easing: "cubic-bezier(.3, 0, .2, 1)", fill: "forwards" },
       );
-      timers.push(window.setTimeout(() => router.push(to), GROW_MS));
+      // The route loads during the grow, not after it.
+      router.push(to);
+      timers.push(
+        window.setTimeout(() => {
+          if (run.current !== thisRun) return;
+          thisRun.grown = true;
+          maybeLift();
+        }, GROW_MS),
+      );
       timers.push(window.setTimeout(lift, GIVE_UP_MS));
     };
 
@@ -108,9 +127,13 @@ export default function Wipe({ version }: { version: string }) {
     };
   }, [router, version]);
 
-  // The new page is in: lift the curtain off it.
+  // The new page is in: mark it arrived; the curtain lifts once the circle
+  // has also finished growing.
   useEffect(() => {
-    if (run.current && pathname !== run.current.from) liftRef.current();
+    if (run.current && pathname !== run.current.from) {
+      run.current.arrived = true;
+      maybeLiftRef.current();
+    }
   }, [pathname]);
 
   return (

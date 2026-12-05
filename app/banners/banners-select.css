@@ -44,7 +44,8 @@ body.rs .bn-head h1 {
 /* The panel: one phase at a time. */
 .bn-panel { padding: 0 16px; overflow: hidden; touch-action: pan-y; }
 /* A #phase-N link lands the panel's title just under the bar. */
-#bn-panel { scroll-margin-top: calc(var(--bar-h) + 16px); }
+/* Phone jumps land under the top bar and the sticky chip bar. */
+#bn-panel { scroll-margin-top: calc(var(--bar-h) + 71px); }
 .bn-sw-r0 { animation: bn-r0 420ms cubic-bezier(.2, 1.1, .35, 1) both; }
 .bn-sw-r1 { animation: bn-r1 420ms cubic-bezier(.2, 1.1, .35, 1) both; }
 .bn-sw-l0 { animation: bn-l0 420ms cubic-bezier(.2, 1.1, .35, 1) both; }
@@ -222,7 +223,7 @@ body.rs .bn-pick h3 { margin: 0; font-family: var(--font-body); font-size: 17px;
 .bn-button:active { scale: 0.94; }
 
 /* The sections under the rail. */
-.bn-sec { padding: 44px 16px 0; scroll-margin-top: calc(var(--bar-h) + 16px); }
+.bn-sec { padding: 44px 16px 0; scroll-margin-top: calc(var(--bar-h) + 71px); }
 body.rs .bn-sec h2 {
   margin: 0;
   font-family: var(--font-display);
@@ -429,6 +430,10 @@ body.rs .bn-sec h2 {
   /* Text starts 28px in: the panel and the sections pad 16px inside. */
   .bn .bn-panel > *,
   .bn .bn-sec { max-width: 720px; margin-inline: 12px 0; }
+  /* No chips on desktop: the split index does the job, and jumps land
+     16px under the fixed bar alone. */
+  .bn .gd-chips-bar { display: none; }
+  .bn #bn-panel, .bn .bn-sec { scroll-margin-top: calc(var(--bar-h) + 16px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

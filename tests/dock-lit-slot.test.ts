@@ -15,8 +15,12 @@ describe("the dock's lit slot", () => {
 
   it("keeps 14px either side of its word, clear of the pill's round ends", () => {
     for (const narrow of [false, true]) {
-      const b = find(rs, ".sh-slot.on").filter((r) => r.media.includes("379.98") === narrow).map((r) => r.body).join(";");
+      const b = find(rs, ".sh-slot.on").filter((r) => r.media.includes("359.98") === narrow).map((r) => r.body).join(";");
       expect(b).toMatch(/padding-inline:\s*14px/);
     }
+  });
+
+  it("centres its icon and word, so icon-only slots line up with the lit one", () => {
+    expect(find(rs, ".sh-slot")[0]?.body).toMatch(/justify-content:\s*center/);
   });
 });

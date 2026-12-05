@@ -43,7 +43,7 @@ function Ticker({ input, buildNow }: { input: TickerInput; buildNow: number }) {
   );
 }
 
-/** Everything under Home's hero: ticker, news, quest log, code, guides. */
+/** Everything under Home's hero: ticker, code, news, quest log, guides. */
 export default function HomeFeed({
   news,
   newsSeen,
@@ -65,6 +65,8 @@ export default function HomeFeed({
   return (
     <div className="hf">
       <Ticker input={{ ...ticker, codes, quests }} buildNow={buildNow} />
+
+      <CodeTile codes={codes} builtAt={buildNow} />
 
       {news.length > 0 && (
         <section className="hf-sec hf-news" aria-labelledby="news">
@@ -91,8 +93,6 @@ export default function HomeFeed({
         buildNow={buildNow}
         next={ticker.nextVersion?.launchAt ? { version: ticker.nextVersion.version, at: Date.parse(ticker.nextVersion.launchAt) } : null}
       />
-
-      <CodeTile codes={codes} builtAt={buildNow} />
 
       <section className="hf-sec hf-guides" aria-labelledby="guides">
         <h2 id="guides" className="hf-h2">

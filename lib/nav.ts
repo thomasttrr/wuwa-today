@@ -27,7 +27,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/events", label: "Events", group: "Live", hint: "What's live and ending soon", dock: "events" },
   { href: "/news", label: "News", group: "Live", hint: "Official notices, leaks, codes and reveals", dock: "news" },
   { href: "/leaks", label: "Leaks", group: "Live", hint: "4.0 and later leaks and rumors, evidence-tagged" },
-  { href: "/characters", label: "Characters", group: "Characters & builds", hint: "Builds for every Resonator", dock: "characters" },
+  { href: "/characters", label: "Characters", short: "Roster", group: "Characters & builds", hint: "Builds for every Resonator", dock: "characters" },
   { href: "/teams", label: "Teams", group: "Characters & builds", hint: "Best teams, Tower, Whimpering Wastes" },
   { href: "/characters#tiers", label: "Tier list", group: "Characters & builds", hint: "Every Resonator by tier, on Characters" },
   { href: "/echo-sets", label: "Echo sets", group: "Characters & builds", hint: "Sonata effects and where to farm" },

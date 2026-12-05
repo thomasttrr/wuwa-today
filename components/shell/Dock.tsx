@@ -25,11 +25,14 @@ export function DockSlots({
   menuOpen,
   slotClass,
   iconSize,
+  compact,
 }: {
   onMenu(): void;
   menuOpen: boolean;
   slotClass: string;
   iconSize: number;
+  /** The phone dock: short labels, and taps switch at once (no wipe). */
+  compact?: boolean;
 }) {
   const pathname = usePathname();
   const slot = dockSlot(pathname);
@@ -43,12 +46,13 @@ export function DockSlots({
           <Link
             key={d.href}
             href={d.href}
+            data-no-wipe=""
             className={`${slotClass} sh-focus${on ? " on" : ""}`}
             aria-current={here ? "page" : on ? "true" : undefined}
             onClick={here ? toTop : undefined}
           >
             <Icon name={d.dock!} size={iconSize} />
-            <span className="sh-word">{d.label}</span>
+            <span className="sh-word">{compact ? (d.short ?? d.label) : d.label}</span>
           </Link>
         );
       })}
@@ -74,7 +78,7 @@ export function DockSlots({
 export default function Dock({ onMenu, menuOpen }: { onMenu(): void; menuOpen: boolean }) {
   return (
     <nav className="sh-dock" aria-label="Main">
-      <DockSlots onMenu={onMenu} menuOpen={menuOpen} slotClass="sh-slot" iconSize={22} />
+      <DockSlots onMenu={onMenu} menuOpen={menuOpen} slotClass="sh-slot" iconSize={22} compact />
     </nav>
   );
 }

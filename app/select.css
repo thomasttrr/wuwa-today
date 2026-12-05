@@ -244,6 +244,7 @@ body.rs :is(time, td) { font-variant-numeric: lining-nums tabular-nums; }
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 2px;
   padding: 6px 4px 5px;
   border-radius: 999px;
@@ -261,9 +262,15 @@ body.rs :is(time, td) { font-variant-numeric: lining-nums tabular-nums; }
 /* The word sits low, near the pill's bottom curve: the lit slot never
    narrows below its word plus room for the round ends. */
 .sh-slot.on { min-width: max-content; padding-inline: 14px; background: var(--ink); color: var(--paper); }
-/* Narrow phones: only the slot you're on keeps its word on screen. */
-@media (max-width: 379.98px) {
-  /* The lit slot takes the width its word needs ("Characters" is ~54px). */
+/* Narrow phones (360px to 379.98px): every slot keeps its word; the slots
+   tighten so all six fit. The dock's Characters slot reads "Roster" here. */
+@media (min-width: 360px) and (max-width: 379.98px) {
+  .sh-dock { gap: 0; }
+  .sh-slot { font-size: 10px; padding-inline: 2px; }
+}
+/* Very narrow phones: only the slot you're on keeps its word on screen. */
+@media (max-width: 359.98px) {
+  /* The lit slot takes the width its word needs. */
   .sh-slot.on { flex: 0 0 auto; padding-inline: 14px; }
   .sh-slot:not(.on) .sh-word {
     position: absolute;
