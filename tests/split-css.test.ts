@@ -129,11 +129,14 @@ describe("Banners on the split", () => {
     expect(find(BN, ".bn .gd-chips-bar", DESK)[0].body).toMatch(/display:\s*none/);
   });
 
-  it("draws the featured art on desktop only, cut at the half's edge", () => {
+  it("draws the featured stage and art on desktop only, below the rail", () => {
+    expect(BN.find((r) => r.media === "" && r.selectors.includes(".bn-stage"))!.body).toMatch(/display:\s*none/);
     expect(BN.find((r) => r.media === "" && r.selectors.includes(".bn-art"))!.body).toMatch(/display:\s*none/);
+    const stage = find(BN, ".bn .bn-stage", DESK)[0].body;
+    expect(stage).toMatch(/display:\s*grid/);
     const b = find(BN, ".bn .bn-art", DESK)[0].body;
     expect(b).toMatch(/overflow:\s*hidden/);
-    expect(b).toMatch(/inset:\s*0/);
+    expect(b).not.toMatch(/inset:\s*0/);
   });
 
 });

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type PointerEvent } from "react";
 import useScrollSpy, { barHeight } from "@/components/shell/useScrollSpy";
 import SplitIndex from "@/components/shell/SplitIndex";
@@ -21,6 +22,7 @@ import { hashId } from "@/lib/hash";
 import { HERO_KEY, readPick, type HeroChar, type HeroPhase } from "@/lib/hero";
 import type { QuestEvent } from "@/lib/quests";
 import type { RerunData, Run } from "@/lib/reruns";
+import { V4_PHASES } from "@/lib/v4-banners";
 import AffordCalc from "./AffordCalc";
 import PhasePanel from "./PhasePanel";
 import RerunList from "./RerunList";
@@ -76,37 +78,96 @@ const readHeroKey = (): string | null => {
 };
 const noHeroKey = (): undefined => undefined;
 
-/** The featured Resonator's art, cut at the left half's edge (desktop only):
- *  their render, else their face in a square, else nothing. */
-function FeaturedArt({ char, slide }: { char: Pick<HeroChar, "art" | "face"> | null; slide: string }) {
-  if (char?.art) {
-    return (
-      <span className="bn-art" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
-        <img
-          className={`bn-art-img ${slide}`}
-          src={char.art.src}
-          srcSet={char.art.srcSet}
-          sizes="480px"
-          alt=""
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-        />
-      </span>
-    );
-  }
-  if (char?.face) {
-    return (
-      <span className="bn-art" aria-hidden="true">
-        <span className={`bn-sq ${slide}`}>
+/** Desktop middle stage between the phase rail and the split index:
+ *  featured 5★ summary on the left and unobstructed art on the right. */
+function FeaturedStage({
+  char,
+  art,
+  leak,
+  color,
+  slide,
+  phaseId,
+  swap,
+}: {
+  char: HeroChar | null;
+  art: Pick<HeroChar, "art" | "face"> | null;
+  leak: boolean;
+  color: string;
+  slide: string;
+  phaseId: string;
+  swap: number;
+}) {
+  const hasArt = !!(art?.art || art?.face);
+  const leadFive = leak ? V4_PHASES[0]?.five[0] : null;
+  if (!char && !leak) return null;
+
+  return (
+    <div className={`bn-stage${hasArt ? "" : " bn-stage-solo"}`}>
+      <div key={`${phaseId}-info-${swap}`} className={`bn-stage-info ${slide}`}>
+        {char ? (
+          <>
+            <div className="bn-stage-pills">
+              <span className="bn-stage-tag">{char.isNew ? "New 5★" : "Featured 5★"}</span>
+              {char.tier && <span className="bn-stage-tier">{char.tier} tier</span>}
+            </div>
+            <p className="bn-stage-name">{char.name}</p>
+            <p className="bn-stage-meta">{char.meta}</p>
+            <div className="bn-stage-card">
+              {char.pullShort && (
+                <div className="bn-stage-pull">
+                  <span style={{ background: color }}>Pull?</span>
+                  <b>{char.pullShort}</b>
+                </div>
+              )}
+              <Link href={`/characters/${char.slug}`} className="bn-stage-link bn-focus">
+                Open {char.name}’s build
+              </Link>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="bn-stage-pills">
+              <span className="bn-stage-tag">Not announced</span>
+            </div>
+            <p className="bn-stage-name">{leadFive?.name ?? LEAD.name}</p>
+            <p className="bn-stage-meta">
+              {leadFive ? `${leadFive.element}, ${leadFive.weapon}, leaked 4.0 Phase 1` : "Leaked 4.0 lineup"}
+            </p>
+            <div className="bn-stage-card">
+              <p className="bn-stage-note">Kuro hasn’t announced the 4.0 banners yet. Lineups come from leaks.</p>
+              <Link href="/leaks" className="bn-stage-link bn-focus">
+                Read every 4.0 leak
+              </Link>
+            </div>
+          </>
+        )}
+      </div>
+
+      {art?.art ? (
+        <span className="bn-art" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
-          <img src={char.face} alt="" width={500} height={500} loading="lazy" decoding="async" draggable={false} />
+          <img
+            key={`${phaseId}-art-${swap}`}
+            className={`bn-art-img ${slide}`}
+            src={art.art.src}
+            srcSet={art.art.srcSet}
+            sizes="(min-width: 1024px) 360px, 0px"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+          />
         </span>
-      </span>
-    );
-  }
-  return null;
+      ) : art?.face ? (
+        <span className="bn-art" aria-hidden="true">
+          <span key={`${phaseId}-art-${swap}`} className={`bn-sq ${slide}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
+            <img src={art.face} alt="" width={500} height={500} loading="lazy" decoding="async" draggable={false} />
+          </span>
+        </span>
+      ) : null}
+    </div>
+  );
 }
 
 /**
@@ -245,7 +306,8 @@ export default function BannersPage({
   const slide = view.dir ? `bn-sw-${view.dir > 0 ? "r" : "l"}${view.swap % 2}` : "";
   const panelRows = rows.find((r) => r.id === t.id) ?? null;
   // On the leak tab, the leaked version's first 5-star.
-  const featured = t.leak ? (leakArt[LEAD.name] ?? null) : featuredChar(tab, tabs, cast, pickChar);
+  const featuredCharObj = t.leak ? null : featuredChar(tab, tabs, cast, pickChar);
+  const featuredArt = t.leak ? (leakArt[LEAD.name] ?? null) : featuredCharObj;
   const index = bannerIndex({
     title: panelTitle(t, panelRows?.title ?? null),
     fives: t.leak ? null : cast.filter((c) => c.phaseId === t.id).length,
@@ -256,9 +318,17 @@ export default function BannersPage({
   return (
     <div className="bn split" style={{ "--bn": color } as React.CSSProperties}>
       <header className="bn-head split-head">
-        <FeaturedArt key={`${t.id}-${view.swap}`} char={featured} slide={slide} />
         <h1>Banners</h1>
         <TabRail tabs={tabs} selected={tab} onPick={step} label="Banner phases" idPrefix="bn-tab" panelId="bn-panel" />
+        <FeaturedStage
+          char={featuredCharObj}
+          art={featuredArt}
+          leak={t.leak}
+          color={color}
+          slide={slide}
+          phaseId={t.id}
+          swap={view.swap}
+        />
         <SplitIndex label="On this page" rows={index} current={at} onJump={go} />
       </header>
 

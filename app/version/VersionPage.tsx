@@ -7,6 +7,7 @@
    live tab). From 1024px the header holds the left half with the lead's art
    and an index of the tab. */
 
+import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import SplitIndex from "@/components/shell/SplitIndex";
 import TabRail from "@/components/shell/TabRail";
@@ -21,6 +22,14 @@ export interface Lead {
   color: string;
   art: HeroArt | null;
   face: string | null;
+  name: string;
+  tag: string;
+  tier?: string | null;
+  meta: string;
+  note: string | null;
+  summary?: string | null;
+  href: string;
+  hrefLabel: string;
 }
 
 /* The saved Home pick, read as an external store (as Banners does). */
@@ -37,27 +46,57 @@ const readHeroKey = (): string | null => {
 };
 const noHeroKey = (): undefined => undefined;
 
-/** The lead's art, cut at the left half's edge (desktop only): their render, else their face. */
-function LeadArt({ lead }: { lead: Lead }) {
-  if (lead.art) {
-    return (
-      <span className="vr-art" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
-        <img className="vr-art-img" src={lead.art.src} srcSet={lead.art.srcSet} sizes="480px" alt="" loading="lazy" decoding="async" draggable={false} />
-      </span>
-    );
-  }
-  if (lead.face) {
-    return (
-      <span className="vr-art" aria-hidden="true">
-        <span className="vr-sq">
+/** Desktop middle stage between the version rail and the split index:
+ *  lead Resonator summary on the left and unobstructed art on the right. */
+function LeadStage({ lead, color }: { lead: Lead; color: string }) {
+  const hasArt = !!(lead.art || lead.face);
+  return (
+    <div className={`vr-stage${hasArt ? "" : " vr-stage-solo"}`}>
+      <div className="vr-stage-info">
+        <div className="vr-stage-pills">
+          <span className="vr-stage-tag">{lead.tag}</span>
+          {lead.tier && <span className="vr-stage-tier">{lead.tier} tier</span>}
+        </div>
+        <p className="vr-stage-name">{lead.name}</p>
+        <p className="vr-stage-meta">{lead.meta}</p>
+        <div className="vr-stage-card">
+          {lead.note && (
+            <div className="vr-stage-pull">
+              <span style={{ background: color }}>Pull?</span>
+              <b>{lead.note}</b>
+            </div>
+          )}
+          {lead.summary && <p className="vr-stage-note">{lead.summary}</p>}
+          <Link href={lead.href} className="vr-stage-link nf-focus">
+            {lead.hrefLabel}
+          </Link>
+        </div>
+      </div>
+
+      {lead.art ? (
+        <span className="vr-art" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
-          <img src={lead.face} alt="" width={500} height={500} loading="lazy" decoding="async" draggable={false} />
+          <img
+            className="vr-art-img"
+            src={lead.art.src}
+            srcSet={lead.art.srcSet}
+            sizes="(min-width: 1024px) 360px, 0px"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+          />
         </span>
-      </span>
-    );
-  }
-  return null;
+      ) : lead.face ? (
+        <span className="vr-art" aria-hidden="true">
+          <span className="vr-sq">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
+            <img src={lead.face} alt="" width={500} height={500} loading="lazy" decoding="async" draggable={false} />
+          </span>
+        </span>
+      ) : null}
+    </div>
+  );
 }
 
 export default function VersionPage({
@@ -132,7 +171,21 @@ export default function VersionPage({
   const raw = useSyncExternalStore(subscribeStorage, readHeroKey, noHeroKey);
   const pick = raw ? readPick(raw, cast, phases, now) : null;
   const liveChar = featuredChar(livePhaseIndex(phases, now), bannerTabs(phases, null, now), cast, pick === null ? null : (cast[pick] ?? null));
-  const lead: Lead | null = onPreview ? previewLead : liveChar ? { color: liveChar.color, art: liveChar.art, face: liveChar.face } : null;
+  const liveLead: Lead | null = liveChar
+    ? {
+        color: liveChar.color,
+        art: liveChar.art,
+        face: liveChar.face,
+        name: liveChar.name,
+        tag: liveChar.isNew ? "New 5★" : "Featured 5★",
+        tier: liveChar.tier,
+        meta: liveChar.meta,
+        note: liveChar.pullShort,
+        href: `/characters/${liveChar.slug}`,
+        hrefLabel: `Open ${liveChar.name}’s build`,
+      }
+    : null;
+  const lead: Lead | null = onPreview ? previewLead : liveLead;
   const color = lead?.color ?? "var(--el)";
 
   // The colour band under the phone bar follows the header.
@@ -158,10 +211,10 @@ export default function VersionPage({
   return (
     <article className="gd vr split" style={{ "--vr": color } as CSSProperties}>
       <header className="gd-head vr-head split-head">
-        {lead && <LeadArt key={`${tab}-${lead.color}`} lead={lead} />}
         <h1>Version</h1>
         <p className="gd-sub">{onPreview ? previewTitle : title}</p>
         <TabRail tabs={tabs} selected={tab} onPick={pickTab} label="Versions" idPrefix="vr-tab" panelId="vr-panel" />
+        {lead && <LeadStage key={`${tab}-${lead.name}`} lead={lead} color={color} />}
         <SplitIndex label="On this page" rows={index} current={at} onJump={go} />
       </header>
 

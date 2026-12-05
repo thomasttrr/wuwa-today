@@ -9,6 +9,7 @@ import { elementColor } from "@/lib/elements";
 import { leakLead } from "@/lib/banners-page";
 import { buildHero, tileArtFor } from "@/lib/hero-data";
 import { prefarmHref } from "@/lib/prefarm";
+import { V4_PHASES } from "@/lib/v4-banners";
 import { VERSION_PREVIEWS } from "@/lib/version-page";
 import LaunchChecklist from "./LaunchChecklist";
 import {
@@ -269,6 +270,7 @@ export default function VersionRoute() {
   const hasPreview = !!next?.launchAt && VERSION_PREVIEWS.includes(next.version);
   const ll = hasPreview ? leakLead() : null;
   const art = ll ? tileArtFor(ll.name) : null;
+  const previewFive = hasPreview ? V4_PHASES[0]?.five[0] ?? null : null;
 
   return (
     <>
@@ -283,7 +285,22 @@ export default function VersionRoute() {
         preview={hasPreview ? <Preview40 /> : null}
         liveIndex={LIVE_INDEX}
         previewIndex={hasPreview ? PREVIEW_40_INDEX : []}
-        previewLead={ll && art ? { color: ll.color, art: art.art, face: art.face } : null}
+        previewLead={
+          ll && art && next
+            ? {
+                color: ll.color,
+                art: art.art,
+                face: art.face,
+                name: previewFive?.name ?? ll.name,
+                tag: "Not announced",
+                meta: previewFive ? `${previewFive.element}, ${previewFive.weapon}, leaked ${next.version} Phase 1` : `Leaked ${next.version} lineup`,
+                note: null,
+                summary: `Kuro hasn’t announced the ${next.version} banners yet.`,
+                href: "/leaks",
+                hrefLabel: `Read every ${next.version} leak`,
+              }
+            : null
+        }
         previewTitle={NEXT && hasPreview ? (NEXT.title ?? `Version ${NEXT.version}`) : null}
         buildNow={BUILD_NOW}
       />
