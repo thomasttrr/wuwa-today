@@ -28,6 +28,12 @@ export default function TeamsPage() {
             </span>
             <p>The boss-rush endgame: phases, the 400-Astrite reward table, Power Circuit buffs and proven teams.</p>
           </Link>
+          <Link href="/tower-of-adversity" prefetch={false} className="gd-row tm-row-link">
+            <span className="gd-lead">
+              <b>Tower of Adversity</b>
+            </span>
+            <p>The original endgame: the current Hazard Zone cycle, the effects on each tower, the 800-Astrite reward and the best teams.</p>
+          </Link>
           <Link href="/whimpering-wastes" prefetch={false} className="gd-row tm-row-link">
             <span className="gd-lead">
               <b>Whimpering Wastes</b>

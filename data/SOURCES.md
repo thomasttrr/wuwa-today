@@ -1385,3 +1385,18 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   World's Song.
 - Source: https://github.com/Phoshco/ww/commit/e225583 (December 3,
   2026). Note only; no model files were downloaded or hosted.
+
+## 2026-12-05 — Tower of Adversity guide page (Tom approved)
+
+- New standalone guide at /tower-of-adversity, following the
+  Whimpering Wastes and Endstate Matrix pattern. Cycle content (dates,
+  tower effects, boss resistances, keep-out notes, 16 teams) comes from
+  data/teams.json, the same data /teams reads; the page refreshes with
+  the normal reset farm.
+- Frame facts (unlock Union Level 15 via Alone in the Abyss, only the
+  Hazard Zone resets every 28 days, 800 Astrite per full clear)
+  cross-checked against Game8's Tower guide and WuWaBuild.
+- December 5, 2026 re-check: Game8 and CHCH GIT agree on this cycle's
+  (Nov 9 to Dec 7) effects for all three towers and on the headline
+  teams (Jingran/Iuno/Shorekeeper, Zani/Phoebe, Hiyuki Glacio,
+  Hsin/Suoming Unison).

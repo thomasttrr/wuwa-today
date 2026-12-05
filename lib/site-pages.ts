@@ -18,6 +18,7 @@ export const GUIDE_PAGES: SitePage[] = [
   { href: "/version#4-0", label: "Version 4.0", hint: "Embers of the Everbright: date, trailer, Resonators", keywords: "4.0 release upcoming" },
   { href: "/calamity-effigy", label: "Calamity Effigy", hint: "Tactical Hologram: Sparring. Unlock, rewards, teams", keywords: "endgame mode" },
   { href: "/endstate-matrix", label: "Endstate Matrix", hint: "Adversity Vanguard phases, rewards, teams", keywords: "endgame mode" },
+  { href: "/tower-of-adversity", label: "Tower of Adversity", hint: "Current cycle, tower effects, best teams", keywords: "endgame mode" },
   { href: "/whimpering-wastes", label: "Whimpering Wastes", hint: "Current cycle, Golden Tokens, best teams", keywords: "endgame mode" },
   { href: "/solaris-endings", label: "Second Coming of Solaris", hint: "All 12 endings and routes", keywords: "unwritten dreams event story" },
   { href: "/lahai-roi-blocks", label: "Lahai-Roi Blocks", hint: "Turnabout scores, tips, rewards", keywords: "event puzzle" },

@@ -80,6 +80,7 @@ const BAND_PAGES = [
   "/lahai-roi-blocks",
   "/solaris-endings",
   "/calamity-effigy",
+  "/tower-of-adversity",
   "/whimpering-wastes",
   "/characters",
 ];
