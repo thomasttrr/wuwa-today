@@ -161,7 +161,10 @@ export function resonatorProps(slug: string): ResonatorProps | null {
   const b = c.build;
   const thin = b.ranked_weapons.length === 0;
   const tier = tiers.get(slug) ?? null;
-  const render = thin || sharedArt.has(slug) ? null : fullRender(slug);
+  // A thin (unreleased) page has no build yet, but its art is independent
+  // of that: when a render exists it runs like any other page's (Tom,
+  // 2026-12-06, for Anna and Lucielle).
+  const render = sharedArt.has(slug) ? null : fullRender(slug);
   const teams = thin ? [] : c.teams.slice(0, 2).map((t) => ({ name: teamName(t.name), faces: t.members.map((m) => m.slug) }));
   const farming = (
     [

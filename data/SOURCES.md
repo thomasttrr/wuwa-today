@@ -1435,3 +1435,22 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   scene art, which is a painted scene, not a sprite. Their pages keep
   the official portrait until the sprites post, expected around the
   December 22 launch; wire them the same way then.
+
+## Anna + Lucielle sprites, Lily sprite source swap (2026-12-06)
+
+- Anna and Lucielle pages now run full sprites, supplied by Tom from
+  GamsGo blog mirrors of the game sprites (466x688 and 466x766,
+  transparent, clean). Mirrored at source size only (anna-688.webp,
+  lucielle-766.webp, WebP q82, never upscaled), so they will look
+  softer than the wiki sprites on tall desktop windows; swap in the
+  wiki Full Sprites when those post (expected around the Dec 22
+  launch). focusX measured on the files (Anna 0.485, Lucielle 0.448).
+  resonator-props no longer withholds art from thin (unreleased)
+  pages when a render exists.
+- The Lucielle sprite on Prydwen's CDN (lucielle_full.webp) is
+  corrupt at the source: horizontal smear bands and a glitch patch
+  over her hair, byte-identical across repeat downloads. Not used.
+- Lily's render moved from Prydwen's lily_full.webp to the wiki's
+  Lily_Full_Sprite.png (1308x1909, trimmed to 1117x1847), the same
+  source as every other render. focusX 0.586, focusY 0.114 measured
+  on the new art.

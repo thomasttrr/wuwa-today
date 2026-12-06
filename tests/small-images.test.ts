@@ -44,7 +44,7 @@ describe("Characters faces", () => {
 describe("Home's tile pictures", () => {
   it("come from the small render copies, then the smallest full render", () => {
     expect(fullRender("lily")?.thumbSrcSet).toBe(
-      "/images/renders/lily-w240.webp 240w, /images/renders/lily-w480.webp 480w, /images/renders/lily-w560.webp 560w, /images/renders/lily-800.webp 926w",
+      "/images/renders/lily-w240.webp 240w, /images/renders/lily-800.webp 484w",
     );
   });
 

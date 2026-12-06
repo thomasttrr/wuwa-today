@@ -187,7 +187,9 @@ describe("materialTiers", () => {
       expect(p.teams).toEqual([]);
       expect(p.farming).toEqual([]);
       expect(p.chain).toBeNull();
-      expect(p.art).toBeNull();
+      // Art is not part of the thin gate: a supplied render runs on the
+      // page like any other (Tom, 2026-12-06).
+      expect(p.art).not.toBeNull();
       expect(p.tier.text).toBe("Not ranked yet");
     }
   });
