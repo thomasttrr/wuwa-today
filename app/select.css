@@ -1179,7 +1179,7 @@ body.rs .ft-group a:hover { color: var(--paper); }
   border-radius: 999px;
   overflow: hidden;
 }
-.rail-bars i { position: absolute; inset: 0 auto 0 0; background: var(--ink); transition: width 520ms cubic-bezier(.3, .7, .3, 1); }
+.rail-bars i { position: absolute; inset: 0; background: var(--ink); transform-origin: left center; transition: transform 520ms cubic-bezier(.3, .7, .3, 1); }
 .rail-tabs { display: flex; gap: 6px; margin-top: 8px; }
 .rail .rail-tab {
   flex: 1 1 0;

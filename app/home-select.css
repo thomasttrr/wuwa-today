@@ -500,6 +500,10 @@ html[data-hero-stale] .hs .hs-col { visibility: hidden; animation: hs-unhide 0s 
 .bd-head b { font-size: 15px; font-weight: 900; color: var(--paper); }
 .bd-head span { font-size: 12px; font-weight: 700; color: var(--grey-64); white-space: nowrap; }
 .bd-bar { display: block; height: 6px; border-radius: 999px; background: var(--grey-18); overflow: hidden; }
+.bd-skel-face { flex: none; width: 48px; height: 48px; border-radius: 12px; background: var(--grey-11); }
+.bd-skel-line { display: block; height: 12px; border-radius: 999px; background: var(--grey-18); }
+.bd-skel-a { width: 55%; }
+.bd-skel-b { width: 82%; }
 .bd-bar i { display: block; height: 100%; background: var(--bd-c); }
 .bd-next {
   font-size: 13px;

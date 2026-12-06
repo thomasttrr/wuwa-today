@@ -51,7 +51,7 @@ export default function TabRail({
       <div className="rail-bars" aria-hidden="true">
         {tabs.map((x) => (
           <span key={x.id}>
-            <i style={{ width: `${x.fill}%` }} />
+            <i style={{ transform: `scaleX(${x.fill / 100})` }} />
           </span>
         ))}
       </div>

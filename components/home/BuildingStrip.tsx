@@ -36,7 +36,33 @@ export default function BuildingStrip() {
     };
   }, [state.pinned.length]);
 
-  if (state.pinned.length === 0 || !summaries) return null;
+  if (state.pinned.length === 0) return null;
+
+  // The index is still loading: hold the section's shape with a skeleton
+  // row per pin instead of a blank gap (baseline-ui pass, Tom 2026-12-06).
+  if (!summaries) {
+    return (
+      <section className="hf-sec bd" aria-labelledby="building-heading" aria-busy="true">
+        <h2 id="building-heading" className="hf-h2">
+          Currently building
+        </h2>
+        <div className="hf-box" aria-hidden="true">
+          {state.pinned.map((slug) => (
+            <div key={slug} className="bd-row">
+              <div className="bd-link">
+                <span className="bd-skel-face" />
+                <span className="bd-main">
+                  <span className="bd-skel-line bd-skel-a" />
+                  <span className="bd-bar" />
+                  <span className="bd-skel-line bd-skel-b" />
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  }
 
   const bySlug = new Map(summaries.map((s) => [s.slug, s]));
   const cards = state.pinned.map((slug) => bySlug.get(slug)).filter((x): x is FarmingSummary => !!x);

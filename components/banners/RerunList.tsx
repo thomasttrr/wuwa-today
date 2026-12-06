@@ -114,7 +114,7 @@ export default function RerunList({
                 <span>{w.n === 1 ? "phase" : "phases"}</span>
               </span>
               <span className="bn-wait-bar" aria-hidden="true">
-                <i style={{ width: `${w.pct}%`, background: w.color }} />
+                <i style={{ transform: `scaleX(${w.pct / 100})`, background: w.color }} />
               </span>
             </li>
           );

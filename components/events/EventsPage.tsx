@@ -131,7 +131,7 @@ export default function EventsPage({
           {strip.weeks.map((w, i) => (
             <span key={i} className={w.current ? "ev-week now" : "ev-week"} style={{ flexGrow: w.flex }}>
               <span className="ev-bar">
-                <i style={{ width: `${w.fill}%` }} />
+                <i style={{ transform: `scaleX(${w.fill / 100})` }} />
               </span>
               <span className="ev-wk">{w.label}</span>
             </span>

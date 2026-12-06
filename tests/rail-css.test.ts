@@ -16,7 +16,7 @@ const BEFORE: [string, string, string, string][] = [
     "",
     "position: relative; flex: 1 1 0; height: 10px; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden;",
   ],
-  [".bn-bars i", ".rail-bars i", "", "position: absolute; inset: 0 auto 0 0; background: var(--ink); transition: width 520ms cubic-bezier(.3, .7, .3, 1);"],
+  [".bn-bars i", ".rail-bars i", "", "position: absolute; inset: 0; background: var(--ink); transform-origin: left center; transition: transform 520ms cubic-bezier(.3, .7, .3, 1);"],
   [".bn-tabs", ".rail-tabs", "", "display: flex; gap: 6px; margin-top: 8px;"],
   [
     ".bn .bn-tab",
