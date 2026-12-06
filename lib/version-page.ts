@@ -17,6 +17,7 @@ export interface VersionTab {
   version: string;
   /** The next version's written preview, not a live version. */
   preview: boolean;
+  state: "live" | "soon" | "past";
   top: string;
   name: string;
   left: string;
@@ -53,6 +54,7 @@ export function versionTabs(current: VersionSpan, nextBlock: Next, previews: rea
     id: tabHash(current.version),
     version: current.version,
     preview: false,
+    state: ended ? "past" : "live",
     top: ended ? "Ended" : "Live now",
     name: current.version,
     left: !dated ? "Dates not in yet" : ended ? formatServerDay(current.endsAt) : `${relSpan(stop - now)} left`,
@@ -68,6 +70,7 @@ export function versionTabs(current: VersionSpan, nextBlock: Next, previews: rea
       id: tabHash(next.version),
       version: next.version,
       preview: true,
+      state: out ? "live" : "soon",
       top: out ? "Out now" : `From ${formatServerDay(next.launchAt)}`,
       name: next.version,
       left: out ? "Notes not in yet" : days === 0 ? "today" : days === 1 ? "in 1 day" : `in ${days} days`,

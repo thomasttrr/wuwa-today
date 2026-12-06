@@ -13,6 +13,8 @@ export interface RailTab {
   left: string;
   /** How far through its time the tab is, 0 to 100. */
   fill: number;
+  /** Lifecycle state for distinct past / live / upcoming styling. */
+  state?: "live" | "soon" | "past";
 }
 
 export default function TabRail({
@@ -50,7 +52,7 @@ export default function TabRail({
     <div className="rail">
       <div className="rail-bars" aria-hidden="true">
         {tabs.map((x) => (
-          <span key={x.id}>
+          <span key={x.id} data-state={x.state}>
             <i style={{ transform: `scaleX(${x.fill / 100})` }} />
           </span>
         ))}
@@ -65,6 +67,7 @@ export default function TabRail({
             aria-selected={i === selected}
             aria-controls={panelId}
             tabIndex={i === selected ? 0 : -1}
+            data-state={x.state}
             className="rail-tab"
             onClick={() => onPick(i)}
           >

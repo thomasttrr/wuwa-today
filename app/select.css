@@ -1198,6 +1198,30 @@ body.rs .ft-group a:hover { color: var(--paper); }
   transition: background-color 200ms ease, color 200ms ease, scale 120ms ease;
 }
 .rail .rail-tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+/* Lifecycle states: only Live keeps a solid card when unselected; Past
+   recedes into the header colour and Upcoming uses a dashed outline. */
+.rail-bars > span[data-state="past"] { border-color: rgb(14 19 25 / 0.36); }
+.rail-bars > span[data-state="past"] i { opacity: 0.32; }
+.rail-bars > span[data-state="soon"] { border-style: dashed; border-color: rgb(14 19 25 / 0.65); }
+.rail .rail-tab[data-state="past"][aria-selected="false"] {
+  background: transparent;
+  border-color: rgb(14 19 25 / 0.38);
+  color: rgb(14 19 25 / 0.68);
+}
+.rail .rail-tab[data-state="soon"][aria-selected="false"] {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .rail .rail-tab[data-state="past"][aria-selected="false"]:hover,
+  .rail .rail-tab[data-state="soon"][aria-selected="false"]:hover {
+    background: rgb(238 241 244 / 0.32);
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+}
 .rail-tab:active { scale: 0.94; }
 .rail-tab > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rail-top, .rail-left { font-size: 12px; line-height: 1.2; }
@@ -1206,6 +1230,11 @@ body.rs .ft-group a:hover { color: var(--paper); }
 .rail-name { font-family: var(--font-display); font-size: 19px; line-height: 1; }
 :root .rail-tab:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; box-shadow: none; }
 
+/* Standard phones (360px–419px): keep "Phase 1" / "Phase 2" from truncating. */
+@media (max-width: 419px) {
+  .rail .rail-tab { padding-inline: 8px; }
+  .rail-name { font-size: 16px; }
+}
 /* Narrow phones: three tabs still fit their names. */
 @media (max-width: 359px) {
   .rail .rail-tab { padding: 8px 7px 9px; }

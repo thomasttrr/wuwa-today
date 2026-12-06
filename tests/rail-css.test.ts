@@ -65,4 +65,11 @@ describe("the shared tab rail", () => {
     const bn = rules("app/banners/banners-select.css").flatMap((r) => r.selectors);
     expect(bn.filter((s) => /\.bn-tab\b|\.bn-tab-|\.bn-bars|\.bn-tabs/.test(s))).toEqual([]);
   });
+
+  it("styles unselected past and upcoming tabs distinctly from live tabs", () => {
+    const past = find(css, '.rail .rail-tab[data-state="past"][aria-selected="false"]');
+    const soon = find(css, '.rail .rail-tab[data-state="soon"][aria-selected="false"]');
+    expect(past.map((r) => r.body).join(" ")).toMatch(/background:\s*transparent/);
+    expect(soon.map((r) => r.body).join(" ")).toMatch(/border-style:\s*dashed/);
+  });
 });
