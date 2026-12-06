@@ -12,11 +12,13 @@ import {
   type KeyboardEvent,
   type RefObject,
 } from "react";
+import { SERVER_OPTIONS } from "@/lib/dates";
 import { hashId, samePageHash } from "@/lib/hash";
 import type { HeroArt } from "@/lib/hero";
 import { menuGroups, menuSearch } from "@/lib/menu";
 import { NAV_ITEMS, navLabel } from "@/lib/nav";
 import type { SearchItem } from "@/lib/search";
+import useServerRegion from "../useServerRegion";
 import { prefersReducedMotion } from "./Dock";
 import Icon from "./DockIcons";
 import InstallRow from "./InstallRow";
@@ -100,6 +102,7 @@ export default function PauseMenu({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const { region, setRegion } = useServerRegion();
   const [phase, setPhase] = useState<Phase>("closed");
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState<SearchItem[]>([]);
@@ -306,6 +309,22 @@ export default function PauseMenu({
                 {g.items.map((it) => rowLink(it.href, it.label, g.group === "Live" ? "big" : "small", it.href, n++))}
               </div>
             ))}
+            <div className="pm-group pm-server-group">
+              <h2 className="pm-head">Game server</h2>
+              <div className="pm-server" role="group" aria-label="Game server">
+                {SERVER_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className="pm-server-btn sh-focus"
+                    aria-pressed={region === opt.id}
+                    onClick={() => setRegion(opt.id)}
+                  >
+                    {opt.id === "asia" ? "Asia / SEA" : opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
             <InstallRow />
           </nav>
         )}

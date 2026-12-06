@@ -103,6 +103,24 @@ body.rs .rp-head h1 {
 }
 body.rs .rp .rp-tier { background: var(--ink); color: var(--paper); }
 .rp-meta { background: var(--paper); color: var(--ink); }
+.rp .rp-own {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 2px 11px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.rp .rp-own[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
 
 .rp-glance { padding: 0 16px 6px; }
 .rp-glance dl { margin: 0; border-top: 2.5px solid var(--ink); }
@@ -268,17 +286,104 @@ body.rs .rp-team h3 { margin: 0 0 10px; font-size: 17px; font-weight: 900; line-
 
 /* Farming */
 body.rs .rp-sec h2 + div > .rp-h3:first-child { padding-top: 18px; }
+.rp-farm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  padding-top: 16px;
+}
+.rp .rp-pin {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid var(--paper);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.rp .rp-pin[aria-pressed="true"] {
+  border-color: var(--rc);
+  background: var(--rc);
+  color: var(--ink);
+}
+.rp-farm-prog { font-size: 14px; font-weight: 700; color: var(--grey-83); }
+.rp-farm-prog b { font-family: var(--font-display); font-weight: 400; font-size: 18px; color: var(--rc); }
+.rp-farm-week {
+  margin: 10px 0 0;
+  padding: 6px 12px;
+  border-left: 4px solid var(--rc);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--grey-90);
+}
+.rp-farm-wrap {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: center;
+  border-top: 1.5px solid var(--grey-18);
+}
 .rp-farm {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr) auto;
   column-gap: 12px;
   align-items: center;
   padding: 11px 0;
-  border-top: 1.5px solid var(--grey-18);
 }
+.rp-farm-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.rp-farm-box {
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--paper);
+  border-radius: 8px;
+}
+.rp-farm-box path { opacity: 0; }
+.rp-farm-wrap.done .rp-farm-box { background: var(--rc); border-color: var(--rc); }
+.rp-farm-wrap.done .rp-farm-box path { opacity: 1; }
 .rp-farm .rp-col { gap: 3px; }
 .rp-farm .rp-col > b { font-size: 15px; font-weight: 900; line-height: 1.3; }
+.rp-farm-wrap.done .rp-farm .rp-col > b { color: var(--grey-54); text-decoration: line-through; text-decoration-thickness: 2px; }
 .rp-farm .rp-col > span { font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--grey-64); }
+.rp-week-step {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+.rp-week-count { font-size: 13px; font-weight: 900; color: var(--paper); margin-right: 4px; }
+.rp .rp-step-btn {
+  min-width: 36px;
+  min-height: 32px;
+  padding: 2px 9px;
+  border: 1.5px solid var(--grey-42);
+  border-radius: 999px;
+  background: var(--grey-13);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.rp .rp-step-btn:active { scale: 0.94; }
 /* A tiered material: one chip per tier, so each amount sits by its tier. */
 .rp-tiers { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 1px; padding: 0; list-style: none; }
 .rp-tiers li {

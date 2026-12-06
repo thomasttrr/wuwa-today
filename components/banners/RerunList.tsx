@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import useRoster from "@/components/useRoster";
 import { formatServerWeekday } from "@/lib/dates";
 import { comingPhase, idleLine, runningPhase, waitingAll } from "@/lib/banners-page";
 import type { HeroPhase } from "@/lib/hero";
@@ -18,6 +19,7 @@ export default function RerunList({
   rows,
   pickOne,
   reruns,
+  slugByName,
   next,
   now,
 }: {
@@ -25,14 +27,24 @@ export default function RerunList({
   rows: PhaseRows[];
   pickOne: PickOne | null;
   reruns: { data: RerunData; runs: Run[] };
+  slugByName: Record<string, string>;
   /** The next version while its leaked lineup is shown; null hides the leak chips. */
   next: { version: string; launchAt: string } | null;
   now: number;
 }) {
   const [open, setOpen] = useState(false);
+  const [hideOwned, setHideOwned] = useState(false);
+  const [owned] = useRoster();
+
   // Phases waiting count from the live phase (in a gap, the one about to start).
   const all = waitingAll(phases, rows, reruns, next !== null, now);
-  const shown = open ? all : all.slice(0, SHOWN);
+  const filtered = hideOwned
+    ? all.filter((w) => {
+        const slug = slugByName[w.name];
+        return !slug || !owned.has(slug);
+      })
+    : all;
+  const shown = open ? filtered : filtered.slice(0, SHOWN);
 
   const running = runningPhase(phases, now);
   const coming = comingPhase(phases, now);
@@ -64,34 +76,53 @@ export default function RerunList({
           <b>On a banner now:</b> nothing. {idleLine(next, now)}
         </p>
       )}
+      {owned.size > 0 && (
+        <div className="bn-wait-filter">
+          <button
+            type="button"
+            className="bn-filter-pill bn-focus"
+            aria-pressed={hideOwned}
+            onClick={() => setHideOwned((h) => !h)}
+          >
+            {hideOwned ? "Showing only unowned" : "Hide Resonators I own"}
+          </button>
+        </div>
+      )}
       <ul id="bn-wait-list" className="bn-wait">
-        {shown.map((w) => (
-          <li key={w.name}>
-            <span className="bn-wait-main">
-              <b>{w.name}</b>
-              <span>{w.sub}</span>
-              {w.leak && (
-                <span className="bn-wait-leak">
-                  <span className="bn-stat">
-                    <span>{V4_PHASES.find((p) => p.short === w.leak)?.tag ?? "Repeated leak"}</span>
-                  </span>
-                  Leaked for {w.leak}
+        {shown.map((w) => {
+          const slug = slugByName[w.name];
+          const isOwned = !!slug && owned.has(slug);
+          return (
+            <li key={w.name}>
+              <span className="bn-wait-main">
+                <span className="bn-wait-title">
+                  <b>{w.name}</b>
+                  {isOwned && <span className="bn-owned">Owned</span>}
                 </span>
-              )}
-            </span>
-            <span className="bn-wait-n">
-              <b>{w.n}</b>
-              <span>{w.n === 1 ? "phase" : "phases"}</span>
-            </span>
-            <span className="bn-wait-bar" aria-hidden="true">
-              <i style={{ width: `${w.pct}%`, background: w.color }} />
-            </span>
-          </li>
-        ))}
+                <span>{w.sub}</span>
+                {w.leak && (
+                  <span className="bn-wait-leak">
+                    <span className="bn-stat">
+                      <span>{V4_PHASES.find((p) => p.short === w.leak)?.tag ?? "Repeated leak"}</span>
+                    </span>
+                    Leaked for {w.leak}
+                  </span>
+                )}
+              </span>
+              <span className="bn-wait-n">
+                <b>{w.n}</b>
+                <span>{w.n === 1 ? "phase" : "phases"}</span>
+              </span>
+              <span className="bn-wait-bar" aria-hidden="true">
+                <i style={{ width: `${w.pct}%`, background: w.color }} />
+              </span>
+            </li>
+          );
+        })}
       </ul>
-      {all.length > SHOWN && (
+      {filtered.length > SHOWN && (
         <button type="button" className="bn-button bn-focus" aria-expanded={open} aria-controls="bn-wait-list" onClick={() => setOpen((o) => !o)}>
-          {open ? "Show fewer" : `Show all ${all.length}`}
+          {open ? "Show fewer" : `Show all ${filtered.length}`}
         </button>
       )}
       <p className="bn-wait-source">Banner history from WuWa Tracker and Game8. Pick-one banners count as a run.</p>

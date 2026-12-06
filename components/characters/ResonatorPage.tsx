@@ -7,7 +7,13 @@ import RichText from "@/components/guide/RichText";
 import useScrollSpy from "@/components/shell/useScrollSpy";
 import BackPill from "@/components/shell/BackPill";
 import useTrail from "@/components/shell/useTrail";
+import useFarmingTracker from "@/components/useFarmingTracker";
 import useNow from "@/components/useNow";
+import useRecurring from "@/components/useRecurring";
+import useRoster from "@/components/useRoster";
+import useServerRegion from "@/components/useServerRegion";
+import { farmingItemKey, weeklyBossNeed, weeklyBossRemaining } from "@/lib/farming-tracker";
+import { WEEKLY_BOSS_MAX, weeklyBossesUsed } from "@/lib/recurring";
 import { bannerLine, iconInitials, pullBadge, RP_SECTIONS } from "@/lib/resonator-page";
 import type { ResonatorProps } from "@/lib/resonator-props";
 
@@ -66,6 +72,26 @@ export default function ResonatorPage(p: ResonatorProps) {
   const line = bannerLine(p.pull.info, now);
   const { at, go, barRef, rowRef } = useScrollSpy(IDS);
   const { back, goBack } = useTrail();
+  const [owned, toggleOwned] = useRoster();
+  const isOwned = owned.has(p.slug);
+  const { state: farmState, togglePin, toggleItem, setWeekly } = useFarmingTracker();
+  const { state: recurringState } = useRecurring();
+  const { option: serverOpt } = useServerRegion();
+  const isPinned = farmState.pinned.includes(p.slug);
+  const doneFarm = new Set(farmState.done[p.slug] ?? []);
+  const allFarmItems = p.farming.flatMap((g) => g.items.map((m) => ({ head: g.head, item: m, key: farmingItemKey(g.head, m.name) })));
+  const farmDoneCount = allFarmItems.filter((x) => doneFarm.has(x.key)).length;
+  const weeklyEntry = allFarmItems.find((x) => weeklyBossNeed(x.item.where, x.item.qty) !== null) ?? null;
+  const weeklyNeed = weeklyEntry ? weeklyBossNeed(weeklyEntry.item.where, weeklyEntry.item.qty) : null;
+  const weeklyHave = farmState.weeklyHave[p.slug] ?? 0;
+  const bossesUsed = weeklyBossesUsed(
+    recurringState,
+    { towerResetEnd: "", wastesResetEnd: "" },
+    now,
+    serverOpt.offsetHours,
+  );
+  const weeklyEstimate =
+    weeklyNeed !== null ? weeklyBossRemaining(weeklyHave, weeklyNeed, WEEKLY_BOSS_MAX - bossesUsed) : null;
   const style = { "--rc": p.color, "--hs": `${p.size.phone}px`, "--hs-desk": `${p.size.desk}px` } as CSSProperties;
 
   return (
@@ -106,6 +132,16 @@ export default function ResonatorPage(p: ResonatorProps) {
                 {p.tier.text}
               </Link>
               <span className="rp-meta">{p.meta}</span>
+              {!p.thin && (
+                <button
+                  type="button"
+                  aria-pressed={isOwned}
+                  onClick={() => toggleOwned(p.slug)}
+                  className="rp-own rp-focus"
+                >
+                  {isOwned ? "In my roster" : "Add to roster"}
+                </button>
+              )}
             </span>
           </div>
         </div>
@@ -238,7 +274,7 @@ export default function ResonatorPage(p: ResonatorProps) {
                 <h3>{t.name}</h3>
                 <div className="gd-faces">
                   {t.faces.map((slug) => (
-                    <FaceTile key={slug} face={p.faces[slug]} current={slug === p.slug} />
+                    <FaceTile key={slug} face={p.faces[slug]} current={slug === p.slug} owned={owned.has(slug)} />
                   ))}
                 </div>
               </div>
@@ -269,34 +305,104 @@ export default function ResonatorPage(p: ResonatorProps) {
 
         <Section id="farming">
           {p.farming.length ? (
-            p.farming.map((g) => (
-              <div key={g.head}>
-                <h3 className="rp-h3 rp-split">
-                  <span>{g.head}</span>
-                  <span className="rp-lay">{g.sub}</span>
-                </h3>
-                {g.items.map((m) => (
-                  <div key={m.name} className="rp-farm">
-                    <Tile src={m.icon} name={m.name} />
-                    <span className="rp-col">
-                      <b>{m.name}</b>
-                      {m.tiers && (
-                        <ul className="rp-tiers" aria-label="Amount per tier">
-                          {m.tiers.map((t) => (
-                            <li key={t.label}>
-                              {`${t.label} `}
-                              <b>×{t.qty}</b>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      {m.where && <span>{m.where}</span>}
-                    </span>
-                    {!m.tiers && <b className="rp-qty">{m.qty}</b>}
-                  </div>
-                ))}
+            <>
+              <div className="rp-farm-bar">
+                <button
+                  type="button"
+                  aria-pressed={isPinned}
+                  className="rp-pin rp-focus"
+                  onClick={() => togglePin(p.slug)}
+                >
+                  {isPinned ? "Building now" : "Pin to Home"}
+                </button>
+                <span className="rp-farm-prog">
+                  <b>{farmDoneCount}</b> / {allFarmItems.length} materials done
+                </span>
               </div>
-            ))
+              {weeklyEstimate && weeklyEstimate.remaining > 0 && (
+                <p className="rp-farm-week">Weekly boss bottleneck: {weeklyEstimate.label}</p>
+              )}
+              {p.farming.map((g) => (
+                <div key={g.head}>
+                  <h3 className="rp-h3 rp-split">
+                    <span>{g.head}</span>
+                    <span className="rp-lay">{g.sub}</span>
+                  </h3>
+                  {g.items.map((m) => {
+                    const key = farmingItemKey(g.head, m.name);
+                    const done = doneFarm.has(key);
+                    const need = weeklyBossNeed(m.where, m.qty);
+                    return (
+                      <div key={m.name} className={`rp-farm-wrap${done ? " done" : ""}`}>
+                        <button
+                          type="button"
+                          role="checkbox"
+                          aria-checked={done}
+                          aria-label={`${m.name}, ${done ? "farmed" : "not farmed"}`}
+                          className="rp-farm-check rp-focus"
+                          onClick={() => toggleItem(p.slug, key)}
+                        >
+                          <span className="rp-farm-box" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24">
+                              <path d="M5 12.5l4.5 4.5L19.5 7" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                          </span>
+                        </button>
+                        <div className="rp-farm">
+                          <Tile src={m.icon} name={m.name} />
+                          <span className="rp-col">
+                            <b>{m.name}</b>
+                            {m.tiers && (
+                              <ul className="rp-tiers" aria-label="Amount per tier">
+                                {m.tiers.map((t) => (
+                                  <li key={t.label}>
+                                    {`${t.label} `}
+                                    <b>×{t.qty}</b>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                            {m.where && <span>{m.where}</span>}
+                            {need !== null && (
+                              <span className="rp-week-step" role="group" aria-label={`${m.name} count`}>
+                                <span className="rp-week-count">
+                                  {weeklyHave} / {need}
+                                </span>
+                                <button
+                                  type="button"
+                                  className="rp-step-btn rp-focus"
+                                  onClick={() => setWeekly(p.slug, weeklyHave - 1, need, key)}
+                                  aria-label={`Subtract 1 ${m.name}`}
+                                >
+                                  -1
+                                </button>
+                                <button
+                                  type="button"
+                                  className="rp-step-btn rp-focus"
+                                  onClick={() => setWeekly(p.slug, weeklyHave + 1, need, key)}
+                                  aria-label={`Add 1 ${m.name}`}
+                                >
+                                  +1
+                                </button>
+                                <button
+                                  type="button"
+                                  className="rp-step-btn rp-focus"
+                                  onClick={() => setWeekly(p.slug, weeklyHave + 3, need, key)}
+                                  aria-label={`Add 3 ${m.name}`}
+                                >
+                                  +3
+                                </button>
+                              </span>
+                            )}
+                          </span>
+                          {!m.tiers && <b className="rp-qty">{m.qty}</b>}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+            </>
           ) : (
             <Empty>The farming list isn’t written yet.</Empty>
           )}

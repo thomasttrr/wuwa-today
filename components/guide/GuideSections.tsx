@@ -21,6 +21,7 @@ import {
 import FaceTile from "./FaceTile";
 import GuideSwitch from "./GuideSwitch";
 import RichText from "./RichText";
+import RosterFaces from "./RosterFaces";
 
 function Tag({ row }: { row: GuideRow }) {
   if (!row.tag) return null;
@@ -221,10 +222,7 @@ function Sets({ sets, faces }: { sets: SetCard[]; faces: Record<string, Face> })
                 </div>
               ))}
             </dl>
-            <p className="gd-set-for">For</p>
-            <div className="gd-faces">
-              {c.faces.map((slug) => (faces[slug] ? <FaceTile key={slug} face={faces[slug]} /> : null))}
-            </div>
+            <RosterFaces slugs={c.faces} faces={faces} />
             <p className="gd-set-text">
               <RichText text={c.text} />
             </p>

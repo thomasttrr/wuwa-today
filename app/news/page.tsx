@@ -27,7 +27,7 @@ export default function NewsRoute() {
         version={bannerMeta.version}
         buildNow={BUILD_NOW}
         startedAt={buildHero().phases[0]?.startsAt ?? null}
-        codes={activeCodes.map(({ code, expiresAt, addedAt }) => ({ code, expiresAt, addedAt }))}
+        codes={activeCodes.map(({ code, rewards, expiresAt, addedAt }) => ({ code, rewards, expiresAt, addedAt }))}
       />
     </>
   );

@@ -10,6 +10,8 @@ import rulesJson from "@/data/convene-rules.json";
 
 export interface BannerRules {
   hardPity: number;
+  /** Published consolidated 5-star rate (0.018 = 1.8%), if present in convene-rules.json. */
+  consolidatedRate?: number;
   /** Chance the 5-star is the featured one: 0.5 for Resonators, 1 for weapons. */
   featuredChance: number;
   /** Losing the 50/50 makes the next 5-star the featured one. */

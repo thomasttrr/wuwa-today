@@ -3,6 +3,7 @@ import { pageMeta, websiteLd } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import Hero from "../components/home/Hero";
 import HomeFeed from "../components/home/HomeFeed";
+import teamsRaw from "@/data/teams.json";
 import { activeCodes, bannerMeta, BUILD_NOW, news, nextVersion, nextVersionPending, noBannerLine, questEvents } from "../lib/data";
 import { buildHero } from "../lib/hero-data";
 import "./home-select.css";
@@ -44,7 +45,8 @@ export default function HomePage() {
           news={news.slice(0, 5)}
           newsSeen={news.map(({ id, publishedAt }) => ({ id, publishedAt }))}
           quests={questEvents()}
-          codes={activeCodes.map(({ code, expiresAt, addedAt }) => ({ code, expiresAt, addedAt }))}
+          codes={activeCodes.map(({ code, rewards, expiresAt, addedAt }) => ({ code, rewards, expiresAt, addedAt }))}
+          cycles={{ towerResetEnd: teamsRaw.tower.resetEnd, wastesResetEnd: teamsRaw.wastes.resetEnd }}
           version={bannerMeta.version}
           buildNow={BUILD_NOW}
           ticker={{

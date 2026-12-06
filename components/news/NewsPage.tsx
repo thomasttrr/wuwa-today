@@ -70,7 +70,7 @@ export default function NewsPage({
   buildNow: number;
   /** When the current version began (its first banner phase), if known. */
   startedAt: string | null;
-  codes: Pick<RedeemCode, "code" | "expiresAt" | "addedAt">[];
+  codes: (Pick<RedeemCode, "code" | "expiresAt" | "addedAt"> & { rewards?: string })[];
 }) {
   const clock = useNow(60_000);
   const now = clock?.getTime() ?? buildNow;

@@ -8,8 +8,12 @@ import useNow from "@/components/useNow";
 import type { RedeemCode } from "@/lib/data";
 import type { NewsItem } from "@/lib/news";
 import type { QuestEvent } from "@/lib/quests";
+import type { EndgameCycles } from "@/lib/recurring";
 import { tickerLines, type TickerInput } from "@/lib/ticker";
+import BuildingStrip from "./BuildingStrip";
 import QuestLog from "./QuestLog";
+import RecurringResets from "./RecurringResets";
+import WaveplateBar from "./WaveplateBar";
 
 const GUIDES = (version: string) => [
   { href: "/characters#tiers", title: "Tier list", hint: `Where the ${version} cast landed` },
@@ -49,6 +53,7 @@ export default function HomeFeed({
   newsSeen,
   quests,
   codes,
+  cycles,
   version,
   buildNow,
   ticker,
@@ -57,7 +62,8 @@ export default function HomeFeed({
   /** Every item's id and publishedAt, for the "N new" pill. */
   newsSeen: Pick<NewsItem, "id" | "publishedAt">[];
   quests: QuestEvent[];
-  codes: Pick<RedeemCode, "code" | "expiresAt" | "addedAt">[];
+  codes: (Pick<RedeemCode, "code" | "expiresAt" | "addedAt"> & { rewards?: string })[];
+  cycles: EndgameCycles;
   version: string;
   buildNow: number;
   ticker: Pick<TickerInput, "nextVersion" | "phases" | "cast">;
@@ -67,6 +73,8 @@ export default function HomeFeed({
       <Ticker input={{ ...ticker, codes, quests }} buildNow={buildNow} />
 
       <CodeTile codes={codes} builtAt={buildNow} />
+
+      <BuildingStrip />
 
       {news.length > 0 && (
         <section className="hf-sec hf-news" aria-labelledby="news">
@@ -86,6 +94,10 @@ export default function HomeFeed({
           </div>
         </section>
       )}
+
+      <WaveplateBar />
+
+      <RecurringResets cycles={cycles} buildNow={buildNow} />
 
       <QuestLog
         events={quests}

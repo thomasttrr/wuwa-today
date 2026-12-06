@@ -139,16 +139,19 @@ export function formatServerDateWithNote(iso: string | null, note?: string): str
 // from UTC): America -5, Europe +1, Asia/TW/HK/MO +8, (SEA servers vary).
 // ---------------------------------------------------------------------------
 
+export type ServerId = "america" | "europe" | "asia";
+
 export interface ServerOption {
-  id: string;
+  id: ServerId;
   label: string;
+  short: "NA" | "EU" | "Asia";
   offsetHours: number;
 }
 
 export const SERVER_OPTIONS: ServerOption[] = [
-  { id: "america", label: "America", offsetHours: -5 },
-  { id: "europe", label: "Europe", offsetHours: 1 },
-  { id: "asia", label: "Asia / TW / HK / MO", offsetHours: 8 },
+  { id: "america", label: "America", short: "NA", offsetHours: -5 },
+  { id: "europe", label: "Europe", short: "EU", offsetHours: 1 },
+  { id: "asia", label: "Asia / SEA / TW / HK / MO", short: "Asia", offsetHours: 8 },
 ];
 
 /** Next daily reset (04:00 server time) as a Date. */

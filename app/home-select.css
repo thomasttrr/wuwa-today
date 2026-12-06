@@ -461,6 +461,224 @@ html[data-hero-stale] .hs .hs-col { visibility: hidden; animation: hs-unhide 0s 
   .hf-new { transition: none; }
 }
 
+/* ---------- Currently building (components/home/BuildingStrip.tsx) ---------- */
+.bd .hf-box { margin-top: 14px; }
+.bd-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.bd-row + .bd-row { border-top: 1.5px solid var(--grey-18); }
+.bd-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 4px 12px 12px;
+}
+.bd-face {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 12px;
+  border-bottom: 4px solid var(--bd-c);
+  background: var(--grey-11);
+}
+.bd-face img {
+  position: absolute;
+  top: -17.333%;
+  left: -12%;
+  width: 166.667%;
+  max-width: none;
+  height: 166.667%;
+}
+.bd-main { display: flex; flex: 1; flex-direction: column; gap: 5px; min-width: 0; }
+.bd-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.bd-head b { font-size: 15px; font-weight: 900; color: var(--paper); }
+.bd-head span { font-size: 12px; font-weight: 700; color: var(--grey-64); white-space: nowrap; }
+.bd-bar { display: block; height: 6px; border-radius: 999px; background: var(--grey-18); overflow: hidden; }
+.bd-bar i { display: block; height: 100%; background: var(--bd-c); }
+.bd-next {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--grey-83);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bd-unpin {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-right: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--grey-64);
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* ---------- Waveplates (components/home/WaveplateBar.tsx) ---------- */
+.wp { padding-top: 28px; }
+.wp-card {
+  padding: 16px;
+  border: 2px solid var(--paper);
+  border-radius: 22px;
+  background: var(--ink);
+}
+.wp-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.hf .wp-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.1;
+  color: var(--paper);
+}
+.wp-actions-top { display: flex; gap: 8px; }
+.wp-text-btn {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1.5px solid var(--grey-35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--grey-90);
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.wp-hint { margin: 8px 0 12px; font-size: 14px; font-weight: 500; color: var(--grey-64); }
+.wp-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wp-input {
+  width: 112px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--paper);
+  border-radius: 14px;
+  background: var(--grey-11);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+.wp-input::placeholder { color: var(--grey-42); font-family: var(--font-body); font-size: 14px; }
+.wp-go {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--el);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.wp-quick {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--grey-35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.wp-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-top: 10px;
+}
+.wp-num { font-size: 14px; font-weight: 900; color: var(--grey-83); }
+.wp-num b { font-family: var(--font-display); font-weight: 400; font-size: 28px; color: var(--el); font-variant-numeric: tabular-nums; }
+.wp-sub { font-size: 13px; font-weight: 700; color: var(--grey-83); }
+.wp-bar { display: block; height: 6px; margin-top: 10px; border-radius: 999px; background: var(--grey-18); overflow: hidden; }
+.wp-bar i { display: block; height: 100%; background: var(--el); }
+.wp-spend {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.wp-chip {
+  min-height: 44px;
+  padding: 8px 6px;
+  border: 2px solid var(--grey-35);
+  border-radius: 999px;
+  background: var(--grey-11);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.wp-chip:active { scale: 0.94; }
+
+/* ---------- Recurring resets (components/home/RecurringResets.tsx) ---------- */
+.rc { padding-top: 32px; }
+.rc .hf-box { margin-top: 14px; }
+.ql-box.rc-boss-box {
+  width: auto;
+  min-width: 34px;
+  padding: 0 5px;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--paper);
+}
+.ql-box.rc-boss-box.full { background: var(--el); border-color: var(--el); color: var(--ink); }
+.rc-split-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+}
+.rc-split-row + .rc-split-row,
+.ql-row + .rc-split-row,
+.rc-split-row + .ql-row { border-top: 1.5px solid var(--grey-18); }
+.rc-check-btn { grid-template-columns: 30px minmax(0, 1fr); padding-right: 4px; }
+.rc-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 14px 14px 14px 0;
+}
+.hf .rc-guide {
+  padding: 3px 10px;
+  border: 1.5px solid var(--grey-35);
+  border-radius: 999px;
+  color: var(--grey-90);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.rc-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1.5px solid var(--grey-18);
+  background: var(--grey-11);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--grey-83);
+}
+.rc-foot b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 20px;
+  color: var(--el);
+  white-space: nowrap;
+}
+
 /* ---------- Quest log ---------- */
 .ql { padding-top: 34px; }
 .ql-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }

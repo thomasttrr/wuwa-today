@@ -1,6 +1,9 @@
+"use client";
+
 import { Fragment, type CSSProperties } from "react";
 import Link from "next/link";
 import EvidenceTag from "@/components/news/EvidenceTag";
+import useRoster from "@/components/useRoster";
 import { panelTitle, type BannerTab } from "@/lib/banners-page";
 import { formatServerWeekday, serverDaysTo } from "@/lib/dates";
 import { elementColor } from "@/lib/elements";
@@ -63,6 +66,7 @@ export default function PhasePanel({
   farm: Record<string, string>;
   now: number;
 }) {
+  const [owned] = useRoster();
   let timer: { label: string; when: string; value: string; pct: number | null };
   if (tab.leak || !phase) {
     const at = launchAt ?? new Date(now).toISOString();
@@ -150,34 +154,44 @@ export default function PhasePanel({
       ) : (
         rows && (
           <>
-            {rows.five.map(({ char: c, back }) => (
-              <Fragment key={c.slug}>
-                <Link href={`/characters/${c.slug}`} className="bn-five bn-focus">
-                  <Tile char={c} color={c.color} letter={c.name.charAt(0)} />
-                  <span className="bn-five-main">
-                    <span className="bn-five-name">
-                      <b>{c.name}</b>
-                      <Status isNew={c.isNew} />
-                      {c.tier && <span className="bn-tier">{c.tier} tier</span>}
-                    </span>
-                    <span className="bn-five-meta">{c.meta}</span>
-                    {c.pullShort && (
-                      <span className="bn-verdict">
-                        <span>Pull?</span>
-                        <b>{c.pullShort}</b>
+            {rows.five.map(({ char: c, back }) => {
+              const isOwned = owned.has(c.slug);
+              const ownedMates = c.mates.filter((m) => owned.has(m.slug));
+              return (
+                <Fragment key={c.slug}>
+                  <Link href={`/characters/${c.slug}`} className="bn-five bn-focus">
+                    <Tile char={c} color={c.color} letter={c.name.charAt(0)} />
+                    <span className="bn-five-main">
+                      <span className="bn-five-name">
+                        <b>{c.name}</b>
+                        <Status isNew={c.isNew} />
+                        {isOwned && <span className="bn-owned">Owned</span>}
+                        {c.tier && <span className="bn-tier">{c.tier} tier</span>}
                       </span>
-                    )}
-                    {back !== null && <span className="bn-five-back">{backText(back)}</span>}
-                  </span>
-                </Link>
-                {farm[c.slug] && (
-                  <Link href={farm[c.slug]} className="bn-farm bn-focus">
-                    <span>What to farm</span>
-                    <b>{c.name}’s materials and echoes</b>
+                      <span className="bn-five-meta">{c.meta}</span>
+                      {ownedMates.length > 0 && (
+                        <span className="bn-synergy">
+                          Pairs with your {joinNames(ownedMates.map((m) => m.name))}
+                        </span>
+                      )}
+                      {c.pullShort && (
+                        <span className="bn-verdict">
+                          <span>Pull?</span>
+                          <b>{c.pullShort}</b>
+                        </span>
+                      )}
+                      {back !== null && <span className="bn-five-back">{backText(back)}</span>}
+                    </span>
                   </Link>
-                )}
-              </Fragment>
-            ))}
+                  {farm[c.slug] && (
+                    <Link href={farm[c.slug]} className="bn-farm bn-focus">
+                      <span>What to farm</span>
+                      <b>{c.name}’s materials and echoes</b>
+                    </Link>
+                  )}
+                </Fragment>
+              );
+            })}
             {rows.four.length > 0 && (
               <p className="bn-line">
                 <span>4★ rate-ups:</span> {joinNames(rows.four)}
@@ -204,12 +218,22 @@ export default function PhasePanel({
         <div className="bn-pick">
           <h3>Pick-one banner, until {formatServerWeekday(pickOne.endsAt)}</h3>
           <p>{pickOne.name} runs all version. Choose one of these four as your rate-up, and change it any time.</p>
-          {pickOne.pool.map((p) => (
-            <div key={p.name} className="bn-pick-row">
-              <b>{p.name}</b>
-              <span>if {p.pickIf}</span>
-            </div>
-          ))}
+          {pickOne.pool.map((p) => {
+            const isOwned = !!p.slug && owned.has(p.slug);
+            const ownsPartner = !!p.ifSlug && owned.has(p.ifSlug);
+            return (
+              <div key={p.name} className="bn-pick-row">
+                <span className="bn-pick-who">
+                  <b>{p.name}</b>
+                  {isOwned && <span className="bn-owned">Owned</span>}
+                </span>
+                <span className="bn-pick-if">
+                  {ownsPartner && p.ifName && <span className="bn-synergy">You own {p.ifName}</span>}
+                  <span>if {p.pickIf}</span>
+                </span>
+              </div>
+            );
+          })}
         </div>
       )}
     </>

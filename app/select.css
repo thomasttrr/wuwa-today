@@ -178,7 +178,10 @@ body.rs :is(time, td) { font-variant-numeric: lining-nums tabular-nums; }
   font-size: 13px;
   line-height: 1.2;
   white-space: nowrap;
+  cursor: pointer;
+  transition: scale 120ms ease;
 }
+.sh-reset:active { scale: 0.95; }
 
 /* Phone top bar: floats over the page, slides away on scroll down. */
 .sh-bar {
@@ -701,6 +704,31 @@ body.rs .split .split-row[aria-pressed="true"] { background: var(--ink); color: 
 .pm-item.here .pm-slab { background: var(--ink); }
 .pm-item.here .pm-word { color: var(--el); text-shadow: none; }
 .pm-empty { margin: 4px 0 0; font-size: 17px; font-weight: 900; line-height: 1.4; }
+.pm-server-group { margin-top: 22px; }
+.pm-server {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.pm .pm-server-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.pm .pm-server-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--el);
+}
+.pm .pm-server-btn:active { scale: 0.96; }
 /* Add to home screen (components/shell/InstallRow.tsx), under the groups. */
 .pm-install { margin-top: 24px; }
 .pm .pm-install-btn {
@@ -729,15 +757,20 @@ body.rs .split .split-row[aria-pressed="true"] { background: var(--ink); color: 
   pointer-events: none;
 }
 .pm-reset {
+  pointer-events: auto;
   padding: 7px 13px;
   background: var(--ink);
   color: var(--paper);
+  border: 0;
   border-radius: 999px;
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: 13px;
   line-height: 1.2;
   white-space: nowrap;
+  cursor: pointer;
 }
+.pm-reset:active { scale: 0.95; }
 .pm-close {
   pointer-events: auto;
   flex: none;
@@ -946,12 +979,15 @@ body.rs .split .split-row[aria-pressed="true"] { background: var(--ink); color: 
    News page's Codes tab. */
 .hf-press { transition: scale 120ms ease; }
 .hf-press:active { scale: 0.96; }
+.hf-code-stack { display: flex; flex-direction: column; gap: 10px; }
 .hf-code {
   width: 100%;
+  box-sizing: border-box;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 10px 12px;
   padding: 16px;
   border: 0;
   border-radius: 22px;
@@ -960,12 +996,81 @@ body.rs .split .split-row[aria-pressed="true"] { background: var(--ink); color: 
   text-align: left;
   cursor: pointer;
 }
-.hf-code-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.hf-code-text span { font-size: 13px; font-weight: 700; }
-.hf-code-text b { font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1; overflow-wrap: anywhere; }
-.hf-code-btn { flex: none; padding: 9px 15px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 14px; font-weight: 900; }
+.hf-code-card { cursor: default; }
+.hf-code-card.claimed { background: var(--grey-13); color: var(--paper); border: 2px solid var(--grey-35); }
+.hf-code-text { display: flex; flex: 1 1 170px; flex-direction: column; gap: 4px; min-width: 0; }
+.hf-code-text span { font-size: 13px; font-weight: 700; line-height: 1.35; }
+.hf-code-text b { font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1.05; overflow-wrap: anywhere; }
+.hf-code-card.claimed .hf-code-text b { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--grey-64); }
+.hf-code-actions { display: flex; flex: none; align-items: center; gap: 8px; }
+.hf-code-btn {
+  flex: none;
+  min-height: 40px;
+  padding: 8px 15px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.hf-code-claim {
+  flex: none;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.hf-code-card.claimed .hf-code-btn { background: var(--paper); color: var(--ink); }
+.hf-code-card.claimed .hf-code-claim { border-color: var(--paper); color: var(--paper); }
+.hf-code-done {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 2px solid var(--grey-35);
+  border-radius: 18px;
+  color: var(--grey-83);
+  font-size: 14px;
+  font-weight: 700;
+}
+.hf-code-toggle {
+  flex: none;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 2px solid var(--paper);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.hf-code-more {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--grey-35);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--grey-83);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
 @media (prefers-reduced-motion: reduce) {
-  .hf-press { transition: none; }
+  .hf-press, .sh-reset { transition: none; }
 }
 
 /* White ring on ink; rows inside the rounded box ring inside themselves. */

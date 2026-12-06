@@ -6,13 +6,11 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { nextDailyReset } from "@/lib/dates";
 import { dockSlot, hasBand } from "@/lib/nav";
 import useNow from "../useNow";
+import useServerRegion from "../useServerRegion";
 import BackPill from "./BackPill";
 import { DockSlots } from "./Dock";
 import Icon from "./DockIcons";
 import useTrail from "./useTrail";
-
-/** Daily reset is 04:00 server time; dates across the site are UTC+8. */
-const SERVER_OFFSET = 8;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 /** "7h 05m", or "1d 3h" past a day (the prototype's short()). */
@@ -24,12 +22,28 @@ function short(ms: number): string {
   return d ? `${d}d ${h}h` : `${h}h ${pad(m)}m`;
 }
 
-/** "Daily reset in 7h 05m". The static HTML says "Daily reset" until the
- *  clock starts, so a page built hours ago never shows a stale time. */
+/** "NA reset in 7h 05m". The static HTML says "Daily reset" until the clock
+ *  and stored server region mount, so SSR never mismatches or shows stale time. */
 export function ResetChip({ className }: { className: string }) {
   const now = useNow(30_000);
-  const left = now ? nextDailyReset(SERVER_OFFSET, now).getTime() - now.getTime() : null;
-  return <span className={className}>{left === null ? "Daily reset" : `Daily reset in ${short(left)}`}</span>;
+  const { region, option, cycleRegion } = useServerRegion();
+  const ready = now !== null && region !== null;
+  const left = ready ? nextDailyReset(option.offsetHours, now).getTime() - now.getTime() : null;
+  return (
+    <button
+      type="button"
+      className={`${className} sh-focus`}
+      onClick={cycleRegion}
+      title={ready ? `Server: ${option.label}. Activate to switch server` : "Daily reset"}
+      aria-label={
+        left === null
+          ? "Daily reset. Activate to switch server"
+          : `Server: ${option.label}. Daily reset in ${short(left)}. Activate to switch server`
+      }
+    >
+      {left === null ? "Daily reset" : `${option.short} reset in ${short(left)}`}
+    </button>
+  );
 }
 
 /** Slides the phone bar away on scroll down, back on scroll up (the

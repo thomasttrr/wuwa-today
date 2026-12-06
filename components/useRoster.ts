@@ -1,59 +1,57 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
 import { parseRoster, ROSTER_KEY, serializeRoster, toggled } from "@/lib/roster";
 
+const listeners = new Set<() => void>();
+let unsaved: string | null | undefined;
+
+function readRaw(): string | null {
+  if (unsaved !== undefined) return unsaved;
+  try {
+    return window.localStorage.getItem(ROSTER_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function flipRoster(slug: string): void {
+  const next = serializeRoster(toggled(parseRoster(readRaw()), slug));
+  try {
+    window.localStorage.setItem(ROSTER_KEY, next);
+    unsaved = undefined;
+  } catch {
+    unsaved = next;
+  }
+  listeners.forEach((l) => l());
+}
+
+function subscribe(onChange: () => void) {
+  listeners.add(onChange);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === null || e.key === ROSTER_KEY) onChange();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(onChange);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+const serverSnapshot = (): undefined => undefined;
+
 /**
- * The visitor's roster (owned Resonators), used by /teams.
+ * The visitor's site-wide roster (owned Resonators), shared across /teams,
+ * /characters, /characters/[slug], /banners, and /echo-sets.
  *
- * - Restored after hydration, so the static HTML never depends on storage.
- * - Follows other tabs: a change saved in one tab shows up in the others.
- * - A toggle starts from the latest stored roster, not this tab's copy, so
- *   two open tabs can't overwrite each other's changes.
- * - Without storage (private mode, blocked) it still works for the visit.
+ * - Read via useSyncExternalStore so static HTML always starts empty and
+ *   changes sync instantaneously across components and browser tabs.
+ * - Keeps ROSTER_KEY ("wuwa-today:roster") so existing /teams saves carry over.
  */
-export default function useRoster(): [Set<string>, (slug: string) => void] {
-  const [owned, setOwned] = useState<Set<string>>(() => new Set());
-
-  useEffect(() => {
-    const read = () => {
-      try {
-        setOwned(parseRoster(window.localStorage.getItem(ROSTER_KEY)));
-      } catch {
-        // storage unavailable: roster stays session-only
-      }
-    };
-    // Post-hydration restore: the server render never reads localStorage.
-    read();
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === null || e.key === ROSTER_KEY) read();
-    };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, []);
-
-  const toggle = useCallback((slug: string) => {
-    try {
-      const stored = window.localStorage.getItem(ROSTER_KEY);
-      if (stored !== null) {
-        const next = toggled(parseRoster(stored), slug);
-        window.localStorage.setItem(ROSTER_KEY, serializeRoster(next));
-        setOwned(next);
-        return;
-      }
-    } catch {
-      // storage unavailable: fall through to this tab's copy
-    }
-    setOwned((prev) => {
-      const next = toggled(prev, slug);
-      try {
-        window.localStorage.setItem(ROSTER_KEY, serializeRoster(next));
-      } catch {
-        // storage unavailable: roster stays session-only
-      }
-      return next;
-    });
-  }, []);
-
-  return [owned, toggle];
+export default function useRoster(): [Set<string>, (slug: string) => void, boolean] {
+  const raw = useSyncExternalStore<string | null | undefined>(subscribe, readRaw, serverSnapshot);
+  const hydrated = raw !== undefined;
+  const owned = useMemo(() => parseRoster(raw ?? null), [raw]);
+  const toggle = useCallback((slug: string) => flipRoster(slug), []);
+  return [owned, toggle, hydrated];
 }

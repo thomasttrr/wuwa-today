@@ -21,6 +21,7 @@ import {
 import { hashId } from "@/lib/hash";
 import { HERO_KEY, readPick, type HeroChar, type HeroPhase } from "@/lib/hero";
 import type { QuestEvent } from "@/lib/quests";
+import type { EndgameCycles } from "@/lib/recurring";
 import type { RerunData, Run } from "@/lib/reruns";
 import { V4_PHASES } from "@/lib/v4-banners";
 import AffordCalc from "./AffordCalc";
@@ -49,7 +50,7 @@ export interface PickOne {
   name: string;
   startsAt: string;
   endsAt: string;
-  pool: { name: string; pickIf: string }[];
+  pool: { name: string; pickIf: string; slug: string | null; ifSlug: string | null; ifName: string | null }[];
 }
 
 /** The leak tab: its art and colour, from the leaked version’s first 5★. */
@@ -186,6 +187,8 @@ export default function BannersPage({
   leakBack,
   leakArt,
   reruns,
+  slugByName,
+  cycles,
   quests,
   version,
   buildNow,
@@ -199,6 +202,8 @@ export default function BannersPage({
   leakBack: Record<string, number>;
   leakArt: Record<string, Pick<HeroChar, "art" | "face">>;
   reruns: { data: RerunData; runs: Run[] };
+  slugByName: Record<string, string>;
+  cycles: EndgameCycles;
   quests: QuestEvent[];
   version: string;
   buildNow: number;
@@ -378,8 +383,8 @@ export default function BannersPage({
         </div>
 
         <WhoToPull cast={cast} phases={phases} version={version} now={now} />
-        <AffordCalc quests={quests} version={version} now={now} />
-        <RerunList phases={phases} rows={rows} pickOne={pickOne} reruns={reruns} next={next} now={now} />
+        <AffordCalc phases={phases} next={next} cycles={cycles} quests={quests} version={version} now={now} />
+        <RerunList phases={phases} rows={rows} pickOne={pickOne} reruns={reruns} slugByName={slugByName} next={next} now={now} />
       </div>
     </div>
   );

@@ -4,7 +4,9 @@ import JsonLd from "@/components/JsonLd";
 import BannersPage, { type FiveRow, type PhaseRows, type PickOne } from "@/components/banners/BannersPage";
 import { leakNext } from "@/lib/banners-page";
 import { farmHrefs } from "@/lib/prefarm";
+import teamsRaw from "@/data/teams.json";
 import { knownRuns, liveVersions, phaseNumberOf, RERUN_DATA } from "@/lib/banner-runs";
+import { characters, getCharacterByName } from "@/lib/characters";
 import { banners, bannerMeta, BUILD_NOW, nextVersion, nextVersionPending, questEvents, selectors } from "@/lib/data";
 import { buildHero, tileArtFor } from "@/lib/hero-data";
 import { backAfter, lastRuns, phaseNumber, type Run } from "@/lib/reruns";
@@ -59,9 +61,37 @@ export default function BannersRoute() {
     };
   });
 
+  const slugByName: Record<string, string> = {};
+  for (const c of characters) {
+    slugByName[c.name] = c.slug;
+    const short = shortName(c.name);
+    if (short !== c.name) slugByName[short] = c.slug;
+  }
+  const matchMentionedSlug = (text: string): { slug: string; name: string } | null => {
+    const low = text.toLowerCase();
+    for (const c of characters) {
+      if (low.includes(c.name.toLowerCase())) return { slug: c.slug, name: c.name };
+    }
+    return null;
+  };
+
   const sel = selectors.find((s) => s.kind === "resonator");
   const pickOne: PickOne | null = sel
-    ? { name: sel.name, startsAt: sel.startsAt, endsAt: sel.endsAt, pool: sel.pool.map((p) => ({ name: p.name, pickIf: p.pickIf ?? "" })) }
+    ? {
+        name: sel.name,
+        startsAt: sel.startsAt,
+        endsAt: sel.endsAt,
+        pool: sel.pool.map((p) => {
+          const hit = matchMentionedSlug(p.pickIf ?? "");
+          return {
+            name: p.name,
+            pickIf: p.pickIf ?? "",
+            slug: getCharacterByName(p.name)?.slug ?? slugByName[p.name] ?? null,
+            ifSlug: hit?.slug ?? null,
+            ifName: hit?.name ?? null,
+          };
+        }),
+      }
     : null;
 
   // The leaked 4.0 reruns: how long each will have waited.
@@ -88,6 +118,8 @@ export default function BannersRoute() {
         leakBack={leakBack}
         leakArt={leakArt}
         reruns={{ data, runs }}
+        slugByName={slugByName}
+        cycles={{ towerResetEnd: teamsRaw.tower.resetEnd, wastesResetEnd: teamsRaw.wastes.resetEnd }}
         quests={questEvents()}
         version={bannerMeta.version}
         buildNow={BUILD_NOW}

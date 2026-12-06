@@ -41,12 +41,13 @@ body.rs .cr-head h1 {
   body.rs .cr-head h1 { font-size: 40px; }
 }
 .cr-sub { margin-top: 12px; font-size: 17px; font-weight: 700; line-height: 1.4; }
-.cr-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 16px; }
+.cr-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
 .cr-chip {
   display: inline-flex;
   align-items: center;
+  min-height: 40px;
   gap: 5px;
-  padding: 5px 10px;
+  padding: 6px 11px;
   border: 2px solid var(--ink);
   border-radius: 999px;
   background: transparent;
@@ -60,6 +61,29 @@ body.rs .cr-head h1 {
 }
 .cr-chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .cr-chip:active { scale: 0.92; }
+.cr-roster-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+.cr-mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 14px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.cr-mark[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.cr-mark-hint { font-size: 13px; font-weight: 700; color: var(--ink); }
 .cr-dot {
   flex: none;
   width: 11px;
@@ -104,8 +128,43 @@ body.rs .cr-tier h2 {
 .cr-tier h2 span { flex: 1; min-width: 0; font-weight: 900; }
 .cr-tier h2 small { font-size: 13px; font-weight: 700; color: var(--grey-64); white-space: nowrap; }
 
-.cr-face { display: flex; flex-direction: column; gap: 6px; min-width: 0; transition: scale 120ms ease; }
+.cr-face { display: flex; flex-direction: column; gap: 6px; min-width: 0; transition: scale 120ms ease, opacity 160ms ease; }
 .cr-face:active { scale: 0.95; }
+.cr-face-btn { padding: 0; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.cr-face-dim { opacity: 0.42; }
+.cr-tick {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.cr-empty {
+  padding: 28px 18px;
+  margin-top: 20px;
+  border: 2px solid var(--grey-23);
+  border-radius: 20px;
+  text-align: center;
+}
+.cr-empty p { font-size: 15px; font-weight: 700; color: var(--grey-83); }
+.cr-empty-btn {
+  margin-top: 14px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+}
 .cr-sq {
   position: relative;
   display: block;
