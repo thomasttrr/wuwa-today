@@ -312,6 +312,7 @@ body.rs .rp-sec h2 + div > .rp-h3:first-child { padding-top: 18px; }
 }
 .rp-farm-prog { font-size: 14px; font-weight: 700; color: var(--grey-83); }
 .rp-farm-prog b { font-family: var(--font-display); font-weight: 400; font-size: 18px; color: var(--rc); }
+.rp-farm-note { margin: 8px 0 0; font-size: 13px; font-weight: 700; color: var(--grey-64); }
 .rp-farm-week {
   margin: 10px 0 0;
   padding: 6px 12px;

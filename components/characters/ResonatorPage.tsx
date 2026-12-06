@@ -12,7 +12,7 @@ import useNow from "@/components/useNow";
 import useRecurring from "@/components/useRecurring";
 import useRoster from "@/components/useRoster";
 import useServerRegion from "@/components/useServerRegion";
-import { farmingItemKey, weeklyBossNeed, weeklyBossRemaining } from "@/lib/farming-tracker";
+import { farmingItemKey, MAX_PINNED, weeklyBossNeed, weeklyBossRemaining } from "@/lib/farming-tracker";
 import { WEEKLY_BOSS_MAX, weeklyBossesUsed } from "@/lib/recurring";
 import { bannerLine, iconInitials, pullBadge, RP_SECTIONS } from "@/lib/resonator-page";
 import type { ResonatorProps } from "@/lib/resonator-props";
@@ -319,6 +319,11 @@ export default function ResonatorPage(p: ResonatorProps) {
                   <b>{farmDoneCount}</b> / {allFarmItems.length} materials done
                 </span>
               </div>
+              {!isPinned && farmState.pinned.length >= MAX_PINNED && (
+                <p className="rp-farm-note">
+                  {MAX_PINNED} of {MAX_PINNED} pinned on Home. Pinning replaces the oldest.
+                </p>
+              )}
               {weeklyEstimate && weeklyEstimate.remaining > 0 && (
                 <p className="rp-farm-week">Weekly boss bottleneck: {weeklyEstimate.label}</p>
               )}

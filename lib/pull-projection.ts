@@ -201,20 +201,19 @@ export function projectedIncome({
 }
 
 /**
- * Derive an estimated pull average strictly from Kuro's published 1.8%
- * consolidated 5-star rate (55.6 pulls/5-star, ~84 pulls/featured 5-star
- * with 50/50). Zero invented soft-pity curve numbers.
+ * Derive an estimated Resonator pull average strictly from Kuro's published
+ * 1.8% consolidated 5-star rate (55.6 pulls/5-star, ~84 pulls/featured 5-star
+ * with 50/50). Weapons are excluded because data/convene-rules.json publishes
+ * no weapon consolidated rate; zero numbers are invented.
  */
 export function estimatedAveragePulls(plan: AffordPlan): number {
   const i = plan.input;
   const resAvg = 1 / (RULES.resonator.consolidatedRate ?? 0.018); // ~55.56
-  const wpnAvg = 1 / (RULES.weapon.consolidatedRate ?? 0.018); // ~55.56
   const firstFive = Math.max(1, Math.min(RULES.resonator.hardPity - i.resonatorPity, resAvg - i.resonatorPity));
   // First copy: guaranteed takes 1 five-star; 50/50 averages 1.5 five-stars.
   const firstCopy = i.guaranteed ? firstFive : firstFive + 0.5 * resAvg;
   const extraCopies = Math.max(0, i.copies - 1) * (1.5 * resAvg);
-  const weaponPulls = i.weaponCopies > 0 ? wpnAvg : 0;
-  return Math.ceil(firstCopy + extraCopies + weaponPulls);
+  return Math.ceil(firstCopy + extraCopies);
 }
 
 /** Three-line outcome: guaranteed ceiling, 50/50 win ceiling, and 1.8% published average. */
@@ -260,7 +259,10 @@ export function affordOutcome(plan: AffordPlan, extraAstrite: number, isProjecte
   }
 
   const avg = estimatedAveragePulls(plan);
-  const averageLine = `Estimated average from Kuro’s 1.8% consolidated rate: about ${pullsWord(avg)}`;
+  const weaponCap = i.weaponCopies * RULES.weapon.hardPity;
+  const averageLine = weapon
+    ? `Estimated Resonator average from Kuro’s 1.8% rate: about ${pullsWord(avg)} (signature weapon up to ${pullsWord(weaponCap)} more, no published average)`
+    : `Estimated average from Kuro’s 1.8% consolidated rate: about ${pullsWord(avg)}`;
 
   return { title, sub, note, luckyLine, averageLine };
 }

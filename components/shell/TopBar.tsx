@@ -23,25 +23,33 @@ function short(ms: number): string {
 }
 
 /** "NA reset in 7h 05m". The static HTML says "Daily reset" until the clock
- *  and stored server region mount, so SSR never mismatches or shows stale time. */
-export function ResetChip({ className }: { className: string }) {
+ *  and stored server region mount, so SSR never mismatches or shows stale time.
+ *  In the top bar, tapping opens the Menu's labeled Game server picker instead
+ *  of silently changing server on an accidental tap. */
+export function ResetChip({ className, onOpenMenu }: { className: string; onOpenMenu?: () => void }) {
   const now = useNow(30_000);
-  const { region, option, cycleRegion } = useServerRegion();
+  const { region, option } = useServerRegion();
   const ready = now !== null && region !== null;
   const left = ready ? nextDailyReset(option.offsetHours, now).getTime() - now.getTime() : null;
+  const text = left === null ? "Daily reset" : `${option.short} reset in ${short(left)}`;
+
+  if (!onOpenMenu) {
+    return <span className={className}>{text}</span>;
+  }
+
   return (
     <button
       type="button"
       className={`${className} sh-focus`}
-      onClick={cycleRegion}
-      title={ready ? `Server: ${option.label}. Activate to switch server` : "Daily reset"}
+      onClick={onOpenMenu}
+      title={ready ? `Server: ${option.label}. Open menu to change server` : "Daily reset"}
       aria-label={
         left === null
-          ? "Daily reset. Activate to switch server"
-          : `Server: ${option.label}. Daily reset in ${short(left)}. Activate to switch server`
+          ? "Daily reset. Open menu to choose server"
+          : `Server: ${option.label}. Daily reset in ${short(left)}. Open menu to change server`
       }
     >
-      {left === null ? "Daily reset" : `${option.short} reset in ${short(left)}`}
+      {text}
     </button>
   );
 }
@@ -118,7 +126,7 @@ export default function TopBar({
       {band && <div className="sh-band" aria-hidden="true" />}
       <div className="sh-bar" data-hidden={hidden}>
         {onDock ? <Logo /> : <BackPill back={back} onBack={goBack} />}
-        <ResetChip className="sh-reset" />
+        <ResetChip className="sh-reset" onOpenMenu={onMenu} />
       </div>
 
       <header className="sh-desk">
@@ -142,7 +150,7 @@ export default function TopBar({
             {shortcut}
           </span>
         </a>
-        <ResetChip className="sh-reset sh-reset-desk" />
+        <ResetChip className="sh-reset sh-reset-desk" onOpenMenu={onMenu} />
       </header>
     </>
   );

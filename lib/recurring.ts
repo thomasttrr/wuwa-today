@@ -14,10 +14,12 @@ export interface EndgameCycles {
 }
 
 export interface RecurringState {
-  /** Map of item id -> exact epoch ms of the reset boundary it was completed for. */
+  /** Map of item id -> region-independent cycle reset date key ("YYYY-MM-DD"). */
+  doneKey: Record<string, string>;
+  /** Legacy epoch-ms storage kept read-compatible for saves created prior to cycle keys. */
   doneUntil: Record<string, number>;
   /** Weekly boss claims used in the current weekly window (0..3). */
-  bosses: { until: number; used: number } | null;
+  bosses: { key?: string; until?: number; used: number } | null;
 }
 
 export interface RecurringMeta {
@@ -57,7 +59,16 @@ export const RECURRING_ITEMS: readonly RecurringMeta[] = [
   },
 ];
 
-export const EMPTY_RECURRING: RecurringState = { doneUntil: {}, bosses: null };
+export const EMPTY_RECURRING: RecurringState = { doneKey: {}, doneUntil: {}, bosses: null };
+
+/** Format an epoch instant as YYYY-MM-DD in the given fixed server offset. */
+function serverDateKey(epochMs: number, offsetHours: number): string {
+  const d = new Date(epochMs + offsetHours * 3_600_000);
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(d.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
 
 /** Parse YYYY-MM-DD at 04:00 in the given fixed server offset (hours from UTC). */
 export function parseResetAnchor(dateStr: string, offsetHours: number): number {
@@ -68,29 +79,31 @@ export function parseResetAnchor(dateStr: string, offsetHours: number): number {
 }
 
 /**
- * Exact epoch ms of the current cycle's reset boundary for `id`.
- * Weekly resets are exact Monday 04:00 server time.
- * Tower / Wastes use confirmed dates from data/teams.json while `now < anchor`;
- * stepped-forward 28-day cycles past the anchor are flagged `estimated: true`
- * because Kuro has adjusted cycle lengths across major version boundaries.
+ * Exact epoch ms and region-independent calendar key ("YYYY-MM-DD") of the
+ * current cycle's reset boundary for `id`.
+ * Storing `key` instead of raw `until` keeps completed ticks intact if a
+ * player switches server region while the same cycle is still active.
  */
 export function cycleBoundary(
   id: RecurringId,
   cycles: EndgameCycles,
   now: number,
   offsetHours: number,
-): { until: number; estimated: boolean } {
+): { key: string; until: number; estimated: boolean } {
   if (id === "weekly-bosses" || id === "weekly-activity") {
-    return { until: nextWeeklyReset(offsetHours, new Date(now)).getTime(), estimated: false };
+    const until = nextWeeklyReset(offsetHours, new Date(now)).getTime();
+    return { key: serverDateKey(until, offsetHours), until, estimated: false };
   }
   const anchorStr = id === "tower" ? cycles.towerResetEnd : cycles.wastesResetEnd;
   const anchor = parseResetAnchor(anchorStr, offsetHours);
   if (!Number.isFinite(anchor)) {
-    return { until: nextWeeklyReset(offsetHours, new Date(now)).getTime(), estimated: true };
+    const until = nextWeeklyReset(offsetHours, new Date(now)).getTime();
+    return { key: serverDateKey(until, offsetHours), until, estimated: true };
   }
-  if (now < anchor) return { until: anchor, estimated: false };
+  if (now < anchor) return { key: serverDateKey(anchor, offsetHours), until: anchor, estimated: false };
   const steps = Math.floor((now - anchor) / CYCLE_MS) + 1;
-  return { until: anchor + steps * CYCLE_MS, estimated: true };
+  const until = anchor + steps * CYCLE_MS;
+  return { key: serverDateKey(until, offsetHours), until, estimated: true };
 }
 
 export function parseRecurring(raw: string | null): RecurringState {
@@ -98,6 +111,12 @@ export function parseRecurring(raw: string | null): RecurringState {
   try {
     const v = JSON.parse(raw) as Record<string, unknown>;
     if (!v || typeof v !== "object") return EMPTY_RECURRING;
+    const doneKey: Record<string, string> = {};
+    if (v.doneKey && typeof v.doneKey === "object") {
+      for (const [k, val] of Object.entries(v.doneKey as Record<string, unknown>)) {
+        if (typeof val === "string" && val.length > 0) doneKey[k] = val;
+      }
+    }
     const doneUntil: Record<string, number> = {};
     if (v.doneUntil && typeof v.doneUntil === "object") {
       for (const [k, val] of Object.entries(v.doneUntil as Record<string, unknown>)) {
@@ -107,18 +126,28 @@ export function parseRecurring(raw: string | null): RecurringState {
     let bosses: RecurringState["bosses"] = null;
     if (v.bosses && typeof v.bosses === "object") {
       const b = v.bosses as Record<string, unknown>;
-      if (typeof b.until === "number" && Number.isFinite(b.until) && typeof b.used === "number" && Number.isFinite(b.used)) {
-        bosses = { until: b.until, used: Math.max(0, Math.min(WEEKLY_BOSS_MAX, Math.floor(b.used))) };
+      const usedOk = typeof b.used === "number" && Number.isFinite(b.used);
+      const key = typeof b.key === "string" && b.key.length > 0 ? b.key : undefined;
+      const until = typeof b.until === "number" && Number.isFinite(b.until) ? b.until : undefined;
+      if (usedOk && (key || until !== undefined)) {
+        bosses = {
+          ...(key ? { key } : {}),
+          ...(until !== undefined ? { until } : {}),
+          used: Math.max(0, Math.min(WEEKLY_BOSS_MAX, Math.floor(b.used as number))),
+        };
       }
     }
-    return { doneUntil, bosses };
+    return { doneKey, doneUntil, bosses };
   } catch {
     return EMPTY_RECURRING;
   }
 }
 
 export function serializeRecurring(state: RecurringState): string {
-  return JSON.stringify(state);
+  return JSON.stringify({
+    doneKey: state.doneKey,
+    bosses: state.bosses ? { key: state.bosses.key, used: state.bosses.used } : null,
+  });
 }
 
 export function weeklyBossesUsed(
@@ -127,9 +156,10 @@ export function weeklyBossesUsed(
   now: number,
   offsetHours: number,
 ): number {
-  const { until } = cycleBoundary("weekly-bosses", cycles, now, offsetHours);
-  if (!state.bosses || state.bosses.until !== until) return 0;
-  return state.bosses.used;
+  const { key, until } = cycleBoundary("weekly-bosses", cycles, now, offsetHours);
+  if (!state.bosses) return 0;
+  if (state.bosses.key) return state.bosses.key === key ? state.bosses.used : 0;
+  return state.bosses.until === until ? state.bosses.used : 0;
 }
 
 export function isRecurringDone(
@@ -142,8 +172,8 @@ export function isRecurringDone(
   if (id === "weekly-bosses") {
     return weeklyBossesUsed(state, cycles, now, offsetHours) >= WEEKLY_BOSS_MAX;
   }
-  const { until } = cycleBoundary(id, cycles, now, offsetHours);
-  return state.doneUntil[id] === until;
+  const { key, until } = cycleBoundary(id, cycles, now, offsetHours);
+  return state.doneKey[id] === key || state.doneUntil[id] === until;
 }
 
 export function toggleRecurringItem(
@@ -154,11 +184,12 @@ export function toggleRecurringItem(
   offsetHours: number,
 ): string {
   const state = parseRecurring(raw);
-  const { until } = cycleBoundary(id, cycles, now, offsetHours);
-  const doneUntil = { ...state.doneUntil };
-  if (doneUntil[id] === until) delete doneUntil[id];
-  else doneUntil[id] = until;
-  return serializeRecurring({ ...state, doneUntil });
+  const { key, until } = cycleBoundary(id, cycles, now, offsetHours);
+  const doneKey = { ...state.doneKey };
+  const wasDone = doneKey[id] === key || state.doneUntil[id] === until;
+  if (wasDone) delete doneKey[id];
+  else doneKey[id] = key;
+  return serializeRecurring({ ...state, doneKey, doneUntil: {} });
 }
 
 /** Advance weekly boss claims: if `wrap` is true (single-button tap), 3 wraps back to 0. */
@@ -171,15 +202,15 @@ export function stepWeeklyBosses(
   wrap = true,
 ): string {
   const state = parseRecurring(raw);
-  const { until } = cycleBoundary("weekly-bosses", cycles, now, offsetHours);
-  const cur = state.bosses && state.bosses.until === until ? state.bosses.used : 0;
+  const { key } = cycleBoundary("weekly-bosses", cycles, now, offsetHours);
+  const cur = weeklyBossesUsed(state, cycles, now, offsetHours);
   let next = cur + delta;
   if (wrap) {
     next = ((next % (WEEKLY_BOSS_MAX + 1)) + (WEEKLY_BOSS_MAX + 1)) % (WEEKLY_BOSS_MAX + 1);
   } else {
     next = Math.max(0, Math.min(WEEKLY_BOSS_MAX, next));
   }
-  return serializeRecurring({ ...state, bosses: { until, used: next } });
+  return serializeRecurring({ ...state, bosses: { key, used: next } });
 }
 
 /** Unchecked Astrite remaining in the current weekly + endgame windows. */

@@ -1,9 +1,13 @@
-import type { RedeemCode } from "./data";
 import { codesLiveAt } from "./status";
 
 export const CLAIMED_CODES_KEY = "wuwa-today:codes-claimed";
 
-export type LiveCode = Pick<RedeemCode, "code" | "expiresAt" | "addedAt"> & { rewards?: string };
+export interface LiveCode {
+  code: string;
+  rewards?: string;
+  expiresAt: string | null;
+  addedAt?: string;
+}
 
 export function normalizeCode(code: string): string {
   return code.trim().toUpperCase();
@@ -27,7 +31,7 @@ export function toggleClaimedCode(raw: string | null, code: string): string {
   return JSON.stringify([...next]);
 }
 
-function sortCodes<T extends Pick<RedeemCode, "expiresAt" | "addedAt">>(list: T[]): T[] {
+function sortCodes<T extends Pick<LiveCode, "expiresAt" | "addedAt">>(list: T[]): T[] {
   return [...list].sort((a, b) => {
     const aExp = a.expiresAt ? Date.parse(a.expiresAt) : Infinity;
     const bExp = b.expiresAt ? Date.parse(b.expiresAt) : Infinity;
@@ -41,7 +45,7 @@ function sortCodes<T extends Pick<RedeemCode, "expiresAt" | "addedAt">>(list: T[
  * Timed codes sort soonest-expiry-first so 24-hour livestream drops always
  * sit above standing no-expiry codes like WUTHERINGGIFT.
  */
-export function partitionLiveCodes<T extends Pick<RedeemCode, "code" | "expiresAt" | "addedAt">>(
+export function partitionLiveCodes<T extends Pick<LiveCode, "code" | "expiresAt" | "addedAt">>(
   codes: readonly T[],
   claimed: ReadonlySet<string>,
   now: number,

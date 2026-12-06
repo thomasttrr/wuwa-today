@@ -51,6 +51,23 @@ describe("recurring resets", () => {
     expect(recurringAstriteLeft(parseRecurring(saved), CYCLES, afterReset, 8)).toBe(1760);
   });
 
+  it("preserves completed ticks and weekly boss claims when switching server regions within the same cycle", () => {
+    // Sun Dec 6 2026 12:00 UTC: before Monday Dec 7 04:00 on America (-5), Europe (+1), and Asia (+8).
+    const now = Date.parse("2026-12-06T12:00:00Z");
+    let raw: string | null = null;
+    raw = toggleRecurringItem(raw, "weekly-activity", CYCLES, now, -5);
+    raw = toggleRecurringItem(raw, "tower", CYCLES, now, -5);
+    raw = stepWeeklyBosses(raw, 2, CYCLES, now, -5, false);
+
+    // Switching from NA (-5) to EU (+1) or Asia (+8) keeps every tick intact.
+    const state = parseRecurring(raw);
+    for (const offset of [-5, 1, 8]) {
+      expect(isRecurringDone(state, "weekly-activity", CYCLES, now, offset)).toBe(true);
+      expect(isRecurringDone(state, "tower", CYCLES, now, offset)).toBe(true);
+      expect(weeklyBossesUsed(state, CYCLES, now, offset)).toBe(2);
+    }
+  });
+
   it("steps weekly bosses 0 -> 1 -> 2 -> 3 -> 0 and resets after Monday 04:00", () => {
     const before = Date.parse("2026-12-06T12:00:00Z");
     let raw: string | null = null;

@@ -101,6 +101,15 @@ describe("pull-projection", () => {
     expect(affordOutcome(guaranteed, 0, false).luckyLine).toBeNull();
   });
 
+  it("never invents a weapon consolidated rate when signature weapon is enabled", () => {
+    const withWeapon = basePlan({ input: { ...DEFAULT_INPUT, copies: 1, weaponCopies: 1 } });
+    // Average stays strictly the Resonator 1.8% rate (~84), not a fabricated weapon average.
+    expect(estimatedAveragePulls(withWeapon)).toBe(84);
+    const out = affordOutcome(withWeapon, 0, false);
+    expect(out.averageLine).toContain("about 84 pulls");
+    expect(out.averageLine).toContain("signature weapon up to 80 pulls more, no published average");
+  });
+
   it("labels projected verdicts explicitly as estimated", () => {
     const p = basePlan({ input: { ...DEFAULT_INPUT, copies: 1, guaranteed: true, astrite: 12_800, weaponCopies: 0 } });
     expect(affordOutcome(p, 1600, true).title).toBe("Covered, with 10 pulls to spare (estimated)");

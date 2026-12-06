@@ -5,7 +5,7 @@ import { CodeTile } from "@/components/HomeCodes";
 import SplitIndex from "@/components/shell/SplitIndex";
 import { barHeight } from "@/components/shell/useScrollSpy";
 import useNow from "@/components/useNow";
-import type { RedeemCode } from "@/lib/data";
+import type { LiveCode } from "@/lib/codes-claimed";
 import {
   agoLabel,
   hashTarget,
@@ -70,7 +70,7 @@ export default function NewsPage({
   buildNow: number;
   /** When the current version began (its first banner phase), if known. */
   startedAt: string | null;
-  codes: (Pick<RedeemCode, "code" | "expiresAt" | "addedAt"> & { rewards?: string })[];
+  codes: LiveCode[];
 }) {
   const clock = useNow(60_000);
   const now = clock?.getTime() ?? buildNow;

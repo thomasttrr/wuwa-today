@@ -5,7 +5,7 @@ import { CodeTile } from "@/components/HomeCodes";
 import NewPill from "@/components/news/NewPill";
 import NewsRow from "@/components/news/NewsRow";
 import useNow from "@/components/useNow";
-import type { RedeemCode } from "@/lib/data";
+import type { LiveCode } from "@/lib/codes-claimed";
 import type { NewsItem } from "@/lib/news";
 import type { QuestEvent } from "@/lib/quests";
 import type { EndgameCycles } from "@/lib/recurring";
@@ -62,7 +62,7 @@ export default function HomeFeed({
   /** Every item's id and publishedAt, for the "N new" pill. */
   newsSeen: Pick<NewsItem, "id" | "publishedAt">[];
   quests: QuestEvent[];
-  codes: (Pick<RedeemCode, "code" | "expiresAt" | "addedAt"> & { rewards?: string })[];
+  codes: LiveCode[];
   cycles: EndgameCycles;
   version: string;
   buildNow: number;
@@ -95,16 +95,16 @@ export default function HomeFeed({
         </section>
       )}
 
-      <WaveplateBar />
-
-      <RecurringResets cycles={cycles} buildNow={buildNow} />
-
       <QuestLog
         events={quests}
         version={version}
         buildNow={buildNow}
         next={ticker.nextVersion?.launchAt ? { version: ticker.nextVersion.version, at: Date.parse(ticker.nextVersion.launchAt) } : null}
       />
+
+      <WaveplateBar />
+
+      <RecurringResets cycles={cycles} buildNow={buildNow} />
 
       <section className="hf-sec hf-guides" aria-labelledby="guides">
         <h2 id="guides" className="hf-h2">
