@@ -1454,3 +1454,13 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   Lily_Full_Sprite.png (1308x1909, trimmed to 1117x1847), the same
   source as every other render. focusX 0.586, focusY 0.114 measured
   on the new art.
+
+## Anna render upgraded to Tom's high-resolution copy (2026-12-06)
+
+- Replaced the 466x688 GamsGo mirror with a 1536x2736 copy of the
+  same sprite supplied by Tom. It arrived on a white background; the
+  background was removed locally with the ISNet anime segmentation
+  model (skytnt/anime-seg) after plain white-keying left pockets in
+  her hair. Mirrored as anna-1400.webp + anna-800.webp (WebP q82).
+  focusX 0.505-ish measured on the cutout (see renders.json).
+  Swap in the wiki Full Sprite when it posts, as planned.
