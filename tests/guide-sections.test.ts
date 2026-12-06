@@ -43,8 +43,8 @@ const between = (a: string, b: string) => leaksHtml.split(`id="${a}"`)[1].split(
 describe("a claims section", () => {
   it("draws each claim with News' evidence chip and its strength bars", () => {
     const anna = between("anna", "lucille");
-    expect(count(anna, 'class="ev-tag')).toBe(11);
-    expect(count(anna, 'class="ev-bars"')).toBe(11);
+    expect(count(anna, 'class="ev-tag')).toBe(12);
+    expect(count(anna, 'class="ev-bars"')).toBe(12);
   });
 
   it("covers the one spoiler image with a solid button until it is tapped", () => {

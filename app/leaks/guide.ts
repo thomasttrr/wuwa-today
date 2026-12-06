@@ -47,6 +47,11 @@ const ANNA: GuideClaim[] = [
   },
   {
     tag: "Datamined",
+    lead: "Her kit changed in the 4.0.0+2 beta build.",
+    text: "Nanoka's database diff between the 4.0.0 and 4.0.0+2 builds (December 5): a new Basic Attack, Crescent Moon Waltz, with damage and interruption immunity while casting; her base Resonance Skill now stagnates enemies, and Voracity: Thorncage stagnates and pulls them in; a new Forte response, Bloom of Voracity, deals Fusion Tune Concord damage that ignores defense and strips a stack of Tune Concord: Interfered. Her Bloodbathed state and Outro buffs now last 16 seconds, up from 14. Her second chain's Tune Break boost rose, its cap up from 40 to 60, and her sixth chain now grants 25% All DMG Amplification for 16 seconds. Beta text; subject to change.",
+  },
+  {
+    tag: "Datamined",
     lead: "Her signature weapon: “Nightmare's Desire.”",
     text: "The beta weapon card (Nanako, November 28) shows a 5-star Rectifier at Attack 588 and 24.3% Crit Rate; a weapon-menu screenshot the same morning read the Attack as 587, so one digit is unsettled. Its effect pays Fusion DMG Bonus and a team damage buff when the wielder inflicts Tune Concord – Shifting or Tune Rupture – Shifting: Anna's two modes.",
   },
@@ -107,6 +112,11 @@ const LUCIELLE: GuideClaim[] = [
     tag: "Single leak",
     lead: "Her Resonance Chain is out, S1 to S6.",
     text: "Nanako's beta cards (November 28): Quick-Draw Duel, Mind and Heart, A Watch at Storm's End, Beyond the Sunset, Unspoken Understanding, and What I Believe In. Her sixth chain raises her Liberation's damage multiplier by 40% and scales its Crit DMG with her Energy Regen; her third chain has her lose HP in bursts (the cost her healing kit runs on) and names her dog: it speaks of restoring “Moby Jr.'s Watch.” Beta text; subject to change.",
+  },
+  {
+    tag: "Datamined",
+    lead: "Her kit changed in the 4.0.0+2 beta build.",
+    text: "Nanoka's database diff between the 4.0.0 and 4.0.0+2 builds (December 5): her Heavy Attack, Rod Technique, now costs 20 stamina, up from 10; her Resonance Skill restores 20 Concerto, up from 10, and its cooldown fell from 20 seconds to 16. Her first chain's Quick Draw: Perfect finisher now deals 1450% Spectro damage, up from 720%, counts as Tune Rupture damage instead of Tune Concord, and is unaffected by Off-Tune Level. Her fourth chain gained an effect: Tune Rupture damage from Quick-Draw Duel rises 30%, and defeating a target with it grants Quick Charge, twice per battle at most. Beta text; subject to change.",
   },
   {
     tag: "Datamined",
@@ -215,6 +225,11 @@ const REGION: GuideClaim[] = [
     tag: "Repeated leak",
     lead: "The 4.0 beta is live.",
     text: "WuWa Universe announced “BETA 4.0 IS OUT” on X (November 28), and Seele's test-server content started landing the same morning. Everything in it is a test build: names, numbers and content can all change before the December 22 launch.",
+  },
+  {
+    tag: "Single leak",
+    lead: "The beta database moved to 4.0.0+2.",
+    text: "A Nanako CC post relayed by the WuWa News aggregator (December 5) lists the updated build's contents: Anna, Lucielle, Old Fang, Meow and Nightmare's Desire, all already recorded on this page, plus one name not seen before, “Projection: Ocean's Gift.” What it is, weapon, Echo or something else, the post does not say. The same update carried the Anna and Lucielle kit changes recorded in their sections above.",
   },
   {
     tag: "Single leak",

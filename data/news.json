@@ -5,6 +5,31 @@
   },
   "items": [
     {
+      "id": "2026-12-05-v40-beta-plus2",
+      "kind": "leak",
+      "tag": "Datamined",
+      "publishedAt": "2026-12-05T21:24:00+08:00",
+      "timeKnown": true,
+      "headline": "Version 4.0 beta updated: Anna and Lucielle kits changed",
+      "body": "The 4.0 closed beta database moved to build 4.0.0+2. Nanoka's data shows changes to Anna's and Lucielle's kits, and the update names a new item, Projection: Ocean's Gift. Beta numbers often change again before launch.",
+      "spoiler": true,
+      "sources": [
+        {
+          "name": "Nanoka, via WuWa News",
+          "url": "https://t.me/s/waves_wuthering?after=13899"
+        },
+        {
+          "name": "Nanako CC, via WuWa News",
+          "url": "https://t.me/waves_wuthering/13899"
+        }
+      ],
+      "characters": [
+        "anna",
+        "lucielle"
+      ],
+      "link": "/leaks"
+    },
+    {
       "id": "2026-12-03-v40-broadcast",
       "kind": "notice",
       "tag": "Official",

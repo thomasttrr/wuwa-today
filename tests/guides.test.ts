@@ -227,10 +227,10 @@ describe("the Leaks guide", () => {
       ["sources", "rows"],
     ]);
   });
-  it("keeps every claim from the old page: its 67 Claims and its 11 cast rows", () => {
+  it("keeps every claim from the old page: its 70 Claims and its 11 cast rows", () => {
     const n = (id: string) => section(leaks, id, "claims").claims.length;
-    expect([n("anna"), n("lucille"), n("region")]).toEqual([11, 15, 41]);
-    expect(n("anna") + n("lucille") + n("region")).toBe(67);
+    expect([n("anna"), n("lucille"), n("region")]).toEqual([12, 16, 42]);
+    expect(n("anna") + n("lucille") + n("region")).toBe(70);
     expect(n("cast-claims")).toBe(11);
   });
   it("keeps the fan illustration behind its spoiler cover and the official art uncovered", () => {

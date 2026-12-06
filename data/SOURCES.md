@@ -1400,3 +1400,19 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   (Nov 9 to Dec 7) effects for all three towers and on the headline
   teams (Jingran/Iuno/Shorekeeper, Zani/Phoebe, Hiyuki Glacio,
   Hsin/Suoming Unison).
+
+## 2026-12-05 — 4.0.0+2 beta update published to /leaks (Tom approved all three)
+
+- New claim in The region and the systems: the beta database moved to
+  4.0.0+2 (Nanako CC via WuWa News aggregator post #13899, Dec 5 2026),
+  naming one new item, Projection: Ocean's Gift (type unstated).
+- New Datamined claims in the Anna and Lucielle files: Nanoka's kit diff
+  between the 4.0.0 and 4.0.0+2 builds (aggregator posts after #13899,
+  read Dec 5 2026). Anna: Crescent Moon Waltz added, Thorncage stagnate
+  and pull, Bloom of Voracity Forte response, Bloodbathed and Outro 16s,
+  S2 cap 40 to 60, S6 25% All DMG Amplification. Lucielle: Rod Technique
+  stamina 10 to 20, Skill Concerto 10 to 20 and cooldown 20s to 16s, S1
+  finisher 720% to 1450% and now Tune Rupture, new S4 Quick Charge
+  effect.
+- News item 2026-12-05-v40-beta-plus2 added the same run, per the
+  standing rule that approved leaks get a news item with the publish.
