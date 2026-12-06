@@ -30,6 +30,8 @@ export interface HeroArt {
   tx: number;
   ty: number;
   tw: number;
+  /** Head x position in the full render, 0..1 (for object-position on Banners & Version). */
+  fx?: number;
 }
 
 export interface HeroChar {

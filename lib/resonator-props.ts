@@ -24,7 +24,7 @@ export interface ResonatorProps {
   color: string;
   meta: string;
   tier: { text: string; href: string };
-  art: { src: string; srcSet: string; w: number; h: number } | null;
+  art: { src: string; srcSet: string; w: number; h: number; fx: number } | null;
   face: string;
   size: { phone: number; desk: number };
   /** Set when Kuro hasn't released them: the page shows this instead of a build. */
@@ -179,7 +179,7 @@ export function resonatorProps(slug: string): ResonatorProps | null {
     color: elementColor(element),
     meta: `${element}, ${weapon_type}, ${rarity}★${role === "Unannounced" ? ", role not announced yet" : ` ${role.charAt(0).toLowerCase()}${role.slice(1)}`}`,
     tier: { text: tier ? `${tier} tier` : "Not ranked yet", href: `/characters#${tierId(tier)}` },
-    art: render ? { src: render.src, srcSet: render.srcSet, w: render.w, h: render.h } : null,
+    art: render ? { src: render.src, srcSet: render.srcSet, w: render.w, h: render.h, fx: render.fx } : null,
     face: `/images/chars/${slug}.webp`,
     size: headSize(name),
     thin: thin ? `Kuro hasn’t released ${name} yet, so there’s no build to show. Builds, teams and farming come after launch.` : null,

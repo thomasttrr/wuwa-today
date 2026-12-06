@@ -73,6 +73,8 @@ export interface FullRender {
   h: number;
   /** Head x position, 0..1. */
   fx: number;
+  /** Head y position, 0..1. */
+  fy?: number;
   /** Home hero framing, when renders.json sets one. */
   hero?: HeroFrame;
 }
@@ -91,6 +93,7 @@ export function fullRender(slug: string | null | undefined): FullRender | null {
     w: big.w,
     h: big.h,
     fx: r.focusX ?? 0.5,
+    fy: r.focusY ?? 0.18,
     ...(r.hero ? { hero: r.hero } : {}),
   };
 }

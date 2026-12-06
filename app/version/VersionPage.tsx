@@ -81,6 +81,7 @@ function LeadStage({ lead, color }: { lead: Lead; color: string }) {
             src={lead.art.src}
             srcSet={lead.art.srcSet}
             sizes="(min-width: 1024px) 360px, 0px"
+            style={{ "--art-fx": `${Math.round((lead.art.fx ?? 0.54) * 100)}%` } as CSSProperties}
             alt=""
             loading="lazy"
             decoding="async"

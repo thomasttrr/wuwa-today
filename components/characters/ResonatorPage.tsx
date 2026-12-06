@@ -107,9 +107,10 @@ export default function ResonatorPage(p: ResonatorProps) {
               className="rp-art"
               src={p.art.src}
               srcSet={p.art.srcSet}
-              sizes="(min-width: 1024px) 480px, 380px"
+              sizes="(min-width: 1024px) 720px, 420px"
               width={p.art.w}
               height={p.art.h}
+              style={{ "--fx": p.art.fx } as CSSProperties}
               alt=""
               fetchPriority="high"
               draggable={false}

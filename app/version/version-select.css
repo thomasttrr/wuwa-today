@@ -17,7 +17,7 @@
   color: var(--ink);
 }
 .vr-spot-art { display: block; height: 380px; }
-.vr-spot-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.vr-spot-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--art-fx, 50%) 12%; }
 body.rs .vr-spot-name {
   position: absolute;
   left: 16px;
@@ -189,6 +189,7 @@ body.rs .vr-drip-art { display: block; overflow: hidden; border-radius: 20px; bo
     position: relative;
     min-height: 160px;
     margin-right: -36px;
+    margin-bottom: -12px;
     overflow: hidden;
     pointer-events: none;
   }
@@ -199,7 +200,7 @@ body.rs .vr-drip-art { display: block; overflow: hidden; border-radius: 20px; bo
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 54% 6%;
+    object-position: var(--art-fx, 54%) 6%;
     user-select: none;
   }
   .vr .vr-sq {
@@ -229,7 +230,7 @@ body.rs .vr-drip-art { display: block; overflow: hidden; border-radius: 20px; bo
   .vr .rail .rail-tab { padding: 6px 9px 7px; gap: 2px; }
   .vr .rail-name { font-size: 16px; }
   .vr .vr-stage { min-height: 128px; margin-top: 8px; gap: 12px; }
-  .vr .vr-art { min-height: 128px; margin-right: -32px; }
+  .vr .vr-art { min-height: 128px; margin-right: -32px; margin-bottom: -8px; }
   .vr-stage-info { gap: 4px; padding: 2px 0; }
   .vr-stage-name { font-size: 24px; }
   .vr-stage-meta { font-size: 13px; }
@@ -249,7 +250,7 @@ body.rs .vr-drip-art { display: block; overflow: hidden; border-radius: 20px; bo
   .vr .rail .rail-tab { padding: 5px 8px 6px; gap: 1px; }
   .vr .rail-name { font-size: 15px; }
   .vr .vr-stage { min-height: 112px; margin-top: 6px; gap: 10px; }
-  .vr .vr-art { min-height: 112px; margin-right: -28px; }
+  .vr .vr-art { min-height: 112px; margin-right: -28px; margin-bottom: -6px; }
   .vr .vr-sq { width: 120px; border-radius: 20px; }
   .vr-stage-info { gap: 3px; padding: 0; }
   .vr-stage-tag, .vr-stage-tier { padding: 1px 8px; font-size: 11px; }

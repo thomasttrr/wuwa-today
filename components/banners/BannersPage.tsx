@@ -153,6 +153,7 @@ function FeaturedStage({
             src={art.art.src}
             srcSet={art.art.srcSet}
             sizes="(min-width: 1024px) 360px, 0px"
+            style={{ "--art-fx": `${Math.round((art.art.fx ?? 0.54) * 100)}%` } as React.CSSProperties}
             alt=""
             loading="lazy"
             decoding="async"

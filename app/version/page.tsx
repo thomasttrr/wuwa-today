@@ -29,6 +29,7 @@ import {
   newcomerGuide,
   renderSrc,
   renderSrcSet,
+  renderFx,
   launchRow,
   LIVE_INDEX,
 } from "./live-data";
@@ -76,6 +77,7 @@ function Live() {
                   src={renderSrc}
                   srcSet={renderSrcSet}
                   sizes="(max-width: 1023px) 92vw, 560px"
+                  style={{ "--art-fx": `${Math.round(renderFx * 100)}%` } as CSSProperties}
                   alt={`${newcomer.name}, the new 5-star Resonator in Version ${V}`}
                   loading="lazy"
                   decoding="async"

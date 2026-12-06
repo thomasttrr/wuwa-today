@@ -76,11 +76,12 @@ export const newcomerWeapon = newcomerBanner?.weapons.find((w) => w.featuredFor 
 export const newcomerGuide = newcomer ? getPrefarmGuide(newcomer.slug) : undefined;
 
 /* The newcomer's full render, every size we have. */
-export type RenderSizes = Record<string, { sizes: { file: string; w: number }[] }>;
+export type RenderSizes = Record<string, { sizes: { file: string; w: number }[]; focusX?: number }>;
 export const render = newcomer ? (rendersData.renders as RenderSizes)[newcomer.slug] : undefined;
 export const renderSizes = render ? [...render.sizes].sort((a, b) => a.w - b.w) : [];
 export const renderSrc = renderSizes[renderSizes.length - 1]?.file;
 export const renderSrcSet = renderSizes.map((s) => `${s.file} ${s.w}w`).join(", ");
+export const renderFx = render?.focusX ?? 0.5;
 
 export const launchRow = nextLaunchRow(NEXT, VERSION_PREVIEWS);
 

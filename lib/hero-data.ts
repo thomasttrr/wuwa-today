@@ -31,7 +31,7 @@ function heroArt(render: FullRender | null): HeroArt | null {
     tx: -60,
     ty: 0,
   };
-  return { src: render.src, srcSet: render.srcSet, tileSrcSet: render.thumbSrcSet, ...frame };
+  return { src: render.src, srcSet: render.srcSet, tileSrcSet: render.thumbSrcSet, fx: render.fx, ...frame };
 }
 
 /** Whether a "/images/…" path exists in public/. */
