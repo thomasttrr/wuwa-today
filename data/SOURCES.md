@@ -1416,3 +1416,22 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   effect.
 - News item 2026-12-05-v40-beta-plus2 added the same run, per the
   standing rule that approved leaks get a news item with the publish.
+
+## Rover full render + Anna/Lucielle sprite check (2026-12-06)
+
+- The four Rover pages (spectro/havoc/aero/electro-rover) now use the
+  wiki's Rover_1.png: the official full-body pair art, transparent,
+  1079x1033, mirrored as rover-1033.webp + rover-800.webp (WebP q82,
+  downscales only) with thumbs regenerated. It replaces the 610x840
+  waist-up crop Tom supplied on 2026-11-05 (kept in git history).
+  focusX 0.60 sits between the two faces (male 0.29, female 0.72,
+  measured on the file) so both stay in frame at phone and desktop
+  widths. Source:
+  https://static.wikia.nocookie.net/wutheringwaves/images/7/70/Rover_1.png/revision/latest?cb=20240420140302
+- Anna and Lucielle still have no full sprite anywhere official: their
+  Wuthering Waves Wiki gallery "Full Sprite" slots are empty upload
+  placeholders (checked 2026-12-06; Anna has 21 wiki files, Lucielle 6,
+  none a sprite). The only full art Kuro has published is the splash
+  scene art, which is a painted scene, not a sprite. Their pages keep
+  the official portrait until the sprites post, expected around the
+  December 22 launch; wire them the same way then.

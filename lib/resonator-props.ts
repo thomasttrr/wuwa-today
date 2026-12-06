@@ -78,7 +78,10 @@ function common() {
   const tiers = new Map<string, string>();
   for (const c of buildTierModel().chars) if (c.ours) tiers.set(c.slug, c.ours.tier);
   // A render whose largest file belongs to several Resonators is a group
-  // shot (the Rovers' pair), not this one's art.
+  // shot, not this one's art. The four Rovers are the exception: their
+  // pages are one Resonator in four elements, and the pair art is that
+  // Resonator (both Rovers, as in the game's own icon), so it runs as
+  // their page art like any solo render (Tom, 2026-12-06).
   const owners = new Map<string, string[]>();
   for (const slug of characterSlugs()) {
     const r = fullRender(slug);
@@ -86,7 +89,11 @@ function common() {
     const big = r.srcSet.split(", ").at(-1)!.split(" ")[0];
     owners.set(big, [...(owners.get(big) ?? []), slug]);
   }
-  const sharedArt = new Set([...owners.values()].filter((s) => s.length > 1).flat());
+  const sharedArt = new Set(
+    [...owners.values()]
+      .filter((s) => s.length > 1 && !s.every((slug) => slug.endsWith("-rover")))
+      .flat(),
+  );
   shared = { cast: castRuns(), last, tiers, sharedArt, leaking: leakNext(nextVersion, nextVersionPending) !== null };
   return shared;
 }

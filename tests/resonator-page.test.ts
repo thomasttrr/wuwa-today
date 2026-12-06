@@ -202,9 +202,9 @@ describe("materialTiers", () => {
     expect(gaps).toEqual([]);
   });
 
-  it("gives the Rovers no art, since their render is a shared pair", () => {
+  it("gives the Rovers their pair render as art, since the pair is the one Resonator", () => {
     for (const slug of ["aero-rover", "electro-rover", "havoc-rover", "spectro-rover"]) {
-      expect(resonatorProps(slug)!.art).toBeNull();
+      expect(resonatorProps(slug)!.art).not.toBeNull();
     }
     expect(resonatorProps("hsin")!.art).not.toBeNull();
   });
