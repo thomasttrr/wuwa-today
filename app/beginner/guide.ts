@@ -63,7 +63,7 @@ export const guide: Guide = {
             { value: "UL 15", unit: "milestone", astrite: 400, rest: "Lustrous Tide ×5. Keep pushing the main story." },
             { value: "UL 25", unit: "milestone", astrite: 0, rest: "Lustrous Tide ×15, Crystal Solvent ×2. Hold the Solvent for now (see [Mistakes](/beginner#mistakes))." },
             { value: "UL 35", unit: "milestone", astrite: 0, rest: "Lustrous Tide ×15, Crystal Solvent ×4. Still too early to spend on refills." },
-            { value: "UL 45", unit: "Winter Brume", astrite: 1000, rest: "a 5★ weapon selector: a free 5★ weapon, once per account." },
+            { value: "UL 45", unit: "Winter Brume", astrite: 1000, rest: "A 5★ weapon selector: a free 5★ weapon, once per account." },
           ],
         },
         {
@@ -237,7 +237,7 @@ export const guide: Guide = {
         },
         {
           lead: "One carry, one support, one healer",
-          text: "Feed your limited materials to those three. Levelling a fourth or fifth Resonator early starves the core team.",
+          text: "Feed your limited materials to those three. Leveling a fourth or fifth Resonator early starves the core team.",
         },
         {
           lead: "Use Beginner's Choice to fill a gap",
@@ -259,7 +259,7 @@ export const guide: Guide = {
           text: "It gives the same 5★s as Beginner's Choice, slowly, with no featured Resonator to work toward. Instead, save Astrite and Lustrous Tides for limited character Convenes: limited Resonators return only on reruns, and standard ones never leave.",
         },
         {
-          lead: "Levelling every character",
+          lead: "Leveling every character",
           text: "Materials are scarce early, and spreading them across six or seven Resonators leaves a bench of half-built units. Instead, pick one core team (carry, sub-DPS, healer) and invest only in those three until they're stable.",
         },
         {

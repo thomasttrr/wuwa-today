@@ -33,7 +33,7 @@ const ANNA: GuideClaim[] = [
   {
     tag: "Datamined",
     lead: "Her model files circulate three ways.",
-    text: "encore.moe (the database mirroring the 4.0 beta client) offers a “3D Model Download” for Anna: a .zip of about 30 MB (mesh, textures, materials, animations, props; the format inside is not labelled). A Garry's Mod playermodel port is on Steam Workshop (SheepyLord, November 10, 81 MB, model credited to Kuro, previews matching the datamined renders). A GitHub PMX/FBX set (Phoshco, November 10) has no provenance and reads as fan-made, as does a Blender recreation (qiqi3d, DeviantArt). Recorded here, never hosted: model files are not hosted on this site.",
+    text: "encore.moe (the database mirroring the 4.0 beta client) offers a “3D Model Download” for Anna: a .zip of about 30 MB (mesh, textures, materials, animations, props; the format inside is not labeled). A Garry's Mod playermodel port is on Steam Workshop (SheepyLord, November 10, 81 MB, model credited to Kuro, previews matching the datamined renders). A GitHub PMX/FBX set (Phoshco, November 10) has no provenance and reads as fan-made, as does a Blender recreation (qiqi3d, DeviantArt). Recorded here, never hosted: model files are not hosted on this site.",
   },
   {
     tag: "Single leak",
@@ -126,7 +126,7 @@ const LUCIELLE: GuideClaim[] = [
   {
     tag: "Datamined",
     lead: "Her model files circulate two ways.",
-    text: "encore.moe offers the same “3D Model Download” for Lucielle: a .zip of about 30 MB (mesh, textures, materials, animations, props; format inside not labelled). A GitHub PMX set (Phoshco, November 29) has no provenance and reads as fan-made; it was updated on December 3 with new textures and a usage note crediting the model to World's Song. Recorded here, not hosted: model files are not hosted on this site.",
+    text: "encore.moe offers the same “3D Model Download” for Lucielle: a .zip of about 30 MB (mesh, textures, materials, animations, props; format inside not labeled). A GitHub PMX set (Phoshco, November 29) has no provenance and reads as fan-made; it was updated on December 3 with new textures and a usage note crediting the model to World's Song. Recorded here, not hosted: model files are not hosted on this site.",
   },
   {
     tag: "Single leak",
@@ -169,7 +169,7 @@ const REGION: GuideClaim[] = [
   {
     tag: "Datamined",
     lead: "A flying vehicle sits in the game files",
-    text: ", labelled as Anna's flying car. Whether it becomes a summonable exploration tool, a story vehicle, or a transit network is unknown: every region so far has shipped its own way of getting around.",
+    text: ", labeled as Anna's flying car. Whether it becomes a summonable exploration tool, a story vehicle, or a transit network is unknown: every region so far has shipped its own way of getting around.",
   },
   {
     tag: "Single leak",
@@ -511,7 +511,7 @@ const SOURCES: GuideRow[] = [
   },
   {
     lead: "The images",
-    text: "The art on this page is Kuro's official November 17 drip and card art, uncovered and labelled official. The one exception is the VFX-skins illustration in the wider cast: fan art by Ima Dei Tup, shared via Riju's November 16 post, credited to the artist and kept behind its spoiler cover.",
+    text: "The art on this page is Kuro's official November 17 drip and card art, uncovered and labeled official. The one exception is the VFX-skins illustration in the wider cast: fan art by Ima Dei Tup, shared via Riju's November 16 post, credited to the artist and kept behind its spoiler cover.",
   },
   {
     lead: "The retired leak images",

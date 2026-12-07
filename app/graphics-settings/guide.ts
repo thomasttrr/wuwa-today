@@ -55,7 +55,7 @@ export const guide: Guide = {
         {
           lead: "Graphics Quality: Performance or Quality",
           tag: "PS5 Pro, Xbox Series X",
-          text: "A choice under Settings, Graphics, Graphics Quality: Performance favours a smoother game, Quality a sharper picture. Not on the standard PS5 or the Xbox Series S. Kuro hasn't published the frame rate or resolution of either mode. Since 3.8.",
+          text: "A choice under Settings, Graphics, Graphics Quality: Performance favors a smoother game, Quality a sharper picture. Not on the standard PS5 or the Xbox Series S. Kuro hasn't published the frame rate or resolution of either mode. Since 3.8.",
         },
         {
           lead: "PSSR",

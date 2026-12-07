@@ -1474,3 +1474,14 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   over, unlock Union Level 19. Per the official event text (mirrored
   at wutheringwaves.gg) plus Game8's Chord Cleansing guide and
   gamemarket.gg's explainer, which agree on all of it.
+
+## Copy consistency pass (2026-12-07)
+
+- Text-only polish at Tom's request: removed a doubled "the" in
+  the False Sovereign outfit description, leveled the Beginner
+  guide's UL 45 reward line to start with a capital like its
+  siblings, and brought stray British spellings in displayed copy
+  to the site's US standard (Leveling in the Beginner guide,
+  favors in Graphics settings, labeled on the Leaks page).
+  Qiuyuan's Sigrika team note now says "uses" instead of
+  "utilizes". No facts changed.
