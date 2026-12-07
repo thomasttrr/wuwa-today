@@ -1464,3 +1464,13 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   her hair. Mirrored as anna-1400.webp + anna-800.webp (WebP q82).
   focusX 0.505-ish measured on the cutout (see renders.json).
   Swap in the wiki Full Sprite when it posts, as planned.
+
+## Chord Cleansing farm note (2026-12-06)
+
+- The 3.8 run's event entry (Dec 14-21) now links to the Echo Sets
+  farming plan, and that plan's Chord Cleansing row carries the
+  mechanics: three double claims a day at the usual 60 Waveplates,
+  refreshing at the 04:00 server reset, unused claims do not carry
+  over, unlock Union Level 19. Per the official event text (mirrored
+  at wutheringwaves.gg) plus Game8's Chord Cleansing guide and
+  gamemarket.gg's explainer, which agree on all of it.

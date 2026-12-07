@@ -437,6 +437,8 @@
       "astrite": null,
       "description": "Limited-time double Echo and Echo leveling material drops for the final week of the patch.",
       "endsAt": "2026-12-21T03:59:00+08:00",
+      "href": "/echo-sets#farming",
+      "hrefLabel": "What to farm while it runs",
       "id": "chord-cleansing-3-8",
       "image": "/images/events/chord-cleansing-3-8.webp",
       "name": "Chord Cleansing",
