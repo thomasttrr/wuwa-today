@@ -12,7 +12,6 @@ import { readSkeletonJson } from "../../vendor/rigby2d/src/core/interop.js";
 import { Pose } from "../../vendor/rigby2d/src/core/pose.js";
 import { WebGLRenderer } from "../../vendor/rigby2d/src/webgl/renderer.js";
 import { bufferSize, projection, type LiveFigure, type LiveRig } from "@/lib/live-art";
-import { createSoftMotion } from "./soft-motion";
 
 /**
  * The canvas first shows the rig's setup pose, which is the still picture's pose, so it can fade
@@ -32,8 +31,6 @@ export interface RigOptions {
   mipmaps: boolean;
   /** Stay on the setup pose, to check the rig's alignment with the still picture. */
   freeze: boolean;
-  /** The chest area's soft secondary motion, for figures that have it (off: ?art=nosoft). */
-  soft: boolean;
   /** The first frame is on the canvas: time to show it. */
   onFirstFrame: () => void;
   /** The GPU dropped the context: go back to the still picture. */
@@ -175,8 +172,6 @@ export async function createRigPlayer(canvas: HTMLCanvasElement, rig: LiveRig, o
   const figures = loaded.map(({ figure, sk, anim }, i) => ({
     sk,
     anim,
-    // At rest on the setup pose, so the first frame still matches the still picture exactly.
-    soft: figure.soft && opts.soft && !opts.freeze ? createSoftMotion(sk, new Pose(sk), figure.soft) : null,
     lookup: lookups[i],
     pose: new Pose(sk),
     cache: geometryCache(),
@@ -192,8 +187,7 @@ export async function createRigPlayer(canvas: HTMLCanvasElement, rig: LiveRig, o
   let lost = false;
   let disposed = false;
 
-  /** Draws a frame; `dt` (seconds since the last) moves the soft motion on. */
-  const draw = (dt = 0) => {
+  const draw = () => {
     const mix = opts.freeze ? 0 : smooth((played - HOLD_S) / EASE_S);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0);
@@ -202,10 +196,6 @@ export async function createRigPlayer(canvas: HTMLCanvasElement, rig: LiveRig, o
       f.pose.reset(f.sk);
       if (mix > 0) f.pose.apply(f.sk, f.anim, f.clock, mix);
       f.pose.updateWorld(f.sk);
-      if (f.soft) {
-        f.soft.step(f.pose, dt);
-        f.soft.apply(f.pose);
-      }
       draws.beginMatrix(f.matrix);
       draws.drawSkeleton(f.sk, f.pose, f.lookup, { cache: f.cache });
       draws.end();
@@ -221,14 +211,13 @@ export async function createRigPlayer(canvas: HTMLCanvasElement, rig: LiveRig, o
     if (now < due - 1) return;
     // Frame cap without drift: draws keep to the cap on average, and a long stall doesn't bunch them.
     due = (now - due > interval ? now : due) + interval;
-    let dt = 0;
     if (prev >= 0) {
-      dt = Math.min(now - prev, 100) / 1000;
+      const dt = Math.min(now - prev, 100) / 1000;
       played += dt;
       for (const f of figures) f.clock = (f.clock + dt) % f.anim.duration;
     }
     prev = now;
-    draw(dt);
+    draw();
   };
 
   const pause = () => {

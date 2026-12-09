@@ -22,8 +22,7 @@
  *   7. Writes public/rigs/<dir>/<name>.<hash>.{json,atlas,webp} and the slug's entry in
  *      data/rigs.json. The atlas pages are copied byte for byte.
  * A character that fails a check keeps its still picture, and its entry says why. When a drawn
- * picture changed, renders.json is rewritten and make-thumbs.mjs makes its small copies. Last,
- * rigs/soft-motion.mjs places the chest area's soft motion again on the new rig files.
+ * picture changed, renders.json is rewritten and make-thumbs.mjs makes its small copies.
  *
  * `npm run rigs` builds every character; `npm run rigs -- mortefi rover` rebuilds only those
  * (the other entries in data/rigs.json are kept).
@@ -222,7 +221,3 @@ if (picturesChanged) {
   const thumbs = spawnSync(process.execPath, [path.join(ROOT, "scripts", "make-thumbs.mjs")], { stdio: "inherit" });
   if (thumbs.status !== 0) process.exit(thumbs.status ?? 1);
 }
-
-// The soft motion is keyed by rig file, so a rebuilt rig needs it placed again (data/soft-motion.json).
-const soft = spawnSync(process.execPath, [path.join(ROOT, "scripts", "rigs", "soft-motion.mjs")], { stdio: "inherit" });
-if (soft.status !== 0) process.exit(soft.status ?? 1);

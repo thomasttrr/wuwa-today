@@ -33,8 +33,7 @@
     "thumbs:faces": "node scripts/make-face-thumbs.mjs",
     "thumbs:outfits": "node scripts/make-outfit-thumbs.mjs",
     "rigs": "node scripts/make-rigs.mjs",
-    "stills": "node scripts/make-stills.mjs",
-    "soft": "node scripts/rigs/soft-motion.mjs"
+    "stills": "node scripts/make-stills.mjs"
   },
   "version": "0.1.0",
   "overrides": {

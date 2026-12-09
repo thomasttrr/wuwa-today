@@ -1,6 +1,4 @@
 import rigsData from "@/data/rigs.json";
-import softData from "@/data/soft-motion.json";
-import type { SoftSpec } from "@/components/art/soft-motion";
 import type { LiveFigure, LiveRig } from "./live-art";
 
 /**
@@ -13,21 +11,11 @@ type Entry = { status: "live" | "still"; reason?: string; bleed?: number[]; figu
 
 const rigs = (rigsData as unknown as { rigs: Record<string, Entry> }).rigs;
 
-/**
- * The chest area's soft secondary motion, by rig file (data/soft-motion.json, written by
- * scripts/rigs/soft-motion.mjs). Keyed by the figure's content-named JSON, so a changed rig has no
- * entry until the script places it again, and plays as it did.
- */
-const soft = (softData as unknown as { figures: Record<string, SoftSpec & { slug: string }> }).figures;
-
 const four = (v: number[] | undefined): v is [number, number, number, number] => Array.isArray(v) && v.length === 4;
 
 function figure(f: Figure): LiveFigure | null {
   if (!f.json || !f.atlas || !f.pages?.length || !f.anim || !four(f.place)) return null;
-  const s = soft[f.json];
-  const out: LiveFigure = { json: f.json, atlas: f.atlas, pages: f.pages, anim: f.anim, place: f.place };
-  if (s) out.soft = { anchor: s.anchor, bones: s.bones, centers: s.centers, radius: s.radius, ...(s.hold ? { hold: s.hold } : {}) };
-  return out;
+  return { json: f.json, atlas: f.atlas, pages: f.pages, anim: f.anim, place: f.place };
 }
 
 /** The animated art for a character, or null when it keeps its still picture. */

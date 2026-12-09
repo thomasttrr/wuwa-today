@@ -8,8 +8,6 @@
  * edges, as fractions of its size: [top, right, bottom, left].
  */
 
-import type { SoftSpec } from "@/components/art/soft-motion";
-
 type Quad = [number, number, number, number];
 
 /** One rigged figure in a picture. */
@@ -22,8 +20,6 @@ export interface LiveFigure {
   anim: string;
   /** [a, b, c, d]: u = a*x + b, v = c - d*y. */
   place: Quad;
-  /** The chest area's soft secondary motion (data/soft-motion.json); absent = none. */
-  soft?: SoftSpec;
 }
 
 /**
