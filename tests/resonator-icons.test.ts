@@ -27,7 +27,7 @@ describe("the icons on a Resonator page", () => {
 
   it("puts each echo set's icon beside it", () => {
     const sets = between(html, ">Echo sets</h3>", ">Main stats<");
-    expect(count(sets, 'class="rp-ic"')).toBe(2);
+    expect(count(sets, 'class="rp-ic is-badge"')).toBe(2);
     expect(sets).toContain('src="/images/echoes/heart-of-sworn-vigil.webp"');
   });
 
@@ -62,6 +62,12 @@ describe("the icon tile's style", () => {
     const tile = find(rs, ".rp-ic")[0].body;
     for (const d of [/width:\s*40px/, /height:\s*40px/, /background:\s*var\(--grey-18\)/, /border-radius:\s*10px/]) expect(tile).toMatch(d);
     expect(find(rs, ".rp-ic img")[0].body).toMatch(/object-fit:\s*contain/);
+  });
+
+  it("shows a set's round badge with no grey square behind it", () => {
+    const badge = find(rs, ".rp-ic.is-badge")[0].body;
+    expect(badge).toMatch(/background:\s*none/);
+    expect(badge).toMatch(/border-radius:\s*50%/);
   });
 
   it("lines each row up as tile then text, so names start at one edge", () => {

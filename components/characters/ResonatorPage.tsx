@@ -23,7 +23,7 @@ const SEC = Object.fromEntries(RP_SECTIONS.map((s) => [s.id, s]));
 
 /** A weapon's, set's or material's icon in its slot; its initials when the
  *  site has no icon for it. The name sits beside it, so the icon has no alt. */
-function Tile({ src, name }: { src: string | null; name: string }) {
+function Tile({ src, name, badge = false }: { src: string | null; name: string; badge?: boolean }) {
   if (!src) {
     return (
       <span className="rp-ic is-empty" aria-hidden="true">
@@ -32,7 +32,7 @@ function Tile({ src, name }: { src: string | null; name: string }) {
     );
   }
   return (
-    <span className="rp-ic">
+    <span className={badge ? "rp-ic is-badge" : "rp-ic"}>
       {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
       <img src={src} alt="" width={40} height={40} loading="lazy" decoding="async" draggable={false} />
     </span>
@@ -223,7 +223,7 @@ export default function ResonatorPage(p: ResonatorProps) {
                     <div key={e.name} className="rp-echo">
                       <span className="rp-ics">
                         {e.icons.length ? (
-                          e.icons.map((ic) => <Tile key={ic.src} src={ic.src} name={ic.name} />)
+                          e.icons.map((ic) => <Tile key={ic.src} src={ic.src} name={ic.name} badge />)
                         ) : (
                           <Tile src={null} name={e.name} />
                         )}

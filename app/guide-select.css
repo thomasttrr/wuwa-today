@@ -287,7 +287,8 @@ body.rs .gd-link { color: inherit; text-decoration: underline; text-decoration-t
 /* A card or a row reached by its own #id lands under the bar and the chips. */
 .gd-set, .gd-row[id], .gd-list > li[id] { scroll-margin-top: calc(var(--bar-h) + 71px); }
 .gd-set-top { display: flex; align-items: center; gap: 14px; }
-.gd-set-top img { flex: none; width: 56px; height: 56px; border-radius: 14px; background: var(--grey-11); }
+/* A set's round badge is its own frame: no grey square behind it. */
+.gd-set-top img { flex: none; width: 56px; height: 56px; border-radius: 50%; }
 body.rs .gd-set-top h3 { margin: 0; letter-spacing: 0; color: var(--paper); font-family: var(--font-display); font-weight: 400; font-size: 19px; line-height: 1.15; }
 .gd .gd-set-role { margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--grey-64); }
 .gd-set-rows { margin: 12px 0 0; }

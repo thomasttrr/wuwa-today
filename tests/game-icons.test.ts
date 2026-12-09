@@ -166,3 +166,33 @@ describe("the cleaned item icons", () => {
     for (const src of CLEANED) expect(await specks(src), src).toBe(0);
   });
 });
+
+/** The visible badge's box in a Sonata set icon: alpha over 24 counts. */
+async function badgeBox(src: string) {
+  const { data, info } = await sharp(path.join("public", src)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: w, height: h } = info;
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (data[(y * w + x) * 4 + 3] <= 24) continue;
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  return { w, h, x0, y0, x1, y1 };
+}
+
+describe("the Sonata set icons", () => {
+  // They came from three batches (158px full-bleed, 128px with a margin, 76px),
+  // so in the 40px tile some badges touched its edges and others didn't.
+  // A new set icon that fails this: run node scripts/make-set-icons.mjs.
+  it("share one frame: 128px square, the badge centred with a 4px margin", async () => {
+    const icons = [...SONATA_SETS].flatMap((name) => echoSetIcons(name));
+    expect(icons.length).toBeGreaterThan(30);
+    for (const { src } of icons) {
+      const b = await badgeBox(src);
+      expect([b.w, b.h], src).toEqual([128, 128]);
+      for (const m of [b.x0, b.y0, 127 - b.x1, 127 - b.y1]) {
+        expect(m, `${src} margin`).toBeGreaterThanOrEqual(3);
+        expect(m, `${src} margin`).toBeLessThanOrEqual(5);
+      }
+    }
+  });
+});

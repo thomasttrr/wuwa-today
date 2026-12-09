@@ -205,6 +205,8 @@ body.rs .rp .gd-link { color: inherit; text-decoration: underline; text-decorati
   font-weight: 900;
   line-height: 1;
 }
+/* A set's round badge is its own frame: no grey square behind it. */
+.rp-ic.is-badge { border-radius: 50%; background: none; }
 .rp-ic img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .rp-ics { display: flex; flex-direction: column; gap: 4px; }
 
