@@ -17,6 +17,7 @@
  *          to check their alignment
  *   30     caps the loop at 30 fps instead of 60
  *   nomip  turns off mipmapped textures
+ *   nosoft turns off the soft secondary motion (components/art/soft-motion.ts), to compare
  *   off    keeps every picture still
  */
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
@@ -150,6 +151,7 @@ export function LiveArt({
           fps: flags.has("30") ? 30 : 60,
           mipmaps: !flags.has("nomip"),
           freeze: check,
+          soft: !flags.has("nosoft"),
           onFirstFrame: () => {
             cv.style.opacity = check ? "0.5" : "1";
             box.dataset.live = check ? "check" : "on";
