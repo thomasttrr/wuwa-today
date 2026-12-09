@@ -9,6 +9,7 @@
  * - writeAtomic()/renderAtomic(): write to a temp file and rename, so an
  *   interrupted run never leaves a half-written file that later runs would
  *   skip as "already there".
+ * - writeJsonLike(): rewrite a data file in the layout it already has.
  */
 import { rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -57,4 +58,15 @@ export async function renderAtomic(pipeline, out) {
     await rm(tmp, { force: true });
     throw e;
   }
+}
+
+/**
+ * Writes `data` as JSON in the layout of `raw` (the file's text as read): minified or 1-space
+ * indent, its line endings and its final newline, so a run's diff shows only real changes.
+ */
+export async function writeJsonLike(file, raw, data) {
+  const eol = raw.includes("\r\n") ? "\r\n" : "\n";
+  const minified = !raw.trimEnd().includes("\n");
+  const body = minified ? JSON.stringify(data) : JSON.stringify(data, null, 1).replace(/\n/g, eol);
+  await writeAtomic(file, body + (raw.endsWith("\n") ? eol : ""));
 }
