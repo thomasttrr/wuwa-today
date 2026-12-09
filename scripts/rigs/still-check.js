@@ -16,8 +16,11 @@
  *   edge      all channels where the animation is part-clear (alpha 10% to 90%): halos and fringes
  *   edgeBias  the picture's colour minus the animation's in that band: below 0, a dark fringe
  *   p99       the 99th percentile of each pixel's largest channel gap
- * The pass bar for a picture drawn from its rig (make-stills.mjs): mean at most 1, and every
- * number no worse than the best of the live characters, whose pictures are the wiki's.
+ * The pass bar for a picture drawn from its rig (make-stills.mjs, set by Tom 2026-12-09): every
+ * number no worse than the best of the live characters, whose pictures are the wiki's (mean 2.79,
+ * solid 2.61, edge 9.49, |edgeBias| 0.99, p99 30.67). The GPU itself shimmers by a level or two,
+ * so the stricter "mean at most 1" applies to the drawing code against a GPU frame read at the
+ * canvas's exact size, not to this page check.
  */
 (async () => {
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
