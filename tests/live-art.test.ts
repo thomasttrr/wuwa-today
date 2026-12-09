@@ -1,6 +1,6 @@
 /* The maths that lays animated art (components/art/) over its still picture: lib/live-art.ts. */
 import { describe, expect, it } from "vitest";
-import { bufferSize, canvasBox, prefersStill, projection, toPicture, type LiveFigure, type LiveRig } from "@/lib/live-art";
+import { artTurns, bufferSize, canvasBox, prefersStill, projection, toPicture, type LiveFigure, type LiveRig } from "@/lib/live-art";
 
 /** A column-major 3x3 matrix applied to a world point: clip-space X and Y. */
 const apply = (m: number[], x: number, y: number) => [m[0] * x + m[3] * y + m[6], m[1] * x + m[4] * y + m[7]];
@@ -76,5 +76,30 @@ describe("prefersStill", () => {
   it("animates otherwise, including where the browser can't tell (iPhone Safari)", () => {
     expect(prefersStill({ reducedMotion: false })).toBe(false);
     expect(prefersStill({ reducedMotion: false, saveData: false, effectiveType: "4g" })).toBe(false);
+  });
+});
+
+describe("artTurns", () => {
+  it("lets a lone art play, and equal ranks play together", () => {
+    const turns = artTurns();
+    turns.claim(0, () => {});
+    expect(turns.mayPlay(0)).toBe(true);
+    turns.claim(0, () => {});
+    expect(turns.mayPlay(0)).toBe(true);
+  });
+
+  it("holds the page still while the Menu has a turn, and asks it back on release", () => {
+    const turns = artTurns();
+    let pageChecks = 0;
+    turns.claim(0, () => pageChecks++);
+    const releaseMenu = turns.claim(1, () => {});
+    expect(turns.mayPlay(0)).toBe(false);
+    expect(turns.mayPlay(1)).toBe(true);
+    const before = pageChecks;
+    releaseMenu();
+    expect(turns.mayPlay(0)).toBe(true);
+    expect(pageChecks).toBe(before + 1);
+    releaseMenu();
+    expect(pageChecks).toBe(before + 1);
   });
 });

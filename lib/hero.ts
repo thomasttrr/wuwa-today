@@ -4,6 +4,7 @@
    a new phase always opens on its own first 5-star. */
 
 import { formatServerWeekday } from "./dates";
+import type { LiveRig } from "./live-art";
 
 export const HERO_KEY = "wuwa-today-hero";
 /** Fired by the Home hero on every switch (`detail: { index }`); the Shell
@@ -32,6 +33,8 @@ export interface HeroArt {
   tw: number;
   /** Head x position in the full render, 0..1 (for object-position on Banners & Version). */
   fx?: number;
+  /** The render's animated art (lib/rigs.ts), or null where it stays still. */
+  live?: LiveRig | null;
 }
 
 export interface HeroChar {

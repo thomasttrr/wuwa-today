@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import rendersData from "@/data/renders.json";
 import rigsData from "@/data/rigs.json";
 import { characterSlugs } from "@/lib/characters";
+import { buildHero } from "@/lib/hero-data";
 import { resonatorProps } from "@/lib/resonator-props";
 import { liveFor } from "@/lib/rigs";
 
@@ -107,5 +108,13 @@ describe("liveFor", () => {
   it("reaches the character page", () => {
     expect(resonatorProps(slug)?.art?.live).toEqual(liveFor(slug));
     expect(resonatorProps(stillSlug)?.art?.live ?? null).toBeNull();
+  });
+
+  // The cast rides on every page (the Menu shows the hero's pick), so its art stays small.
+  it("reaches the home hero and the Menu, a few hundred bytes a character", () => {
+    const { cast } = buildHero();
+    for (const c of cast) if (c.art) expect(c.art.live ?? null).toEqual(liveFor(c.slug));
+    expect(cast.some((c) => c.art?.live)).toBe(true);
+    for (const c of cast) expect(JSON.stringify(c.art?.live ?? null).length).toBeLessThan(700);
   });
 });

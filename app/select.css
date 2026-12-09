@@ -600,9 +600,23 @@ body.rs .split .split-row[aria-pressed="true"] { background: var(--ink); color: 
   max-width: none;
   height: auto;
   user-select: none;
+  animation: pm-art 560ms cubic-bezier(0.2, 1.2, 0.35, 1) 80ms both;
+}
+/* The fade sits on the picture, not the box: a mask on the box would also cut the animated
+   art (LiveArt) where it reaches past the picture. */
+.pm-art > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
   -webkit-mask-image: linear-gradient(#000 42%, transparent 74%);
   mask-image: linear-gradient(#000 42%, transparent 74%);
-  animation: pm-art 560ms cubic-bezier(0.2, 1.2, 0.35, 1) 80ms both;
+}
+/* The same fade in the canvas's taller box: 42% and 74% of the picture, measured from its top. */
+.pm-art > canvas {
+  --k: calc(1 + var(--art-bt, 0) + var(--art-bb, 0));
+  -webkit-mask-image: linear-gradient(#000 calc((var(--art-bt, 0) + 0.42) / var(--k) * 100%), transparent calc((var(--art-bt, 0) + 0.74) / var(--k) * 100%));
+  mask-image: linear-gradient(#000 calc((var(--art-bt, 0) + 0.42) / var(--k) * 100%), transparent calc((var(--art-bt, 0) + 0.74) / var(--k) * 100%));
 }
 @keyframes pm-art {
   from { opacity: 0; transform: translateX(48px); }

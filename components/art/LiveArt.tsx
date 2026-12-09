@@ -6,6 +6,9 @@
  * playing the character's idle loop fades in over it (rig-engine.ts, loaded only then). Anything
  * that fails leaves the still picture.
  *
+ * One character moves at a time (artTurns): the open Menu's art outranks the page's, which holds
+ * its last frame until the Menu closes.
+ *
  * No pause button (Tom, 2026-12-08): the device's Reduce Motion setting is the off switch, and
  * with it on, no animation code or rig file is ever requested. Save-Data and 2G keep it still too.
  *
@@ -17,7 +20,7 @@
  *   off    keeps every picture still
  */
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import { canvasBox, prefersStill, type LiveRig } from "@/lib/live-art";
+import { artTurns, canvasBox, prefersStill, type LiveRig } from "@/lib/live-art";
 import type { RigPlayer } from "./rig-engine";
 
 /** How long the canvas takes to fade in; app/select.css hides the still after it. */
@@ -28,6 +31,13 @@ type Connection = { saveData?: boolean; effectiveType?: string };
 function artFlags(): Set<string> {
   const value = new URLSearchParams(window.location.search).get("art") ?? "";
   return new Set(value.split(",").filter(Boolean));
+}
+
+const turns = artTurns();
+
+/** Holds every lower-ranked art still while `active`: the open Menu covers the page, live art or not. */
+export function useArtHold(active: boolean, rank = 1) {
+  useEffect(() => (active ? turns.claim(rank, () => {}) : undefined), [active, rank]);
 }
 
 /** Runs `fn` when the browser is idle (soon after, where it can't say). Returns a cancel function. */
@@ -42,11 +52,14 @@ function whenIdle(fn: () => void): () => void {
 
 export function LiveArt({
   rig,
+  rank = 0,
   className,
   style,
   children,
 }: {
   rig: LiveRig | null;
+  /** Which art plays when two are on screen: the higher rank (the Menu is 1). */
+  rank?: number;
   className?: string;
   style?: CSSProperties;
   children: ReactNode;
@@ -71,12 +84,13 @@ export function LiveArt({
     let inView = false;
     let stopped = false;
 
-    // Play only while the art is on screen and the tab is showing.
+    // Play only while the art is on screen, the tab is showing and no higher-ranked art is.
     const sync = () => {
       if (!player) return;
-      if (inView && document.visibilityState === "visible") player.play();
+      if (inView && document.visibilityState === "visible" && turns.mayPlay(rank)) player.play();
       else player.pause();
     };
+    const release = turns.claim(rank, sync);
 
     // Back to the still picture for the rest of the visit: on failure, a lost GPU context,
     // Reduce Motion switched on, or unmount.
@@ -90,6 +104,8 @@ export function LiveArt({
       player = null;
       canvas?.remove();
       delete box.dataset.live;
+      // An art that went back to its still picture no longer holds the others still.
+      release();
     };
 
     const start = async () => {
@@ -101,6 +117,10 @@ export function LiveArt({
         opacity: "0",
         transition: `opacity ${FADE_MS}ms ease-out`,
       });
+      // How far the canvas reaches above and below the picture, for a sheet that fades the
+      // picture with a mask (the Menu's) to line the canvas's mask up with it.
+      cv.style.setProperty("--art-bt", String(rig.bleed[0]));
+      cv.style.setProperty("--art-bb", String(rig.bleed[2]));
       canvas = cv;
       box.append(cv);
       try {
@@ -167,7 +187,7 @@ export function LiveArt({
       motion.removeEventListener("change", onMotion);
       stop();
     };
-  }, [rig]);
+  }, [rig, rank]);
 
   return (
     <span ref={boxRef} className={className} style={style}>

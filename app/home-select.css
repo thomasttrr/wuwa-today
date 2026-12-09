@@ -128,6 +128,8 @@ main:has(.home) { container-type: inline-size; }
 .hs-char.off-l { opacity: 0; transform: none; translate: calc(var(--dxo, 0px) - 120px) 0; }
 .hs-char.off-r { opacity: 0; transform: none; translate: calc(var(--dxo, 0px) + 120px) 0; }
 .hs[data-drag="1"] .hs-char.on { transition: none; }
+/* A render's box (LiveArt): the picture fills it, and the animated art draws over it. */
+.hs-char > img { display: block; width: 100%; height: auto; max-width: none; -webkit-user-drag: none; }
 .hs-face {
   aspect-ratio: 1;
   object-fit: cover;

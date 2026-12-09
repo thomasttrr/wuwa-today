@@ -7,6 +7,7 @@ import { bannerMeta, banners, type GameCharacter } from "./data";
 import { getCharacterByName, type CharacterRecordLoose } from "./characters";
 import { elementColor } from "./elements";
 import { fullRender, type FullRender } from "./renders";
+import { liveFor } from "./rigs";
 import type { HeroArt, HeroChar, HeroPhase } from "./hero";
 
 const slugify = (name: string) =>
@@ -21,7 +22,7 @@ const shortName = (name: string) => name.split(": ").pop() ?? name;
 /** "main DPS" from "Main DPS", "support" from "Support". */
 const roleWord = (role: string) => role.charAt(0).toLowerCase() + role.slice(1);
 
-function heroArt(render: FullRender | null): HeroArt | null {
+function heroArt(render: FullRender | null, slug: string): HeroArt | null {
   if (!render) return null;
   const frame = render.hero ?? {
     w: 620,
@@ -31,7 +32,7 @@ function heroArt(render: FullRender | null): HeroArt | null {
     tx: -60,
     ty: 0,
   };
-  return { src: render.src, srcSet: render.srcSet, tileSrcSet: render.thumbSrcSet, fx: render.fx, ...frame };
+  return { src: render.src, srcSet: render.srcSet, tileSrcSet: render.thumbSrcSet, fx: render.fx, ...frame, live: liveFor(slug) };
 }
 
 /** Whether a "/images/…" path exists in public/. */
@@ -48,7 +49,7 @@ export function tileArtFor(
   const slug = getCharacterByName(name)?.slug ?? slugify(name);
   const face = `/images/chars/${slug}.webp`;
   const render = fullRender(slug);
-  return { art: render?.hero ? heroArt(render) : null, face: hasFile(face) ? face : null };
+  return { art: render?.hero ? heroArt(render, slug) : null, face: hasFile(face) ? face : null };
 }
 
 export function toHeroChar(
@@ -91,7 +92,7 @@ export function toHeroChar(
     tier,
     pullShort,
     mates,
-    art: heroArt(render),
+    art: heroArt(render, slug),
     // A character with no record may have no portrait either: no broken image.
     face: hasFile(`/images/chars/${slug}.webp`) ? `/images/chars/${slug}.webp` : null,
   };
