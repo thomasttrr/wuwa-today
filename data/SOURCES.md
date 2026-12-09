@@ -1510,3 +1510,20 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   (Lucy's rig adds a glowing orb). Each
   entry in data/rigs.json records its reason. Anna and Lucielle have no
   rig yet.
+
+## Hiyuki pull guide published (2026-12-09)
+
+- Her character page now carries the site pull guide (verdict, label and
+  source line folded into data/characters/hiyuki.json), approved by Tom
+  2026-12-09. Every number was checked against two or more sources on
+  Dec 9, 2026: Game8's Hiyuki rerun and build pages, Gamermir's 3.8
+  build and Phase 2 pull guides, Tacet Codex, oyungunlugu and
+  allthings.how build guides, and this site's own tier list and
+  convene rules.
+- One data correction in the same pass: her S2 node said the Iai
+  multiplier rises 140%. Three sources (oyungunlugu, Gamermir,
+  PlayAware) say 125%, so the page now says 125%.
+- Two splits are recorded, not hidden: Gamermir rates her T1 with
+  supports where this site and Game8 rate her top tier (the guide
+  states the Chafe-team condition either way), and Gamermir names S2
+  as its spending stop where the guide recommends S3.
