@@ -1,0 +1,75 @@
+{
+ "_about": "Faces whose 500px icon (public/images/chars/<slug>.webp) did not frame like the rest. Every page crops the icon to the square 36,52 to 336,352, so the head must sit there. scripts/frame-faces.mjs re-renders each entry: the head centre (cx, cy, fractions of the source) lands 50% across and 38% down that square, and `side` (a fraction of the source's width) fills it. Source is a full render, or the game icon as committed at `base`. `out` is the sha256 of the written icon; tests/face-framing.test.ts fails if the icon is later replaced without re-running the script.",
+ "faces": {
+  "lucielle": {
+   "from": "render",
+   "file": "public/images/renders/lucielle-766.webp",
+   "cx": 0.46,
+   "cy": 0.15,
+   "side": 0.5,
+   "why": "The icon was her small splash art: the head sat low and right, under a WUTHERING WAVES title.",
+   "out": "e10d58146c2f637f8d071149a5e59c4d9c4e8f0beefcc1f89d890980869e0dff",
+   "key": "0b75340da0d2"
+  },
+  "lily": {
+   "from": "render",
+   "file": "public/images/renders/lily-1400.webp",
+   "cx": 0.586,
+   "cy": 0.12,
+   "side": 0.34,
+   "why": "Head too small and high next to the others (the 1e9a8e7 crop showed head and torso).",
+   "out": "15a9781ee86ddfa1d7d29f481063dc2cc0372fec5b60e4b7ec2f70b976417486",
+   "key": "2553b79ee71f"
+  },
+  "yangyang-xuanling": {
+   "from": "render",
+   "file": "public/images/renders/yangyang-xuanling.c403289a5e-1400.webp",
+   "cx": 0.56,
+   "cy": 0.13,
+   "side": 0.33,
+   "why": "Head too small and high next to the others (the 1e9a8e7 crop showed head and torso).",
+   "out": "2c5f9d34004f1ca8920eabae82fbffb09d4ed08391d3ac6d854bfefcde5f1631",
+   "key": "335226ccfb30"
+  },
+  "aero-rover": {
+   "from": "icon",
+   "base": "801d64c",
+   "cx": 0.458,
+   "cy": 0.262,
+   "side": 0.48,
+   "why": "Two Rovers in one icon: the usual square cut her face at the left edge and his at the right. Re-centred on both faces, stopping short of the element badge that overlaps his hair.",
+   "out": "865607815b7a203a8b3a2112909d984e58eb319bdaea94e93efa672c2383b913",
+   "key": "9ea86934f340"
+  },
+  "electro-rover": {
+   "from": "icon",
+   "base": "801d64c",
+   "cx": 0.458,
+   "cy": 0.262,
+   "side": 0.48,
+   "why": "Same two-Rover icon as aero-rover.",
+   "out": "2675b79a74e29386b83fbf207df98fec00165ba2d8e3649069d231a9b4561b27",
+   "key": "9ea86934f340"
+  },
+  "havoc-rover": {
+   "from": "icon",
+   "base": "801d64c",
+   "cx": 0.458,
+   "cy": 0.262,
+   "side": 0.48,
+   "why": "Same two-Rover icon as aero-rover.",
+   "out": "d52ba99f694191618ec12acf776a01f8af8a38b8329581e19a52fc6d11c1ec9f",
+   "key": "9ea86934f340"
+  },
+  "spectro-rover": {
+   "from": "icon",
+   "base": "801d64c",
+   "cx": 0.458,
+   "cy": 0.262,
+   "side": 0.48,
+   "why": "Same two-Rover icon as aero-rover.",
+   "out": "9982c652b3e6098935445134d41008964923e0b57688c8fdfdaba150d2a85fb4",
+   "key": "9ea86934f340"
+  }
+ }
+}

@@ -1564,3 +1564,19 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   already on the site (Lily's wiki full sprite; Xuanling's rig-drawn
   still), head and torso on the set's dark background, no text.
   Face thumbs (w280, w400) regenerated with scripts/make-face-thumbs.mjs.
+
+## Face framing: Lucielle, the four Rovers, Lily, Xuanling (2026-12-09)
+
+- Audit of all 63 faces as the roster crops them (the 500px icon's square
+  36,52 to 336,352). Seven were framed unlike the rest: Lucielle's icon was
+  her splash art (small head low and right, under a WUTHERING WAVES title);
+  the Rovers' two-person icon cut her face at the left edge and his at the
+  right; Lily's and Xuanling's 1e9a8e7 crops showed head and torso, so their
+  heads read small and high.
+- All seven are now made by scripts/frame-faces.mjs from
+  data/face-framing.json: Lucielle, Lily and Xuanling from their full renders
+  already on the site (renders.json sources), the Rovers from their own game
+  icons as committed at 801d64c, re-centred on both faces and stopping short
+  of the element badge. No new art was brought in.
+- tests/face-framing.test.ts keeps every face 500px square and fails if a
+  framed icon is replaced without re-running the script.
