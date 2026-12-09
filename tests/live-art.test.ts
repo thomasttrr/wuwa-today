@@ -1,6 +1,6 @@
 /* The maths that lays animated art (components/art/) over its still picture: lib/live-art.ts. */
 import { describe, expect, it } from "vitest";
-import { artTurns, bufferSize, canvasBox, prefersStill, projection, toPicture, type LiveFigure, type LiveRig } from "@/lib/live-art";
+import { artTurns, bufferSize, canvasBox, coverCanvas, prefersStill, projection, toPicture, type LiveFigure, type LiveRig } from "@/lib/live-art";
 
 /** A column-major 3x3 matrix applied to a world point: clip-space X and Y. */
 const apply = (m: number[], x: number, y: number) => [m[0] * x + m[3] * y + m[6], m[1] * x + m[4] * y + m[7]];
@@ -101,5 +101,31 @@ describe("artTurns", () => {
     expect(pageChecks).toBe(before + 1);
     releaseMenu();
     expect(pageChecks).toBe(before + 1);
+  });
+});
+
+describe("coverCanvas", () => {
+  const none: LiveRig["bleed"] = [0, 0, 0, 0];
+
+  it("crops a tall picture like object-fit: cover, 6% from the top", () => {
+    // 300x400 frame, a 1:2 picture: 300 wide, 600 tall, 12px of the overflow above.
+    expect(coverCanvas(300, 400, 0.5, 0.54, 0.06, none)).toEqual({ left: 0, top: -12, width: 300, height: 600 });
+  });
+
+  it("crops a wide picture at its head's x", () => {
+    // 300x400 frame, a 1:1 picture: 400 square, 100px over, 54% of it to the left.
+    const box = coverCanvas(300, 400, 1, 0.54, 0.06, none);
+    expect(box.width).toBe(400);
+    expect(box.height).toBe(400);
+    expect(box.left).toBeCloseTo(-54);
+    expect(box.top).toBe(0);
+  });
+
+  it("adds the bleed around the picture's box", () => {
+    const box = coverCanvas(300, 400, 0.5, 0.54, 0.06, [0.1, 0.05, 0, 0.2]);
+    expect(box.left).toBeCloseTo(-60);
+    expect(box.top).toBeCloseTo(-72);
+    expect(box.width).toBeCloseTo(375);
+    expect(box.height).toBeCloseTo(660);
   });
 });

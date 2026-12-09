@@ -32,7 +32,7 @@ function heroArt(render: FullRender | null, slug: string): HeroArt | null {
     tx: -60,
     ty: 0,
   };
-  return { src: render.src, srcSet: render.srcSet, tileSrcSet: render.thumbSrcSet, fx: render.fx, ...frame, live: liveFor(slug) };
+  return { src: render.src, srcSet: render.srcSet, tileSrcSet: render.thumbSrcSet, fx: render.fx, aspect: Math.round((render.w / render.h) * 10_000) / 10_000, ...frame, live: liveFor(slug) };
 }
 
 /** Whether a "/images/…" path exists in public/. */

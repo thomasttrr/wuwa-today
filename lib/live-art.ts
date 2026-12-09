@@ -52,6 +52,27 @@ export function projection(place: LiveFigure["place"], bleed: LiveRig["bleed"]):
   return [(2 * a) / sw, 0, 0, 0, (2 * d) / sh, 0, (2 * (b + l)) / sw - 1, 1 - (2 * (c + t)) / sh, 1];
 }
 
+/**
+ * Where the canvas goes in a frame that crops the picture with `object-fit: cover` and
+ * `object-position: x y` (fractions, as CSS percentages), in px from the frame's top left: the
+ * picture's box as the browser draws it, plus the bleed. The frame's overflow clips the rest.
+ */
+export function coverCanvas(
+  frameW: number,
+  frameH: number,
+  aspect: number,
+  x: number,
+  y: number,
+  bleed: LiveRig["bleed"],
+): { left: number; top: number; width: number; height: number } {
+  const [t, r, b, l] = bleed;
+  const w = Math.max(frameW, frameH * aspect);
+  const h = w / aspect;
+  const left = (frameW - w) * x;
+  const top = (frameH - h) * y;
+  return { left: left - l * w, top: top - t * h, width: w * (1 + l + r), height: h * (1 + t + b) };
+}
+
 /** Where a world point lands in the picture (u, v in 0..1); for tests and the check overlay. */
 export function toPicture(place: LiveFigure["place"], x: number, y: number): [number, number] {
   const [a, b, c, d] = place;

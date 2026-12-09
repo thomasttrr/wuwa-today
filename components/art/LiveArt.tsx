@@ -20,7 +20,7 @@
  *   off    keeps every picture still
  */
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
-import { artTurns, canvasBox, prefersStill, type LiveRig } from "@/lib/live-art";
+import { artTurns, canvasBox, coverCanvas, prefersStill, type LiveRig } from "@/lib/live-art";
 import type { RigPlayer } from "./rig-engine";
 
 /** How long the canvas takes to fade in; app/select.css hides the still after it. */
@@ -53,6 +53,7 @@ function whenIdle(fn: () => void): () => void {
 export function LiveArt({
   rig,
   rank = 0,
+  cover,
   className,
   style,
   children,
@@ -60,11 +61,19 @@ export function LiveArt({
   rig: LiveRig | null;
   /** Which art plays when two are on screen: the higher rank (the Menu is 1). */
   rank?: number;
+  /**
+   * The box crops the picture with `object-fit: cover` and `object-position: x y` (fractions)
+   * instead of showing all of it: the canvas follows the same crop (Banners, Version).
+   */
+  cover?: { aspect: number; x: number; y: number };
   className?: string;
   style?: CSSProperties;
   children: ReactNode;
 }) {
   const boxRef = useRef<HTMLSpanElement>(null);
+  const coverAspect = cover?.aspect;
+  const coverX = cover?.x ?? 0.5;
+  const coverY = cover?.y ?? 0.5;
 
   useEffect(() => {
     const box = boxRef.current;
@@ -108,10 +117,18 @@ export function LiveArt({
       release();
     };
 
+    // A cropped picture moves with its box's size, so the canvas is placed in px and again on
+    // every resize; a whole picture's canvas sits in percentages of the box.
+    const place = (cv: HTMLCanvasElement) => {
+      if (coverAspect === undefined) return;
+      const c = coverCanvas(box.clientWidth, box.clientHeight, coverAspect, coverX, coverY, rig.bleed);
+      Object.assign(cv.style, { left: `${c.left}px`, top: `${c.top}px`, width: `${c.width}px`, height: `${c.height}px` });
+    };
+
     const start = async () => {
       const cv = document.createElement("canvas");
       cv.setAttribute("aria-hidden", "true");
-      Object.assign(cv.style, canvasBox(rig.bleed), {
+      Object.assign(cv.style, coverAspect === undefined ? canvasBox(rig.bleed) : {}, {
         position: "absolute",
         pointerEvents: "none",
         opacity: "0",
@@ -121,6 +138,7 @@ export function LiveArt({
       // picture with a mask (the Menu's) to line the canvas's mask up with it.
       cv.style.setProperty("--art-bt", String(rig.bleed[0]));
       cv.style.setProperty("--art-bb", String(rig.bleed[2]));
+      place(cv);
       canvas = cv;
       box.append(cv);
       try {
@@ -143,8 +161,12 @@ export function LiveArt({
           return;
         }
         player = ready;
-        resizer = new ResizeObserver(() => player?.resize());
+        resizer = new ResizeObserver(() => {
+          place(cv);
+          player?.resize();
+        });
         resizer.observe(cv);
+        if (coverAspect !== undefined) resizer.observe(box);
         sync();
       } catch (e) {
         if (!stopped && process.env.NODE_ENV !== "production") console.warn("[live art] keeping the still picture:", e);
@@ -187,7 +209,7 @@ export function LiveArt({
       motion.removeEventListener("change", onMotion);
       stop();
     };
-  }, [rig, rank]);
+  }, [rig, rank, coverAspect, coverX, coverY]);
 
   return (
     <span ref={boxRef} className={className} style={style}>

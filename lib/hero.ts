@@ -33,6 +33,9 @@ export interface HeroArt {
   tw: number;
   /** Head x position in the full render, 0..1 (for object-position on Banners & Version). */
   fx?: number;
+  /** Width over height of the render: Banners & Version crop it to cover, and their animated
+   *  art has to crop the same way (coverCanvas). */
+  aspect?: number;
   /** The render's animated art (lib/rigs.ts), or null where it stays still. */
   live?: LiveRig | null;
 }
@@ -239,6 +242,16 @@ export function staleHeroScript(phases: readonly HeroPhase[], buildNow: number):
   const ends = phases.map((p) => Date.parse(p.endsAt));
   const built = livePhaseIndex(phases, buildNow);
   return `(function(){var e=${JSON.stringify(ends)},n=Date.now(),i=0;while(i<e.length-1&&n>=e[i])i++;if(i!==${built})document.documentElement.setAttribute("data-hero-stale","")})()`;
+}
+
+/**
+ * Banners & Version side art: the render cropped to cover its frame at the head's x and 6% from
+ * the top. `fx` is the CSS object-position x in whole percent (--art-fx; the 6% is in the
+ * sheets), and `cover` is the same crop for the animated art (LiveArt).
+ */
+export function sideArtCrop(art: HeroArt): { fx: number; cover?: { aspect: number; x: number; y: number } } {
+  const fx = Math.round((art.fx ?? 0.54) * 100);
+  return { fx, cover: art.aspect ? { aspect: art.aspect, x: fx / 100, y: 0.06 } : undefined };
 }
 
 export function heroArtSizes(w: number): string {
