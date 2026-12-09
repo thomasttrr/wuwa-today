@@ -1384,3 +1384,7 @@ body.rs .sheet-head h2 {
   .sheet[open] { animation: none; }
   .card { transition: none; }
 }
+
+/* Animated character art (components/art/LiveArt.tsx): once its canvas has faded in over the
+   still picture (320ms), the still hides. With ?art=check both stay, to compare alignment. */
+[data-live="on"] > img { visibility: hidden; transition: visibility 0s linear 320ms; }

@@ -14,6 +14,8 @@ const eslintConfig = [
       // Agent worktrees and plan workspaces: other checkouts, not this one's code.
       ".claude/**",
       ".superpowers/**",
+      // Third-party code, kept byte for byte as published (vendor/rigby2d/SOURCE.md).
+      "vendor/**",
     ],
   },
 ];

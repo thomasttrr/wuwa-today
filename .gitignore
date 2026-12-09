@@ -26,3 +26,7 @@ next-env.d.ts
 # local tool output (style snapshots, plan workspaces, Playwright logs)
 .superpowers/
 .playwright-mcp/
+
+# WuWa character asset set (models, anims, spine, textures; ~17 GB).
+# Kept out of git until the 3D/2D character feature is decided and built.
+/3d-stuff/

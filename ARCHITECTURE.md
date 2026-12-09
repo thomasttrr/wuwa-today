@@ -38,7 +38,7 @@ Browser: HTML paints → inline <head> scripts run while parsing:
 3. **Every timestamp in data carries a UTC offset** (`+08:00` server time, or `Z`). An offset-less value shifts by the build machine's timezone and breaks the workflow's boundary math (it now warns and assumes +08:00; check-data fails it first). Date-only strings are allowed only for `published_at` / `addedAt` style fields.
 4. **Hydration safety:** client components never read `Date.now()`, `localStorage`, `location` or `window` during render. Use `useNow()` (null first) and effects. Countdowns render from `useNow()` after hydration.
 5. **Game dates render in server time** (`formatServerDate*`, `Asia/Shanghai`). Viewer-local time appears only after hydration and is labelled "your time".
-6. **Client bundles import from `lib/dates.ts`, never `lib/data.ts`** (keeps the JSON out of the browser). Heavy view models cross the boundary as DTOs (`CharacterHubTile`, packed teams, resolved `Thumb`s); `renders.json` stays server-only.
+6. **Client bundles import from `lib/dates.ts`, never `lib/data.ts`** (keeps the JSON out of the browser). Heavy view models cross the boundary as DTOs (`CharacterHubTile`, packed teams, resolved `Thumb`s); `renders.json` and `rigs.json` stay server-only (`lib/rigs.ts` hands pages a small `LiveRig`).
 7. **Character registry:** `data/characters/<slug>.json` has `slug === filename`, an import in `lib/characters.ts` **and** an entry in `ALL[]`, plus a portrait file. Weapon icons must exist.
 8. **Redirects:** `next.config.js` is canonical; `vercel.json` must match exactly (enforced by check-data). Static export ignores `next.config` redirects in production.
 9. **`eventById("…")` ids must exist** (check-data scans `app/`). `teams.json` trios are exactly 3, in role order, using names from its own `characters` index (build throws).
@@ -46,7 +46,7 @@ Browser: HTML paints → inline <head> scripts run while parsing:
 11. **Navigation entries live only in `lib/nav.ts`.**
 
 ## 3. Common change recipes
-- **New character:** add `data/characters/<slug>.json` → `import c_x from "@/data/characters/<slug>.json"` **and** add it to `ALL[]` in `lib/characters.ts` → portrait `public/images/chars/<slug>.webp` → optional render in `renders.json` plus `npm run thumbs` → `npm run check`.
+- **New character:** add `data/characters/<slug>.json` → `import c_x from "@/data/characters/<slug>.json"` **and** add it to `ALL[]` in `lib/characters.ts` → portrait `public/images/chars/<slug>.webp` → optional render in `renders.json` plus `npm run thumbs` → on Tom's PC, `npm run rigs -- <slug>` for its animated art (needs `3d-stuff/`; a rig that doesn't match the render stays still, with the reason in `data/rigs.json`) → `npm run check`.
 - **New event:** append to `events.json` (offset timestamps, unique `id`) → art in `public/images/events/` → `npm run thumbs:events` (check-data fails on a missing thumb) → `npm run check`.
 - **Banner flip / new version:** follow `UPDATE_PLAYBOOK.md` §2–3 and "Between versions". Also update the code-pinned pieces: `lib/v4-cast.ts` (`V4_VERSION` gates the home takeover), and `data/pull-plans.json` (Banners' Who to pull: its `version` and one pick per account).
 - **New route:** add `app/<route>/page.tsx`; add it to `lib/nav.ts` if navigable, otherwise to `lib/site-pages.ts` (a test fails if it's in neither), and to `app/sitemap.ts` (manual list).
@@ -61,4 +61,5 @@ Browser: HTML paints → inline <head> scripts run while parsing:
 | URL-hash handlers (`Wardrobe.tsx`, `TeamsExplorer.tsx`, `BannersPage.tsx`, `PauseMenu.tsx`) | Must read the hash through `hashId()` after hydration; `app/error.tsx` is the last-resort boundary. |
 | Name resolution | Several slug strategies; banner names like `"Yangyang: Xuanling"` need `getCharacterByName` (a test checks every banner 5-star resolves). |
 | Hard-coded version content | `lib/v4-cast.ts`, `sitemap.ts` route list. |
+| Animated character art (`components/art/`, `scripts/make-rigs.mjs`) | The still `<img>` is the picture; a WebGL canvas plays over it only after load, in view, with motion allowed, and any failure leaves the still. `rig-engine.ts` is the only importer of `vendor/rigby2d` and loads by dynamic `import()` only (a test enforces both). A changed render needs `npm run rigs` again, or the placement drifts (tests/rigs-data checks the render file). `?art=check`, `?art=30`, `?art=nomip`, `?art=off` are the by-eye checks. |
 | Overlapping phases | Estimated phase times can overlap (3.8: phase 2 starts 6 h before phase 1 ends). check-data warns; the site leads with the newest live phase. |

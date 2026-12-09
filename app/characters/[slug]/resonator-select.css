@@ -23,17 +23,18 @@ body.rs .rp a { color: inherit; text-decoration: none; }
 .rp-stage { position: relative; height: 376px; overflow: hidden; }
 .rp-art { animation: rp-art 560ms cubic-bezier(0.2, 0.9, 0.3, 1) 120ms both; }
 @keyframes rp-art { from { opacity: 0; translate: 36px 0; } to { opacity: 1; translate: 0 0; } }
-img.rp-art {
+/* The full render: a box the picture's size (aspect-ratio inline). The still fills it, and
+   animated art (components/art/LiveArt.tsx) lays its canvas over it. */
+.rp-full {
   position: absolute;
   left: 72%;
   top: 68px;
-  width: auto;
-  max-width: none;
   height: 540px;
   transform: translateX(calc(var(--fx, 0.5) * -100%));
   pointer-events: none;
   user-select: none;
 }
+.rp-full > img { display: block; width: 100%; height: 100%; max-width: none; }
 /* No art of their own: the face, cropped from the 500px icon's square 36,52 to 336,352. */
 .rp-sq {
   position: absolute;
@@ -460,7 +461,7 @@ body.rs .rp .rp-open {
     overflow: clip;
   }
   .rp-stage { display: contents; }
-  img.rp-art {
+  .rp-full {
     left: 68%;
     top: max(20px, calc(100% - 1120px));
     height: clamp(560px, calc(100% - 20px), 1120px);

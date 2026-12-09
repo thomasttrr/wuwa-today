@@ -113,7 +113,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <p className="ft-note">
             Banner dates marked &quot;estimated&quot; come from community trackers, so always confirm in-game. Banner and event dates are
             shown in server time (UTC+8); times marked &quot;your time&quot; are converted to your device&apos;s time zone. Codes are
-            verified against multiple sources before publishing. Visits are counted without cookies (Vercel Web Analytics).
+            verified against multiple sources before publishing. Visits are counted without cookies (Vercel Web Analytics). Animated
+            art uses code from <a href="/licenses/rigby2d.txt">Rigby2D (MIT licence)</a>.
           </p>
         </footer>
         <script

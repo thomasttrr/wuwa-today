@@ -1,0 +1,177 @@
+"use client";
+
+/**
+ * A character picture that comes alive. The still <img> (children) is drawn first and stays the
+ * fallback. Once the page has loaded, the art is near the screen and motion is welcome, a canvas
+ * playing the character's idle loop fades in over it (rig-engine.ts, loaded only then). Anything
+ * that fails leaves the still picture.
+ *
+ * No pause button (Tom, 2026-12-08): the device's Reduce Motion setting is the off switch, and
+ * with it on, no animation code or rig file is ever requested. Save-Data and 2G keep it still too.
+ *
+ * `?art=` flags, for checking a rig by eye (comma-separated):
+ *   check  keeps the still picture and shows the rig's setup pose over it at half strength,
+ *          to check their alignment
+ *   30     caps the loop at 30 fps instead of 60
+ *   nomip  turns off mipmapped textures
+ *   off    keeps every picture still
+ */
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { canvasBox, prefersStill, type LiveRig } from "@/lib/live-art";
+import type { RigPlayer } from "./rig-engine";
+
+/** How long the canvas takes to fade in; app/select.css hides the still after it. */
+const FADE_MS = 320;
+
+type Connection = { saveData?: boolean; effectiveType?: string };
+
+function artFlags(): Set<string> {
+  const value = new URLSearchParams(window.location.search).get("art") ?? "";
+  return new Set(value.split(",").filter(Boolean));
+}
+
+/** Runs `fn` when the browser is idle (soon after, where it can't say). Returns a cancel function. */
+function whenIdle(fn: () => void): () => void {
+  if (typeof window.requestIdleCallback === "function") {
+    const id = window.requestIdleCallback(fn, { timeout: 1500 });
+    return () => window.cancelIdleCallback(id);
+  }
+  const id = window.setTimeout(fn, 300);
+  return () => window.clearTimeout(id);
+}
+
+export function LiveArt({
+  rig,
+  className,
+  style,
+  children,
+}: {
+  rig: LiveRig | null;
+  className?: string;
+  style?: CSSProperties;
+  children: ReactNode;
+}) {
+  const boxRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!rig || !box) return;
+    const flags = artFlags();
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const conn = (navigator as Navigator & { connection?: Connection }).connection;
+    const still = prefersStill({ reducedMotion: motion.matches, saveData: conn?.saveData, effectiveType: conn?.effectiveType });
+    if (still || flags.has("off")) return;
+
+    const abort = new AbortController();
+    let canvas: HTMLCanvasElement | null = null;
+    let player: RigPlayer | null = null;
+    let resizer: ResizeObserver | null = null;
+    let cancelIdle: (() => void) | null = null;
+    let loaded = document.readyState === "complete";
+    let inView = false;
+    let stopped = false;
+
+    // Play only while the art is on screen and the tab is showing.
+    const sync = () => {
+      if (!player) return;
+      if (inView && document.visibilityState === "visible") player.play();
+      else player.pause();
+    };
+
+    // Back to the still picture for the rest of the visit: on failure, a lost GPU context,
+    // Reduce Motion switched on, or unmount.
+    const stop = () => {
+      if (stopped) return;
+      stopped = true;
+      cancelIdle?.();
+      abort.abort();
+      resizer?.disconnect();
+      player?.dispose();
+      player = null;
+      canvas?.remove();
+      delete box.dataset.live;
+    };
+
+    const start = async () => {
+      const cv = document.createElement("canvas");
+      cv.setAttribute("aria-hidden", "true");
+      Object.assign(cv.style, canvasBox(rig.bleed), {
+        position: "absolute",
+        pointerEvents: "none",
+        opacity: "0",
+        transition: `opacity ${FADE_MS}ms ease-out`,
+      });
+      canvas = cv;
+      box.append(cv);
+      try {
+        const { createRigPlayer } = await import("./rig-engine");
+        if (stopped) return;
+        const check = flags.has("check");
+        const ready = await createRigPlayer(cv, rig, {
+          signal: abort.signal,
+          fps: flags.has("30") ? 30 : 60,
+          mipmaps: !flags.has("nomip"),
+          freeze: check,
+          onFirstFrame: () => {
+            cv.style.opacity = check ? "0.5" : "1";
+            box.dataset.live = check ? "check" : "on";
+          },
+          onLost: stop,
+        });
+        if (stopped) {
+          ready.dispose();
+          return;
+        }
+        player = ready;
+        resizer = new ResizeObserver(() => player?.resize());
+        resizer.observe(cv);
+        sync();
+      } catch (e) {
+        if (!stopped && process.env.NODE_ENV !== "production") console.warn("[live art] keeping the still picture:", e);
+        stop();
+      }
+    };
+
+    const maybeStart = () => {
+      if (!loaded || !inView || canvas || cancelIdle || stopped) return;
+      cancelIdle = whenIdle(() => {
+        cancelIdle = null;
+        if (inView && !canvas && !stopped) void start();
+      });
+    };
+
+    const onLoad = () => {
+      loaded = true;
+      maybeStart();
+    };
+    const onMotion = () => {
+      if (motion.matches) stop();
+    };
+    const seen = new IntersectionObserver(
+      (entries) => {
+        inView = entries[entries.length - 1].isIntersecting;
+        maybeStart();
+        sync();
+      },
+      { rootMargin: "200px 0px" },
+    );
+    seen.observe(box);
+    if (!loaded) window.addEventListener("load", onLoad, { once: true });
+    document.addEventListener("visibilitychange", sync);
+    motion.addEventListener("change", onMotion);
+
+    return () => {
+      seen.disconnect();
+      window.removeEventListener("load", onLoad);
+      document.removeEventListener("visibilitychange", sync);
+      motion.removeEventListener("change", onMotion);
+      stop();
+    };
+  }, [rig]);
+
+  return (
+    <span ref={boxRef} className={className} style={style}>
+      {children}
+    </span>
+  );
+}

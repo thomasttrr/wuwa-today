@@ -387,6 +387,39 @@ export function checkRenders(file, ctx, r) {
   }
 }
 
+// ---------- rigs.json: animated character art (scripts/make-rigs.mjs) ----------
+const RIG_MAX_BYTES = 3_000_000;
+export function checkRigs(file, renders, ctx, r) {
+  for (const [slug, rig] of Object.entries(file.rigs ?? {})) {
+    const w = `rigs.json ${slug}`;
+    if (!renders[slug]) r.err(w, "no still render in renders.json: the art plays over it");
+    if (rig.status === "still") {
+      if (!rig.reason) r.err(w, "a still entry needs the reason it isn't animated");
+      continue;
+    }
+    if (rig.status !== "live") {
+      r.err(w, `unknown status "${rig.status}" (live or still)`);
+      continue;
+    }
+    const quad = (v) => Array.isArray(v) && v.length === 4 && v.every((n) => typeof n === "number" && Number.isFinite(n));
+    if (!quad(rig.bleed)) r.err(w, "bleed must be 4 numbers");
+    if (!Array.isArray(rig.figures) || rig.figures.length === 0) {
+      r.err(w, "no figures");
+      continue;
+    }
+    let bytes = 0;
+    for (const f of rig.figures) {
+      if (!f.anim) r.err(w, "a figure has no animation to play");
+      if (!quad(f.place)) r.err(w, "a figure's place must be 4 numbers");
+      for (const url of [f.json, f.atlas, ...(f.pages ?? [])]) {
+        if (!url || !ctx.publicFile(url)) r.err(w, `file not found in public/: ${url}`);
+        else bytes += ctx.fileSize(url);
+      }
+    }
+    if (bytes > RIG_MAX_BYTES) r.err(w, `the rig is ${(bytes / 1e6).toFixed(2)} MB, over ${RIG_MAX_BYTES / 1e6} MB`);
+  }
+}
+
 // ---------- redirects: next.config.js must match vercel.json ----------
 export function checkRedirects(fromNext, fromVercel, r) {
   const key = (x) => `${x.source} -> ${x.destination} (${x.permanent ? "308" : "307"})`;
