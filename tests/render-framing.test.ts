@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import rendersData from "@/data/renders.json";
+import { sideArtCrop } from "@/lib/hero";
 import { fullRender } from "@/lib/renders";
 import { resonatorProps } from "@/lib/resonator-props";
 
@@ -27,6 +28,14 @@ describe("site-wide fx face-anchored render framing", () => {
     expect(bnCss).toContain("object-position: var(--art-fx, 54%) 6%");
     expect(vrCss).toContain("object-position: var(--art-fx, 54%) 6%");
     expect(vrCss).toContain("object-position: var(--art-fx, 50%) 12%");
+  });
+
+  // The animated side art (LiveArt cover mode) has to crop exactly as the sheets crop the picture.
+  it("crops the animated side art like the picture: the same x, and the sheets' 6%", () => {
+    const art = { src: "/r.webp", srcSet: "/r.webp 800w", tileSrcSet: "", x: 0, y: 0, w: 620, tx: 0, ty: 0, tw: 160 };
+    expect(sideArtCrop({ ...art, fx: 0.537, aspect: 0.5 })).toEqual({ fx: 54, cover: { aspect: 0.5, x: 0.54, y: 0.06 } });
+    expect(sideArtCrop({ ...art, fx: 0.537 }).cover).toBeUndefined();
+    for (const css of [bnCss, vrCss]) expect(css).toMatch(/object-fit: cover;\s*object-position: var\(--art-fx, 54%\) 6%;/);
   });
 
   it("keeps every character's face clearly inside the left half across mobile and desktop viewports", () => {

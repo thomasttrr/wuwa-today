@@ -13,8 +13,9 @@ import SplitIndex from "@/components/shell/SplitIndex";
 import TabRail from "@/components/shell/TabRail";
 import useScrollSpy from "@/components/shell/useScrollSpy";
 import useNow from "@/components/useNow";
+import { LiveArt } from "@/components/art/LiveArt";
 import { bannerTabs, featuredChar } from "@/lib/banners-page";
-import { HERO_KEY, livePhaseIndex, readPick, type HeroArt, type HeroChar, type HeroPhase } from "@/lib/hero";
+import { HERO_KEY, livePhaseIndex, readPick, sideArtCrop, type HeroArt, type HeroChar, type HeroPhase } from "@/lib/hero";
 import type { IndexRow } from "@/lib/split-index";
 import { landingScroll, openingTab, versionTabs, type VersionSpan } from "@/lib/version-page";
 
@@ -75,18 +76,21 @@ function LeadStage({ lead, color }: { lead: Lead; color: string }) {
 
       {lead.art ? (
         <span className="vr-art" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
-          <img
-            className="vr-art-img"
-            src={lead.art.src}
-            srcSet={lead.art.srcSet}
-            sizes="(min-width: 1024px) 360px, 0px"
-            style={{ "--art-fx": `${Math.round((lead.art.fx ?? 0.54) * 100)}%` } as CSSProperties}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-          />
+          {/* The frame is hidden under 1024px, so phones never start the animated art. */}
+          <LiveArt rig={lead.art.live ?? null} cover={sideArtCrop(lead.art).cover} className="live-fill">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
+            <img
+              className="vr-art-img"
+              src={lead.art.src}
+              srcSet={lead.art.srcSet}
+              sizes="(min-width: 1024px) 360px, 0px"
+              style={{ "--art-fx": `${sideArtCrop(lead.art).fx}%` } as CSSProperties}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+            />
+          </LiveArt>
         </span>
       ) : lead.face ? (
         <span className="vr-art" aria-hidden="true">

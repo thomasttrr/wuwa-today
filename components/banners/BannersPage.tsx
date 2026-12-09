@@ -6,6 +6,7 @@ import useScrollSpy, { barHeight } from "@/components/shell/useScrollSpy";
 import SplitIndex from "@/components/shell/SplitIndex";
 import TabRail from "@/components/shell/TabRail";
 import useNow from "@/components/useNow";
+import { LiveArt } from "@/components/art/LiveArt";
 import {
   bannerIndex,
   bannerTabs,
@@ -19,7 +20,7 @@ import {
   waitingAll,
 } from "@/lib/banners-page";
 import { hashId } from "@/lib/hash";
-import { HERO_KEY, readPick, type HeroChar, type HeroPhase } from "@/lib/hero";
+import { HERO_KEY, readPick, sideArtCrop, type HeroChar, type HeroPhase } from "@/lib/hero";
 import type { QuestEvent } from "@/lib/quests";
 import type { EndgameCycles } from "@/lib/recurring";
 import type { RerunData, Run } from "@/lib/reruns";
@@ -146,19 +147,22 @@ function FeaturedStage({
 
       {art?.art ? (
         <span className="bn-art" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
-          <img
-            key={`${phaseId}-art-${swap}`}
-            className={`bn-art-img ${slide}`}
-            src={art.art.src}
-            srcSet={art.art.srcSet}
-            sizes="(min-width: 1024px) 360px, 0px"
-            style={{ "--art-fx": `${Math.round((art.art.fx ?? 0.54) * 100)}%` } as React.CSSProperties}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-          />
+          {/* The frame is hidden under 1024px, so phones never start the animated art. */}
+          <LiveArt rig={art.art.live ?? null} cover={sideArtCrop(art.art).cover} className="live-fill">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
+            <img
+              key={`${phaseId}-art-${swap}`}
+              className={`bn-art-img ${slide}`}
+              src={art.art.src}
+              srcSet={art.art.srcSet}
+              sizes="(min-width: 1024px) 360px, 0px"
+              style={{ "--art-fx": `${sideArtCrop(art.art).fx}%` } as React.CSSProperties}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+            />
+          </LiveArt>
         </span>
       ) : art?.face ? (
         <span className="bn-art" aria-hidden="true">

@@ -1402,3 +1402,5 @@ body.rs .sheet-head h2 {
 /* Animated character art (components/art/LiveArt.tsx): once its canvas has faded in over the
    still picture (320ms), the still hides. With ?art=check both stay, to compare alignment. */
 [data-live="on"] > img { visibility: hidden; transition: visibility 0s linear 320ms; }
+/* A LiveArt box that fills a cropping frame (Banners and Version side art). */
+.live-fill { position: absolute; inset: 0; }
