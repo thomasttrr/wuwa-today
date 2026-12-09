@@ -71,6 +71,15 @@ describe("data/rigs.json", () => {
     }
   });
 
+  it("names every file by its content, so the host can let phones keep it for a year", () => {
+    // vercel.json caches /rigs/ as immutable: a changed rig must arrive under a new name.
+    for (const dir of fs.readdirSync("public/rigs"))
+      for (const name of fs.readdirSync(`public/rigs/${dir}`)) expect(name).toMatch(/^[a-z-]+\.[0-9a-f]{10}(-\d+)?\.(json|atlas|webp|png)$/);
+    const vercel = JSON.parse(fs.readFileSync("vercel.json", "utf8"));
+    const rule = vercel.headers.find((h: { source: string }) => h.source === "/rigs/(.*)");
+    expect(rule?.headers).toContainEqual({ key: "Cache-Control", value: "public, max-age=31536000, immutable" });
+  });
+
   it("leaves no stray files in public/rigs", () => {
     const listed = new Set(live.flatMap(([, r]) => urlsOf(r)));
     for (const dir of fs.readdirSync("public/rigs"))
