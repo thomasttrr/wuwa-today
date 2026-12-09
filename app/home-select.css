@@ -61,7 +61,8 @@ main:has(.home) { container-type: inline-size; }
   top: 104px;
   display: flex;
   flex-direction: column;
-  translate: calc(var(--px, 0) * -24px) calc(var(--py, 0) * -8px);
+  /* Parallax kept small (Tom, 2026-12-09: about 65% less than the first cut). */
+  translate: calc(var(--px, 0) * -8px) calc(var(--py, 0) * -3px);
   pointer-events: none;
 }
 .hs-track {
@@ -93,8 +94,8 @@ main:has(.home) { container-type: inline-size; }
   position: absolute;
   inset: 0;
   pointer-events: none;
-  translate: calc(var(--px, 0) * 16px) calc(var(--py, 0) * 10px);
-  rotate: y calc(var(--px, 0) * 7deg);
+  translate: calc(var(--px, 0) * 6px) calc(var(--py, 0) * 3.5px);
+  rotate: y calc(var(--px, 0) * 2.5deg);
 }
 /* A hint that she moves, until the first swipe. */
 .hs-nudge { animation: hs-nudge 1100ms ease-in-out 1500ms both; }

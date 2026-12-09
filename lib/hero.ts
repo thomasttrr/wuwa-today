@@ -82,7 +82,9 @@ export function defaultPick(cast: readonly HeroChar[], phases: readonly HeroPhas
   return i < 0 ? 0 : i;
 }
 
-/** The saved pick if it was made during the live phase, else the default. */
+/** The saved pick if it was made during the live phase and is on that
+ *  phase's banner, else the default: the hero never opens on a character
+ *  whose banner has ended (or not started), even one tapped earlier. */
 export function readPick(
   raw: string | null,
   cast: readonly HeroChar[],
@@ -101,7 +103,7 @@ export function readPick(
   const { name, phase } = saved as { name?: unknown; phase?: unknown };
   const live = phases[livePhaseIndex(phases, now)];
   if (!live || phase !== live.id) return fallback;
-  const i = cast.findIndex((c) => c.name === name);
+  const i = cast.findIndex((c) => c.name === name && c.phaseId === live.id);
   return i < 0 ? fallback : i;
 }
 

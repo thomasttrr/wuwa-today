@@ -46,9 +46,17 @@ describe("hero pick", () => {
   });
 
   it("remembers a pick only within the phase it was made in", () => {
-    const saved = serializePick("Hiyuki", "3.8-phase-1");
-    expect(readPick(saved, cast, phases, at("2026-11-30T21:00:00+08:00"))).toBe(5);
+    const saved = serializePick("Sigrika", "3.8-phase-1");
+    expect(readPick(saved, cast, phases, at("2026-11-30T21:00:00+08:00"))).toBe(1);
     expect(readPick(saved, cast, phases, at("2026-12-04T12:00:00+08:00"))).toBe(3); // older phase: ignored
+  });
+
+  it("never opens on a character off the live banner, even one tapped this phase", () => {
+    const now = at("2026-12-09T12:00:00+08:00");
+    expect(readPick(serializePick("Lily", "3.8-phase-2"), cast, phases, now)).toBe(3); // ended
+    expect(readPick(serializePick("Hiyuki", "3.8-phase-2"), cast, phases, now)).toBe(5); // on now
+    const early = at("2026-11-30T21:00:00+08:00");
+    expect(readPick(serializePick("Hiyuki", "3.8-phase-1"), cast, phases, early)).toBe(0); // not yet
   });
 
   it("falls back to the default on anything unreadable", () => {

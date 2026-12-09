@@ -151,7 +151,8 @@ export default function Hero({
     [cast, phases, view.pick],
   );
 
-  // Parallax: drag, mouse or tilt sets a target; the art eases toward it.
+  // Parallax: drag, mouse or tilt sets a target; the art eases toward it,
+  // slowly, so it drifts rather than snaps.
   const target = useRef({ x: 0, y: 0 });
   const current = useRef({ x: 0, y: 0 });
   const frame = useRef(0);
@@ -160,8 +161,8 @@ export default function Hero({
     const step = () => {
       const c = current.current;
       const g = target.current;
-      c.x += (g.x - c.x) * 0.14;
-      c.y += (g.y - c.y) * 0.14;
+      c.x += (g.x - c.x) * 0.08;
+      c.y += (g.y - c.y) * 0.08;
       const done = Math.abs(g.x - c.x) < 0.002 && Math.abs(g.y - c.y) < 0.002;
       if (done) Object.assign(c, g);
       ref.current?.style.setProperty("--px", c.x.toFixed(3));
