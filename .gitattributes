@@ -1,0 +1,6 @@
+# Third-party code, kept byte for byte as published: always LF, so its bytes match
+# vendor/rigby2d/SHA256SUMS on every checkout (tests/rig-guard.test.ts checks them).
+vendor/rigby2d/** text eol=lf
+# Animated-art files are served exactly as scripts/make-rigs.mjs wrote them (their names carry
+# a hash of their content), so git never converts them.
+public/rigs/** -text

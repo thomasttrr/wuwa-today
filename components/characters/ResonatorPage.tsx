@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { LiveArt } from "@/components/art/LiveArt";
 import FaceTile from "@/components/guide/FaceTile";
 import RichText from "@/components/guide/RichText";
 import useScrollSpy from "@/components/shell/useScrollSpy";
@@ -102,19 +103,24 @@ export default function ResonatorPage(p: ResonatorProps) {
       <header className="rp-head">
         <div className="rp-stage">
           {p.art ? (
-            // eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize
-            <img
-              className="rp-art"
-              src={p.art.src}
-              srcSet={p.art.srcSet}
-              sizes="(min-width: 1024px) 720px, 420px"
-              width={p.art.w}
-              height={p.art.h}
-              style={{ "--fx": p.art.fx } as CSSProperties}
-              alt=""
-              fetchPriority="high"
-              draggable={false}
-            />
+            // The box is the picture's size; animated art draws over the still inside it.
+            <LiveArt
+              rig={p.art.live}
+              className="rp-art rp-full"
+              style={{ "--fx": p.art.fx, aspectRatio: `${p.art.w} / ${p.art.h}` } as CSSProperties}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
+              <img
+                src={p.art.src}
+                srcSet={p.art.srcSet}
+                sizes="(min-width: 1024px) 720px, 420px"
+                width={p.art.w}
+                height={p.art.h}
+                alt=""
+                fetchPriority="high"
+                draggable={false}
+              />
+            </LiveArt>
           ) : (
             <span className="rp-sq rp-art">
               {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}

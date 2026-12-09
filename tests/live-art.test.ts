@@ -1,0 +1,80 @@
+/* The maths that lays animated art (components/art/) over its still picture: lib/live-art.ts. */
+import { describe, expect, it } from "vitest";
+import { bufferSize, canvasBox, prefersStill, projection, toPicture, type LiveRig } from "@/lib/live-art";
+
+/** A column-major 3x3 matrix applied to a world point: clip-space X and Y. */
+const apply = (m: number[], x: number, y: number) => [m[0] * x + m[3] * y + m[6], m[1] * x + m[4] * y + m[7]];
+
+// Mortefi's placement as scripts/make-rigs.mjs measured it.
+const place: LiveRig["place"] = [0.000233084, 0.552525, 0.373678, 0.000132006];
+
+describe("live art placement", () => {
+  it("lands every world point on the same spot of the picture, whatever the canvas bleed", () => {
+    const bleeds: LiveRig["bleed"][] = [
+      [0, 0, 0, 0],
+      [0, 0.052, 0, 0],
+      [0.1, 0.05, 0.02, 0.2],
+    ];
+    for (const bleed of bleeds) {
+      const [t, r, b, l] = bleed;
+      const m = projection(place, bleed);
+      for (const [x, y] of [
+        [0, 0],
+        [-500, 1200],
+        [800, -300],
+      ]) {
+        const [u, v] = toPicture(place, x, y);
+        const [X, Y] = apply(m, x, y);
+        // The canvas spans -l..1+r of the picture across and -t..1+b down.
+        expect(((X + 1) / 2) * (1 + l + r) - l).toBeCloseTo(u, 9);
+        expect(((1 - Y) / 2) * (1 + t + b) - t).toBeCloseTo(v, 9);
+      }
+    }
+  });
+
+  it("puts the picture's corners on the canvas corners when nothing bleeds", () => {
+    const [a, b, c, d] = place;
+    const m = projection(place, [0, 0, 0, 0]);
+    const corner = (u: number, v: number) => apply(m, (u - b) / a, (c - v) / d).map((n) => Math.round(n * 1e9) / 1e9);
+    expect(corner(0, 0)).toEqual([-1, 1]);
+    expect(corner(1, 1)).toEqual([1, -1]);
+  });
+
+  it("sizes the canvas box from the bleed", () => {
+    expect(canvasBox([0, 0.052, 0, 0])).toEqual({ left: "0%", top: "0%", width: "105.2%", height: "100%" });
+    expect(canvasBox([0.008, 0.008, 0.001, 0.022])).toEqual({ left: "-2.2%", top: "-0.8%", width: "103%", height: "100.9%" });
+  });
+});
+
+describe("live art drawing buffer", () => {
+  it("uses device pixels up to 2x", () => {
+    expect(bufferSize(322, 540, 3)).toEqual({ width: 644, height: 1080 });
+    expect(bufferSize(322, 540, 2)).toEqual({ width: 644, height: 1080 });
+    expect(bufferSize(322, 540, 1)).toEqual({ width: 322, height: 540 });
+    expect(bufferSize(322, 540, 0.5)).toEqual({ width: 322, height: 540 });
+  });
+
+  it("stays under 4 megapixels, keeping the shape", () => {
+    const big = bufferSize(1000, 2000, 2);
+    expect(big.width * big.height).toBeLessThanOrEqual(4_000_000);
+    expect(big.width / big.height).toBeCloseTo(0.5, 3);
+  });
+
+  it("never asks for an empty buffer", () => {
+    expect(bufferSize(0, 0, 2)).toEqual({ width: 1, height: 1 });
+  });
+});
+
+describe("prefersStill", () => {
+  it("keeps the art still for Reduce Motion, Save-Data and 2G", () => {
+    expect(prefersStill({ reducedMotion: true })).toBe(true);
+    expect(prefersStill({ reducedMotion: false, saveData: true })).toBe(true);
+    expect(prefersStill({ reducedMotion: false, effectiveType: "2g" })).toBe(true);
+    expect(prefersStill({ reducedMotion: false, effectiveType: "slow-2g" })).toBe(true);
+  });
+
+  it("animates otherwise, including where the browser can't tell (iPhone Safari)", () => {
+    expect(prefersStill({ reducedMotion: false })).toBe(false);
+    expect(prefersStill({ reducedMotion: false, saveData: false, effectiveType: "4g" })).toBe(false);
+  });
+});

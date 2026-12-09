@@ -1,0 +1,68 @@
+{
+  "rigs": {
+    "mortefi": {
+      "status": "live",
+      "source": "1204-Mortefi/spine-formation/Portraits_Motefei.skel",
+      "anim": "idle",
+      "json": "/rigs/mortefi/mortefi.0b7f824131.json",
+      "atlas": "/rigs/mortefi/mortefi.0b7f824131.atlas",
+      "pages": [
+        "/rigs/mortefi/mortefi.0b7f824131.webp"
+      ],
+      "render": "/images/renders/mortefi-1040.webp",
+      "place": [
+        0.000233084,
+        0.552525,
+        0.373678,
+        0.000132006
+      ],
+      "bleed": [
+        0,
+        0.052,
+        0,
+        0
+      ],
+      "fit": {
+        "overlap": 0.993245,
+        "width": 1.00089
+      },
+      "bytes": 765135,
+      "converter": {
+        "keys": 621,
+        "timelines": 153
+      }
+    },
+    "galbrena": {
+      "status": "live",
+      "source": "1208-Galbrena/spine-formation/Portraits_Jiabeilina.skel",
+      "anim": "idle",
+      "json": "/rigs/galbrena/galbrena.4f274b2798.json",
+      "atlas": "/rigs/galbrena/galbrena.4f274b2798.atlas",
+      "pages": [
+        "/rigs/galbrena/galbrena.4f274b2798.webp"
+      ],
+      "render": "/images/renders/galbrena-1400.webp",
+      "place": [
+        0.000201689,
+        0.663028,
+        0.405103,
+        0.000131674
+      ],
+      "bleed": [
+        0.008,
+        0.008,
+        0.001,
+        0.022
+      ],
+      "fit": {
+        "overlap": 0.986831,
+        "width": 0.999636
+      },
+      "bytes": 745749,
+      "converter": {
+        "keys": 896,
+        "timelines": 154
+      }
+    }
+  }
+}
