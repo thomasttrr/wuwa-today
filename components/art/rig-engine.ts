@@ -11,7 +11,7 @@ import { atlasLookup, geometryCache } from "../../vendor/rigby2d/src/core/draw.j
 import { readSkeletonJson } from "../../vendor/rigby2d/src/core/interop.js";
 import { Pose } from "../../vendor/rigby2d/src/core/pose.js";
 import { WebGLRenderer } from "../../vendor/rigby2d/src/webgl/renderer.js";
-import { bufferSize, projection, type LiveRig } from "@/lib/live-art";
+import { bufferSize, projection, type LiveFigure, type LiveRig } from "@/lib/live-art";
 
 /**
  * The canvas first shows the rig's setup pose, which is the still picture's pose, so it can fade
@@ -103,23 +103,31 @@ function uploadPage(gl: WebGLRenderingContext, image: HTMLImageElement, mipmaps:
   return { texture, width, height, pma: true };
 }
 
-/** Loads a rig and readies it on `canvas`. Throws (and holds no GPU context) if anything fails. */
-export async function createRigPlayer(canvas: HTMLCanvasElement, rig: LiveRig, opts: RigOptions): Promise<RigPlayer> {
-  const { signal } = opts;
+/** A figure's files, downloaded and read. */
+async function loadFigure(figure: LiveFigure, signal: AbortSignal) {
   const [json, atlasText, images] = await Promise.all([
-    fetchOk(rig.json, signal).then((r) => r.json()),
-    fetchOk(rig.atlas, signal).then((r) => r.text()),
-    Promise.all(rig.pages.map((url) => loadImage(url, signal))),
+    fetchOk(figure.json, signal).then((r) => r.json()),
+    fetchOk(figure.atlas, signal).then((r) => r.text()),
+    Promise.all(figure.pages.map((url) => loadImage(url, signal))),
   ]);
   checkAborted(signal);
-
   // scripts/make-rigs.mjs only ships rigs that Rigby2D reads without a warning.
   const { skeleton: sk, warnings } = readSkeletonJson(json, "rig");
   if (warnings.length) throw new Error(`Rigby2D: ${warnings[0]}`);
-  const anim = sk.animations.find((a) => a.name === rig.anim);
-  if (!anim || !(anim.duration > 0)) throw new Error(`the rig has no "${rig.anim}" loop`);
+  const anim = sk.animations.find((a) => a.name === figure.anim);
+  if (!anim || !(anim.duration > 0)) throw new Error(`the rig has no "${figure.anim}" loop`);
   const atlas = parseAtlas(atlasText);
-  const byFile = new Map(rig.pages.map((url, i) => [url.slice(url.lastIndexOf("/") + 1), images[i]]));
+  const byFile = new Map(figure.pages.map((url, i) => [url.slice(url.lastIndexOf("/") + 1), images[i]]));
+  return { figure, sk, anim, atlas, byFile };
+}
+
+/**
+ * Loads a character's figures and readies them on `canvas` (one WebGL context for all of them).
+ * Throws (and holds no GPU context) if anything fails.
+ */
+export async function createRigPlayer(canvas: HTMLCanvasElement, rig: LiveRig, opts: RigOptions): Promise<RigPlayer> {
+  const { signal } = opts;
+  const loaded = await Promise.all(rig.figures.map((f) => loadFigure(f, signal)));
 
   const gl = canvas.getContext("webgl", {
     alpha: true,
@@ -140,30 +148,38 @@ export async function createRigPlayer(canvas: HTMLCanvasElement, rig: LiveRig, o
     renderer?.dispose();
     gl.getExtension("WEBGL_lose_context")?.loseContext();
   };
-  let lookup: ReturnType<typeof atlasLookup>;
+  let lookups: ReturnType<typeof atlasLookup>[];
   try {
     renderer = new WebGLRenderer(gl);
-    const pages = new Map<string, Texture>();
-    for (const page of atlas.pages) {
-      const image = byFile.get(page.name);
-      if (!image) throw new Error(`atlas page ${page.name} is not among the rig's files`);
-      const texture = uploadPage(gl, image, opts.mipmaps);
-      textures.push(texture);
-      pages.set(page.name, texture);
-    }
-    lookup = atlasLookup(atlas, (page: { name: string }) => pages.get(page.name) ?? null);
+    lookups = loaded.map(({ atlas, byFile }) => {
+      const pages = new Map<string, Texture>();
+      for (const page of atlas.pages) {
+        const image = byFile.get(page.name);
+        if (!image) throw new Error(`atlas page ${page.name} is not among the rig's files`);
+        const texture = uploadPage(gl, image, opts.mipmaps);
+        textures.push(texture);
+        pages.set(page.name, texture);
+      }
+      return atlasLookup(atlas, (page: { name: string }) => pages.get(page.name) ?? null);
+    });
   } catch (e) {
     release();
     throw e;
   }
   const draws = renderer;
 
-  const pose = new Pose(sk);
-  const cache = geometryCache();
-  const matrix = projection(rig.place, rig.bleed);
+  // Each figure keeps its own pose and place in its own loop.
+  const figures = loaded.map(({ figure, sk, anim }, i) => ({
+    sk,
+    anim,
+    lookup: lookups[i],
+    pose: new Pose(sk),
+    cache: geometryCache(),
+    matrix: projection(figure.place, rig.bleed),
+    clock: 0, // seconds into the loop
+  }));
   const interval = 1000 / opts.fps;
   let raf = 0;
-  let clock = 0; // seconds into the loop
   let played = 0; // seconds drawn so far, for the ease-in
   let prev = -1; // when the last frame was drawn; -1 = none since play()
   let due = 0; // the earliest time the next frame may be drawn
@@ -173,15 +189,17 @@ export async function createRigPlayer(canvas: HTMLCanvasElement, rig: LiveRig, o
 
   const draw = () => {
     const mix = opts.freeze ? 0 : smooth((played - HOLD_S) / EASE_S);
-    pose.reset(sk);
-    if (mix > 0) pose.apply(sk, anim, clock, mix);
-    pose.updateWorld(sk);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    draws.beginMatrix(matrix);
-    draws.drawSkeleton(sk, pose, lookup, { cache });
-    draws.end();
+    for (const f of figures) {
+      f.pose.reset(f.sk);
+      if (mix > 0) f.pose.apply(f.sk, f.anim, f.clock, mix);
+      f.pose.updateWorld(f.sk);
+      draws.beginMatrix(f.matrix);
+      draws.drawSkeleton(f.sk, f.pose, f.lookup, { cache: f.cache });
+      draws.end();
+    }
     if (!shown) {
       shown = true;
       opts.onFirstFrame();
@@ -196,7 +214,7 @@ export async function createRigPlayer(canvas: HTMLCanvasElement, rig: LiveRig, o
     if (prev >= 0) {
       const dt = Math.min(now - prev, 100) / 1000;
       played += dt;
-      clock = (clock + dt) % anim.duration;
+      for (const f of figures) f.clock = (f.clock + dt) % f.anim.duration;
     }
     prev = now;
     draw();

@@ -149,8 +149,49 @@ export function fitToRender(sk, lookup, render) {
   const ib = boxOf(render.a, render.w, render.h, 0.5, 255);
   const s = (ib.y1 - ib.y0) / (world.top - world.bottom);
   const widthRatio = ((world.right - world.left) * s) / (ib.x1 - ib.x0);
-  const place = { s, x: ib.x0 - world.left * s, y: ib.y0 + world.top * s };
-  return { place, widthRatio, iou: overlap(sk, pose, lookup, render, place) };
+  const boxed = { s, x: ib.x0 - world.left * s, y: ib.y0 + world.top * s };
+  const { place, iou } = refine(sk, pose, lookup, render, boxed, [(ib.x0 + ib.x1) / 2, (ib.y0 + ib.y1) / 2]);
+  return { place, widthRatio, iou };
+}
+
+/**
+ * The box fit lands within a pixel or two, which thin parts (hair strands, a sword) feel most:
+ * this tries small scales about the figure's centre and whole-pixel shifts, and keeps the
+ * placement whose shape overlaps the render most.
+ */
+function refine(sk, pose, lookup, render, place, [cx, cy], { shift = 4, scales = [0.99, 0.995, 1, 1.005, 1.01] } = {}) {
+  const { w, h } = render;
+  const ink = new Uint8Array(w * h);
+  let inkCount = 0;
+  for (let i = 0; i < ink.length; i++) if (render.a[i] >= 128) (ink[i] = 1), inkCount++;
+  let best = { place, iou: -1 };
+  for (const k of scales) {
+    const s = place.s * k;
+    // Scale about the centre: the world point at (cx, cy) stays there.
+    const wx = (cx - place.x) / place.s;
+    const wy = (place.y - cy) / place.s;
+    const base = { s, x: cx - wx * s, y: cy + wy * s };
+    const cover = rasterize(sk, pose, lookup, w, h, (x, y, out) => {
+      out[0] = base.x + x * s;
+      out[1] = base.y - y * s;
+    });
+    const xs = [];
+    const ys = [];
+    for (let i = 0; i < cover.length; i++) if (cover[i] >= 0.5) xs.push(i % w), ys.push((i / w) | 0);
+    for (let dy = -shift; dy <= shift; dy++) {
+      for (let dx = -shift; dx <= shift; dx++) {
+        let both = 0;
+        for (let j = 0; j < xs.length; j++) {
+          const x = xs[j] + dx;
+          const y = ys[j] + dy;
+          if (x >= 0 && y >= 0 && x < w && y < h && ink[y * w + x]) both++;
+        }
+        const iou = both / (xs.length + inkCount - both);
+        if (iou > best.iou) best = { place: { s, x: base.x + dx, y: base.y + dy }, iou };
+      }
+    }
+  }
+  return best;
 }
 
 /** Intersection over union of the posed rig's coverage and the render's alpha, both at 50%. */

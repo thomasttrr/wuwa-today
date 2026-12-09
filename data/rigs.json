@@ -1,68 +1,1877 @@
 {
   "rigs": {
-    "mortefi": {
+    "aalto": {
+      "status": "still",
+      "reason": "the rig overlaps the render by only 90.5%",
+      "source": "1403-Aalto"
+    },
+    "aemeath": {
       "status": "live",
-      "source": "1204-Mortefi/spine-formation/Portraits_Motefei.skel",
-      "anim": "idle",
-      "json": "/rigs/mortefi/mortefi.0b7f824131.json",
-      "atlas": "/rigs/mortefi/mortefi.0b7f824131.atlas",
-      "pages": [
-        "/rigs/mortefi/mortefi.0b7f824131.webp"
+      "render": "/images/renders/aemeath-1400.webp",
+      "bleed": [
+        0.019,
+        0.015,
+        0.001,
+        0.008
       ],
-      "render": "/images/renders/mortefi-1040.webp",
-      "place": [
-        0.000233084,
-        0.552525,
-        0.373678,
-        0.000132006
-      ],
+      "bytes": 1282109,
+      "figures": [
+        {
+          "source": "1210-Aemeath/spine-formation/Portraits_Aimisi.skel",
+          "anim": "idle",
+          "json": "/rigs/aemeath/aemeath.45b9638ade.json",
+          "atlas": "/rigs/aemeath/aemeath.45b9638ade.atlas",
+          "pages": [
+            "/rigs/aemeath/aemeath.45b9638ade.webp"
+          ],
+          "place": [
+            0.000212827,
+            0.319133,
+            0.394984,
+            0.000155364
+          ],
+          "fit": {
+            "overlap": 0.988272,
+            "width": 0.999934
+          },
+          "converter": {
+            "keys": 3427,
+            "timelines": 389
+          }
+        }
+      ]
+    },
+    "aero-rover": {
+      "status": "live",
+      "render": "/images/renders/rover-1033.webp",
       "bleed": [
         0,
-        0.052,
+        0,
         0,
         0
       ],
-      "fit": {
-        "overlap": 0.993245,
-        "width": 1.00089
-      },
-      "bytes": 765135,
-      "converter": {
-        "keys": 621,
-        "timelines": 153
-      }
+      "bytes": 1318891,
+      "figures": [
+        {
+          "source": "1309-Rover-Electro/spine-formation/Portraits_Male.skel",
+          "anim": "idle",
+          "json": "/rigs/rover/rover-male.71112a3c77.json",
+          "atlas": "/rigs/rover/rover-male.71112a3c77.atlas",
+          "pages": [
+            "/rigs/rover/rover-male.71112a3c77.webp"
+          ],
+          "place": [
+            0.000131179,
+            0.247993,
+            0.447807,
+            0.00013702
+          ],
+          "fit": {
+            "overlap": 0.986131,
+            "width": 1.00207
+          },
+          "converter": {
+            "keys": 393,
+            "timelines": 109
+          }
+        },
+        {
+          "source": "1310-Rover-Electro/spine-formation/Portraits_Female.skel",
+          "anim": "idle",
+          "json": "/rigs/rover/rover-female.5a4153ca8c.json",
+          "atlas": "/rigs/rover/rover-female.5a4153ca8c.atlas",
+          "pages": [
+            "/rigs/rover/rover-female.5a4153ca8c.webp",
+            "/rigs/rover/rover-female.5a4153ca8c-2.webp",
+            "/rigs/rover/rover-female.5a4153ca8c-3.webp"
+          ],
+          "place": [
+            0.000134084,
+            0.716637,
+            0.368753,
+            0.000140055
+          ],
+          "fit": {
+            "overlap": 0.951872,
+            "width": 0.993747
+          },
+          "converter": {
+            "keys": 483,
+            "timelines": 117
+          }
+        }
+      ]
+    },
+    "augusta": {
+      "status": "still",
+      "reason": "the rig overlaps the render by only 94.6%",
+      "source": "1306-Augusta"
+    },
+    "baizhi": {
+      "status": "still",
+      "reason": "the rig's width differs from the render's by -31.6%",
+      "source": "1103-Baizhi"
+    },
+    "brant": {
+      "status": "live",
+      "render": "/images/renders/brant-1400.webp",
+      "bleed": [
+        0,
+        0.036,
+        0,
+        0
+      ],
+      "bytes": 918984,
+      "figures": [
+        {
+          "source": "1206-Brant/spine-formation/Portraits_Bulante.skel",
+          "anim": "idle",
+          "json": "/rigs/brant/brant.a946de990a.json",
+          "atlas": "/rigs/brant/brant.a946de990a.atlas",
+          "pages": [
+            "/rigs/brant/brant.a946de990a.webp"
+          ],
+          "place": [
+            0.0001842,
+            0.516422,
+            0.443633,
+            0.000130913
+          ],
+          "fit": {
+            "overlap": 0.991596,
+            "width": 1.00018
+          },
+          "converter": {
+            "keys": 1122,
+            "timelines": 186
+          }
+        }
+      ]
+    },
+    "buling": {
+      "status": "still",
+      "reason": "the rig's width differs from the render's by 16.7%",
+      "source": "1307-Buling"
+    },
+    "calcharo": {
+      "status": "live",
+      "render": "/images/renders/calcharo-883.webp",
+      "bleed": [
+        0.011,
+        0.037,
+        0,
+        0.2
+      ],
+      "bytes": 999545,
+      "figures": [
+        {
+          "source": "1301-Calcharo/spine-formation/Portraits_Kakaluo.skel",
+          "anim": "idle",
+          "json": "/rigs/calcharo/calcharo.11edf65332.json",
+          "atlas": "/rigs/calcharo/calcharo.11edf65332.atlas",
+          "pages": [
+            "/rigs/calcharo/calcharo.11edf65332.webp"
+          ],
+          "place": [
+            0.00015054,
+            0.396332,
+            0.304041,
+            0.000131616
+          ],
+          "fit": {
+            "overlap": 0.976795,
+            "width": 1.00025
+          },
+          "converter": {
+            "keys": 1856,
+            "timelines": 252
+          }
+        }
+      ]
+    },
+    "camellya": {
+      "status": "live",
+      "render": "/images/renders/camellya-1284.webp",
+      "bleed": [
+        0.011,
+        0.031,
+        0.007,
+        0.026
+      ],
+      "bytes": 823107,
+      "figures": [
+        {
+          "source": "1603-Camellya/spine-formation/Portraits_Chun.skel",
+          "anim": "idle",
+          "json": "/rigs/camellya/camellya.1e42f383ad.json",
+          "atlas": "/rigs/camellya/camellya.1e42f383ad.atlas",
+          "pages": [
+            "/rigs/camellya/camellya.1e42f383ad.webp"
+          ],
+          "place": [
+            0.000253181,
+            0.524156,
+            0.346357,
+            0.000147689
+          ],
+          "fit": {
+            "overlap": 0.981917,
+            "width": 1.00081
+          },
+          "converter": {
+            "keys": 983,
+            "timelines": 167
+          }
+        }
+      ]
+    },
+    "cantarella": {
+      "status": "still",
+      "reason": "the rig's width differs from the render's by 11.3%",
+      "source": "1607-Cantarella"
+    },
+    "carlotta": {
+      "status": "live",
+      "render": "/images/renders/carlotta-1395.webp",
+      "bleed": [
+        0.001,
+        0.037,
+        0,
+        0.028
+      ],
+      "bytes": 1074388,
+      "figures": [
+        {
+          "source": "1107-Carlotta/spine-formation/skin-81001107/Portraits_Kelaita.skel",
+          "anim": "idle",
+          "json": "/rigs/carlotta/carlotta.eb22484b01.json",
+          "atlas": "/rigs/carlotta/carlotta.eb22484b01.atlas",
+          "pages": [
+            "/rigs/carlotta/carlotta.eb22484b01.webp"
+          ],
+          "place": [
+            0.000227819,
+            0.602582,
+            0.376804,
+            0.000157759
+          ],
+          "fit": {
+            "overlap": 0.987466,
+            "width": 0.999471
+          },
+          "converter": {
+            "keys": 1061,
+            "timelines": 188
+          }
+        }
+      ]
+    },
+    "cartethyia": {
+      "status": "live",
+      "render": "/images/renders/cartethyia-1400.webp",
+      "bleed": [
+        0.009,
+        0.011,
+        0.002,
+        0.017
+      ],
+      "bytes": 919970,
+      "figures": [
+        {
+          "source": "1409-Cartethyia/spine-formation/Portraits_Katixiya.skel",
+          "anim": "idle",
+          "json": "/rigs/cartethyia/cartethyia.d8ed07b5e5.json",
+          "atlas": "/rigs/cartethyia/cartethyia.d8ed07b5e5.atlas",
+          "pages": [
+            "/rigs/cartethyia/cartethyia.d8ed07b5e5.webp"
+          ],
+          "place": [
+            0.000212505,
+            0.400022,
+            0.424965,
+            0.000143744
+          ],
+          "fit": {
+            "overlap": 0.994663,
+            "width": 0.999382
+          },
+          "converter": {
+            "keys": 1288,
+            "timelines": 221
+          }
+        }
+      ]
+    },
+    "changli": {
+      "status": "live",
+      "render": "/images/renders/changli-1400.webp",
+      "bleed": [
+        0.011,
+        0.013,
+        0.002,
+        0.024
+      ],
+      "bytes": 845137,
+      "figures": [
+        {
+          "source": "1205-Changli/spine-formation/skin-81001205/Portraits_Changli.skel",
+          "anim": "idle",
+          "json": "/rigs/changli/changli.56244ee663.json",
+          "atlas": "/rigs/changli/changli.56244ee663.atlas",
+          "pages": [
+            "/rigs/changli/changli.56244ee663.webp"
+          ],
+          "place": [
+            0.000193469,
+            0.56615,
+            0.323775,
+            0.000137777
+          ],
+          "fit": {
+            "overlap": 0.991397,
+            "width": 0.998958
+          },
+          "converter": {
+            "keys": 1261,
+            "timelines": 218
+          }
+        }
+      ]
+    },
+    "chisa": {
+      "status": "live",
+      "render": "/images/renders/chisa-1400.webp",
+      "bleed": [
+        0.009,
+        0.005,
+        0.003,
+        0.012
+      ],
+      "bytes": 809470,
+      "figures": [
+        {
+          "source": "1508-Chisa/spine-formation/Portraits_Qianxiao.skel",
+          "anim": "idle",
+          "json": "/rigs/chisa/chisa.ca07ed5688.json",
+          "atlas": "/rigs/chisa/chisa.ca07ed5688.atlas",
+          "pages": [
+            "/rigs/chisa/chisa.ca07ed5688.webp"
+          ],
+          "place": [
+            0.000147622,
+            0.461669,
+            0.328249,
+            0.000141823
+          ],
+          "fit": {
+            "overlap": 0.990309,
+            "width": 1.0009
+          },
+          "converter": {
+            "keys": 1094,
+            "timelines": 176
+          }
+        }
+      ]
+    },
+    "chixia": {
+      "status": "live",
+      "render": "/images/renders/chixia-956.webp",
+      "bleed": [
+        0,
+        0,
+        0.001,
+        0.054
+      ],
+      "bytes": 700323,
+      "figures": [
+        {
+          "source": "1202-Chixia/spine-formation/Portraits_ChiXia.skel",
+          "anim": "idle",
+          "json": "/rigs/chixia/chixia.33ece04ea6.json",
+          "atlas": "/rigs/chixia/chixia.33ece04ea6.atlas",
+          "pages": [
+            "/rigs/chixia/chixia.33ece04ea6.webp"
+          ],
+          "place": [
+            0.000278841,
+            0.425129,
+            0.411084,
+            0.000151671
+          ],
+          "fit": {
+            "overlap": 0.987474,
+            "width": 0.997124
+          },
+          "converter": {
+            "keys": 542,
+            "timelines": 123
+          }
+        }
+      ]
+    },
+    "ciaccona": {
+      "status": "live",
+      "render": "/images/renders/ciaccona-1400.webp",
+      "bleed": [
+        0.009,
+        0.025,
+        0.001,
+        0.011
+      ],
+      "bytes": 1308432,
+      "figures": [
+        {
+          "source": "1407-Ciaccona/spine-formation/Portraits_Xiakong.skel",
+          "anim": "idle",
+          "json": "/rigs/ciaccona/ciaccona.090b09ffec.json",
+          "atlas": "/rigs/ciaccona/ciaccona.090b09ffec.atlas",
+          "pages": [
+            "/rigs/ciaccona/ciaccona.090b09ffec.webp",
+            "/rigs/ciaccona/ciaccona.090b09ffec-2.webp"
+          ],
+          "place": [
+            0.000214482,
+            0.6137,
+            0.458216,
+            0.000138188
+          ],
+          "fit": {
+            "overlap": 0.984455,
+            "width": 1.00029
+          },
+          "converter": {
+            "keys": 1120,
+            "timelines": 197
+          }
+        }
+      ]
+    },
+    "danjin": {
+      "status": "still",
+      "reason": "the rig's width differs from the render's by -3.6%",
+      "source": "1602-Danjin"
+    },
+    "denia": {
+      "status": "still",
+      "reason": "the rig overlaps the render by only 94.5%",
+      "source": "1211-Denia"
+    },
+    "electro-rover": {
+      "status": "live",
+      "render": "/images/renders/rover-1033.webp",
+      "bleed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": 1318891,
+      "figures": [
+        {
+          "source": "1309-Rover-Electro/spine-formation/Portraits_Male.skel",
+          "anim": "idle",
+          "json": "/rigs/rover/rover-male.71112a3c77.json",
+          "atlas": "/rigs/rover/rover-male.71112a3c77.atlas",
+          "pages": [
+            "/rigs/rover/rover-male.71112a3c77.webp"
+          ],
+          "place": [
+            0.000131179,
+            0.247993,
+            0.447807,
+            0.00013702
+          ],
+          "fit": {
+            "overlap": 0.986131,
+            "width": 1.00207
+          },
+          "converter": {
+            "keys": 393,
+            "timelines": 109
+          }
+        },
+        {
+          "source": "1310-Rover-Electro/spine-formation/Portraits_Female.skel",
+          "anim": "idle",
+          "json": "/rigs/rover/rover-female.5a4153ca8c.json",
+          "atlas": "/rigs/rover/rover-female.5a4153ca8c.atlas",
+          "pages": [
+            "/rigs/rover/rover-female.5a4153ca8c.webp",
+            "/rigs/rover/rover-female.5a4153ca8c-2.webp",
+            "/rigs/rover/rover-female.5a4153ca8c-3.webp"
+          ],
+          "place": [
+            0.000134084,
+            0.716637,
+            0.368753,
+            0.000140055
+          ],
+          "fit": {
+            "overlap": 0.951872,
+            "width": 0.993747
+          },
+          "converter": {
+            "keys": 483,
+            "timelines": 117
+          }
+        }
+      ]
+    },
+    "encore": {
+      "status": "still",
+      "reason": "the rig's width differs from the render's by 4.4%",
+      "source": "1203-Encore"
     },
     "galbrena": {
       "status": "live",
-      "source": "1208-Galbrena/spine-formation/Portraits_Jiabeilina.skel",
-      "anim": "idle",
-      "json": "/rigs/galbrena/galbrena.4f274b2798.json",
-      "atlas": "/rigs/galbrena/galbrena.4f274b2798.atlas",
-      "pages": [
-        "/rigs/galbrena/galbrena.4f274b2798.webp"
-      ],
       "render": "/images/renders/galbrena-1400.webp",
-      "place": [
-        0.000201689,
-        0.663028,
-        0.405103,
-        0.000131674
-      ],
       "bleed": [
         0.008,
         0.008,
         0.001,
         0.022
       ],
-      "fit": {
-        "overlap": 0.986831,
-        "width": 0.999636
-      },
       "bytes": 745749,
-      "converter": {
-        "keys": 896,
-        "timelines": 154
-      }
+      "figures": [
+        {
+          "source": "1208-Galbrena/spine-formation/Portraits_Jiabeilina.skel",
+          "anim": "idle",
+          "json": "/rigs/galbrena/galbrena.4f274b2798.json",
+          "atlas": "/rigs/galbrena/galbrena.4f274b2798.atlas",
+          "pages": [
+            "/rigs/galbrena/galbrena.4f274b2798.webp"
+          ],
+          "place": [
+            0.000201689,
+            0.663028,
+            0.405103,
+            0.000131674
+          ],
+          "fit": {
+            "overlap": 0.986831,
+            "width": 0.999636
+          },
+          "converter": {
+            "keys": 896,
+            "timelines": 154
+          }
+        }
+      ]
+    },
+    "havoc-rover": {
+      "status": "live",
+      "render": "/images/renders/rover-1033.webp",
+      "bleed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": 1318891,
+      "figures": [
+        {
+          "source": "1309-Rover-Electro/spine-formation/Portraits_Male.skel",
+          "anim": "idle",
+          "json": "/rigs/rover/rover-male.71112a3c77.json",
+          "atlas": "/rigs/rover/rover-male.71112a3c77.atlas",
+          "pages": [
+            "/rigs/rover/rover-male.71112a3c77.webp"
+          ],
+          "place": [
+            0.000131179,
+            0.247993,
+            0.447807,
+            0.00013702
+          ],
+          "fit": {
+            "overlap": 0.986131,
+            "width": 1.00207
+          },
+          "converter": {
+            "keys": 393,
+            "timelines": 109
+          }
+        },
+        {
+          "source": "1310-Rover-Electro/spine-formation/Portraits_Female.skel",
+          "anim": "idle",
+          "json": "/rigs/rover/rover-female.5a4153ca8c.json",
+          "atlas": "/rigs/rover/rover-female.5a4153ca8c.atlas",
+          "pages": [
+            "/rigs/rover/rover-female.5a4153ca8c.webp",
+            "/rigs/rover/rover-female.5a4153ca8c-2.webp",
+            "/rigs/rover/rover-female.5a4153ca8c-3.webp"
+          ],
+          "place": [
+            0.000134084,
+            0.716637,
+            0.368753,
+            0.000140055
+          ],
+          "fit": {
+            "overlap": 0.951872,
+            "width": 0.993747
+          },
+          "converter": {
+            "keys": 483,
+            "timelines": 117
+          }
+        }
+      ]
+    },
+    "hiyuki": {
+      "status": "live",
+      "render": "/images/renders/hiyuki-1400.webp",
+      "bleed": [
+        0.007,
+        0.053,
+        0,
+        0.015
+      ],
+      "bytes": 1567111,
+      "figures": [
+        {
+          "source": "1108-Hiyuki/spine-formation/Portraits_Feixue.skel",
+          "anim": "idle",
+          "json": "/rigs/hiyuki/hiyuki.48f685a2a8.json",
+          "atlas": "/rigs/hiyuki/hiyuki.48f685a2a8.atlas",
+          "pages": [
+            "/rigs/hiyuki/hiyuki.48f685a2a8.webp",
+            "/rigs/hiyuki/hiyuki.48f685a2a8-2.webp"
+          ],
+          "place": [
+            0.000152287,
+            0.528774,
+            0.291604,
+            0.000103338
+          ],
+          "fit": {
+            "overlap": 0.963093,
+            "width": 0.998766
+          },
+          "converter": {
+            "keys": 996,
+            "timelines": 238
+          }
+        }
+      ]
+    },
+    "hsin": {
+      "status": "live",
+      "render": "/images/renders/hsin-1400.webp",
+      "bleed": [
+        0.003,
+        0,
+        0.009,
+        0.124
+      ],
+      "bytes": 2030927,
+      "figures": [
+        {
+          "source": "1311-Hsin/spine-formation/Portraits_Xin.skel",
+          "anim": "idle",
+          "json": "/rigs/hsin/hsin.62b26109ee.json",
+          "atlas": "/rigs/hsin/hsin.62b26109ee.atlas",
+          "pages": [
+            "/rigs/hsin/hsin.62b26109ee.webp",
+            "/rigs/hsin/hsin.62b26109ee-2.webp"
+          ],
+          "place": [
+            0.000144308,
+            0.640023,
+            0.338998,
+            0.000101737
+          ],
+          "fit": {
+            "overlap": 0.987165,
+            "width": 0.998187
+          },
+          "converter": {
+            "keys": 3599,
+            "timelines": 367
+          }
+        }
+      ]
+    },
+    "iuno": {
+      "status": "live",
+      "render": "/images/renders/iuno-1400.webp",
+      "bleed": [
+        0.021,
+        0.015,
+        0,
+        0.001
+      ],
+      "bytes": 1387554,
+      "figures": [
+        {
+          "source": "1410-Iuno/spine-formation/Portraits_Younuo.skel",
+          "anim": "idle",
+          "json": "/rigs/iuno/iuno.adfa0f159a.json",
+          "atlas": "/rigs/iuno/iuno.adfa0f159a.atlas",
+          "pages": [
+            "/rigs/iuno/iuno.adfa0f159a.webp",
+            "/rigs/iuno/iuno.adfa0f159a-2.webp"
+          ],
+          "place": [
+            0.000171222,
+            0.445505,
+            0.383567,
+            0.000160459
+          ],
+          "fit": {
+            "overlap": 0.993756,
+            "width": 1.00034
+          },
+          "converter": {
+            "keys": 1162,
+            "timelines": 202
+          }
+        }
+      ]
+    },
+    "jianxin": {
+      "status": "live",
+      "render": "/images/renders/jianxin-918.webp",
+      "bleed": [
+        0.01,
+        0,
+        0.002,
+        0.03
+      ],
+      "bytes": 989451,
+      "figures": [
+        {
+          "source": "1405-Jianxin/spine-formation/Portraits_Jianxin.skel",
+          "anim": "idle",
+          "json": "/rigs/jianxin/jianxin.82f34195a9.json",
+          "atlas": "/rigs/jianxin/jianxin.82f34195a9.atlas",
+          "pages": [
+            "/rigs/jianxin/jianxin.82f34195a9.webp"
+          ],
+          "place": [
+            0.000654155,
+            0.55932,
+            0.463836,
+            0.000349168
+          ],
+          "fit": {
+            "overlap": 0.950152,
+            "width": 1.00225
+          },
+          "converter": {
+            "keys": 1770,
+            "timelines": 235
+          }
+        }
+      ]
+    },
+    "jingran": {
+      "status": "still",
+      "reason": "the rig overlaps the render by only 83.6%",
+      "source": "1212-Jingran"
+    },
+    "jinhsi": {
+      "status": "live",
+      "render": "/images/renders/jinhsi-1400.webp",
+      "bleed": [
+        0.012,
+        0.005,
+        0.002,
+        0.046
+      ],
+      "bytes": 841423,
+      "figures": [
+        {
+          "source": "1304-Jinhsi/spine-formation/skin-81001304/Portraits_Jinxi.skel",
+          "anim": "idle",
+          "json": "/rigs/jinhsi/jinhsi.ca86b733d8.json",
+          "atlas": "/rigs/jinhsi/jinhsi.ca86b733d8.atlas",
+          "pages": [
+            "/rigs/jinhsi/jinhsi.ca86b733d8.webp"
+          ],
+          "place": [
+            0.000222756,
+            0.495316,
+            0.341474,
+            0.000148292
+          ],
+          "fit": {
+            "overlap": 0.992353,
+            "width": 0.999861
+          },
+          "converter": {
+            "keys": 1016,
+            "timelines": 176
+          }
+        }
+      ]
+    },
+    "jiyan": {
+      "status": "live",
+      "render": "/images/renders/jiyan-1400.webp",
+      "bleed": [
+        0.012,
+        0.089,
+        0.006,
+        0.007
+      ],
+      "bytes": 982837,
+      "figures": [
+        {
+          "source": "1404-Jiyan/spine-formation/Portraits_Jiyan.skel",
+          "anim": "idle",
+          "json": "/rigs/jiyan/jiyan.3bb7ce7bc7.json",
+          "atlas": "/rigs/jiyan/jiyan.3bb7ce7bc7.atlas",
+          "pages": [
+            "/rigs/jiyan/jiyan.3bb7ce7bc7.webp"
+          ],
+          "place": [
+            0.000133957,
+            0.517668,
+            0.373063,
+            0.000132426
+          ],
+          "fit": {
+            "overlap": 0.970958,
+            "width": 1.00327
+          },
+          "converter": {
+            "keys": 1140,
+            "timelines": 246
+          }
+        }
+      ]
+    },
+    "lily": {
+      "status": "live",
+      "render": "/images/renders/lily-1400.webp",
+      "bleed": [
+        0.012,
+        0.038,
+        0.006,
+        0.037
+      ],
+      "bytes": 1394391,
+      "figures": [
+        {
+          "source": "1512-Lily/spine-formation/Portraits_Lili.skel",
+          "anim": "idle",
+          "json": "/rigs/lily/lily.15a5879eb8.json",
+          "atlas": "/rigs/lily/lily.15a5879eb8.atlas",
+          "pages": [
+            "/rigs/lily/lily.15a5879eb8.webp",
+            "/rigs/lily/lily.15a5879eb8-2.webp"
+          ],
+          "place": [
+            0.000220369,
+            0.578523,
+            0.331641,
+            0.000133323
+          ],
+          "fit": {
+            "overlap": 0.994003,
+            "width": 0.999473
+          },
+          "converter": {
+            "keys": 829,
+            "timelines": 200
+          }
+        }
+      ]
+    },
+    "lingyang": {
+      "status": "live",
+      "render": "/images/renders/lingyang-877.webp",
+      "bleed": [
+        0,
+        0.017,
+        0,
+        0.022
+      ],
+      "bytes": 1098040,
+      "figures": [
+        {
+          "source": "1104-Lingyang/spine-formation/Portraits_Lingyang.skel",
+          "anim": "idle",
+          "json": "/rigs/lingyang/lingyang.275e881d2d.json",
+          "atlas": "/rigs/lingyang/lingyang.275e881d2d.atlas",
+          "pages": [
+            "/rigs/lingyang/lingyang.275e881d2d.webp"
+          ],
+          "place": [
+            0.000502354,
+            0.560825,
+            0.456088,
+            0.000376336
+          ],
+          "fit": {
+            "overlap": 0.976745,
+            "width": 0.999654
+          },
+          "converter": {
+            "keys": 1652,
+            "timelines": 205
+          }
+        }
+      ]
+    },
+    "lucilla": {
+      "status": "live",
+      "render": "/images/renders/lucilla-1400.webp",
+      "bleed": [
+        0.004,
+        0.031,
+        0.001,
+        0.041
+      ],
+      "bytes": 1058797,
+      "figures": [
+        {
+          "source": "1109-Lucilla/spine-formation/Portraits_LuoSeLa.skel",
+          "anim": "idle",
+          "json": "/rigs/lucilla/lucilla.d022e301cd.json",
+          "atlas": "/rigs/lucilla/lucilla.d022e301cd.atlas",
+          "pages": [
+            "/rigs/lucilla/lucilla.d022e301cd.webp"
+          ],
+          "place": [
+            0.00020749,
+            0.473552,
+            0.298071,
+            0.000115157
+          ],
+          "fit": {
+            "overlap": 0.983975,
+            "width": 1.00177
+          },
+          "converter": {
+            "keys": 658,
+            "timelines": 155
+          }
+        }
+      ]
+    },
+    "lucy": {
+      "status": "still",
+      "reason": "the rig overlaps the render by only 93.6%",
+      "source": "1511-Lucy"
+    },
+    "lumi": {
+      "status": "live",
+      "render": "/images/renders/lumi-1400.webp",
+      "bleed": [
+        0.014,
+        0.015,
+        0.003,
+        0.085
+      ],
+      "bytes": 576689,
+      "figures": [
+        {
+          "source": "1504-Lumi/spine-formation/Portraits_Dengdeng.skel",
+          "anim": "idle",
+          "json": "/rigs/lumi/lumi.a26c9e7cfc.json",
+          "atlas": "/rigs/lumi/lumi.a26c9e7cfc.atlas",
+          "pages": [
+            "/rigs/lumi/lumi.a26c9e7cfc.webp"
+          ],
+          "place": [
+            0.000371172,
+            0.491731,
+            0.462726,
+            0.000185056
+          ],
+          "fit": {
+            "overlap": 0.98767,
+            "width": 1.00287
+          },
+          "converter": {
+            "keys": 802,
+            "timelines": 137
+          }
+        }
+      ]
+    },
+    "lupa": {
+      "status": "live",
+      "render": "/images/renders/lupa-1400.webp",
+      "bleed": [
+        0,
+        0.007,
+        0.001,
+        0.029
+      ],
+      "bytes": 840580,
+      "figures": [
+        {
+          "source": "1207-Lupa/spine-formation/Portraits_Lupa.skel",
+          "anim": "idle",
+          "json": "/rigs/lupa/lupa.9cf6733ade.json",
+          "atlas": "/rigs/lupa/lupa.9cf6733ade.atlas",
+          "pages": [
+            "/rigs/lupa/lupa.9cf6733ade.webp"
+          ],
+          "place": [
+            0.000141103,
+            0.511327,
+            0.513461,
+            0.000127799
+          ],
+          "fit": {
+            "overlap": 0.979867,
+            "width": 0.998694
+          },
+          "converter": {
+            "keys": 1226,
+            "timelines": 206
+          }
+        }
+      ]
+    },
+    "luuk-herssen": {
+      "status": "live",
+      "render": "/images/renders/luuk-herssen-1400.webp",
+      "bleed": [
+        0.01,
+        0.057,
+        0.002,
+        0.016
+      ],
+      "bytes": 1075392,
+      "figures": [
+        {
+          "source": "1510-Luuk-Herssen/spine-formation/Portraits_Luhesi.skel",
+          "anim": "idle",
+          "json": "/rigs/luuk-herssen/luuk-herssen.a3c0700d4d.json",
+          "atlas": "/rigs/luuk-herssen/luuk-herssen.a3c0700d4d.atlas",
+          "pages": [
+            "/rigs/luuk-herssen/luuk-herssen.a3c0700d4d.webp"
+          ],
+          "place": [
+            0.000179378,
+            0.492173,
+            0.259718,
+            0.000106089
+          ],
+          "fit": {
+            "overlap": 0.974041,
+            "width": 1.00377
+          },
+          "converter": {
+            "keys": 975,
+            "timelines": 167
+          }
+        }
+      ]
+    },
+    "lynae": {
+      "status": "live",
+      "render": "/images/renders/lynae-1400.webp",
+      "bleed": [
+        0.003,
+        0.014,
+        0.002,
+        0.009
+      ],
+      "bytes": 1525533,
+      "figures": [
+        {
+          "source": "1509-Lynae/spine-formation/Portraits_Linnai.skel",
+          "anim": "idle",
+          "json": "/rigs/lynae/lynae.b2b6d9bc69.json",
+          "atlas": "/rigs/lynae/lynae.b2b6d9bc69.atlas",
+          "pages": [
+            "/rigs/lynae/lynae.b2b6d9bc69.webp",
+            "/rigs/lynae/lynae.b2b6d9bc69-2.webp",
+            "/rigs/lynae/lynae.b2b6d9bc69-3.webp"
+          ],
+          "place": [
+            0.000243433,
+            0.281779,
+            0.34218,
+            0.000145712
+          ],
+          "fit": {
+            "overlap": 0.992807,
+            "width": 1.00058
+          },
+          "converter": {
+            "keys": 2479,
+            "timelines": 230
+          }
+        }
+      ]
+    },
+    "mornye": {
+      "status": "live",
+      "render": "/images/renders/mornye-1400.webp",
+      "bleed": [
+        0.011,
+        0.014,
+        0,
+        0.024
+      ],
+      "bytes": 1117726,
+      "figures": [
+        {
+          "source": "1209-Mornye/spine-formation/Portraits_Moning.skel",
+          "anim": "idle",
+          "json": "/rigs/mornye/mornye.a188cf9245.json",
+          "atlas": "/rigs/mornye/mornye.a188cf9245.atlas",
+          "pages": [
+            "/rigs/mornye/mornye.a188cf9245.webp"
+          ],
+          "place": [
+            0.000223719,
+            0.522373,
+            0.427996,
+            0.000157082
+          ],
+          "fit": {
+            "overlap": 0.985885,
+            "width": 0.999509
+          },
+          "converter": {
+            "keys": 2021,
+            "timelines": 223
+          }
+        }
+      ]
+    },
+    "mortefi": {
+      "status": "live",
+      "render": "/images/renders/mortefi-1040.webp",
+      "bleed": [
+        0,
+        0.052,
+        0,
+        0
+      ],
+      "bytes": 765135,
+      "figures": [
+        {
+          "source": "1204-Mortefi/spine-formation/Portraits_Motefei.skel",
+          "anim": "idle",
+          "json": "/rigs/mortefi/mortefi.0b7f824131.json",
+          "atlas": "/rigs/mortefi/mortefi.0b7f824131.atlas",
+          "pages": [
+            "/rigs/mortefi/mortefi.0b7f824131.webp"
+          ],
+          "place": [
+            0.000233084,
+            0.552525,
+            0.373678,
+            0.000132006
+          ],
+          "fit": {
+            "overlap": 0.993245,
+            "width": 1.00089
+          },
+          "converter": {
+            "keys": 621,
+            "timelines": 153
+          }
+        }
+      ]
+    },
+    "phoebe": {
+      "status": "live",
+      "render": "/images/renders/phoebe-1400.webp",
+      "bleed": [
+        0.011,
+        0,
+        0.003,
+        0.031
+      ],
+      "bytes": 978955,
+      "figures": [
+        {
+          "source": "1506-Phoebe/spine-formation/Portraits_Feibi.skel",
+          "anim": "idle",
+          "json": "/rigs/phoebe/phoebe.3656823b27.json",
+          "atlas": "/rigs/phoebe/phoebe.3656823b27.atlas",
+          "pages": [
+            "/rigs/phoebe/phoebe.3656823b27.webp"
+          ],
+          "place": [
+            0.000277923,
+            0.698804,
+            0.433224,
+            0.000170526
+          ],
+          "fit": {
+            "overlap": 0.988919,
+            "width": 0.999093
+          },
+          "converter": {
+            "keys": 1300,
+            "timelines": 219
+          }
+        }
+      ]
+    },
+    "phrolova": {
+      "status": "live",
+      "render": "/images/renders/phrolova-1400.webp",
+      "bleed": [
+        0.009,
+        0.04,
+        0.003,
+        0.018
+      ],
+      "bytes": 1018327,
+      "figures": [
+        {
+          "source": "1608-Phrolova/spine-formation/Portraits_Fuluoluo.skel",
+          "anim": "idle",
+          "json": "/rigs/phrolova/phrolova.42134a623b.json",
+          "atlas": "/rigs/phrolova/phrolova.42134a623b.atlas",
+          "pages": [
+            "/rigs/phrolova/phrolova.42134a623b.webp"
+          ],
+          "place": [
+            0.000211309,
+            0.537348,
+            0.399423,
+            0.000153803
+          ],
+          "fit": {
+            "overlap": 0.988906,
+            "width": 1.00125
+          },
+          "converter": {
+            "keys": 1396,
+            "timelines": 232
+          }
+        }
+      ]
+    },
+    "qingxiao": {
+      "status": "live",
+      "render": "/images/renders/qingxiao-1400.webp",
+      "bleed": [
+        0.02,
+        0.031,
+        0.003,
+        0.028
+      ],
+      "bytes": 1669898,
+      "figures": [
+        {
+          "source": "1413-Qingxiao/spine-formation/Portraits_Qingxiao.skel",
+          "anim": "idle",
+          "json": "/rigs/qingxiao/qingxiao.81a30b52a9.json",
+          "atlas": "/rigs/qingxiao/qingxiao.81a30b52a9.atlas",
+          "pages": [
+            "/rigs/qingxiao/qingxiao.81a30b52a9.webp",
+            "/rigs/qingxiao/qingxiao.81a30b52a9-2.webp"
+          ],
+          "place": [
+            0.000139578,
+            0.57443,
+            0.350956,
+            0.000108571
+          ],
+          "fit": {
+            "overlap": 0.953362,
+            "width": 0.99591
+          },
+          "converter": {
+            "keys": 2233,
+            "timelines": 371
+          }
+        }
+      ]
+    },
+    "qiuyuan": {
+      "status": "live",
+      "render": "/images/renders/qiuyuan-1400.webp",
+      "bleed": [
+        0.016,
+        0.016,
+        0.002,
+        0.028
+      ],
+      "bytes": 819099,
+      "figures": [
+        {
+          "source": "1411-Qiuyuan/spine-formation/Portraits_Qiuyuan.skel",
+          "anim": "idle",
+          "json": "/rigs/qiuyuan/qiuyuan.51ba5ff7a2.json",
+          "atlas": "/rigs/qiuyuan/qiuyuan.51ba5ff7a2.atlas",
+          "pages": [
+            "/rigs/qiuyuan/qiuyuan.51ba5ff7a2.webp"
+          ],
+          "place": [
+            0.000212907,
+            0.332118,
+            0.346864,
+            0.000129721
+          ],
+          "fit": {
+            "overlap": 0.992524,
+            "width": 1.00048
+          },
+          "converter": {
+            "keys": 1089,
+            "timelines": 188
+          }
+        }
+      ]
+    },
+    "rebecca": {
+      "status": "live",
+      "render": "/images/renders/rebecca-1400.webp",
+      "bleed": [
+        0.021,
+        0.026,
+        0,
+        0.009
+      ],
+      "bytes": 731476,
+      "figures": [
+        {
+          "source": "1308-Rebecca/spine-formation/Portraits_Rebecca.skel",
+          "anim": "idle",
+          "json": "/rigs/rebecca/rebecca.f3f22f1bff.json",
+          "atlas": "/rigs/rebecca/rebecca.f3f22f1bff.atlas",
+          "pages": [
+            "/rigs/rebecca/rebecca.f3f22f1bff.webp"
+          ],
+          "place": [
+            0.00025116,
+            0.40061,
+            0.413365,
+            0.00015249
+          ],
+          "fit": {
+            "overlap": 0.99715,
+            "width": 1.0008
+          },
+          "converter": {
+            "keys": 815,
+            "timelines": 116
+          }
+        }
+      ]
+    },
+    "roccia": {
+      "status": "still",
+      "reason": "the rig overlaps the render by only 62.6%",
+      "source": "1606-Roccia"
+    },
+    "sanhua": {
+      "status": "live",
+      "render": "/images/renders/sanhua-822.webp",
+      "bleed": [
+        0.002,
+        0.016,
+        0,
+        0.007
+      ],
+      "bytes": 644955,
+      "figures": [
+        {
+          "source": "1102-Sanhua/spine-formation/skin-81001102/Portraits_Sanhua.skel",
+          "anim": "idle",
+          "json": "/rigs/sanhua/sanhua.a648f28ee8.json",
+          "atlas": "/rigs/sanhua/sanhua.a648f28ee8.atlas",
+          "pages": [
+            "/rigs/sanhua/sanhua.a648f28ee8.webp"
+          ],
+          "place": [
+            0.000224613,
+            0.601493,
+            0.396056,
+            0.000147283
+          ],
+          "fit": {
+            "overlap": 0.992868,
+            "width": 0.999731
+          },
+          "converter": {
+            "keys": 665,
+            "timelines": 166
+          }
+        }
+      ]
+    },
+    "shorekeeper": {
+      "status": "live",
+      "render": "/images/renders/shorekeeper-1400.webp",
+      "bleed": [
+        0.006,
+        0.058,
+        0.002,
+        0.001
+      ],
+      "bytes": 1162718,
+      "figures": [
+        {
+          "source": "1505-Shorekeeper/spine-formation/Portraits_Shouanren.skel",
+          "anim": "idle",
+          "json": "/rigs/shorekeeper/shorekeeper.1452b72949.json",
+          "atlas": "/rigs/shorekeeper/shorekeeper.1452b72949.atlas",
+          "pages": [
+            "/rigs/shorekeeper/shorekeeper.1452b72949.webp"
+          ],
+          "place": [
+            0.00025321,
+            0.692004,
+            0.462797,
+            0.000159342
+          ],
+          "fit": {
+            "overlap": 0.990649,
+            "width": 1.00052
+          },
+          "converter": {
+            "keys": 3313,
+            "timelines": 494
+          }
+        }
+      ]
+    },
+    "sigrika": {
+      "status": "live",
+      "render": "/images/renders/sigrika-1400.webp",
+      "bleed": [
+        0.012,
+        0.016,
+        0.012,
+        0.001
+      ],
+      "bytes": 1051781,
+      "figures": [
+        {
+          "source": "1412-Sigrika/spine-formation/Portraits_Xigelika.skel",
+          "anim": "idle",
+          "json": "/rigs/sigrika/sigrika.55890f3d29.json",
+          "atlas": "/rigs/sigrika/sigrika.55890f3d29.atlas",
+          "pages": [
+            "/rigs/sigrika/sigrika.55890f3d29.webp"
+          ],
+          "place": [
+            0.000215825,
+            0.526555,
+            0.389297,
+            0.000158477
+          ],
+          "fit": {
+            "overlap": 0.988576,
+            "width": 0.999199
+          },
+          "converter": {
+            "keys": 975,
+            "timelines": 208
+          }
+        }
+      ]
+    },
+    "spectro-rover": {
+      "status": "live",
+      "render": "/images/renders/rover-1033.webp",
+      "bleed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": 1318891,
+      "figures": [
+        {
+          "source": "1309-Rover-Electro/spine-formation/Portraits_Male.skel",
+          "anim": "idle",
+          "json": "/rigs/rover/rover-male.71112a3c77.json",
+          "atlas": "/rigs/rover/rover-male.71112a3c77.atlas",
+          "pages": [
+            "/rigs/rover/rover-male.71112a3c77.webp"
+          ],
+          "place": [
+            0.000131179,
+            0.247993,
+            0.447807,
+            0.00013702
+          ],
+          "fit": {
+            "overlap": 0.986131,
+            "width": 1.00207
+          },
+          "converter": {
+            "keys": 393,
+            "timelines": 109
+          }
+        },
+        {
+          "source": "1310-Rover-Electro/spine-formation/Portraits_Female.skel",
+          "anim": "idle",
+          "json": "/rigs/rover/rover-female.5a4153ca8c.json",
+          "atlas": "/rigs/rover/rover-female.5a4153ca8c.atlas",
+          "pages": [
+            "/rigs/rover/rover-female.5a4153ca8c.webp",
+            "/rigs/rover/rover-female.5a4153ca8c-2.webp",
+            "/rigs/rover/rover-female.5a4153ca8c-3.webp"
+          ],
+          "place": [
+            0.000134084,
+            0.716637,
+            0.368753,
+            0.000140055
+          ],
+          "fit": {
+            "overlap": 0.951872,
+            "width": 0.993747
+          },
+          "converter": {
+            "keys": 483,
+            "timelines": 117
+          }
+        }
+      ]
+    },
+    "suisui": {
+      "status": "live",
+      "render": "/images/renders/suisui-1400.webp",
+      "bleed": [
+        0.003,
+        0.033,
+        0.001,
+        0.048
+      ],
+      "bytes": 1695276,
+      "figures": [
+        {
+          "source": "1110-Suisui/spine-formation/Portraits_Suisui.skel",
+          "anim": "idle",
+          "json": "/rigs/suisui/suisui.18e59ba2eb.json",
+          "atlas": "/rigs/suisui/suisui.18e59ba2eb.atlas",
+          "pages": [
+            "/rigs/suisui/suisui.18e59ba2eb.webp",
+            "/rigs/suisui/suisui.18e59ba2eb-2.webp"
+          ],
+          "place": [
+            0.00018262,
+            0.668292,
+            0.313506,
+            0.000121312
+          ],
+          "fit": {
+            "overlap": 0.957591,
+            "width": 1.0061
+          },
+          "converter": {
+            "keys": 2809,
+            "timelines": 270
+          }
+        }
+      ]
+    },
+    "suoming": {
+      "status": "still",
+      "reason": "the rig's width differs from the render's by 3.1%",
+      "source": "1312-Suoming"
+    },
+    "taoqi": {
+      "status": "live",
+      "render": "/images/renders/taoqi-989.webp",
+      "bleed": [
+        0,
+        0.038,
+        0,
+        0
+      ],
+      "bytes": 617134,
+      "figures": [
+        {
+          "source": "1601-Taoqi/spine-formation/Portraits_Taoqi.skel",
+          "anim": "idle",
+          "json": "/rigs/taoqi/taoqi.3da19eb3dd.json",
+          "atlas": "/rigs/taoqi/taoqi.3da19eb3dd.atlas",
+          "pages": [
+            "/rigs/taoqi/taoqi.3da19eb3dd.webp"
+          ],
+          "place": [
+            0.000182507,
+            0.546851,
+            0.404308,
+            0.000145784
+          ],
+          "fit": {
+            "overlap": 0.985793,
+            "width": 0.997861
+          },
+          "converter": {
+            "keys": 567,
+            "timelines": 142
+          }
+        }
+      ]
+    },
+    "verina": {
+      "status": "live",
+      "render": "/images/renders/verina-1298.webp",
+      "bleed": [
+        0.009,
+        0.031,
+        0.016,
+        0.016
+      ],
+      "bytes": 1118370,
+      "figures": [
+        {
+          "source": "1503-Verina/spine-formation/Portraits_Weilinai.skel",
+          "anim": "idle",
+          "json": "/rigs/verina/verina.e4d2f43283.json",
+          "atlas": "/rigs/verina/verina.e4d2f43283.atlas",
+          "pages": [
+            "/rigs/verina/verina.e4d2f43283.webp"
+          ],
+          "place": [
+            0.000437505,
+            0.457734,
+            0.483152,
+            0.000356948
+          ],
+          "fit": {
+            "overlap": 0.986159,
+            "width": 0.999621
+          },
+          "converter": {
+            "keys": 1890,
+            "timelines": 261
+          }
+        }
+      ]
+    },
+    "xiangli-yao": {
+      "status": "still",
+      "reason": "the rig overlaps the render by only 91.9%",
+      "source": "1305-Xiangli-Yao"
+    },
+    "yangyang": {
+      "status": "live",
+      "render": "/images/renders/yangyang-989.webp",
+      "bleed": [
+        0,
+        0,
+        0,
+        0.034
+      ],
+      "bytes": 710621,
+      "figures": [
+        {
+          "source": "1402-Yangyang/spine-formation/Portraits_Yangyang.skel",
+          "anim": "idle",
+          "json": "/rigs/yangyang/yangyang.1b8918f004.json",
+          "atlas": "/rigs/yangyang/yangyang.1b8918f004.atlas",
+          "pages": [
+            "/rigs/yangyang/yangyang.1b8918f004.webp"
+          ],
+          "place": [
+            0.000239298,
+            0.459843,
+            0.388968,
+            0.000149773
+          ],
+          "fit": {
+            "overlap": 0.98826,
+            "width": 1.00056
+          },
+          "converter": {
+            "keys": 861,
+            "timelines": 143
+          }
+        }
+      ]
+    },
+    "yangyang-xuanling": {
+      "status": "still",
+      "reason": "the rig overlaps the render by only 67.0%",
+      "source": "1610-Yangyang-Xuanling"
+    },
+    "yinlin": {
+      "status": "live",
+      "render": "/images/renders/yinlin-1400.webp",
+      "bleed": [
+        0.007,
+        0.059,
+        0.002,
+        0.006
+      ],
+      "bytes": 846004,
+      "figures": [
+        {
+          "source": "1302-Yinlin/spine-formation/Portraits_Yinlin.skel",
+          "anim": "idle",
+          "json": "/rigs/yinlin/yinlin.d485e432d4.json",
+          "atlas": "/rigs/yinlin/yinlin.d485e432d4.atlas",
+          "pages": [
+            "/rigs/yinlin/yinlin.d485e432d4.webp"
+          ],
+          "place": [
+            0.000259774,
+            0.479509,
+            0.409234,
+            0.000144731
+          ],
+          "fit": {
+            "overlap": 0.97851,
+            "width": 0.996032
+          },
+          "converter": {
+            "keys": 969,
+            "timelines": 148
+          }
+        }
+      ]
+    },
+    "youhu": {
+      "status": "live",
+      "render": "/images/renders/youhu-1400.webp",
+      "bleed": [
+        0.014,
+        0.06,
+        0.002,
+        0.007
+      ],
+      "bytes": 733939,
+      "figures": [
+        {
+          "source": "1106-Youhu/spine-formation/Portraits_Youhu.skel",
+          "anim": "idle",
+          "json": "/rigs/youhu/youhu.b89668b53e.json",
+          "atlas": "/rigs/youhu/youhu.b89668b53e.atlas",
+          "pages": [
+            "/rigs/youhu/youhu.b89668b53e.webp"
+          ],
+          "place": [
+            0.000292664,
+            0.448679,
+            0.447124,
+            0.000163265
+          ],
+          "fit": {
+            "overlap": 0.990386,
+            "width": 1.0017
+          },
+          "converter": {
+            "keys": 722,
+            "timelines": 124
+          }
+        }
+      ]
+    },
+    "yuanwu": {
+      "status": "live",
+      "render": "/images/renders/yuanwu-1063.webp",
+      "bleed": [
+        0,
+        0,
+        0.001,
+        0
+      ],
+      "bytes": 513918,
+      "figures": [
+        {
+          "source": "1303-Yuanwu/spine-formation/Portraits_Yuanwu.skel",
+          "anim": "idle",
+          "json": "/rigs/yuanwu/yuanwu.9a6252eef2.json",
+          "atlas": "/rigs/yuanwu/yuanwu.9a6252eef2.atlas",
+          "pages": [
+            "/rigs/yuanwu/yuanwu.9a6252eef2.webp"
+          ],
+          "place": [
+            0.000227715,
+            0.530075,
+            0.408541,
+            0.000141384
+          ],
+          "fit": {
+            "overlap": 0.993313,
+            "width": 0.999374
+          },
+          "converter": {
+            "keys": 541,
+            "timelines": 92
+          }
+        }
+      ]
+    },
+    "zani": {
+      "status": "live",
+      "render": "/images/renders/zani-1400.webp",
+      "bleed": [
+        0.001,
+        0.008,
+        0,
+        0.007
+      ],
+      "bytes": 900996,
+      "figures": [
+        {
+          "source": "1507-Zani/spine-formation/skin-81001507/Portraits_Zanni.skel",
+          "anim": "idle",
+          "json": "/rigs/zani/zani.b97ed5cb49.json",
+          "atlas": "/rigs/zani/zani.b97ed5cb49.atlas",
+          "pages": [
+            "/rigs/zani/zani.b97ed5cb49.webp",
+            "/rigs/zani/zani.b97ed5cb49-2.webp",
+            "/rigs/zani/zani.b97ed5cb49-3.webp"
+          ],
+          "place": [
+            0.00022718,
+            0.600931,
+            0.407797,
+            0.000149614
+          ],
+          "fit": {
+            "overlap": 0.963652,
+            "width": 0.997797
+          },
+          "converter": {
+            "keys": 557,
+            "timelines": 152
+          }
+        }
+      ]
+    },
+    "zhezhi": {
+      "status": "live",
+      "render": "/images/renders/zhezhi-1400.webp",
+      "bleed": [
+        0.012,
+        0.008,
+        0.002,
+        0.019
+      ],
+      "bytes": 942363,
+      "figures": [
+        {
+          "source": "1105-Zhezhi/spine-formation/Portraits_Zhezhi.skel",
+          "anim": "idle",
+          "json": "/rigs/zhezhi/zhezhi.cda0f6a858.json",
+          "atlas": "/rigs/zhezhi/zhezhi.cda0f6a858.atlas",
+          "pages": [
+            "/rigs/zhezhi/zhezhi.cda0f6a858.webp"
+          ],
+          "place": [
+            0.000241264,
+            0.465392,
+            0.544932,
+            0.000163026
+          ],
+          "fit": {
+            "overlap": 0.992268,
+            "width": 0.998782
+          },
+          "converter": {
+            "keys": 1499,
+            "timelines": 253
+          }
+        }
+      ]
     }
   }
 }

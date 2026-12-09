@@ -11,6 +11,7 @@ import {
   checkPrydwenTiers,
   checkRedirects,
   checkRenders,
+  checkRigs,
   checkReruns,
   checkTierList,
   createReport,
@@ -474,6 +475,44 @@ describe("checkCodes", () => {
     );
     expect(r.errors).toEqual([]);
     expect(r.warnings).toEqual(["codes.json: active codes were last re-verified on 2026-10-01T00:00:00+08:00, over 30 days ago: re-check they still work"]);
+  });
+});
+
+describe("checkRigs", () => {
+  const figure = (over: Record<string, unknown> = {}) => ({ anim: "idle", json: "/rigs/a/a.json", atlas: "/rigs/a/a.atlas", pages: ["/rigs/a/a.webp"], place: [1, 0, 0, 1], ...over });
+  const renders = { lily: {}, zani: {}, hsin: {}, lucy: {} };
+
+  it("passes a live rig with its files, and a still one with its reason", () => {
+    const r = createReport();
+    checkRigs({ rigs: { lily: { status: "live", bleed: [0, 0, 0, 0], figures: [figure()] }, zani: { status: "still", reason: "different art" } } }, renders, { publicFile: () => true, fileSize: () => 1000 }, r);
+    expect(r.errors).toEqual([]);
+  });
+
+  it("flags missing files, numbers, animations, reasons and renders, and oversized rigs", () => {
+    const r = createReport();
+    checkRigs(
+      {
+        rigs: {
+          lily: { status: "live", bleed: [0, 0], figures: [figure({ anim: "", place: [1, 2, 3] })] },
+          zani: { status: "still" },
+          hsin: { status: "live", bleed: [0, 0, 0, 0], figures: [figure(), figure()] },
+          lucy: { status: "live", bleed: [0, 0, 0, 0], figures: [figure({ pages: ["/rigs/a/gone.webp"] })] },
+          anna: { status: "still", reason: "no rig" },
+        },
+      },
+      renders,
+      { publicFile: (u: string) => !u.includes("gone"), fileSize: () => 600_000 },
+      r,
+    );
+    expect(r.errors).toEqual([
+      "rigs.json lily: bleed must be 4 numbers",
+      "rigs.json lily: a figure has no animation to play",
+      "rigs.json lily: a figure's place must be 4 numbers",
+      "rigs.json zani: a still entry needs the reason it isn't animated",
+      "rigs.json hsin: the rig is 3.60 MB, over 3 MB",
+      "rigs.json lucy: file not found in public/: /rigs/a/gone.webp",
+      "rigs.json anna: no still render in renders.json: the art plays over it",
+    ]);
   });
 });
 

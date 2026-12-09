@@ -23,6 +23,7 @@
  *     and no build data until launch, and a half-flagged file is an error);
  *     community tiers limited to the letters the tier explorer knows
  *   - renders.json entries with no sizes or a missing file
+ *   - rigs.json (animated art): a missing file or still render, no animation, a rig over 3 MB
  *   - an active redeem code that is also on the excluded/expired list
  *   - next.config.js and vercel.json redirects disagreeing
  * Warnings are printed but don't fail the build (e.g. overlapping phases,
@@ -46,6 +47,7 @@ import {
   checkPrydwenTiers,
   checkRedirects,
   checkRenders,
+  checkRigs,
   checkTierList,
   createReport,
   heroKey,
@@ -119,7 +121,10 @@ export async function collect(root = DEFAULT_ROOT) {
   const chars = checkCharacters(charFiles, { publicFile, loaderSource: fs.readFileSync(rel("lib/characters.ts"), "utf8"), bannerIds, selectorIds, liveBannerIds, heroBanners, bannerRuns, now }, r);
   checkTierList(readJson("data/tier-list.json"), chars, r);
   checkPrydwenTiers(readJson("data/tier-list-prydwen.json"), readJson("data/tier-order.json").prydwen, r);
-  checkRenders(readJson("data/renders.json"), { publicFile }, r);
+  const rendersFile = readJson("data/renders.json");
+  checkRenders(rendersFile, { publicFile }, r);
+  const fileSize = (url) => fs.statSync(rel(path.join("public", decodeURI(url)))).size;
+  checkRigs(readJson("data/rigs.json"), rendersFile.renders ?? {}, { publicFile, fileSize }, r);
   checkConveneRules(readJson("data/convene-rules.json"), r);
   checkReruns(readJson("data/reruns.json"), r);
 

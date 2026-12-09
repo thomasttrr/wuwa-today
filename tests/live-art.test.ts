@@ -1,12 +1,12 @@
 /* The maths that lays animated art (components/art/) over its still picture: lib/live-art.ts. */
 import { describe, expect, it } from "vitest";
-import { bufferSize, canvasBox, prefersStill, projection, toPicture, type LiveRig } from "@/lib/live-art";
+import { bufferSize, canvasBox, prefersStill, projection, toPicture, type LiveFigure, type LiveRig } from "@/lib/live-art";
 
 /** A column-major 3x3 matrix applied to a world point: clip-space X and Y. */
 const apply = (m: number[], x: number, y: number) => [m[0] * x + m[3] * y + m[6], m[1] * x + m[4] * y + m[7]];
 
 // Mortefi's placement as scripts/make-rigs.mjs measured it.
-const place: LiveRig["place"] = [0.000233084, 0.552525, 0.373678, 0.000132006];
+const place: LiveFigure["place"] = [0.000233084, 0.552525, 0.373678, 0.000132006];
 
 describe("live art placement", () => {
   it("lands every world point on the same spot of the picture, whatever the canvas bleed", () => {

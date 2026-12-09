@@ -8,8 +8,10 @@
  * edges, as fractions of its size: [top, right, bottom, left].
  */
 
-/** What a page needs to play a character's animated art (lib/rigs.ts makes it). */
-export interface LiveRig {
+type Quad = [number, number, number, number];
+
+/** One rigged figure in a picture. */
+export interface LiveFigure {
   /** Skeleton JSON, atlas text and atlas page images. */
   json: string;
   atlas: string;
@@ -17,9 +19,17 @@ export interface LiveRig {
   /** The looping animation to play. */
   anim: string;
   /** [a, b, c, d]: u = a*x + b, v = c - d*y. */
-  place: [number, number, number, number];
-  /** [top, right, bottom, left], fractions of the picture's size. */
-  bleed: [number, number, number, number];
+  place: Quad;
+}
+
+/**
+ * What a page needs to play a character's animated art (lib/rigs.ts makes it): its figures,
+ * drawn in one canvas (one for most characters; Rover's picture is a pair).
+ */
+export interface LiveRig {
+  figures: LiveFigure[];
+  /** [top, right, bottom, left], fractions of the picture's size, for all the figures. */
+  bleed: Quad;
 }
 
 /** The canvas box around the picture's box, in % of the picture's size (CSS left/top/width/height). */
@@ -33,7 +43,7 @@ export function canvasBox(bleed: LiveRig["bleed"]) {
  * World-to-clip-space matrix for the canvas (column-major 3x3, as WebGL takes it). The canvas
  * spans the picture plus its bleed, so the rig lands on the picture whatever the canvas's size.
  */
-export function projection(place: LiveRig["place"], bleed: LiveRig["bleed"]): number[] {
+export function projection(place: LiveFigure["place"], bleed: LiveRig["bleed"]): number[] {
   const [a, b, c, d] = place;
   const [t, r, bo, l] = bleed;
   const sw = 1 + l + r;
@@ -43,7 +53,7 @@ export function projection(place: LiveRig["place"], bleed: LiveRig["bleed"]): nu
 }
 
 /** Where a world point lands in the picture (u, v in 0..1); for tests and the check overlay. */
-export function toPicture(place: LiveRig["place"], x: number, y: number): [number, number] {
+export function toPicture(place: LiveFigure["place"], x: number, y: number): [number, number] {
   const [a, b, c, d] = place;
   return [a * x + b, c - d * y];
 }

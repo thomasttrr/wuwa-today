@@ -37,6 +37,11 @@ accounts.
   clock decides labels (see `ARCHITECTURE.md`). A change that looks right
   in dev can still be stale live until the next rebuild — check which clock
   owns the thing you changed.
+- The animated character art uses no code from Esoteric Software (Spine's
+  maker): never install an `@esotericsoftware/*` package or copy code from
+  `EsotericSoftware/spine-runtimes`, in the site or the scripts. Rigby2D in
+  `vendor/rigby2d/` stays unmodified (its `SOURCE.md`). A test guards the
+  packages and the vendored bytes; copying by hand is on you.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

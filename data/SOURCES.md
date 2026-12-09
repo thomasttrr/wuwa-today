@@ -1464,3 +1464,28 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   her hair. Mirrored as anna-1400.webp + anna-800.webp (WebP q82).
   focusX 0.505-ish measured on the cutout (see renders.json).
   Swap in the wiki Full Sprite when it posts, as planned.
+
+## Animated character art, Phases 0-1 (2026-12-08)
+
+- Rigs: the game's own Spine 2D "formation" rigs (team-select art, Kuro
+  Games), from Tom's local 3d-stuff/ extraction (gitignored; spine
+  4.1.23 binary). Base outfit only: the rig whose file name has no
+  "Skin". Converted to Spine JSON by our own scripts/rigs/skel41.mjs
+  (written from Spine's public JSON-format docs and Rigby2D's MIT binary
+  reader; no Esoteric code). Atlas pages are shipped byte for byte.
+- Player: Rigby2D (MIT), vendored unmodified at commit 2eedc879 (see
+  vendor/rigby2d/SOURCE.md); credited in the footer, licence text at
+  /licenses/rigby2d.txt.
+- 47 pages animate: 43 characters plus all four Rover pages, which share
+  one Male + Female pair (byte-identical in every element folder) fitted
+  to each half of rover-1033.webp.
+- 14 keep their still picture because the rig does not match the site's
+  render within the bar (shapes overlap 95%+, widths within 3%),
+  checked by overlay: Baizhi, Buling, Cantarella, Roccia and Yangyang:
+  Xuanling's renders add large elements the rig lacks (a companion, a
+  bird, big props), which throws the fit; Encore, Suoming and Danjin
+  differ in scale by 3-4%; Denia, Augusta, Lucy, Xiangli Yao, Aalto and
+  Jingran are the same illustration with parts that sit differently
+  (Lucy's rig adds a glowing orb). Each
+  entry in data/rigs.json records its reason. Anna and Lucielle have no
+  rig yet.
