@@ -1510,3 +1510,28 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   (Lucy's rig adds a glowing orb). Each
   entry in data/rigs.json records its reason. Anna and Lucielle have no
   rig yet.
+
+## Animated character art: stills drawn from the rigs (2026-12-09)
+
+- The 14 characters that kept a still picture (their wiki render is a
+  different version of the art than the game's formation rig, so the
+  animation could not line up) now get their picture drawn from that
+  same rig: Aalto, Augusta, Baizhi, Buling, Cantarella, Danjin, Denia,
+  Encore, Jingran, Lucy, Roccia, Suoming, Xiangli Yao and Xuanling.
+  Muse found no public render that matches the rigs. The picture is the
+  rig's setup pose, the animation's first frame, drawn by our own
+  scripts/rigs/paint.mjs the way the page's WebGL player draws it (Kuro
+  Games art from Tom's local 3d-stuff/ extraction, as for the animation).
+  data/renders.json marks these entries `from: "rig"` with the rig's file
+  id; `npm run rigs` redraws them whenever a rig changes.
+- Tom chose per character (2026-12-09) for the five whose wiki render
+  had more in it: Baizhi's serpent and rope, Cantarella's parasol,
+  Roccia's ghost and Xuanling's bird are not in the rigs, so they are
+  not in the new pictures. Buling's looks the same. All five switched.
+- Checked: every animation overlaps its picture by 99.9% or more; in the
+  page, each picture matches its animation's first frame more closely
+  than any of five live characters' wiki pictures match theirs (mean gap
+  1.06-1.69 of 255 levels against 2.79 for the best), and the drawing
+  code matches the GPU's own frame to 0.03-0.06 levels.
+  Framing (head position, Xuanling's home-hero frame) was carried over
+  from the wiki pictures by matching the face.

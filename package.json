@@ -32,7 +32,8 @@
     "thumbs:events": "node scripts/make-event-thumbs.mjs",
     "thumbs:faces": "node scripts/make-face-thumbs.mjs",
     "thumbs:outfits": "node scripts/make-outfit-thumbs.mjs",
-    "rigs": "node scripts/make-rigs.mjs"
+    "rigs": "node scripts/make-rigs.mjs",
+    "stills": "node scripts/make-stills.mjs"
   },
   "version": "0.1.0",
   "overrides": {

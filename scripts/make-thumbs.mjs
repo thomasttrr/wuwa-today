@@ -4,10 +4,14 @@
 // are skipped; missing, empty or stale ones are rebuilt. Files are written
 // atomically. Only `thumbs` is written back; every other field in
 // renders.json is left exactly as it was.
+// Thumbs are <slug>-w240.webp, except for a content-named render (a picture
+// drawn from its rig, baizhi.<hash>-1400.webp): its thumbs carry the same
+// name, baizhi.<hash>-w240.webp, so a new picture never reuses an old thumb's
+// name (phones keep /images/ files for 30 days).
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
-import { needsBuildAt, renderAtomic, repoRoot, writeAtomic } from "./thumb-utils.mjs";
+import { needsBuildAt, renderAtomic, repoRoot, writeJsonLike } from "./thumb-utils.mjs";
 
 const ROOT = repoRoot(import.meta.url);
 const MANIFEST = path.join(ROOT, "data", "renders.json");
@@ -25,12 +29,13 @@ for (const [slug, r] of Object.entries(data.renders)) {
   const largest = r.sizes.reduce((a, b) => (b.w > a.w ? b : a));
   const minFull = Math.min(...r.sizes.map((s) => s.w));
   const src = path.join(ROOT, "public", largest.file);
+  const stem = /^(.+\.[0-9a-f]{10})-\d+\.webp$/.exec(path.posix.basename(largest.file))?.[1] ?? slug;
   const thumbs = [];
   for (const w of WIDTHS) {
     // Only worth having when clearly smaller than the smallest existing render
     // (lib/renders.ts never offers anything larger than that one).
     if (w >= minFull * 0.85) continue;
-    const file = `/images/renders/${slug}-w${w}.webp`;
+    const file = `/images/renders/${stem}-w${w}.webp`;
     const out = path.join(ROOT, "public", file);
     if (await needsBuildAt(out, src)) {
       await renderAtomic(sharp(src).resize({ width: w }).webp({ quality: 80 }), out);
@@ -42,10 +47,5 @@ for (const [slug, r] of Object.entries(data.renders)) {
   r.thumbs = thumbs;
 }
 
-// Keep the file's existing layout (minified or 1-space indent, line endings,
-// final newline) so a run only shows real thumb changes in the diff.
-const eol = raw.includes("\r\n") ? "\r\n" : "\n";
-const minified = !raw.trimEnd().includes("\n");
-const body = minified ? JSON.stringify(data) : JSON.stringify(data, null, 1).replace(/\n/g, eol);
-await writeAtomic(MANIFEST, body + (raw.endsWith("\n") ? eol : ""));
+await writeJsonLike(MANIFEST, raw, data);
 console.log(`thumbs: ${made} created, ${skipped} up to date, ${Object.keys(data.renders).length} renders${noSizes ? `, ${noSizes} without sizes (skipped)` : ""}`);
