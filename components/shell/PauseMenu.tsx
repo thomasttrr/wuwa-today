@@ -12,6 +12,7 @@ import {
   type KeyboardEvent,
   type RefObject,
 } from "react";
+import { LiveArt, useArtHold } from "@/components/art/LiveArt";
 import { SERVER_OPTIONS } from "@/lib/dates";
 import { hashId, samePageHash } from "@/lib/hash";
 import type { HeroArt } from "@/lib/hero";
@@ -110,6 +111,8 @@ export default function PauseMenu({
   const rootRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  // The open Menu covers the page: the page's animated art holds still behind it.
+  useArtHold(phase !== "closed");
 
   // Open: grow from the Menu button; close: shrink back into it, then hand
   // focus back to it. phaseRef is the last committed phase.
@@ -261,8 +264,11 @@ export default function PauseMenu({
     >
       {art && (
         <div className="pm-art-mask" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element -- full-body render placed in CSS; export is unoptimized. */}
-          <img className="pm-art" src={art.src} srcSet={art.srcSet} sizes="760px" alt="" draggable={false} style={artStyle(art)} />
+          {/* Rank 1: the Menu's character moves, the page's holds still behind it. */}
+          <LiveArt rig={art.live ?? null} rank={1} className="pm-art" style={artStyle(art)}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- full-body render placed in CSS; export is unoptimized. */}
+            <img src={art.src} srcSet={art.srcSet} sizes="760px" alt="" draggable={false} />
+          </LiveArt>
         </div>
       )}
       <div className="pm-scroll">

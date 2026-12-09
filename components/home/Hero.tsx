@@ -10,6 +10,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
+import { LiveArt } from "@/components/art/LiveArt";
 import useNow from "@/components/useNow";
 import {
   HERO_EVENT,
@@ -346,19 +347,25 @@ export default function Hero({
         <div className={swiped ? "hs-art" : "hs-art hs-nudge"} aria-hidden="true">
           {cast.map((c, i) =>
             !heroArtShown(i, view.pick, warm) ? null : c.art ? (
-              // eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize
-              <img
+              // Only the picked character moves; one swiped away goes back to her still picture,
+              // which carries the slide out (components/art/LiveArt.tsx).
+              <LiveArt
                 key={c.slug}
+                rig={i === view.pick ? (c.art.live ?? null) : null}
                 className={charClass(i)}
                 style={at(c.art.x, c.art.y, c.art.w)}
-                src={c.art.src}
-                srcSet={c.art.srcSet}
-                sizes={heroArtSizes(c.art.w)}
-                alt=""
-                draggable={false}
-                decoding="async"
-                fetchPriority={i === view.pick ? "high" : "low"}
-              />
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
+                <img
+                  src={c.art.src}
+                  srcSet={c.art.srcSet}
+                  sizes={heroArtSizes(c.art.w)}
+                  alt=""
+                  draggable={false}
+                  decoding="async"
+                  fetchPriority={i === view.pick ? "high" : "low"}
+                />
+              </LiveArt>
             ) : c.face ? (
               // eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize
               <img

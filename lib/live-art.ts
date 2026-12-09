@@ -73,3 +73,31 @@ export function bufferSize(cssWidth: number, cssHeight: number, dpr: number, max
 export function prefersStill(env: { reducedMotion: boolean; saveData?: boolean; effectiveType?: string }): boolean {
   return env.reducedMotion || env.saveData === true || env.effectiveType === "slow-2g" || env.effectiveType === "2g";
 }
+
+/**
+ * Turns for animated art: one character moves at a time. Every art that may play holds a claim
+ * with its rank, and only the highest rank plays (the Menu, 1, over the page's art, 0). A claim
+ * or a release asks every holder to check again; the others hold their last frame.
+ */
+export function artTurns() {
+  const claims = new Map<symbol, { rank: number; recheck: () => void }>();
+  const recheckAll = () => {
+    for (const c of claims.values()) c.recheck();
+  };
+  return {
+    /** Holds a turn at `rank` until the returned release is called (twice is harmless). */
+    claim(rank: number, recheck: () => void): () => void {
+      const id = Symbol("art turn");
+      claims.set(id, { rank, recheck });
+      recheckAll();
+      return () => {
+        if (claims.delete(id)) recheckAll();
+      };
+    },
+    /** Whether an art at `rank` may play now. */
+    mayPlay(rank: number): boolean {
+      for (const c of claims.values()) if (c.rank > rank) return false;
+      return true;
+    },
+  };
+}
