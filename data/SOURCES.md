@@ -1552,3 +1552,15 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   code matches the GPU's own frame to 0.03-0.06 levels.
   Framing (head position, Xuanling's home-hero frame) was carried over
   from the wiki pictures by matching the face.
+
+## Lily and Yangyang: Xuanling portraits replaced (2026-12-09)
+
+- Tom reported the two hub portraits on his phone: Lily's showed her
+  wide splash art (she sits small at one edge, so the tile read as a
+  dark scene with no character in it), and Xuanling's carried the
+  baked-in words "Yangyang Xuanling" across the bottom, which the site
+  then repeated under the tile.
+- Both are now square crops of the characters' own full sprites
+  already on the site (Lily's wiki full sprite; Xuanling's rig-drawn
+  still), head and torso on the set's dark background, no text.
+  Face thumbs (w280, w400) regenerated with scripts/make-face-thumbs.mjs.
