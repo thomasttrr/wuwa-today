@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type CSSProperties } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import RichText from "@/components/guide/RichText";
 import useNow from "@/components/useNow";
 import useRoster from "@/components/useRoster";
-import { bannerState, countLine, FACE_SIZES, faceLabel, faceSrcSet, filterGroups, type RosterFace } from "@/lib/characters-page";
+import { bannerState, countLine, FACE_SIZES, faceLabel, faceSrcSet, filterGroups, tintAfter, washRadius, type RosterFace } from "@/lib/characters-page";
+import { elementColor } from "@/lib/elements";
 import type { RosterProps } from "@/lib/characters-props";
 
 function TickBadge() {
@@ -74,6 +75,18 @@ function Face({
   );
 }
 
+/** One wash of colour growing out of a chip (see .cr-wash). */
+interface Wash {
+  id: number;
+  tint: string | null;
+  x: number;
+  y: number;
+  r: number;
+  h: number;
+}
+
+const tintColor = (tint: string | null) => (tint ? elementColor(tint) : undefined);
+
 /**
  * Characters: every Resonator's face under our tier headings, with element
  * and Owned chips that filter the grid, plus an inline "Mark my roster" mode
@@ -81,6 +94,15 @@ function Face({
  */
 export default function CharactersPage({ groups, chips, phases, sub, note, buildNow }: RosterProps) {
   const [element, setElement] = useState("all");
+  // The header's colour follows the last element picked ("All" is the site
+  // colour, "Owned" keeps it). A new colour washes out from its chip, with
+  // an ink line on the front; when the wash has covered the header it
+  // becomes the header's own colour and goes.
+  const headRef = useRef<HTMLElement>(null);
+  const [tint, setTint] = useState<string | null>(null);
+  const [washes, setWashes] = useState<Wash[]>([]);
+  const target = useRef<string | null>(null);
+  const washN = useRef(0);
   const [editing, setEditing] = useState(false);
   const [owned, toggleOwned] = useRoster();
   const clock = useNow(60_000);
@@ -95,9 +117,56 @@ export default function CharactersPage({ groups, chips, phases, sub, note, build
     return filterGroups(groups, element);
   }, [groups, element, owned]);
 
+  // The colour band under the phone bar follows the header. Set before
+  // paint: the wash that hid it (roster-select.css) goes in the same commit.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const color = tintColor(tint);
+    if (color) root.style.setProperty("--band", color);
+    else root.style.removeProperty("--band");
+    return () => {
+      root.style.removeProperty("--band");
+    };
+  }, [tint]);
+
+  function pick(key: string) {
+    setElement(key);
+    const next = tintAfter(target.current, key);
+    if (next === target.current) return;
+    target.current = next;
+    const head = headRef.current;
+    const chip = head?.querySelector<HTMLElement>(`[data-chip="${next ?? "all"}"]`);
+    if (!head || !chip || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setWashes([]);
+      setTint(next);
+      return;
+    }
+    // From the chip's centre, in the header's scrolled content (the desktop half can scroll).
+    const box = head.getBoundingClientRect();
+    const c = chip.getBoundingClientRect();
+    const x = c.left + c.width / 2 - box.left;
+    const y = c.top + c.height / 2 - box.top + head.scrollTop;
+    const h = head.scrollHeight;
+    setWashes((w) => [...w, { id: ++washN.current, tint: next, x, y, h, r: washRadius(x, y, box.width, h) }]);
+  }
+
+  function settle(wash: Wash) {
+    setTint(wash.tint);
+    setWashes((w) => w.filter((o) => o.id > wash.id));
+  }
+
   return (
     <article className="cr">
-      <header className="cr-head">
+      <header ref={headRef} className="cr-head" style={{ "--cr-tint": tintColor(tint) } as CSSProperties}>
+        {washes.map((w) => (
+          <span
+            key={w.id}
+            className="cr-wash"
+            aria-hidden="true"
+            style={{ "--wash": tintColor(w.tint), "--wx": `${w.x}px`, "--wy": `${w.y}px`, "--wr": `${w.r + 4}px`, "--wh": `${w.h}px` } as CSSProperties}
+            onAnimationEnd={(e) => e.animationName === "cr-wash" && !e.pseudoElement && settle(w)}
+          />
+        ))}
         <h1>Characters</h1>
         <p className="cr-sub">{sub}</p>
         <div role="group" aria-label="Show element" className="cr-chips">
@@ -105,9 +174,10 @@ export default function CharactersPage({ groups, chips, phases, sub, note, build
             <button
               key={c.key}
               type="button"
+              data-chip={c.key}
               aria-pressed={element === c.key}
               className="cr-chip cr-focus"
-              onClick={() => setElement(c.key)}
+              onClick={() => pick(c.key)}
             >
               {c.color && <span className="cr-dot" aria-hidden="true" style={{ background: c.color }} />}
               <span>{c.label}</span>
@@ -118,7 +188,7 @@ export default function CharactersPage({ groups, chips, phases, sub, note, build
             type="button"
             aria-pressed={element === "owned"}
             className="cr-chip cr-focus"
-            onClick={() => setElement("owned")}
+            onClick={() => pick("owned")}
           >
             <span>Owned</span>
             <span className="cr-n">{owned.size}</span>
@@ -130,11 +200,8 @@ export default function CharactersPage({ groups, chips, phases, sub, note, build
             aria-pressed={editing}
             className="cr-mark cr-focus"
             onClick={() => {
-              setEditing((e) => {
-                const next = !e;
-                if (next && element === "owned") setElement("all");
-                return next;
-              });
+              setEditing(!editing);
+              if (!editing && element === "owned") pick("all");
             }}
           >
             {editing ? `Done marking (${owned.size})` : "Mark my roster"}
@@ -162,7 +229,7 @@ export default function CharactersPage({ groups, chips, phases, sub, note, build
                 type="button"
                 className="cr-empty-btn cr-focus"
                 onClick={() => {
-                  setElement("all");
+                  pick("all");
                   setEditing(true);
                 }}
               >

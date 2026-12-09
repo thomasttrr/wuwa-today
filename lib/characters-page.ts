@@ -70,7 +70,19 @@ export function filterGroups(groups: readonly TierGroup[], element: string): Tie
     .filter((g) => g.faces.length > 0);
 }
 
-export const countLine = (n: number): string => `${n} ${n === 1 ? "Resonator" : "Resonators"}`;
+/** The header's tint after a chip is picked: the element, null (the site
+ * colour) for "All", and whatever it was for "Owned". */
+export function tintAfter(current: string | null, key: string): string | null {
+  if (key === "all") return null;
+  return (ELEMENTS as readonly string[]).includes(key) ? key : current;
+}
+
+/** How far a wash from (x, y) must grow to cover a w by h box: its farthest corner. */
+export function washRadius(x: number, y: number, w: number, h: number): number {
+  return Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
+}
+
+export const countLine =(n: number): string => `${n} ${n === 1 ? "Resonator" : "Resonators"}`;
 
 /** What a screen reader hears for a face. */
 export function faceLabel(f: RosterFace, state: BannerState): string {

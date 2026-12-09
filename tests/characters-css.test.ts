@@ -1,4 +1,6 @@
+import fs from "node:fs";
 import { describe, expect, it } from "vitest";
+import { ELEMENT_COLORS } from "@/lib/elements";
 import { beats, DESK, find, rules, specificity } from "./css-rules";
 
 /* The Characters and Resonator stylesheets, read as rules. Node can't lay a
@@ -52,5 +54,54 @@ describe("A Resonator's page", () => {
     const rs = rules(RESONATOR);
     expect(find(rs, ".rp-split").some((r) => /flex-wrap:\s*wrap/.test(r.body))).toBe(true);
     expect(rs.filter((r) => r.selectors.includes(".rp-lay")).some((r) => /white-space:\s*nowrap/.test(r.body))).toBe(false);
+  });
+});
+
+/** WCAG contrast ratio between two #rrggbb colours. */
+function contrast(a: string, b: string): number {
+  const lum = (hex: string) => {
+    const [r, g, bl] = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+/** `fg` at `alpha` over `bg`, as the browser paints it. */
+const over = (fg: string, bg: string, alpha: number) =>
+  "#" + [1, 3, 5].map((i) => Math.round(parseInt(fg.slice(i, i + 2), 16) * alpha + parseInt(bg.slice(i, i + 2), 16) * (1 - alpha)).toString(16).padStart(2, "0")).join("");
+
+describe("the Characters header tint", () => {
+  const rs = rules(ROSTER);
+
+  it("takes the picked element's colour, and never eases it under a wash", () => {
+    const head = find(rs, ".cr-head").filter((r) => !r.media).map((r) => r.body).join(";");
+    expect(head).toMatch(/background:\s*var\(--cr-tint,\s*var\(--el\)\)/);
+    expect(head).not.toMatch(/transition/);
+  });
+
+  it("washes the new colour in as a solid circle from the chip, in 250 to 400ms", () => {
+    const wash = find(rs, ".cr-wash").map((r) => r.body).join(";");
+    const frames = fs.readFileSync(ROSTER, "utf8");
+    expect(frames).toMatch(/@keyframes cr-wash \{[^}]*clip-path:\s*circle\(/);
+    const ms = Number(/animation:\s*cr-wash\s+(\d+)ms/.exec(wash)?.[1]);
+    expect(ms).toBeGreaterThanOrEqual(250);
+    expect(ms).toBeLessThanOrEqual(400);
+    expect(rs.some((r) => r.media.includes("prefers-reduced-motion") && r.selectors.includes(".cr-wash"))).toBe(true);
+  });
+
+  it("clears the phone band while a wash runs, so the wash shows under the bar", () => {
+    expect(find(rs, "body:has(.cr-wash) .sh-band")[0].body).toMatch(/background:\s*transparent/);
+  });
+
+  it("keeps the header's ink text and dimmed counts readable on every element colour", () => {
+    const n = /opacity:\s*([\d.]+)/.exec(find(rs, ".cr-n")[0].body);
+    const alpha = Number(n?.[1]);
+    for (const [name, c] of Object.entries(ELEMENT_COLORS)) {
+      expect(contrast("#0e1319", c), name).toBeGreaterThanOrEqual(6.6);
+      expect(contrast(over("#0e1319", c, alpha), c), `${name} count`).toBeGreaterThanOrEqual(4.5);
+    }
   });
 });

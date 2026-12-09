@@ -7,6 +7,8 @@ import {
   filterGroups,
   tierId,
   tierLabel,
+  tintAfter,
+  washRadius,
   type PhaseWindow,
   type RosterFace,
 } from "@/lib/characters-page";
@@ -178,5 +180,21 @@ describe("faceLabel", () => {
     expect(faceLabel(face({ slug: "anna", name: "Anna", element: "Fusion", tier: null }), null)).toBe(
       "Anna, Fusion, 5★, not ranked yet",
     );
+  });
+});
+
+describe("the header tint", () => {
+  it("follows the last element picked, goes back to the site colour on All, and stays on Owned", () => {
+    expect(tintAfter(null, "Glacio")).toBe("Glacio");
+    expect(tintAfter("Glacio", "Fusion")).toBe("Fusion");
+    expect(tintAfter("Fusion", "owned")).toBe("Fusion");
+    expect(tintAfter(null, "owned")).toBeNull();
+    expect(tintAfter("Fusion", "all")).toBeNull();
+  });
+
+  it("grows the wash to the header's farthest corner", () => {
+    expect(washRadius(0, 0, 3, 4)).toBe(5);
+    expect(washRadius(3, 4, 3, 4)).toBe(5);
+    expect(washRadius(1, 1, 4, 5)).toBe(5);
   });
 });
