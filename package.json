@@ -23,7 +23,7 @@
     "prebuild": "node scripts/check-data.mjs",
     "start": "next start",
     "check": "node scripts/check-data.mjs",
-    "lint": "eslint .",
+    "lint": "eslint . --cache --cache-location node_modules/.cache/eslint/",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",

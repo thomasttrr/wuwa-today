@@ -29,7 +29,8 @@
     "target": "ES2017"
   },
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "3d-stuff"
   ],
   "include": [
     "next-env.d.ts",
