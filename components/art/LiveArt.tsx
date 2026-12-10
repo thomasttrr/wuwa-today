@@ -3,8 +3,8 @@
 /**
  * A character picture that comes alive. The still <img> (children) is drawn first and stays the
  * fallback. Once the page has loaded, the art is near the screen and motion is welcome, a canvas
- * playing the character's idle loop fades in over it (rig-engine.ts, loaded only then). Anything
- * that fails leaves the still picture.
+ * playing the character's idle loop fades in over it (rig-engine.ts, loaded only then, while
+ * rig-files.ts downloads the rig alongside it). Anything that fails leaves the still picture.
  *
  * One character moves at a time (artTurns): the open Menu's art outranks the page's, which holds
  * its last frame until the Menu closes.
@@ -22,6 +22,7 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { artTurns, canvasBox, coverCanvas, prefersStill, type LiveRig } from "@/lib/live-art";
 import type { RigPlayer } from "./rig-engine";
+import { fetchRigFiles } from "./rig-files";
 
 /** How long the canvas takes to fade in; app/select.css hides the still after it. */
 const FADE_MS = 320;
@@ -142,10 +143,13 @@ export function LiveArt({
       canvas = cv;
       box.append(cv);
       try {
+        // The rig's files and the player's code download side by side.
+        const files = fetchRigFiles(rig, abort.signal);
+        files.catch(() => {}); // a failure is handled where it's awaited (createRigPlayer)
         const { createRigPlayer } = await import("./rig-engine");
         if (stopped) return;
         const check = flags.has("check");
-        const ready = await createRigPlayer(cv, rig, {
+        const ready = await createRigPlayer(cv, rig, files, {
           signal: abort.signal,
           fps: flags.has("30") ? 30 : 60,
           mipmaps: !flags.has("nomip"),

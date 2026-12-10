@@ -11,7 +11,8 @@ import { atlasLookup, geometryCache } from "../../vendor/rigby2d/src/core/draw.j
 import { readSkeletonJson } from "../../vendor/rigby2d/src/core/interop.js";
 import { Pose } from "../../vendor/rigby2d/src/core/pose.js";
 import { WebGLRenderer } from "../../vendor/rigby2d/src/webgl/renderer.js";
-import { bufferSize, projection, type LiveFigure, type LiveRig } from "@/lib/live-art";
+import { bufferSize, projection, type LiveRig } from "@/lib/live-art";
+import { checkAborted, type FigureFiles } from "./rig-files";
 
 /**
  * The canvas first shows the rig's setup pose, which is the still picture's pose, so it can fade
@@ -23,7 +24,7 @@ const EASE_S = 1.2;
 const smooth = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 
 export interface RigOptions {
-  /** Cancels loading. */
+  /** Cancels loading (the same signal as the files' download). */
   signal: AbortSignal;
   /** Frame cap: 60 or 30. */
   fps: number;
@@ -51,32 +52,6 @@ export interface RigPlayer {
 /** A texture as Rigby2D's renderer takes it (what its createTexture returns). */
 type Texture = { texture: WebGLTexture; width: number; height: number; pma: boolean };
 
-function checkAborted(signal: AbortSignal) {
-  if (signal.aborted) throw new DOMException("Aborted", "AbortError");
-}
-
-async function fetchOk(url: string, signal: AbortSignal): Promise<Response> {
-  const res = await fetch(url, { signal });
-  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
-  return res;
-}
-
-/** Downloads and decodes an image; aborting cancels the download. */
-async function loadImage(url: string, signal: AbortSignal): Promise<HTMLImageElement> {
-  const img = new Image();
-  img.decoding = "async";
-  const cancel = () => img.removeAttribute("src");
-  signal.addEventListener("abort", cancel, { once: true });
-  try {
-    img.src = url;
-    await img.decode();
-  } finally {
-    signal.removeEventListener("abort", cancel);
-  }
-  checkAborted(signal);
-  return img;
-}
-
 /**
  * Uploads an atlas page premultiplied: filtering premultiplied texels is what keeps a see-through
  * edge from picking up a dark or light fringe on the page's colour. Rigby2D's own createTexture
@@ -103,14 +78,8 @@ function uploadPage(gl: WebGLRenderingContext, image: HTMLImageElement, mipmaps:
   return { texture, width, height, pma: true };
 }
 
-/** A figure's files, downloaded and read. */
-async function loadFigure(figure: LiveFigure, signal: AbortSignal) {
-  const [json, atlasText, images] = await Promise.all([
-    fetchOk(figure.json, signal).then((r) => r.json()),
-    fetchOk(figure.atlas, signal).then((r) => r.text()),
-    Promise.all(figure.pages.map((url) => loadImage(url, signal))),
-  ]);
-  checkAborted(signal);
+/** A figure's downloaded files, read. */
+function readFigure({ figure, json, atlasText, images }: FigureFiles) {
   // scripts/make-rigs.mjs only ships rigs that Rigby2D reads without a warning.
   const { skeleton: sk, warnings } = readSkeletonJson(json, "rig");
   if (warnings.length) throw new Error(`Rigby2D: ${warnings[0]}`);
@@ -122,12 +91,19 @@ async function loadFigure(figure: LiveFigure, signal: AbortSignal) {
 }
 
 /**
- * Loads a character's figures and readies them on `canvas` (one WebGL context for all of them).
- * Throws (and holds no GPU context) if anything fails.
+ * Readies a character's figures on `canvas` (one WebGL context for all of them), from the files
+ * fetchRigFiles (rig-files.ts) is downloading. Throws (and holds no GPU context) if anything fails.
  */
-export async function createRigPlayer(canvas: HTMLCanvasElement, rig: LiveRig, opts: RigOptions): Promise<RigPlayer> {
+export async function createRigPlayer(
+  canvas: HTMLCanvasElement,
+  rig: LiveRig,
+  files: Promise<FigureFiles[]>,
+  opts: RigOptions,
+): Promise<RigPlayer> {
   const { signal } = opts;
-  const loaded = await Promise.all(rig.figures.map((f) => loadFigure(f, signal)));
+  const downloaded = await files;
+  checkAborted(signal);
+  const loaded = downloaded.map(readFigure);
 
   const gl = canvas.getContext("webgl", {
     alpha: true,
