@@ -17,6 +17,9 @@ import { fileURLToPath } from "node:url";
 
 export const repoRoot = (importMetaUrl) => path.resolve(path.dirname(fileURLToPath(importMetaUrl)), "..");
 
+/** A render's widest size (renders.json `sizes`); the first of equals. Undefined when none. */
+export const largestSize = (sizes) => (sizes?.length ? sizes.reduce((a, b) => (b.w > a.w ? b : a)) : undefined);
+
 /**
  * Pure rule. `out` and `src` are fs.Stats-like ({ size, mtimeMs }) or null
  * when the file doesn't exist.

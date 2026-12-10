@@ -11,7 +11,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
-import { needsBuildAt, renderAtomic, repoRoot, writeJsonLike } from "./thumb-utils.mjs";
+import { largestSize, needsBuildAt, renderAtomic, repoRoot, writeJsonLike } from "./thumb-utils.mjs";
 
 const ROOT = repoRoot(import.meta.url);
 const MANIFEST = path.join(ROOT, "data", "renders.json");
@@ -26,7 +26,7 @@ for (const [slug, r] of Object.entries(data.renders)) {
     noSizes++;
     continue;
   }
-  const largest = r.sizes.reduce((a, b) => (b.w > a.w ? b : a));
+  const largest = largestSize(r.sizes);
   const minFull = Math.min(...r.sizes.map((s) => s.w));
   const src = path.join(ROOT, "public", largest.file);
   const stem = /^(.+\.[0-9a-f]{10})-\d+\.webp$/.exec(path.posix.basename(largest.file))?.[1] ?? slug;

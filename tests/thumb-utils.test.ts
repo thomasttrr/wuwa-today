@@ -3,7 +3,16 @@ import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { afterAll, describe, expect, it } from "vitest";
-import { needsBuild, repoRoot, writeAtomic } from "../scripts/thumb-utils.mjs";
+import { largestSize, needsBuild, repoRoot, writeAtomic } from "../scripts/thumb-utils.mjs";
+
+describe("largestSize", () => {
+  it("picks the widest size, the first of equals, and nothing from none", () => {
+    const a = { file: "a", w: 800 }, b = { file: "b", w: 1400 }, c = { file: "c", w: 1400 };
+    expect(largestSize([a, b, c])).toBe(b);
+    expect(largestSize([])).toBeUndefined();
+    expect(largestSize(undefined)).toBeUndefined();
+  });
+});
 
 describe("needsBuild", () => {
   const src = { size: 100, mtimeMs: 2000 };

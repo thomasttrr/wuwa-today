@@ -18,7 +18,7 @@ import { existsSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
-import { writeAtomic } from "../thumb-utils.mjs";
+import { largestSize, writeAtomic } from "../thumb-utils.mjs";
 import { carryFraming, WEAK } from "./face.mjs";
 import { ROOT } from "./figure.mjs";
 import { colorLookup, drawStill } from "./paint.mjs";
@@ -47,7 +47,7 @@ export async function redrawStill(slug, entry, f, rigId) {
     const buf = await sharp(raw, { raw: { width: p.w, height: p.h, channels: 4 } }).webp(WEBP).toBuffer();
     files.push({ file: `/images/renders/${slug}.${hash10(buf)}-${p.h}.webp`, w: p.w, h: p.h, buf });
   }
-  const current = [...(entry.sizes ?? [])].sort((a, b) => b.w - a.w)[0];
+  const current = largestSize(entry.sizes);
   const unchanged = current?.file === files[0].file && entry.rig === rigId && files.every((x) => existsSync(onDisk(x.file)));
   if (unchanged) return { changed: false, note: "picture up to date", place: still.place };
 

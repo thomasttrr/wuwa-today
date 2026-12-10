@@ -35,7 +35,7 @@ import { fail, figureFiles, loadFigure, rigFolders, rigId, SAMPLES, SOURCE } fro
 import { Pose } from "../vendor/rigby2d/src/core/pose.js";
 import { alphaOf, bleedOf, boxFit, fitToRender, overlap } from "./rigs/place.mjs";
 import { redrawStill } from "./rigs/still.mjs";
-import { repoRoot, writeAtomic, writeJsonLike } from "./thumb-utils.mjs";
+import { largestSize, repoRoot, writeAtomic, writeJsonLike } from "./thumb-utils.mjs";
 
 const ROOT = repoRoot(import.meta.url);
 const OUT = path.join(ROOT, "public", "rigs");
@@ -126,7 +126,7 @@ async function build(dir, parts, renderEntry) {
     if (changed) picturesChanged = true;
     console.log(`      ${dir}: ${changed ? "picture redrawn from its rig; " : ""}${note}`);
   }
-  const big = [...renderEntry.sizes].sort((a, b) => b.w - a.w)[0];
+  const big = largestSize(renderEntry.sizes);
   const render = await alphaOf(path.join(ROOT, "public", big.file));
   const cuts = parts.length === 2 ? [0, gapColumn(render), render.w] : [0, render.w];
   if (cuts.length !== parts.length + 1) fail(`${parts.length} figures in one render is not supported`);
