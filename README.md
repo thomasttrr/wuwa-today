@@ -11,12 +11,9 @@ An unofficial, fan-made daily dashboard for **Wuthering Waves**: live banners wi
 - **Events** — what's live now, what's closing first, and what's coming up
 - **Characters** — builds, ranked weapons, echo sets, stat priorities, materials, teams, sequence priorities, and a pull verdict for every Resonator
 - **Teams** — proven team compositions for Tower of Adversity and Whimpering Wastes, refreshed each cycle
-- **Tier List** — community consensus rankings alongside the site's own take, split by game mode and role
 - **Echo Sets** — every set's 2-pc / 5-pc bonuses, member echoes, and where to farm them
 - **Outfits & Cosmetics** — the full wardrobe of Resonator outfits and weapon appearances, with how each one is obtained
 - **Version Overview** — what the current version added, plus a launch checklist when a new version lands
-- **Pre-Farm** — material checklists for upcoming characters
-- **Pull Planner** — work out whether a banner is worth your pulls
 - **Beginner guides** — the start-here path, convene explained, first teams, common mistakes
 - **Glossary** — the game's jargon in plain words
 
@@ -42,7 +39,8 @@ components/   # cards, countdowns, navigation, search palette, explorers
 lib/          # data loading, types, helpers
 data/         # all game data as JSON — schemas in data/README.md
 public/       # images and static assets
-scripts/      # image tooling (thumbnails) and check-data.mjs (runs before every build)
+scripts/      # image tooling (thumbnails, faces, set icons), the animated-art pipeline
+              # (make-rigs, make-stills, rigs/) and check-data.mjs (runs before every build)
 ```
 
 ## Disclaimer

@@ -1,4 +1,5 @@
 /* The maths that lays animated art (components/art/) over its still picture: lib/live-art.ts. */
+import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { artTurns, bufferSize, canvasBox, coverCanvas, prefersStill, projection, toPicture, type LiveFigure, type LiveRig } from "@/lib/live-art";
 
@@ -127,5 +128,16 @@ describe("coverCanvas", () => {
     expect(box.top).toBeCloseTo(-72);
     expect(box.width).toBeCloseTo(375);
     expect(box.height).toBeCloseTo(660);
+  });
+});
+
+describe("the fade from still to animated art", () => {
+  // The still hides once the canvas has faded in: if one number changes without the other,
+  // the still disappears before the art is visible, or lingers under it.
+  it("hides the still picture when the canvas's fade-in ends", () => {
+    const fade = fs.readFileSync("components/art/LiveArt.tsx", "utf8").match(/const FADE_MS = (\d+);/);
+    const hide = fs.readFileSync("app/select.css", "utf8").match(/\[data-live="on"\] > img \{[^}]*visibility 0s linear (\d+)ms/);
+    expect(fade?.[1]).toBeDefined();
+    expect(hide?.[1]).toBe(fade?.[1]);
   });
 });

@@ -232,10 +232,6 @@ export function tiltOffset(beta: number, gamma: number): { x: number; y: number 
   return { x: clamp1(gamma / 22) + 0, y: clamp1((beta - 50) / 22) + 0 };
 }
 
-/** `sizes` for a hero render `w` px wide at the 390px design width; the
- *  hero's column stops growing at 480px. From 1024px the hero is a sticky
- *  half whose 736 design units fill the height under the 64px bar. The
- *  page preloads with the same. */
 /** An inline script for the page's HTML: when a phase has ended since the
  *  build, the build's pick is the wrong character, so it marks <html>
  *  data-hero-stale and CSS hides the hero's column until the Hero mounts and
@@ -256,6 +252,10 @@ export function sideArtCrop(art: HeroArt): { fx: number; cover?: { aspect: numbe
   return { fx, cover: art.aspect ? { aspect: art.aspect, x: fx / 100, y: 0.06 } : undefined };
 }
 
+/** `sizes` for a hero render `w` px wide at the 390px design width; the
+ *  hero's column stops growing at 480px. From 1024px the hero is a sticky
+ *  half whose 736 design units fill the height under the 64px bar. The
+ *  page preloads with the same. */
 export function heroArtSizes(w: number): string {
   return `(min-width: 1024px) calc(${w} * (100vh - 64px) / 736), (min-width: 480px) ${Math.round((w * 480) / 390)}px, ${Math.round((w / 390) * 100)}vw`;
 }

@@ -73,7 +73,7 @@ export function coverCanvas(
   return { left: left - l * w, top: top - t * h, width: w * (1 + l + r), height: h * (1 + t + b) };
 }
 
-/** Where a world point lands in the picture (u, v in 0..1); for tests and the check overlay. */
+/** Where a world point lands in the picture (u, v in 0..1); for tests. */
 export function toPicture(place: LiveFigure["place"], x: number, y: number): [number, number] {
   const [a, b, c, d] = place;
   return [a * x + b, c - d * y];

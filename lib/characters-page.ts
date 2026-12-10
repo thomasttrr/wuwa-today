@@ -82,7 +82,7 @@ export function washRadius(x: number, y: number, w: number, h: number): number {
   return Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
 }
 
-export const countLine =(n: number): string => `${n} ${n === 1 ? "Resonator" : "Resonators"}`;
+export const countLine = (n: number): string => `${n} ${n === 1 ? "Resonator" : "Resonators"}`;
 
 /** What a screen reader hears for a face. */
 export function faceLabel(f: RosterFace, state: BannerState): string {

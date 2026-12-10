@@ -784,7 +784,7 @@ html[data-hero-stale] .hs .hs-col { visibility: hidden; animation: hs-unhide 0s 
 
 /* No banner data at all: a plain heading on the colour. */
 .hf-empty { width: 100cqw; margin: -1rem 0 0 calc(50% - 50cqw); padding: 84px 16px 28px; background: var(--el); color: var(--ink); }
-/* body.rs h1 (old serif) outranks a bare .hf-empty h1. */
+/* body.rs h1 outranks a bare .hf-empty h1. */
 body.rs .hf-empty h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 48px; line-height: 1; color: var(--ink); }
 .hf-empty p { margin: 14px 0 0; font-size: 17px; font-weight: 700; line-height: 1.4; }
 @media (min-width: 1024px) {
