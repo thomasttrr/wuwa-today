@@ -10,7 +10,6 @@
  * Uses the vendored Rigby2D runtime to pose the rig and walk its draw order, so the shape
  * measured is the shape the page will draw.
  */
-import { readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { parseAtlas } from "../../vendor/rigby2d/src/core/atlas.js";
@@ -127,6 +126,16 @@ export function geometryBox(sk, pose, lookup) {
  * (x + s * wx, y - s * wy) for world point (wx, wy)), the width agreement, and the overlap.
  */
 export function fitToRender(sk, lookup, render) {
+  const { pose, place: boxed, widthRatio, centre } = boxFit(sk, lookup, render);
+  const { place, iou } = refine(sk, pose, lookup, render, boxed, centre);
+  return { place, widthRatio, iou };
+}
+
+/**
+ * The first step of fitToRender: the placement that lines up the rig's painted box with the
+ * render's, and the width agreement. Enough for a caller that only needs the width.
+ */
+export function boxFit(sk, lookup, render) {
   const pose = new Pose(sk);
   pose.setToSetup(sk);
   const g = geometryBox(sk, pose, lookup);
@@ -149,9 +158,8 @@ export function fitToRender(sk, lookup, render) {
   const ib = boxOf(render.a, render.w, render.h, 0.5, 255);
   const s = (ib.y1 - ib.y0) / (world.top - world.bottom);
   const widthRatio = ((world.right - world.left) * s) / (ib.x1 - ib.x0);
-  const boxed = { s, x: ib.x0 - world.left * s, y: ib.y0 + world.top * s };
-  const { place, iou } = refine(sk, pose, lookup, render, boxed, [(ib.x0 + ib.x1) / 2, (ib.y0 + ib.y1) / 2]);
-  return { place, widthRatio, iou };
+  const place = { s, x: ib.x0 - world.left * s, y: ib.y0 + world.top * s };
+  return { pose, place, widthRatio, centre: [(ib.x0 + ib.x1) / 2, (ib.y0 + ib.y1) / 2] };
 }
 
 /**
@@ -161,9 +169,15 @@ export function fitToRender(sk, lookup, render) {
  */
 function refine(sk, pose, lookup, render, place, [cx, cy], { shift = 4, scales = [0.99, 0.995, 1, 1.005, 1.01] } = {}) {
   const { w, h } = render;
-  const ink = new Uint8Array(w * h);
+  // Per row, a running count of the render's inked pixels: ink in [x0, x1) of row y is
+  // sums[y * (w + 1) + x1] - sums[y * (w + 1) + x0].
+  const sums = new Int32Array((w + 1) * h);
   let inkCount = 0;
-  for (let i = 0; i < ink.length; i++) if (render.a[i] >= 128) (ink[i] = 1), inkCount++;
+  for (let y = 0; y < h; y++) {
+    const row = y * (w + 1);
+    for (let x = 0; x < w; x++) sums[row + x + 1] = sums[row + x] + (render.a[y * w + x] >= 128 ? 1 : 0);
+    inkCount += sums[row + w];
+  }
   let best = { place, iou: -1 };
   for (const k of scales) {
     const s = place.s * k;
@@ -175,18 +189,29 @@ function refine(sk, pose, lookup, render, place, [cx, cy], { shift = 4, scales =
       out[0] = base.x + x * s;
       out[1] = base.y - y * s;
     });
-    const xs = [];
-    const ys = [];
-    for (let i = 0; i < cover.length; i++) if (cover[i] >= 0.5) xs.push(i % w), ys.push((i / w) | 0);
+    // The covered pixels as horizontal runs [y, x0, x1), so a shift counts each run at once.
+    const runs = [];
+    let covered = 0;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        if (cover[y * w + x] < 0.5) continue;
+        const x0 = x;
+        while (x < w && cover[y * w + x] >= 0.5) x++;
+        runs.push(y, x0, x);
+        covered += x - x0;
+      }
+    }
     for (let dy = -shift; dy <= shift; dy++) {
       for (let dx = -shift; dx <= shift; dx++) {
         let both = 0;
-        for (let j = 0; j < xs.length; j++) {
-          const x = xs[j] + dx;
-          const y = ys[j] + dy;
-          if (x >= 0 && y >= 0 && x < w && y < h && ink[y * w + x]) both++;
+        for (let j = 0; j < runs.length; j += 3) {
+          const y = runs[j] + dy;
+          if (y < 0 || y >= h) continue;
+          const x0 = Math.max(0, runs[j + 1] + dx);
+          const x1 = Math.min(w, runs[j + 2] + dx);
+          if (x1 > x0) both += sums[y * (w + 1) + x1] - sums[y * (w + 1) + x0];
         }
-        const iou = both / (xs.length + inkCount - both);
+        const iou = both / (covered + inkCount - both);
         if (iou > best.iou) best = { place: { s, x: base.x + dx, y: base.y + dy }, iou };
       }
     }
@@ -234,8 +259,4 @@ export function bleedOf(sk, anim, lookup, render, place, { samples = 30, cap = 0
     reach[3] = Math.max(reach[3], -left / render.w);
   }
   return reach.map((v) => Math.round(Math.min(cap, Math.max(0, v)) * 1000) / 1000);
-}
-
-export async function readText(file) {
-  return readFile(file, "utf8");
 }

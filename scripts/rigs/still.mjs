@@ -23,7 +23,7 @@ import { carryFraming, WEAK } from "./face.mjs";
 import { ROOT } from "./figure.mjs";
 import { colorLookup, drawStill } from "./paint.mjs";
 
-export const HEIGHTS = [1400, 800];
+const HEIGHTS = [1400, 800];
 const WEBP = { quality: 90, smartSubsample: true, effort: 6 };
 
 const hash10 = (buf) => createHash("sha256").update(buf).digest("hex").slice(0, 10);

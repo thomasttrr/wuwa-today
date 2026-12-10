@@ -33,7 +33,7 @@ import { mkdir, readdir, readFile, rm } from "node:fs/promises";
 import path from "node:path";
 import { fail, figureFiles, loadFigure, rigFolders, rigId, SAMPLES, SOURCE } from "./rigs/figure.mjs";
 import { Pose } from "../vendor/rigby2d/src/core/pose.js";
-import { alphaOf, bleedOf, fitToRender, overlap } from "./rigs/place.mjs";
+import { alphaOf, bleedOf, boxFit, fitToRender, overlap } from "./rigs/place.mjs";
 import { redrawStill } from "./rigs/still.mjs";
 import { repoRoot, writeAtomic, writeJsonLike } from "./thumb-utils.mjs";
 
@@ -74,13 +74,15 @@ function crop(render, x0, x1) {
  * placement of a picture drawn from this rig, checked with the same overlap measure.
  */
 function fitFigure(f, render, x0 = 0, x1 = render.w, bar = FIT, known = null) {
-  const fit = fitToRender(f.sk, f.lookup, x0 === 0 && x1 === render.w ? render : crop(render, x0, x1));
-  let iou = fit.iou;
+  const part = x0 === 0 && x1 === render.w ? render : crop(render, x0, x1);
+  // A known place needs only the width agreement, so the overlap search is skipped.
+  const fit = known ? boxFit(f.sk, f.lookup, part) : fitToRender(f.sk, f.lookup, part);
+  let iou;
   if (known) {
     const pose = new Pose(f.sk);
     pose.setToSetup(f.sk);
     iou = overlap(f.sk, pose, f.lookup, render, known);
-  }
+  } else iou = fit.iou;
   if (Math.abs(1 - fit.widthRatio) > bar.width) fail(`the rig's width differs from the render's by ${((fit.widthRatio - 1) * 100).toFixed(1)}%`);
   if (iou < bar.overlap) fail(`the rig overlaps the render by only ${(iou * 100).toFixed(1)}%`);
   return { place: known ?? { ...fit.place, x: fit.place.x + x0 }, fit: { overlap: sig(iou), width: sig(fit.widthRatio) } };

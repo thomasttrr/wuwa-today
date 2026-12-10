@@ -77,11 +77,23 @@ const WHITE = "ffffffff";
 /** The shortest decimal that reads back as the same 32-bit float. */
 export function num(v) {
   if (v === 0) return 0;
-  for (let digits = 1; digits < 9; digits++) {
+  // Every integer up to 2^24 is its own float32, and no shorter decimal reads back as it.
+  // (Past 2^24 a shorter one can: -227519552 reads back from -227519550.)
+  if (Number.isInteger(v) && v >= -16777216 && v <= 16777216) return v;
+  const at = (digits) => {
     const d = Number(v.toPrecision(digits));
-    if (Math.fround(d) === v) return d;
+    return Math.fround(d) === v ? d : null;
+  };
+  // Most floats need 6 to 9 digits: try 6 first, then search the side it points to.
+  const six = at(6);
+  if (six !== null) {
+    for (let digits = 1; digits < 6; digits++) {
+      const d = at(digits);
+      if (d !== null) return d;
+    }
+    return six;
   }
-  return Number(v.toPrecision(9));
+  return at(7) ?? at(8) ?? Number(v.toPrecision(9));
 }
 
 const hex = (bytes) => bytes.map((b) => b.toString(16).padStart(2, "0")).join("");
