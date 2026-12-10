@@ -1580,3 +1580,34 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   of the element badge. No new art was brought in.
 - tests/face-framing.test.ts keeps every face 500px square and fails if a
   framed icon is replaced without re-running the script.
+
+## Leaks page: 13 approved finds added (2026-12-10)
+
+- Batch A (leak watch, Dec 10 01:47 ET run; Tom approved all): encore.moe
+  Beta_4.0.3 build status (Datamined; Beta_4.0.2 no longer selectable, so
+  the newest delta cannot be isolated, and one Lucielle Concerto Regen
+  value conflicts with the Dec 5 Nanoka summary; the Dec 5 values were
+  NOT replaced) https://encore.moe/?lang=en ; @wuwaguy 25:16 offline-test
+  exploration video (Single leak) https://x.com/wuwaguy/status/2130887991807926717 ;
+  WuWa Land 6617 Strider talent/customization frames (Single leak)
+  https://t.me/wuwaland/6617 ; WuWa Land 6616 Calcharo quest trial frame
+  (Single leak) https://t.me/wuwaland/6616 .
+- Batch B (overnight finds, reported Dec 10 09:17 ET; Tom approved all):
+  Reddit Rover-into-Strider cutscene via Seele (Single leak, title claim
+  only) https://www.reddit.com/r/WutheringWavesLeaks/comments/1yhga4m/40_cutscene_rover_transforms_into_strider/ ;
+  @Joo_A68 "Exostrider: Waybreaker" early-access video (Single leak,
+  provenance unverified) https://x.com/Joo_A68/status/2130942028489846957 ;
+  WuWa Land 6615 Strider showcase (Single leak) https://t.me/wuwaland/6615 ;
+  Reddit underwater exploration via Sangduck (Single leak)
+  https://www.reddit.com/r/WutheringWavesLeaks/comments/1yhek7p/40_more_underwater_exploration_gameplay_via/ ;
+  @wuwaguy armor-menu gameplay (Single leak) https://x.com/wuwaguy/status/2130881938441617484 ;
+  @WuWa_Verse1 Strider Resonance Liberation clip (Single leak)
+  https://x.com/WuWa_Verse1/status/2130889305534972384 ;
+  Reddit Calcharo quest CN early-access clip (Single leak)
+  https://www.reddit.com/r/WutheringWavesLeaks/comments/1yhdxr8/calcharo_quest_sneak_peek_via_cn_early_access/ ;
+  @wuwaguy underwater-city glimpse (Single leak)
+  https://x.com/wuwaguy/status/2130881397124673699 ;
+  TapTap CN unsourced 4.0 to 4.7 roadmap (Speculation; one line only, its
+  individual claims not recorded) https://www.taptap.cn/moment/880132882717216344 .
+- Written claims with source links only; no leaked images hosted. Three
+  grouped news items added to data/news.json the same day.

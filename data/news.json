@@ -5,6 +5,77 @@
   },
   "items": [
     {
+      "id": "2026-12-10-v40-beta-403",
+      "kind": "leak",
+      "tag": "Datamined",
+      "publishedAt": "2026-12-10T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Version 4.0 beta database now shows Beta_4.0.3",
+      "body": "encore.moe now lists a Beta_4.0.3 build for the 4.0 beta. Beta_4.0.2 is no longer selectable, so the newest changes cannot be isolated, and one Lucielle value conflicts with the December 5 summary. The leaks page keeps the older values for now.",
+      "spoiler": true,
+      "sources": [
+        {
+          "name": "encore.moe",
+          "url": "https://encore.moe/?lang=en"
+        }
+      ],
+      "characters": [
+        "anna",
+        "lucielle"
+      ],
+      "link": "/leaks"
+    },
+    {
+      "id": "2026-12-10-strider-clips",
+      "kind": "leak",
+      "tag": "Single leak",
+      "publishedAt": "2026-12-10T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "A pile of Strider clips and screens lands",
+      "body": "New posts show the Strider's talent tree and customization screens, an armor-menu video, a Resonance Liberation clip, and more gameplay from trial and early-access-labelled videos. Provenance is shaky on several; the leaks page records each with its caveats.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "WuWa Land on Telegram",
+          "url": "https://t.me/wuwaland/6617"
+        },
+        {
+          "name": "WuWa Timeline (@wuwaguy) on X",
+          "url": "https://x.com/wuwaguy/status/2130881938441617484"
+        },
+        {
+          "name": "WuWa Universe (@WuWa_Verse1) on X",
+          "url": "https://x.com/WuWa_Verse1/status/2130889305534972384"
+        }
+      ],
+      "link": "/leaks"
+    },
+    {
+      "id": "2026-12-10-underwater-calcharo-clips",
+      "kind": "leak",
+      "tag": "Single leak",
+      "publishedAt": "2026-12-10T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Underwater exploration and Calcharo quest clips surface",
+      "body": "A five-minute underwater exploration video, a two-second underwater city glimpse, and two short Calcharo quest clips were posted overnight, all with unverified origins. An unsourced 4.0 to 4.7 roadmap list also circulated; it is recorded as speculation only.",
+      "spoiler": true,
+      "sources": [
+        {
+          "name": "r/WutheringWavesLeaks, via Sangduck",
+          "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1yhek7p/40_more_underwater_exploration_gameplay_via/"
+        },
+        {
+          "name": "r/WutheringWavesLeaks, Calcharo quest clip",
+          "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1yhdxr8/calcharo_quest_sneak_peek_via_cn_early_access/"
+        },
+        {
+          "name": "TapTap CN",
+          "url": "https://www.taptap.cn/moment/880132882717216344"
+        }
+      ],
+      "link": "/leaks"
+    },
+    {
       "id": "2026-12-05-v40-beta-plus2",
       "kind": "leak",
       "tag": "Datamined",

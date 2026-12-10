@@ -232,6 +232,11 @@ const REGION: GuideClaim[] = [
     text: "A Nanako CC post relayed by the WuWa News aggregator (December 5) lists the updated build's contents: Anna, Lucielle, Old Fang, Meow and Nightmare's Desire, all already recorded on this page, plus one name not seen before, “Projection: Ocean's Gift.” What it is, weapon, Echo or something else, the post does not say. The same update carried the Anna and Lucielle kit changes recorded in their sections above.",
   },
   {
+    tag: "Datamined",
+    lead: "The beta database now shows Beta_4.0.3.",
+    text: "encore.moe lists a Beta_4.0.3 build (ResVer 4.0.3, checked December 10). Beta_4.0.2 is no longer selectable there, so the newest step cannot be isolated: the only diff on offer runs from Beta_4.0.0 to Beta_4.0.3. One value also conflicts: the encore.moe diff puts Lucielle's Resonance Skill Concerto Regen at 16 to 10, while the December 5 summary above recorded 10 to 20. The kit-change claims in the Anna and Lucielle sections keep the December 5 values until that conflict settles. Source: [encore.moe](https://encore.moe/?lang=en).",
+  },
+  {
     tag: "Single leak",
     lead: "The beta client's size.",
     text: "A Seele installer screenshot (November 19) shows the game updating 3.8.1 to 4.0.0: the full pack downloads at 56.51 GiB and needs 67.81 GB of space, the aggregator post travelling with it says 68.81 GiB, and the screenshot's own figure is the one printed here. The sizes exclude video files, hotfix patches and voice packs. For scale, the 3.0 pack was about 93 GB.",
@@ -366,6 +371,61 @@ const REGION: GuideClaim[] = [
     lead: "The pre-reveal guessing season, settled.",
     text: "Before November 17 the drip dates in circulation were November 16 (@LordArbiterWW), November 18 (@kyryllmitya), and November 18/19 with five characters plus a trailer (Assa byL), all wrong: the reveal landed November 17 with a trailer and seven characters. @wuwaguy's “Anna's drip this week” (November 15) hit inside its window. A pattern-based prediction (Legion, November 16) got the drip window right and its November 23 beta date wrong: the beta opened November 28. A beta recruitment screenshot (Riju, November 17; invitations by in-game mail, November 17–20) was never corroborated. And two unsourced posts (November 19) named elements and kits against the stronger lines: Jimmy Patel's Anna-as-Glacio and Lucielle-as-Fusion, and Norick DeNilou's full kit claims with test teams (Aemeath, Anna and Mornye; Aemeath, Anna and Lucielle). Neither cited a source; both stay here as the record of what circulated.",
   },
+  {
+    tag: "Single leak",
+    lead: "A 25-minute exploration video from an offline test.",
+    text: "A WuWa Timeline post (@wuwaguy, December 9) shares a 25:16 video of Version 4.0 exploration, credited in the post to a CCP offline test event in China; no original creator is named. It is trial event footage, not a datamine, and the full video was not watched. Source: [@wuwaguy on X](https://x.com/wuwaguy/status/2130887991807926717).",
+  },
+  {
+    tag: "Single leak",
+    lead: "The Strider's talent tree and customization screens.",
+    text: "Six Chinese-language images (WuWa Land, December 9) show the Strider's talent or skill tree, a mechsuit status screen, and customization and color screens. The frames come from a Chinese preview or trial video, and the post names no source. Images only; none are hosted here. Source: [WuWa Land post 6617](https://t.me/wuwaland/6617).",
+  },
+  {
+    tag: "Single leak",
+    lead: "A trial frame from Calcharo's 4.0 quest.",
+    text: "One split gameplay frame with Chinese subtitles (WuWa Land, December 9) is captioned as the Calcharo quest in 4.0. The side mission itself already appeared in the 4Gamer media preview coverage; this trial frame is the new part. No story detail beyond that is recorded here. Source: [WuWa Land post 6616](https://t.me/wuwaland/6616).",
+  },
+  {
+    tag: "Single leak",
+    lead: "A cutscene clip: Rover into the Strider.",
+    text: "A Reddit post via Seele (December 10, spoiler-marked) is titled as a 4.0 cutscene of Rover transforming into the Strider Mechsuit. Only the title is verified: the video was not watched in full, so nothing beyond the title claim is recorded. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yhga4m/40_cutscene_rover_transforms_into_strider/).",
+  },
+  {
+    tag: "Single leak",
+    lead: "“Exostrider: Waybreaker,” one post's name for the suit.",
+    text: "An 8:45 Strider video (@Joo_A68, December 10) is captioned as early access and names the suit “Exostrider: Waybreaker.” The post's provenance is unverified, the video may be a compilation of known preview footage, and it was not watched in full. Source: [@Joo_A68 on X](https://x.com/Joo_A68/status/2130942028489846957).",
+  },
+  {
+    tag: "Single leak",
+    lead: "A five-minute Strider gameplay showcase.",
+    text: "A 4:55 Strider gameplay video (WuWa Land, December 9) is credited in its caption to Zai Xia Yougan. The caption does not label it a leak, and the full video was not watched. Source: [WuWa Land post 6615](https://t.me/wuwaland/6615).",
+  },
+  {
+    tag: "Single leak",
+    lead: "Five more minutes of underwater exploration.",
+    text: "A 5:04 video posted to Reddit via Sangduck (December 10) shows underwater exploration gameplay. Its origin is unverified and it was not watched in full, so nothing beyond the exploration footage itself is claimed. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yhek7p/40_more_underwater_exploration_gameplay_via/).",
+  },
+  {
+    tag: "Single leak",
+    lead: "The armor menu, on video.",
+    text: "A 2:18 video (@wuwaguy, December 9) shows Version 4.0 armor-menu gameplay. A Bilibili watermark is visible; the origin is unverified and the Chinese interface is untranslated, so no system claim is taken from it. Source: [@wuwaguy on X](https://x.com/wuwaguy/status/2130881938441617484).",
+  },
+  {
+    tag: "Single leak",
+    lead: "The Strider's Resonance Liberation, in a short clip.",
+    text: "A clip posted by WuWa Universe (@WuWa_Verse1, December 9) is titled as the Strider Mechsuit's Resonance Liberation. The post carries no label and names no original source. Source: [@WuWa_Verse1 on X](https://x.com/WuWa_Verse1/status/2130889305534972384).",
+  },
+  {
+    tag: "Single leak",
+    lead: "A 26-second Calcharo quest clip.",
+    text: "A Reddit post (December 10) shares a 0:26 sneak peek of the Calcharo quest, labelled CN early access, with a Bilibili watermark visible. The original source is unverified and the clip was not watched in full; it sits beside the trial frame above as a second look at the same quest. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yhdxr8/calcharo_quest_sneak_peek_via_cn_early_access/).",
+  },
+  {
+    tag: "Single leak",
+    lead: "Two seconds of the underwater city.",
+    text: "A 0:02 clip (@wuwaguy, December 9) glimpses an illuminated underwater city during map exploration. No new claim comes with it, and its origin is unverified. Source: [@wuwaguy on X](https://x.com/wuwaguy/status/2130881397124673699).",
+  },
 ];
 
 const CAST: GuideClaim[] = [
@@ -433,6 +493,12 @@ const CAST: GuideClaim[] = [
     tag: "Speculation",
     lead: "No Square Enix crossover, says one account.",
     text: "A November 17 post (@Wutheringnewss) claims Square Enix will not collaborate with Kuro. Its stated reason is that Square Enix supposedly barred Kuro from writing story for their NieR collaboration in Punishing: Gray Raven, which the post says spoiled that patch. Nothing backs any of it, and the fan whose post it quoted replied disputing it outright.",
+    when: "4.x?",
+  },
+  {
+    tag: "Speculation",
+    lead: "A 4.0 to 4.7 roadmap list on TapTap.",
+    text: "An unsourced list on TapTap CN (December 10) lays out a version-by-version roadmap for the whole 4.x cycle. It carries no credits, links or screenshots, and none of its individual claims are recorded here: it stands as the record of an unverified roundup, nothing more. Source: [TapTap CN](https://www.taptap.cn/moment/880132882717216344).",
     when: "4.x?",
   },
 ];
