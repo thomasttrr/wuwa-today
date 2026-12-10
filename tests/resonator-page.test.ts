@@ -5,6 +5,13 @@ import type { PhaseWindow } from "@/lib/characters-page";
 import { bannerLine, erGlance, glance, headSize, levelFirst, materialTiers, plain, pullBadge, RP_SECTIONS, teamName, type PullInfo } from "@/lib/resonator-page";
 import { plainCopy, resonatorProps } from "@/lib/resonator-props";
 
+/** Each page's props, built once: three sweeps below read every Resonator's page. */
+const built = new Map<string, ReturnType<typeof resonatorProps>>();
+const propsOf = (slug: string) => {
+  if (!built.has(slug)) built.set(slug, resonatorProps(slug));
+  return built.get(slug)!;
+};
+
 const P1: PhaseWindow = { startsAt: "2026-11-12T09:41:00+08:00", endsAt: "2026-12-03T09:59:00+08:00", number: 45 };
 const P2: PhaseWindow = { startsAt: "2026-12-03T10:00:00+08:00", endsAt: "2026-12-21T11:59:00+08:00", number: 46 };
 const NOW = Date.parse("2026-12-01T12:00:00+08:00");
@@ -83,7 +90,7 @@ describe("glance", () => {
   });
   it("reads every set's pieces in full", () => {
     const pc = characterSlugs().flatMap((slug) => {
-      const p = resonatorProps(slug)!;
+      const p = propsOf(slug)!;
       return [...p.glance.map((g) => g.sub), ...p.echoes.map((e) => e.pieces)].filter((s) => /\d-pc\b/.test(s)).map((s) => `${slug}: ${s}`);
     });
     expect(pc).toEqual([]);
@@ -198,7 +205,7 @@ describe("materialTiers", () => {
   it("gives every released Resonator a Farming section", () => {
     const slugs = fs.readdirSync("data/characters").map((f) => f.replace(/\.json$/, ""));
     const gaps = slugs.filter((slug) => {
-      const p = resonatorProps(slug)!;
+      const p = propsOf(slug)!;
       return p.thin === null && p.farming.length === 0;
     });
     expect(gaps).toEqual([]);
@@ -223,7 +230,7 @@ describe("materialTiers", () => {
       return out;
     };
     for (const slug of characterSlugs()) {
-      const p = resonatorProps(slug);
+      const p = propsOf(slug);
       expect(p, slug).not.toBeNull();
       // A placeholder dash must not survive as a lone comma either.
       const bad = walk(p, []).filter((s) => /[—·→]/.test(s) || /^[\s,.;:]+$/.test(s));

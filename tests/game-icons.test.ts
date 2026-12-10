@@ -15,9 +15,14 @@ const sets = [...new Set(built.flatMap((c) => c.build.echo_sets.filter((e) => e.
 
 /** How much of the band 12 to 16% in from the edge is opaque: about 1 for an
  *  icon drawn inside a rarity frame or card, under 0.5 for a bare one. */
+/** An image's alpha channel alone (one byte per pixel), with its size. */
+async function alphaOf(file: string) {
+  const { data, info } = await sharp(file).ensureAlpha().extractChannel(3).raw().toBuffer({ resolveWithObject: true });
+  return { data, w: info.width, h: info.height };
+}
+
 async function frameBand(src: string): Promise<number> {
-  const { data, info } = await sharp(path.join(process.cwd(), "public", src)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  const { width: w, height: h } = info;
+  const { data, w, h } = await alphaOf(path.join(process.cwd(), "public", src));
   const lo = Math.round(w * 0.12), hi = Math.round(w * 0.16);
   let band = 0, solid = 0;
   for (let y = 0; y < h; y++) {
@@ -25,7 +30,7 @@ async function frameBand(src: string): Promise<number> {
       const m = Math.min(x, w - 1 - x, y, h - 1 - y);
       if (m < lo || m >= hi) continue;
       band++;
-      if (data[(y * w + x) * 4 + 3] > 200) solid++;
+      if (data[y * w + x] > 200) solid++;
     }
   }
   return solid / band;
@@ -125,9 +130,8 @@ describe("iconInitials", () => {
 describe("the icons a Resonator page shows", () => {
   it("draws none inside a rarity frame or card, so every tile matches", async () => {
     const srcs = [...new Set([...materials.map(materialIcon), ...topWeapons.map(weaponIcon)].filter((s): s is string => !!s))];
-    const framed: string[] = [];
-    for (const s of srcs) if ((await frameBand(s)) > 0.9) framed.push(s);
-    expect(framed).toEqual([]);
+    const bands = await Promise.all(srcs.map(frameBand));
+    expect(srcs.filter((_s, i) => bands[i] > 0.9)).toEqual([]);
   }, 30_000);
 });
 
@@ -142,9 +146,9 @@ const CLEANED = [
 
 /** Visible pixels in 4-connected islands smaller than 12: the frame's dot texture left behind. */
 async function specks(src: string): Promise<number> {
-  const { data, info } = await sharp(path.join("public", "images", src)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  const W = info.width, N = W * info.height;
-  const on = (i: number) => data[i * 4 + 3] > 24;
+  const { data, w: W, h } = await alphaOf(path.join("public", "images", src));
+  const N = W * h;
+  const on = (i: number) => data[i] > 24;
   const seen = new Uint8Array(N);
   let n = 0;
   for (let s = 0; s < N; s++) {
@@ -163,17 +167,17 @@ async function specks(src: string): Promise<number> {
 
 describe("the cleaned item icons", () => {
   it("keep no specks of the frame's dot texture around the art", async () => {
-    for (const src of CLEANED) expect(await specks(src), src).toBe(0);
+    const counts = await Promise.all(CLEANED.map(specks));
+    CLEANED.forEach((src, i) => expect(counts[i], src).toBe(0));
   });
 });
 
 /** The visible badge's box in a Sonata set icon: alpha over 24 counts. */
 async function badgeBox(src: string) {
-  const { data, info } = await sharp(path.join("public", src)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  const { width: w, height: h } = info;
+  const { data, w, h } = await alphaOf(path.join("public", src));
   let x0 = w, y0 = h, x1 = -1, y1 = -1;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    if (data[(y * w + x) * 4 + 3] <= 24) continue;
+    if (data[y * w + x] <= 24) continue;
     x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
   }
   return { w, h, x0, y0, x1, y1 };
@@ -186,8 +190,9 @@ describe("the Sonata set icons", () => {
   it("share one frame: 128px square, the badge centred with a 4px margin", async () => {
     const icons = [...SONATA_SETS].flatMap((name) => echoSetIcons(name));
     expect(icons.length).toBeGreaterThan(30);
-    for (const { src } of icons) {
-      const b = await badgeBox(src);
+    const boxes = await Promise.all(icons.map(({ src }) => badgeBox(src)));
+    for (const [i, { src }] of icons.entries()) {
+      const b = boxes[i];
       expect([b.w, b.h], src).toEqual([128, 128]);
       for (const m of [b.x0, b.y0, 127 - b.x1, 127 - b.y1]) {
         expect(m, `${src} margin`).toBeGreaterThanOrEqual(3);
