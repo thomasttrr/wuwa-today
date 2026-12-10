@@ -167,6 +167,8 @@ export async function createRigPlayer(canvas: HTMLCanvasElement, rig: LiveRig, o
     throw e;
   }
   const draws = renderer;
+  // Set once: nothing else in this context changes them (the viewport follows resize()).
+  gl.clearColor(0, 0, 0, 0);
 
   // Each figure keeps its own pose and place in its own loop.
   const figures = loaded.map(({ figure, sk, anim }, i) => ({
@@ -174,7 +176,8 @@ export async function createRigPlayer(canvas: HTMLCanvasElement, rig: LiveRig, o
     anim,
     lookup: lookups[i],
     pose: new Pose(sk),
-    cache: geometryCache(),
+    // The draw options, made once: drawSkeleton reads them every frame.
+    drawOpts: { cache: geometryCache() },
     matrix: projection(figure.place, rig.bleed),
     clock: 0, // seconds into the loop
   }));
@@ -189,15 +192,13 @@ export async function createRigPlayer(canvas: HTMLCanvasElement, rig: LiveRig, o
 
   const draw = () => {
     const mix = opts.freeze ? 0 : smooth((played - HOLD_S) / EASE_S);
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     for (const f of figures) {
       f.pose.reset(f.sk);
       if (mix > 0) f.pose.apply(f.sk, f.anim, f.clock, mix);
       f.pose.updateWorld(f.sk);
       draws.beginMatrix(f.matrix);
-      draws.drawSkeleton(f.sk, f.pose, f.lookup, { cache: f.cache });
+      draws.drawSkeleton(f.sk, f.pose, f.lookup, f.drawOpts);
       draws.end();
     }
     if (!shown) {
@@ -247,6 +248,7 @@ export async function createRigPlayer(canvas: HTMLCanvasElement, rig: LiveRig, o
       if (size.width === canvas.width && size.height === canvas.height) return;
       canvas.width = size.width;
       canvas.height = size.height;
+      gl.viewport(0, 0, canvas.width, canvas.height);
       // A new size clears the canvas: repaint it now if the loop is paused.
       if (!raf && shown) draw();
     },

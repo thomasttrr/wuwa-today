@@ -165,8 +165,9 @@ export function LiveArt({
           place(cv);
           player?.resize();
         });
-        resizer.observe(cv);
-        if (coverAspect !== undefined) resizer.observe(box);
+        // A covering canvas is sized from its box by place(), so the box is the one to watch
+        // (watching both ran this twice per resize); otherwise the canvas follows its box in CSS.
+        resizer.observe(coverAspect !== undefined ? box : cv);
         sync();
       } catch (e) {
         if (!stopped && process.env.NODE_ENV !== "production") console.warn("[live art] keeping the still picture:", e);

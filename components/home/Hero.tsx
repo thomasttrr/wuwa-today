@@ -155,6 +155,10 @@ export default function Hero({
   // slowly, so it drifts rather than snaps.
   const target = useRef({ x: 0, y: 0 });
   const current = useRef({ x: 0, y: 0 });
+  // --px/--py go on the two layers that read them, not the whole hero, so a
+  // frame restyles those two and nothing that would only inherit them.
+  const farRef = useRef<HTMLDivElement>(null);
+  const artRef = useRef<HTMLDivElement>(null);
   const frame = useRef(0);
   const ease = useCallback(() => {
     if (frame.current || reducedMotion()) return;
@@ -165,8 +169,10 @@ export default function Hero({
       c.y += (g.y - c.y) * 0.08;
       const done = Math.abs(g.x - c.x) < 0.002 && Math.abs(g.y - c.y) < 0.002;
       if (done) Object.assign(c, g);
-      ref.current?.style.setProperty("--px", c.x.toFixed(3));
-      ref.current?.style.setProperty("--py", c.y.toFixed(3));
+      for (const el of [farRef.current, artRef.current]) {
+        el?.style.setProperty("--px", c.x.toFixed(3));
+        el?.style.setProperty("--py", c.y.toFixed(3));
+      }
       frame.current = done ? 0 : requestAnimationFrame(step);
     };
     frame.current = requestAnimationFrame(step);
@@ -335,7 +341,7 @@ export default function Hero({
       onPointerLeave={onLeave}
       onKeyDown={onKey}
     >
-      <div className="hs-far" aria-hidden="true">
+      <div ref={farRef} className="hs-far" aria-hidden="true">
         {["hs-track", "hs-track rev", "hs-track"].map((cls, i) => (
           <div key={i} className={cls}>
             <span>{marquee}</span>
@@ -345,7 +351,7 @@ export default function Hero({
       </div>
 
       <div className="hs-col">
-        <div className={swiped ? "hs-art" : "hs-art hs-nudge"} aria-hidden="true">
+        <div ref={artRef} className={swiped ? "hs-art" : "hs-art hs-nudge"} aria-hidden="true">
           {cast.map((c, i) =>
             !heroArtShown(i, view.pick, warm) ? null : c.art ? (
               // Only the picked character moves; one swiped away goes back to her still picture,
