@@ -46,6 +46,10 @@
 :root { color-scheme: dark; }
 *, *::before, *::after { box-sizing: border-box; }
 html {
+  /* Never scroll sideways. Left visible here, body's overflow-x moves up to
+     the viewport and body stops clipping, and iPhone Safari lets a finger pan
+     a viewport that is only "hidden". Set here, body's clip stays on body. */
+  overflow-x: hidden;
   scroll-behavior: smooth;
   /* Anchor jumps and focus scrolling clear the phone dock. */
   scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
