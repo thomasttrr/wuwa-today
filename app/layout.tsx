@@ -5,7 +5,7 @@ import localFont from "next/font/local";
 import Shell from "@/components/shell/Shell";
 import { footerGroups } from "@/lib/nav";
 import { BUILD_NOW, versionNow } from "@/lib/data";
-import { defaultPick, staleHeroScript } from "@/lib/hero";
+import { defaultPick, shellHero, staleHeroScript } from "@/lib/hero";
 import { buildHero } from "@/lib/hero-data";
 import "./select.css";
 
@@ -84,7 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Shell version={version} hero={hero} builtAt={BUILD_NOW} />
+        <Shell version={version} hero={shellHero(hero)} builtAt={BUILD_NOW} />
         <main id="main">
           <div className="container">{children}</div>
         </main>

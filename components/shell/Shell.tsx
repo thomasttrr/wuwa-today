@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { analyticsRoute } from "@/lib/analytics";
-import { HERO_EVENT, HERO_KEY, readPick, type HeroChar, type HeroPhase } from "@/lib/hero";
+import { HERO_EVENT, HERO_KEY, readPick, type ShellHero } from "@/lib/hero";
 import { pageName } from "@/lib/nav";
 import { menuOnPage, type MenuState } from "@/lib/menu";
 import { watchFooterHeight } from "@/lib/split-index";
@@ -59,7 +59,7 @@ export default function Shell({
   builtAt,
 }: {
   version: string;
-  hero: { phases: HeroPhase[]; cast: HeroChar[] };
+  hero: ShellHero;
   /** When this page was built: the offline strip says it's as of then. */
   builtAt: number;
 }) {

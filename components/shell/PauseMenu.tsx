@@ -15,7 +15,7 @@ import {
 import { LiveArt, useArtHold } from "@/components/art/LiveArt";
 import { SERVER_OPTIONS } from "@/lib/dates";
 import { hashId, samePageHash } from "@/lib/hash";
-import type { HeroArt } from "@/lib/hero";
+import type { ShellArt } from "@/lib/hero";
 import { menuGroups, menuSearch } from "@/lib/menu";
 import { NAV_ITEMS, navLabel } from "@/lib/nav";
 import type { SearchItem } from "@/lib/search";
@@ -68,7 +68,7 @@ const CLOSE_MS = 260;
  *  framing (the prototype's artX/artY and deskArtX/deskArtY). Phone art is
  *  560px wide, anchored 116px from the right; desktop art 760px, 380px from
  *  the right. */
-function artStyle(art: HeroArt): CSSProperties {
+function artStyle(art: ShellArt): CSSProperties {
   const phone = 560 / art.tw;
   const desk = 760 / art.tw;
   return {
@@ -98,7 +98,7 @@ export default function PauseMenu({
   withSearch: boolean;
   onClose(): void;
   version: string;
-  art: HeroArt | null;
+  art: ShellArt | null;
   returnFocusTo: RefObject<HTMLElement | null>;
 }) {
   const pathname = usePathname();

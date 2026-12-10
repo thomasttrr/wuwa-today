@@ -59,6 +59,33 @@ export interface HeroChar {
   face: string | null;
 }
 
+/** The hero as the Shell (site colour, Menu art) reads it. Every page's HTML
+ *  carries it, so it holds only those fields. */
+export type ShellArt = Pick<HeroArt, "src" | "srcSet" | "tx" | "ty" | "tw" | "live">;
+export interface ShellHero {
+  phases: Pick<HeroPhase, "id" | "endsAt">[];
+  cast: (Pick<HeroChar, "name" | "phaseId" | "color"> & { art: ShellArt | null })[];
+}
+
+export function shellHero(hero: { phases: readonly HeroPhase[]; cast: readonly HeroChar[] }): ShellHero {
+  return {
+    phases: hero.phases.map(({ id, endsAt }) => ({ id, endsAt })),
+    cast: hero.cast.map(({ name, phaseId, color, art }) => ({
+      name,
+      phaseId,
+      color,
+      art: art && {
+        src: art.src,
+        srcSet: art.srcSet,
+        tx: art.tx,
+        ty: art.ty,
+        tw: art.tw,
+        ...(art.live !== undefined && { live: art.live }),
+      },
+    })),
+  };
+}
+
 /** The phase whose window holds `now`. Before the first, the first; after the
  *  last, the last; in a gap between two phases, the later one. */
 export function livePhaseIndex(phases: readonly Pick<HeroPhase, "endsAt">[], now: number): number {
@@ -76,7 +103,11 @@ export function heroArtShown(i: number, pick: number, warm: boolean): boolean {
 }
 
 /** The live phase's first 5-star (or 0 when the cast has none from it). */
-export function defaultPick(cast: readonly HeroChar[], phases: readonly HeroPhase[], now: number): number {
+export function defaultPick(
+  cast: readonly Pick<HeroChar, "phaseId">[],
+  phases: readonly Pick<HeroPhase, "id" | "endsAt">[],
+  now: number,
+): number {
   const live = phases[livePhaseIndex(phases, now)];
   const i = live ? cast.findIndex((c) => c.phaseId === live.id) : -1;
   return i < 0 ? 0 : i;
@@ -87,8 +118,8 @@ export function defaultPick(cast: readonly HeroChar[], phases: readonly HeroPhas
  *  whose banner has ended (or not started), even one tapped earlier. */
 export function readPick(
   raw: string | null,
-  cast: readonly HeroChar[],
-  phases: readonly HeroPhase[],
+  cast: readonly Pick<HeroChar, "name" | "phaseId">[],
+  phases: readonly Pick<HeroPhase, "id" | "endsAt">[],
   now: number,
 ): number {
   const fallback = defaultPick(cast, phases, now);
