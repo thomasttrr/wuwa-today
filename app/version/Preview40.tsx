@@ -152,6 +152,16 @@ export default function Preview40() {
             referrerPolicy="strict-origin-when-cross-origin"
           />
         </figure>
+        <figure className="vr-video">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/OCOe3EyU2xU"
+            title="Wuthering Waves TGA 2026 Promotion Video: Strider Mechsuit Fully Charged"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        </figure>
         <Rows
           rows={[
             {
@@ -161,6 +171,10 @@ export default function Preview40() {
             {
               lead: "The Strider Mechsuit",
               text: "The reveal's other star is a wearable mech with full 360-degree mobility, used for both exploration and combat; the footage ranges from city streets to underwater. Kuro's own note on the video: it was captured from a test build and does not reflect the final quality.",
+            },
+            {
+              lead: "The TGA trailer",
+              text: "Kuro's TGA 2026 promotion video, Strider Mechsuit Fully Charged, shown at The Game Awards on December 10: the Waybreaker suit in aerial, underwater, and ground action.",
             },
           ]}
         />

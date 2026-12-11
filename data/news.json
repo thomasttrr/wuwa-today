@@ -1,9 +1,102 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-01T23:24:00+08:00",
+    "updatedAt": "2026-12-11T22:00:00+08:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-11-code-newfederation",
+      "kind": "code",
+      "tag": "Official",
+      "publishedAt": "2026-12-11T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Broadcast code NEWFEDERATION is live",
+      "body": "From the Version 4.0 Preview Special Broadcast on December 11. Redeem it in game before it expires on December 13 at 8:00 AM PT.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Sportskeeda",
+          "url": "https://www.sportskeeda.com/esports/wuwa-4-0-livestream-summary-release-date-banners-codes-everything-new-wuthering-waves"
+        },
+        {
+          "name": "GachaFans",
+          "url": "https://gachafans.com/wuwa/news/version-4-0-preview-broadcast-recap-codes"
+        }
+      ],
+      "link": "/",
+      "code": "NEWFEDERATION",
+      "rewards": "100 Astrite, 3 Premium Resonance Potion, 2 Advanced Revival Inhaler",
+      "expiresAt": "2026-12-13T08:00:00-08:00"
+    },
+    {
+      "id": "2026-12-11-code-chapteroftheyear",
+      "kind": "code",
+      "tag": "Official",
+      "publishedAt": "2026-12-11T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Broadcast code CHAPTEROFTHEYEAR is live",
+      "body": "From the Version 4.0 Preview Special Broadcast on December 11. Redeem it in game before it expires on December 13 at 8:00 AM PT.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Sportskeeda",
+          "url": "https://www.sportskeeda.com/esports/wuwa-4-0-livestream-summary-release-date-banners-codes-everything-new-wuthering-waves"
+        },
+        {
+          "name": "GachaFans",
+          "url": "https://gachafans.com/wuwa/news/version-4-0-preview-broadcast-recap-codes"
+        }
+      ],
+      "link": "/",
+      "code": "CHAPTEROFTHEYEAR",
+      "rewards": "100 Astrite, 2 Premium Enclosure Tank III, 40,000 Shell Credit",
+      "expiresAt": "2026-12-13T08:00:00-08:00"
+    },
+    {
+      "id": "2026-12-11-code-mechready",
+      "kind": "code",
+      "tag": "Official",
+      "publishedAt": "2026-12-11T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Broadcast code MECHREADY is live",
+      "body": "From the Version 4.0 Preview Special Broadcast on December 11. Redeem it in game before it expires on December 13 at 8:00 AM PT.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Sportskeeda",
+          "url": "https://www.sportskeeda.com/esports/wuwa-4-0-livestream-summary-release-date-banners-codes-everything-new-wuthering-waves"
+        },
+        {
+          "name": "GachaFans",
+          "url": "https://gachafans.com/wuwa/news/version-4-0-preview-broadcast-recap-codes"
+        }
+      ],
+      "link": "/",
+      "code": "MECHREADY",
+      "rewards": "100 Astrite, 20 Premium Tuner, 5 Advanced Sealed Tube",
+      "expiresAt": "2026-12-13T08:00:00-08:00"
+    },
+    {
+      "id": "2026-12-10-tga-strider-trailer",
+      "kind": "reveal",
+      "tag": "Official",
+      "publishedAt": "2026-12-10T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Kuro shows the Strider trailer at The Game Awards",
+      "body": "The official TGA 2026 promotion video, Strider Mechsuit Fully Charged, shows the Waybreaker suit in aerial, underwater, and ground action. It is now embedded on the Version page, next to the November gameplay reveal.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Kuro Games on YouTube",
+          "url": "https://www.youtube.com/watch?v=OCOe3EyU2xU"
+        },
+        {
+          "name": "Provengamer",
+          "url": "https://provengamer.com/2026/12/10/wuthering-waves-version-4-0-december-22-2026/"
+        }
+      ],
+      "link": "/version#4-0"
+    },
     {
       "id": "2026-12-10-v40-beta-403",
       "kind": "leak",

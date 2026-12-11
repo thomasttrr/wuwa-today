@@ -1611,3 +1611,28 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   individual claims not recorded) https://www.taptap.cn/moment/880132882717216344 .
 - Written claims with source links only; no leaked images hosted. Three
   grouped news items added to data/news.json the same day.
+
+## Codes: 4.0 broadcast trio added (2026-12-11)
+
+- NEWFEDERATION, CHAPTEROFTHEYEAR, and MECHREADY, from the Version 4.0
+  Preview Special Broadcast (Dec 11, 2026), added to data/codes.json as
+  active. All three expire 2026-12-13 08:00 PT. Two-source rule met:
+  Sportskeeda and GachaFans both read the codes, rewards, and deadline off
+  Kuro's on-screen code cards
+  https://www.sportskeeda.com/esports/wuwa-4-0-livestream-summary-release-date-banners-codes-everything-new-wuthering-waves ;
+  https://gachafans.com/wuwa/news/version-4-0-preview-broadcast-recap-codes .
+- Rewards follow the official cards (GachaFans): CHAPTEROFTHEYEAR gives
+  2 Premium Enclosure Tank III, not the Tank II x3 in Sportskeeda's text,
+  and NEWFEDERATION gives 2 Advanced Revival Inhaler. Same correction
+  pattern as the 3.8 trio (Nov 6). Three code news items added to
+  data/news.json the same day. DVME2MOHOQJT stays excluded.
+
+## Version page: TGA Strider trailer embedded (2026-12-11)
+
+- Kuro's official TGA 2026 promotion video, "Strider Mechsuit Fully
+  Charged" (Waybreaker suit, aerial/underwater/ground action, premiered at
+  The Game Awards on Dec 10), embedded on /version next to the November 20
+  gameplay reveal. Official upload only:
+  https://www.youtube.com/watch?v=OCOe3EyU2xU ; second source:
+  https://provengamer.com/2026/12/10/wuthering-waves-version-4-0-december-22-2026/ .
+  One reveal news item added to data/news.json, dated 2026-12-10.

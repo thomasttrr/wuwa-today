@@ -1,9 +1,42 @@
 {
   "_meta": {
     "comment": "Active = verified working by at least 2 independent aggregator sources checked on updatedAt, OR by an official Kuro Games post. Never add a code from a single aggregator without a second source. Before adding any code, also check data/codes-excluded.json \u2014 anything listed there was confirmed dead or pulled and must NOT be re-added.",
-    "updatedAt": "2026-11-11T21:00:00-05:00"
+    "updatedAt": "2026-12-11T09:00:00-05:00"
   },
   "active": [
+    {
+      "addedAt": "2026-12-11",
+      "code": "NEWFEDERATION",
+      "expiresAt": "2026-12-13T08:00:00-08:00",
+      "notes": "Version 4.0 Preview Special Broadcast livestream code (Dec 11, 2026).",
+      "rewards": "100 Astrite, 3 Premium Resonance Potion, 2 Advanced Revival Inhaler",
+      "verifiedBy": [
+        "https://www.sportskeeda.com/esports/wuwa-4-0-livestream-summary-release-date-banners-codes-everything-new-wuthering-waves",
+        "https://gachafans.com/wuwa/news/version-4-0-preview-broadcast-recap-codes"
+      ]
+    },
+    {
+      "addedAt": "2026-12-11",
+      "code": "CHAPTEROFTHEYEAR",
+      "expiresAt": "2026-12-13T08:00:00-08:00",
+      "notes": "Version 4.0 Preview Special Broadcast livestream code (Dec 11, 2026).",
+      "rewards": "100 Astrite, 2 Premium Enclosure Tank III, 40,000 Shell Credit",
+      "verifiedBy": [
+        "https://www.sportskeeda.com/esports/wuwa-4-0-livestream-summary-release-date-banners-codes-everything-new-wuthering-waves",
+        "https://gachafans.com/wuwa/news/version-4-0-preview-broadcast-recap-codes"
+      ]
+    },
+    {
+      "addedAt": "2026-12-11",
+      "code": "MECHREADY",
+      "expiresAt": "2026-12-13T08:00:00-08:00",
+      "notes": "Version 4.0 Preview Special Broadcast livestream code (Dec 11, 2026).",
+      "rewards": "100 Astrite, 20 Premium Tuner, 5 Advanced Sealed Tube",
+      "verifiedBy": [
+        "https://www.sportskeeda.com/esports/wuwa-4-0-livestream-summary-release-date-banners-codes-everything-new-wuthering-waves",
+        "https://gachafans.com/wuwa/news/version-4-0-preview-broadcast-recap-codes"
+      ]
+    },
     {
       "addedAt": "2024-05-23",
       "code": "WUTHERINGGIFT",
