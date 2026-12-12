@@ -218,7 +218,7 @@ const REGION: GuideClaim[] = [
   },
   {
     tag: "Single leak",
-    lead: "The Mech-Suite: modules, passives, upgrades.",
+    lead: "The Mechsuit: modules, passives, upgrades.",
     text: "An FS post (November 28, flaired Reliable) names five modules (Heavy Strike Enhancement, Pursuit, Bombardment, Rapid-Drive and Block Enhancement) and a Seele post (November 29) gives the passives' descriptions, the first written detail on what they do. A further Seele post (November 30) details the suit's “Tunnel armor”: three movement modes (sprint, flight and hover), each with its own speed limit and energy cost; five special abilities (level flight, propulsion, climb, dive and water skimming, up to four equipped at once); five parts (head, upper body, lower body, propeller/thruster and weapon), each independently equippable with its own buffs; dyeing, with limits on which parts can be dyed; and upgrades to level 90, fed by daily experience points. A Tieba rumor relayed on X (@wuwaguy, November 27) claims the suit works only in certain areas and upgrades like the Motorbike: upgrades change its look and unlock abilities, and skins are planned; the poster flags it himself as grain-of-salt. The Strider Mechsuit itself is official from the November 20 gameplay reveal.",
   },
   {
@@ -259,7 +259,7 @@ const REGION: GuideClaim[] = [
   {
     tag: "Single leak",
     lead: "Mount Promeus and Buffalo's Scar: the region's history.",
-    text: "A Seele lore post (via the news channel, November 30; translated from Chinese, and it carries a spoiler warning) sets the scene about 150 years after the Resonator War and the fall of the Old Federation: the Gold Prospectors' underground city and the Lawless Zone, a New Federation operation some 20 years ago that fired a giant cannon, and Calcharo forming his mercenary group to preserve the underground city. It names Mount Promeus as the hometown of Calcharo and Lynae, and explains Buffalo's Scar: an Overclocked Resonator split the Buffalo Mountains, was pierced by an Anti-Phase Tacetite spear, and was neutralised into Tacetite in the cliff.",
+    text: "A Seele lore post (via the news channel, November 30; translated from Chinese, and it carries a spoiler warning) sets the scene about 150 years after the Resonator War and the fall of the Old Federation: the Gold Prospectors' underground city and the Lawless Zone, a New Federation operation some 20 years ago that fired a giant cannon, and Calcharo forming his mercenary group to preserve the underground city. It names Mount Promeus as the hometown of Calcharo and Lynae, and explains Buffalo's Scar: an Overclocked Resonator split the Buffalo Mountains, was pierced by an Anti-Phase Tacetite spear, and was neutralized into Tacetite in the cliff.",
   },
   {
     tag: "Single leak",
@@ -279,7 +279,7 @@ const REGION: GuideClaim[] = [
   {
     tag: "Datamined",
     lead: "The bosses.",
-    text: "Two new boss models surfaced from the beta on November 28 (FS), a GameData render lines the beta's bosses up by size, and posts via Seele and Hiragara (November 29) show them in-game. The Mosasaurus, named by a Seele item reshared November 17 (also called Canglong; the images travelling with that first post were Jurassic World film stills, not game art), gets a moveset showcase via Sleepy (November 29, just under three minutes), and a further video (Sleep, November 29) shows a new boss's intro animation, the boss unnamed in its title. Renders and videos only; nothing is hosted here.",
+    text: "Two new boss models surfaced from the beta on November 28 (FS), a GameData render lines the beta's bosses up by size, and posts via Seele and Hiragara (November 29) show them in-game. The Mosasaurus, named by a Seele item reshared November 17 (also called Canglong; the images travelling with that first post were Jurassic World film stills, not game art), gets a moveset showcase via Sleepy (November 29, just under three minutes), and a further video (Sleepy, November 29) shows a new boss's intro animation, the boss unnamed in its title. Renders and videos only; nothing is hosted here.",
   },
   {
     tag: "Datamined",
@@ -450,7 +450,7 @@ const CAST: GuideClaim[] = [
   {
     tag: "Repeated leak",
     lead: "Amethyst (also Aimoshesh / Aimoxishen)",
-    text: ": an anti-Resonance humanoid weapon, most often placed in Version 4.1 Phase 1, with one leak graphic tagging her Glacio. The same Seele graphic behind Anna's file names her in the 3.8 story (single leak; see Anna's section). Around that core: a November 15 post guesses she will be blue-themed (speculation: it reuses 3.8 flashback stills); a November 16 post guesses she and Shorekeeper get VFX skins later in 4.x (speculation: the poster calls it cope themselves; the fan illustration travelling with that post is shown here, credited to its artist); a November 17 Tieba reshare claims three forms and a clone mechanic (speculation: the poster flags it as suspect and possibly mixed up with Fusion Rover). A November 22 post (WuWa Timeline) firms the role up (Glacio main DPS, subject to change) and adds her own mech or puppet, flagging the whole post as grain-of-salt. She was not among the seven Kuro revealed on November 17, so her 4.1 placement stays a leak claim.",
+    text: ": an anti-Resonance humanoid weapon, most often placed in Version 4.1 Phase 1, with one leak graphic tagging her Glacio. The same Seele graphic behind Anna's file names her in the 3.8 story (single leak; see Anna's section). Around that core: a November 15 post guesses she will be blue-themed (speculation: it reuses 3.8 flashback stills); a November 16 post guesses she and Shorekeeper get VFX skins later in 4.x (speculation: the poster themself calls it cope; the fan illustration travelling with that post is shown here, credited to its artist); a November 17 Tieba reshare claims three forms and a clone mechanic (speculation: the poster flags it as suspect and possibly mixed up with Fusion Rover). A November 22 post (WuWa Timeline) firms the role up (Glacio main DPS, subject to change) and adds her own mech or puppet, flagging the whole post as grain-of-salt. She was not among the seven Kuro revealed on November 17, so her 4.1 placement stays a leak claim.",
     when: "4.1 Phase 1?",
   },
   {

@@ -125,11 +125,11 @@
       "rewards": "Double leveling material drops",
       "startsAt": "2026-10-15T04:00:00+08:00",
       "status": "ended",
-      "timeNote": "Dates from Game8's event schedule; exact start time verify in-game.",
+      "timeNote": "Dates from Game8's event schedule; verify the exact start time in-game.",
       "type": "limited"
     },
     {
-      "description": "Web event: a mysterious stall appears at the Waking Moon Festival \u2014 take on the fishing challenge, unlock Fishing Index entries for Astrites, and complete event tasks for Advanced Sealed Tubes.",
+      "description": "Web event: a mysterious stall appears at the Waking Moon Festival \u2014 take on the fishing challenge, unlock Fishing Index entries for Astrite, and complete event tasks for Advanced Sealed Tubes.",
       "endsAt": "2026-11-01T09:59:00+08:00",
       "id": "waking-moon-fishing",
       "image": "/images/events/waking-moon-fishing.webp",
@@ -328,7 +328,7 @@
       "rewards": "300 Astrite, Title: Beyond the Dreamfield, Premium Sealed Tube, Premium Tuner",
       "startsAt": "2026-12-03T10:00:00+08:00",
       "status": "upcoming",
-      "timeNote": "On Kuro's official Version 3.8 Event Calendar; exact dates (Dec 3 \u2013 Dec 21) from Game8's event schedule. Times verify in-game.",
+      "timeNote": "On Kuro's official Version 3.8 Event Calendar; exact dates (Dec 3 \u2013 Dec 21) from Game8's event schedule. Verify times in-game.",
       "type": "limited"
     },
     {
@@ -366,7 +366,7 @@
       "rewards": "300 Astrite, Modifier \u00d75, Premium Tuner \u00d7100, Premium Sealed Tube \u00d710, Shell Credit \u00d720,000",
       "startsAt": "2026-12-07T04:00:00+08:00",
       "status": "upcoming",
-      "timeNote": "On Kuro's official Version 3.8 Event Calendar; exact dates (Dec 7 \u2013 Dec 21) from Game8's event schedule. Times verify in-game.",
+      "timeNote": "On Kuro's official Version 3.8 Event Calendar; exact dates (Dec 7 \u2013 Dec 21) from Game8's event schedule. Verify times in-game.",
       "type": "login"
     },
     {

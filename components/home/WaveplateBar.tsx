@@ -42,7 +42,7 @@ export default function WaveplateBar() {
               </button>
             )}
           </div>
-          <p className="wp-hint">Enter current Waveplates (0 to 240) to see when you cap at +1 per 6m.</p>
+          <p className="wp-hint">Enter current Waveplates (0 to 240) to see when you cap at +1 per 6 minutes.</p>
           <form className="wp-form" onSubmit={submitDraft}>
             <input
               id="wp-current"

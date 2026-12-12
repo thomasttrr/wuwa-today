@@ -29,7 +29,7 @@
       {
         "icon": "/images/weapons/tragicomedy.png",
         "name": "Tragicomedy",
-        "note": "Her signature. A CRIT Rate substat, plus Heavy Attack DMG on Basic and Intro casts. Everything her kit wants.",
+        "note": "Her signature. A Crit Rate substat, plus Heavy Attack DMG on Basic and Intro casts. Everything her kit wants.",
         "rank": 1,
         "rarity": 5,
         "signature": true
@@ -79,7 +79,7 @@
           "Energy Regen"
         ],
         "main_stat": "Havoc DMG",
-        "note": "Two Havoc DMG pieces is ideal. Swap one to Energy Regen if her Liberation is not ready each rotation.",
+        "note": "Two Havoc DMG pieces are ideal. Swap one to Energy Regen if her Liberation is not ready each rotation.",
         "piece": "3-cost"
       },
       {

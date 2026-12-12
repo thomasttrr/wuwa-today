@@ -86,7 +86,7 @@ export const guide: Guide = {
           lead: "Bloomburst Puppet",
           icon: echoIcon("Bloomburst Puppet"),
           tag: "1-cost",
-          text: "Rolls Sworn Vigil. Startles the target with a quick burst of Glacio DMG hits. CD 8s. The other new Sworn Vigil 1-cost; run whichever of the two rolls the better substats.",
+          text: "Rolls Sworn Vigil. Startles the target with a quick burst of Glacio DMG hits. CD 8s. The other new Sworn Vigil 1-cost; run whichever of the two rolls with the better substats.",
         },
       ],
     },

@@ -217,7 +217,7 @@ export default function PhasePanel({
       {showPickOne && pickOne && (
         <div className="bn-pick">
           <h3>Pick-one banner, until {formatServerWeekday(pickOne.endsAt)}</h3>
-          <p>{pickOne.name} runs all version. Choose one of these four as your rate-up, and change it any time.</p>
+          <p>{pickOne.name} runs for the whole version. Choose one of these four as your rate-up, and change it any time.</p>
           {pickOne.pool.map((p) => {
             const isOwned = !!p.slug && owned.has(p.slug);
             const ownsPartner = !!p.ifSlug && owned.has(p.ifSlug);

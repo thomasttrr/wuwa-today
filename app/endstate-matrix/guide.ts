@@ -22,7 +22,7 @@ export const guide: Guide = {
     { value: "400", text: "Astrite for clearing the phase. Rewards reset each phase, not each week." },
     { value: END_DAY, text: "Encrypted Data is wiped when the cycle ends. Spend it first." },
     { value: "24", text: "Tower of Adversity Crests to unlock, plus 3,500 points in Whimpering Wastes." },
-    { value: "5,000", text: "points a team is the pace to aim for. Boss health carries over." },
+    { value: "5,000", text: "points per team is the pace to aim for. Boss health carries over." },
   ],
   sections: [
     {
@@ -50,7 +50,7 @@ export const guide: Guide = {
         },
         {
           lead: "Phases",
-          text: `A phase opens 7 days after a version update, at 04:00 server time. Phase IV opened ${OPEN_DAY}, 7 days after 3.8 launched ${LAUNCH_DAY}, as the three phases before it did. Rewards and phase tasks reset with each new phase, once a version. Some seller blogs say weekly; Game8 and SenseOS, working from Kuro's own text, both say per phase.`,
+          text: `A phase opens 7 days after a version update, at 04:00 server time. Phase IV opened ${OPEN_DAY}, 7 days after 3.8 launched ${LAUNCH_DAY}, as the three phases before it did. Rewards and phase tasks reset with each new phase, and there is one phase per version. Some seller blogs say weekly; Game8 and SenseOS, working from Kuro's own text, both say per phase.`,
         },
       ],
       note: "New in 3.8: you can swap Resonators within your team before a challenge starts. Tower of Adversity and Whimpering Wastes got the same change.",

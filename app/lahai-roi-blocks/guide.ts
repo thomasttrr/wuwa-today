@@ -43,7 +43,7 @@ export const guide: Guide = {
         },
         {
           lead: "Hit the target before the board jams",
-          text: "Easy needs 3,000 points and Hard needs 4,000. The run ends when a new piece fits nowhere. Game8's guide says you usually get one reset of your moves after your first clog, once a stage run. Treat it as a safety net, not a plan: it's still to confirm.",
+          text: "Easy needs 3,000 points and Hard needs 4,000. The run ends when a new piece fits nowhere. Game8's guide says you usually get one reset of your moves after your first clog, once a stage run. Treat it as a safety net, not a plan: it is still to be confirmed.",
         },
       ],
       note: "New this run: the pieces rotate. The 3.2 original made you place every block the way it came, and rotation was the standing request. Kuro's 3.8 notice confirms it and teases “more hidden mechanics in store than meets the eye”, so if a stage surprises you in a way this page doesn't cover, that's why.",

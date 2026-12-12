@@ -112,7 +112,7 @@ export const guide: Guide = {
               text: "Turn on 120 FPS if your card and processor unlock it, and use DLSS Quality with frame generation at 2x first. Reach for 4x to 6x only if motion still feels rough.",
             },
             { lead: "Ray tracing at Medium", text: "The sweet spot. High is there if your card shrugs Medium off." },
-            { lead: "Render Distance high", text: "This tier is who the top of the slider is for." },
+            { lead: "Render Distance high", text: "This tier is the one the top of the slider is for." },
           ],
         },
         {
@@ -162,7 +162,7 @@ export const guide: Guide = {
               lead: "Performance or Quality",
               text: "Pick Performance for combat-heavy play and Quality when you're exploring or taking photos. That is the trade Kuro describes; the modes' frame rates aren't published.",
             },
-            { lead: "PSSR on, on PS5 Pro", text: "It is there to keep the picture clear up to 4K." },
+            { lead: "PSSR on PS5 Pro", text: "It is there to keep the picture clear up to 4K." },
             { lead: "Standard PS5 and Series S", text: "No graphics mode choice in 3.8: there is nothing to set." },
           ],
         },

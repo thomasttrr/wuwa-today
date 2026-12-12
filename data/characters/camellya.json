@@ -161,7 +161,7 @@
           "note": "Simple team-wide heals and ATK buffs; not as strong as Shorekeeper but free and easy to slot in."
         }
       ],
-      "rotation": "Verina buffs and heals first, Sanhua Outro into Camellya, then Camellya's full on-field window. Make sure both supports cast Liberation before Camellya enters, so the buffs are active."
+      "rotation": "Verina buffs and heals first, Sanhua Outros into Camellya, then Camellya takes her full on-field window. Make sure both supports cast Liberation before Camellya enters, so the buffs are active."
     },
     {
       "name": "Alternative: Camellya + Roccia + Shorekeeper",
@@ -330,7 +330,7 @@
       {
         "n": 6,
         "name": "Bloom For You Thousand Times Over",
-        "effect": "Unlocks Perennial: second Ephemeral (100% DMG), Budding Mode multiplier to 250%.",
+        "effect": "Unlocks Perennial: second Ephemeral (100% DMG), Budding Mode multiplier rises to 250%.",
         "priority": "whale"
       }
     ],

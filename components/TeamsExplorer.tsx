@@ -152,7 +152,7 @@ function TeamList({ teams, owned, rosterOn, filtering }: { teams: Team[]; owned:
           <p className="gd-why">{t.how}</p>
           {t.alsoIn && t.alsoIn.length > 0 && (
             <p className="gd-why">
-              Also listed under {t.alsoIn.join(" and ")}. A full clear fields each Resonator once, so send it up one tower.
+              Also listed under {t.alsoIn.join(" and ")}. A full clear fields each Resonator once, so send it up only one tower.
             </p>
           )}
           <div className="gd-faces">

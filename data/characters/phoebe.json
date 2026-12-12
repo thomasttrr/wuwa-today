@@ -309,7 +309,7 @@
       {
         "n": 2,
         "name": "A Boat Adrift in Tears",
-        "effect": "Her Outro to Frazzle targets is boosted by 120% in Absolution. Silent Prayer's Frazzle boost is +120% in Confession.",
+        "effect": "Her Outro DMG to targets with Spectro Frazzle is boosted by 120% in Absolution. Silent Prayer's Frazzle boost is +120% in Confession.",
         "priority": "value"
       },
       {

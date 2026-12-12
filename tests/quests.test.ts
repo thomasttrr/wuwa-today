@@ -24,7 +24,7 @@ describe("questEvents", () => {
   });
   // The Events page prints each event's source note when its row opens.
   it("carries each event's time note, written in the site's plain copy", () => {
-    expect(q.find((e) => e.id === "dreamfield-odyssey")?.timeNote).toMatch(/Times verify in-game/);
+    expect(q.find((e) => e.id === "dreamfield-odyssey")?.timeNote).toMatch(/Verify times in-game/);
     for (const e of q) if (e.timeNote) expect(e.timeNote, e.id).not.toMatch(/[—·→]/);
   });
 });

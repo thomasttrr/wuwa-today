@@ -134,7 +134,7 @@ export const guide: Guide = {
         {
           lead: "Join both organizations",
           tag: "Jul 6",
-          text: "The Joint Route branch: balance both and complete all 9 Journey Nodes, aiming for every stat toward S and Trusted with both Changli and Cartethyia. This is also the road to Toward Tomorrow.",
+          text: "The Joint Route branch: balance both and complete all 9 Journey Nodes, aiming to push every stat toward S rank and reach Trusted with both Changli and Cartethyia. This is also the road to Toward Tomorrow.",
         },
         {
           lead: "The two farewell-day choices",
@@ -178,7 +178,7 @@ export const guide: Guide = {
         { lead: "Selfie Pose: Salute and Selfie Expression: Cool", text: "Pass Celestial Steed Corp's final evaluation." },
         { lead: "Premium Sealed Tubes and Shell Credit", text: "Each companion ending, Fireworks and Freedom, pays some." },
         { lead: "School Headlines photo frame", text: "The objectives list, as you play." },
-        { lead: "Tuners, Echo modifiers, sealed tubes, Shell Credit", text: "The rest of the objectives list." },
+        { lead: "Tuners, Echo Modifiers, Sealed Tubes, Shell Credit", text: "The rest of the objectives list." },
       ],
       note: `The mode stays after the event, but the rewards don't. Claim them by ${CLAIM_BY} server time.`,
     },

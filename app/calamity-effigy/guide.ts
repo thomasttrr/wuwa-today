@@ -127,7 +127,7 @@ export const guide: Guide = {
           text: "Build your damage around any other element. Aero units in support slots are fine; it's the Aero damage itself that the resistance eats.",
         },
       ],
-      note: "Players are already clearing Stage VI, a Hiyuki team in under three minutes and even a solo Chixia, so a well-built team of any element but Aero has the damage. Proven teams will be added here as they settle.",
+      note: "Players are already clearing Stage VI: a Hiyuki team has done it in under three minutes, and even a solo Chixia has cleared it, so a well-built team of any element but Aero has the damage. Proven teams will be added here as they settle.",
     },
     {
       id: "tips",
