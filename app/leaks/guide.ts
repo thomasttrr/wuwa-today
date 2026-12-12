@@ -36,6 +36,11 @@ const ANNA: GuideClaim[] = [
     text: "encore.moe (the database mirroring the 4.0 beta client) offers a “3D Model Download” for Anna: a .zip of about 30 MB (mesh, textures, materials, animations, props; the format inside is not labeled). A Garry's Mod playermodel port is on Steam Workshop (SheepyLord, November 10, 81 MB, model credited to Kuro, previews matching the datamined renders). A GitHub PMX/FBX set (Phoshco, November 10) has no provenance and reads as fan-made, as does a Blender recreation (qiqi3d, DeviantArt). Recorded here, never hosted: model files are not hosted on this site.",
   },
   {
+    tag: "Speculation",
+    lead: "A fan-made 3D model port circulates on Patreon.",
+    text: "A port of Anna by Shaoqin (body model from Dab_Neko) is on Patreon (XNeko_258, December 6): a download page with a usage manual and preview images, and no claim of extraction from the beta client, so it reads as fan-made, like the other ports above. Recorded here, never hosted: model files are not hosted on this site. Source: [Patreon post](https://www.patreon.com/XNeko_258/posts/anna-177405471).",
+  },
+  {
     tag: "Single leak",
     lead: "She may already be in the game.",
     text: "A Seele text graphic (November 9) says Anna (and Amethyst) appear in the Version 3.8 storyline, months before her banner. No screenshots came with it; players finishing the 3.8 story will settle it.",

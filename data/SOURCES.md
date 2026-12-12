@@ -1686,3 +1686,12 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   NOT folded in, because the broadcast coverage does not corroborate
   them: Anna's Heavy Attack HP recovery, and Lucielle's quick-draw
   stance and the "AoE" label on her Liberation.
+
+## Leaks page: Anna fan-made 3D model port on Patreon (2026-12-12)
+
+- Anna 3D model port on Patreon (XNeko_258, model by Shaoqin, body
+  model from Dab_Neko; post updated December 6): a download page with a
+  usage manual and preview images, no claim of extraction from the beta
+  client, so recorded as fan-made (Likely fan art). Link only to the
+  post page; no file hosted or linked
+  https://www.patreon.com/XNeko_258/posts/anna-177405471 .
