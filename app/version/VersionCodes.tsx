@@ -29,11 +29,13 @@ function Tile({
 }) {
   const { copied, copy } = useCopy(c.code);
   const expMs = c.expiresAt ? Date.parse(c.expiresAt) : null;
+  // Same rule as Home's code cards: "Until" names the last day the code
+  // still works, so format the moment just before expiry.
   const meta =
     c.expiresAt && expMs !== null
       ? clockMs !== null
         ? `${c.rewards}. Ends in ${relSpan(expMs - clockMs)}`
-        : `${c.rewards}. Until ${formatServerDay(c.expiresAt)}`
+        : `${c.rewards}. Until ${formatServerDay(new Date(expMs - 1).toISOString())}`
       : c.rewards;
   return (
     <li>

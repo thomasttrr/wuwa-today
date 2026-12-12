@@ -26,11 +26,14 @@ function CodeCard({
 }) {
   const { copied, copy } = useCopy(c.code);
   const expMs = c.expiresAt ? Date.parse(c.expiresAt) : null;
+  // The "Until" day is the last day the code still works: format the moment
+  // just before expiry, so a code dying at server midnight names the day
+  // before, not the day it is already gone.
   const expiryText =
     c.expiresAt && expMs !== null
       ? clockMs !== null
         ? `Ends in ${relSpan(expMs - clockMs)}`
-        : `Until ${formatServerDay(c.expiresAt)}`
+        : `Until ${formatServerDay(new Date(expMs - 1).toISOString())}`
       : "Redeem code, still working";
   const lead = c.rewards ? rewardLead(c.rewards) : "";
   const meta = lead ? `${expiryText}, ${lead}` : expiryText;
