@@ -188,11 +188,15 @@ describe("materialTiers", () => {
     for (const slug of ["anna", "lucielle"]) {
       const p = resonatorProps(slug)!;
       const name = getCharacter(slug)!.name;
-      expect(p.thin).toBe(`Kuro hasn’t released ${name} yet, so there’s no build to show. Builds, teams and farming come after launch.`);
+      expect(p.thin).toBe(
+        `Kuro hasn’t released ${name} yet, so there’s no build to show. Builds and teams come after launch; the farming list below is from Kuro’s official material card.`,
+      );
       expect(p.glance).toEqual([]);
       expect(p.weapons).toEqual([]);
       expect(p.teams).toEqual([]);
-      expect(p.farming).toEqual([]);
+      // Farming is not part of the thin gate: both material lists were
+      // published at the Dec 11, 2026 broadcast, so both pages farm.
+      expect(p.farming.map((f) => f.head)).toEqual(["Ascension", "Forte"]);
       expect(p.chain).toBeNull();
       // Art is not part of the thin gate: a supplied render runs on the
       // page like any other (Tom, 2026-12-06).

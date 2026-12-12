@@ -294,12 +294,12 @@ export default function VersionRoute() {
                 art: art.art,
                 face: art.face,
                 name: previewFive?.name ?? ll.name,
-                tag: "Not announced",
-                meta: previewFive ? `${previewFive.element}, ${previewFive.weapon}, leaked ${next.version} Phase 1` : `Leaked ${next.version} lineup`,
+                tag: "Announced Dec 11",
+                meta: previewFive ? `${previewFive.element}, ${previewFive.weapon}, ${next.version} Phase 1 from Dec 22` : `The ${next.version} lineup`,
                 note: null,
-                summary: `Kuro hasn’t announced the ${next.version} banners yet.`,
-                href: "/leaks",
-                hrefLabel: `Read every ${next.version} leak`,
+                summary: `Kuro announced the ${next.version} banners at the December 11 preview broadcast.`,
+                href: "/banners",
+                hrefLabel: `See the ${next.version} banners`,
               }
             : null
         }

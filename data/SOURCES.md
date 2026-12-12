@@ -1636,3 +1636,53 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   https://www.youtube.com/watch?v=OCOe3EyU2xU ; second source:
   https://provengamer.com/2026/12/10/wuthering-waves-version-4-0-december-22-2026/ .
   One reveal news item added to data/news.json, dated 2026-12-10.
+
+## Broadcast fallout: 4.0 banners, roles, kits and materials (2026-12-11)
+
+- The December 11, 2026 Version 4.0 Preview Special Broadcast confirmed
+  the full banner order, both kits and both material lists. Entered the
+  same day: data/banners.json gained 4.0-phase-1 and 4.0-phase-2, the
+  Anna and Lucielle character files gained roles, phases and materials,
+  and data/news.json gained a broadcast recap item (the December 3
+  broadcast item carries a correction line pointing at it).
+- Phases and lineups: Phase 1 from Dec 22, 2026 — Anna (new), Aemeath and
+  Mornye reruns, Chixia/Mortefi/Lumi rate-ups, weapons Nightmare's Desire,
+  Everbright Polestar, Starfield Calibrator. Phase 2 from Jan 14, 2027 —
+  Lucielle (new), Qingxiao and Denia reruns, Aalto/Yangyang/Buling
+  rate-ups, weapons Meow, Glint of Clouds, Forged Dwarf Star. Convene
+  titles as announced. Two-source rule met: Sportskeeda's banner article
+  and livestream summary, u7buy's banner guide and GachaFans' recap all
+  read the same schedule off the broadcast
+  https://www.sportskeeda.com/esports/wuwa-4-0-banners-revealed-wuthering-waves ;
+  https://www.u7buy.com/blog/wuwa-4-0-banners/ ;
+  https://gachafans.com/wuwa/news/version-4-0-preview-broadcast-recap-codes .
+  Phase flip times and the Phase 2 end date are estimates, marked in
+  uncertainFields, until the in-game Convene notice. The Cyberpunk
+  Edgerunners collab rerun (Lucy and Rebecca, whole version) was NOT
+  entered: banners.json has no whole-version phase shape for it yet.
+- Roles: Anna a DPS/sub-DPS, Lucielle a support providing buffs and
+  utility (Sportskeeda's livestream summary); stored as Sub-DPS and
+  Support in the site's role vocabulary.
+- Materials, from Kuro's official profile cards shown at the broadcast.
+  Anna: Cagebreaker's Slough, "Blood and Marrow", Warborn Core,
+  Rain-Etched Stone, To Tomorrow. Lucielle: Silent Iron Heart,
+  "Lucky Gold", Storm Core, Fractured Shell, To Tomorrow. Amounts follow
+  the standard 5-star pattern (46 / 60 / 4-12-12-4 ascension, forte
+  25-28-40-57 cores, 25-28-55-67 forgery, 26 weekly). Two-source rule
+  met: u7buy's material guides and WuWaBuild's livestream recap
+  https://www.u7buy.com/blog/wuwa-anna-materials-guide/ ;
+  https://www.u7buy.com/blog/wuwa-lucielle-build/ ;
+  https://www.wuwabuild.com/news/wuthering-waves-4-0-livestream-codes-banners-rewards .
+  The beta-era names (Warsource Core, Cagebreaker Scale, Rainstorm Core,
+  the Casing series) were NOT used; the broadcast cards supersede them.
+  Farm spots are region-level only (New Federation, from Dec 22) because
+  the boss and domain names are not confirmed yet.
+- Guangzhou hands-on fold-in (Tom's Dec 10 decision): the December 6
+  hands-on (Inven Global,
+  https://www.invenglobal.com/articles/29807/wuthering-waves-evolves-once-more-with-version-40-85 )
+  described Anna's gauge and form change and Lucielle's fishing rod and
+  creature summon; the broadcast corroborated all four, so brief notes
+  are in each character's build lead, labelled as preview-build play.
+  NOT folded in, because the broadcast coverage does not corroborate
+  them: Anna's Heavy Attack HP recovery, and Lucielle's quick-draw
+  stance and the "AoE" label on her Liberation.

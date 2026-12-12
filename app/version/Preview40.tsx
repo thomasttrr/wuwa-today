@@ -193,15 +193,15 @@ export default function Preview40() {
             { lead: "Lucielle", text: "Spectro attribute, Pistols (announced Nov 20)" },
             { lead: "The Strider Mechsuit", text: "A wearable mech for exploration and combat (gameplay reveal, Nov 20)" },
             { lead: "Designs", text: "Every design above, exactly as shown on the cards" },
+            { lead: "Anna and Lucielle kits", text: "Shown in full at the preview broadcast (Dec 11), with their material lists" },
+            { lead: "Banner order", text: "Anna in Phase 1 from December 22, Lucielle in Phase 2 from January 14 (preview broadcast, Dec 11)" },
           ]}
         />
         <h3 className="gd-team-head">Not yet announced</h3>
         <Rows
           rows={[
             { lead: "The other five", text: "Elements, weapons and kits" },
-            { lead: "Anna and Lucielle", text: "Full kits" },
-            { lead: "Banners", text: "Order and phases inside 4.0" },
-            { lead: "Events", text: "Events, codes and log-in rewards" },
+            { lead: "Events", text: "Events and log-in rewards" },
             { lead: "Glenn", text: "Who he is" },
           ]}
         />
@@ -233,7 +233,7 @@ export default function Preview40() {
             },
             {
               lead: "Dec 11",
-              text: "The Version 4.0 Preview Special Broadcast airs at 19:00 (UTC+8). Expect the confirmed banner order, the full Anna and Lucielle kits, and the stream redeem codes.",
+              text: "The Version 4.0 Preview Special Broadcast aired at 19:00 (UTC+8): the confirmed banner order, the full Anna and Lucielle kits, and the stream redeem codes.",
             },
             { lead: "Dec 21", text: "Version 3.8 ends, the last day of the 3.x arc." },
             { lead: "Dec 22", text: <strong>Version 4.0 launches. Embers of the Everbright opens the New Federation.</strong> },

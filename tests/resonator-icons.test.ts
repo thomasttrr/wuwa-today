@@ -50,8 +50,12 @@ describe("the icons on a Resonator page", () => {
     expect(page("lingyang")).toContain('<span class="rp-ic is-empty" aria-hidden="true">HM</span>');
   });
 
-  it("keeps tiles out of a thin page", () => {
-    expect(page("anna")).not.toContain("rp-ic");
+  it("keeps build tiles out of a thin page, but its farming rows get tiles", () => {
+    // Anna is unreleased (no weapons or echo sets to tile), but her farming
+    // list was published at the Dec 11, 2026 broadcast, so it renders.
+    const html = page("anna");
+    expect(html).not.toContain("rp-weapons");
+    expect(html).toContain('class="rp-farm"');
   });
 });
 

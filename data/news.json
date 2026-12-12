@@ -1,9 +1,30 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-11T22:00:00+08:00",
+    "updatedAt": "2026-12-12T11:00:00+08:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-11-v40-broadcast-recap",
+      "kind": "reveal",
+      "tag": "Official",
+      "publishedAt": "2026-12-11T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Version 4.0 broadcast confirms the banner order",
+      "body": "At the December 11 preview broadcast Kuro confirmed Anna opens Phase 1 on December 22 and Lucielle opens Phase 2 on January 14, showed both full kits and their material lists, and dropped three redeem codes, already listed on the home page.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Sportskeeda",
+          "url": "https://www.sportskeeda.com/esports/wuwa-4-0-livestream-summary-release-date-banners-codes-everything-new-wuthering-waves"
+        },
+        {
+          "name": "GachaFans",
+          "url": "https://gachafans.com/wuwa/news/version-4-0-preview-broadcast-recap-codes"
+        }
+      ],
+      "link": "/banners"
+    },
     {
       "id": "2026-12-11-code-newfederation",
       "kind": "code",
@@ -207,7 +228,8 @@
           "name": "Wuthering Waves on YouTube",
           "url": "https://www.youtube.com/watch?v=Kb8wSnPD7FE"
         }
-      ]
+      ],
+      "correction": "The broadcast aired on December 11, 2026; the confirmed banner order and codes are in the December 11 news."
     },
     {
       "id": "2026-12-01-pizza-hut-collab",

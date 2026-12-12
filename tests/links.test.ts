@@ -49,15 +49,17 @@ describe("prefarmHref", () => {
   it("links to #farming only when the character page renders a Farming section", () => {
     expect(getCharacter("lily")?.materials).toBeTruthy();
     expect(prefarmHref("lily")).toBe("/characters/lily#farming");
-    expect(getCharacter("anna")?.materials).toBeFalsy();
-    expect(prefarmHref("anna")).toBe("/characters/anna");
+    // Anna gained her Farming section at the Dec 11, 2026 broadcast, when
+    // Kuro published her material list; before that she linked to the plain page.
+    expect(getCharacter("anna")?.materials).toBeTruthy();
+    expect(prefarmHref("anna")).toBe("/characters/anna#farming");
   });
   it("maps each cast slug to its farming link and skips unknown slugs", () => {
     const slugs = ["hiyuki", "suisui", "nobody"];
     expect(farmHrefs(slugs)).toEqual({ hiyuki: prefarmHref("hiyuki"), suisui: prefarmHref("suisui") });
   });
-  it("gives no \"What to farm\" link to a character with nothing to farm yet", () => {
-    expect(farmHrefs(["anna", "lily"])).toEqual({ lily: "/characters/lily#farming" });
+  it("gives no \"What to farm\" link to a slug with nothing to farm", () => {
+    expect(farmHrefs(["nobody", "lily"])).toEqual({ lily: "/characters/lily#farming" });
   });
   it("falls back to the plain character page for a slug with no guide", () => {
     expect(getPrefarmGuide("no-such-character")).toBeUndefined();

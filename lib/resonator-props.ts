@@ -175,7 +175,10 @@ export function resonatorProps(slug: string): ResonatorProps | null {
       ["Forte", "Every skill to max", c.materials?.forte ?? []],
     ] as const
   )
-    .filter(([, , items]) => !thin && items.length > 0)
+    // Farming is not part of the thin gate: once Kuro publishes a material
+    // list (Anna and Lucielle at the Dec 11, 2026 broadcast), the list shows
+    // even though the build and teams still wait for launch.
+    .filter(([, , items]) => items.length > 0)
     .map(([head, sub, items]) => ({
       head,
       sub,
@@ -195,7 +198,11 @@ export function resonatorProps(slug: string): ResonatorProps | null {
     art: render ? { src: render.src, srcSet: render.srcSet, w: render.w, h: render.h, fx: render.fx, live: liveFor(slug) } : null,
     face: `/images/chars/${slug}.webp`,
     size: headSize(name),
-    thin: thin ? `Kuro hasn’t released ${name} yet, so there’s no build to show. Builds, teams and farming come after launch.` : null,
+    thin: thin
+      ? farming.length
+        ? `Kuro hasn’t released ${name} yet, so there’s no build to show. Builds and teams come after launch; the farming list below is from Kuro’s official material card.`
+        : `Kuro hasn’t released ${name} yet, so there’s no build to show. Builds, teams and farming come after launch.`
+      : null,
     glance: glance(b),
     weapons: thin ? [] : b.ranked_weapons
           .slice(0, 3)
