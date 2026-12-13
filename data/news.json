@@ -1,9 +1,30 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-12T11:00:00+08:00",
+    "updatedAt": "2026-12-13T18:30:00+08:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-13-splash-art-stills",
+      "kind": "leak",
+      "tag": "Datamined",
+      "publishedAt": "2026-12-13T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Anna and Lucielle splash art stills surface",
+      "body": "Fullscreen, uncropped stills of Anna's and Lucielle's banner splash art surfaced on Reddit, converted from the game's Spine files. Same art as the animated banner clips, with transparent backgrounds. The stills are not hosted here.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "u/NathLWX, r/WutheringWavesLeaks",
+          "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1yjmc10/anna_and_lucielle_fullscreen_splash_art/"
+        }
+      ],
+      "characters": [
+        "anna",
+        "lucielle"
+      ],
+      "link": "/leaks"
+    },
     {
       "id": "2026-12-11-v40-broadcast-recap",
       "kind": "reveal",

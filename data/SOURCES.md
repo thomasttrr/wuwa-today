@@ -1695,3 +1695,17 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   client, so recorded as fan-made (Likely fan art). Link only to the
   post page; no file hosted or linked
   https://www.patreon.com/XNeko_258/posts/anna-177405471 .
+
+## Leaks page: Anna and Lucielle fullscreen splash art stills (2026-12-13)
+
+- Fullscreen, uncropped stills of Anna's and Lucielle's banner splash
+  art surfaced on December 12 (u/NathLWX, r/WutheringWavesLeaks):
+  the same art as the animated banner clips, converted from the
+  game's Spine files with ww-rm's SpineViewer, with transparent
+  backgrounds. Recorded as written claims only: no L2D video frames
+  sit on the /leaks entries to swap, and leaked character images
+  are not hosted here, so no still was added as a visual
+  https://www.reddit.com/r/WutheringWavesLeaks/comments/1yjmc10/anna_and_lucielle_fullscreen_splash_art/ .
+  Full-size PNGs also on the wiki:
+  https://wutheringwaves.wiki.gg/images/Anna_Splash_Art.png ;
+  https://wutheringwaves.wiki.gg/images/Lucielle_Splash_Art.png .

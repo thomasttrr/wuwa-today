@@ -75,6 +75,11 @@ const ANNA: GuideClaim[] = [
     lead: "Two team environmental effects.",
     text: "“The Sun, Moon and the Red Crescent” triggers when Augusta, Iuno and Anna all use their Liberations together (@wuwaguy, November 29, explaining an earlier title-only FS post). A second, “Moon Goddess Team,” names Hiyuki, Iuno and Anna (@wuwaguy, November 29). Anna and Iuno sit in both trios, which suggests a whole family of these effects.",
   },
+  {
+    tag: "Datamined",
+    lead: "Her banner splash art, fullscreen and uncropped.",
+    text: "Fullscreen stills of Anna's banner splash art surfaced on December 12 (u/NathLWX, Reddit): the same art as the animated banner clip, converted from the game's Spine files, but uncropped and with a transparent background, showing the full birdcage scene. The stills are not hosted here. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yjmc10/anna_and_lucielle_fullscreen_splash_art/).",
+  },
 ];
 
 const LUCIELLE: GuideClaim[] = [
@@ -157,6 +162,11 @@ const LUCIELLE: GuideClaim[] = [
     tag: "Single leak",
     lead: "Her accessory: an eyepatch.",
     text: "Seele's accessories post (November 28) names it; the first version's image was wrong, and a corrected repost the same afternoon is the one this rests on. A preview via Solon Leaks shows it up close. Readers take it for a sleeping mask; the post just names it. No price or effect details came with any of it.",
+  },
+  {
+    tag: "Datamined",
+    lead: "Her banner splash art, fullscreen and uncropped.",
+    text: "Fullscreen stills of Lucielle's banner splash art surfaced on December 12 (u/NathLWX, Reddit): the same art as the animated banner clip, converted from the game's Spine files, but uncropped and with a transparent background, showing the full sign-frame and extended ribbons. The stills are not hosted here. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yjmc10/anna_and_lucielle_fullscreen_splash_art/).",
   },
 ];
 
