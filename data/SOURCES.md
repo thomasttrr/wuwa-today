@@ -1709,3 +1709,27 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   Full-size PNGs also on the wiki:
   https://wutheringwaves.wiki.gg/images/Anna_Splash_Art.png ;
   https://wutheringwaves.wiki.gg/images/Lucielle_Splash_Art.png .
+
+## Leaks page: Amethyst renders, Gordia role claim, Amethyst story beat (2026-12-13)
+
+- Amethyst in-game model render credited to Team Gemberry78
+  (u/Delumenum, r/WutheringWavesLeaks, December 13, flaired
+  Reliable): first model render of her to circulate; no watermark
+  or source link, extraction unproven, graded Single leak, image
+  not hosted
+  https://www.reddit.com/r/WutheringWavesLeaks/comments/1yjxowb/amethyst_pic_by_gemberry/ .
+- Second Amethyst render via GameData Leaks (u/Noname29_,
+  r/WutheringWavesLeaks, December 13, flaired Reliable): tighter
+  close-up with a blurred second figure at the frame's edge; same
+  standing, Single leak, image not hosted
+  https://www.reddit.com/r/WutheringWavesLeaks/comments/1yjycg9/another_amethyst_pic_via_gamedata_leaks/ .
+- Gordia claimed as Version 4.2 Tune Rupture main DPS (WuWa
+  Timeline, @wuwaguy, December 13): poster's own flags are very
+  early info, highly subject to change; differs from earlier
+  Havoc sub-DPS and healer guesses; Single leak
+  https://x.com/wuwaguy/status/2132118974213304613 .
+- Amethyst story beat, comforts Rover with a possible head-pat
+  (Tieba conversations relayed by WuWa Timeline, @wuwaguy,
+  December 13): one forum thread through one reshare account;
+  Single leak, news item spoiler-flagged
+  https://x.com/wuwaguy/status/2132144630389223816 .

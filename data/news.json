@@ -1,9 +1,67 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-13T18:30:00+08:00",
+    "updatedAt": "2026-12-14T03:45:00+08:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-13-amethyst-renders",
+      "kind": "leak",
+      "tag": "Single leak",
+      "publishedAt": "2026-12-13T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Amethyst in-game renders surface",
+      "body": "Two renders of Amethyst's in-game model surfaced on Reddit on December 13, one credited to Team Gemberry78 and a closer shot via GameData Leaks. Neither came with a source link, so extraction is unproven. The images are not hosted here.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "u/Delumenum, r/WutheringWavesLeaks",
+          "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1yjxowb/amethyst_pic_by_gemberry/"
+        },
+        {
+          "name": "u/Noname29_, r/WutheringWavesLeaks",
+          "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1yjycg9/another_amethyst_pic_via_gamedata_leaks/"
+        }
+      ],
+      "characters": [],
+      "link": "/leaks"
+    },
+    {
+      "id": "2026-12-13-gordia-role-claim",
+      "kind": "leak",
+      "tag": "Single leak",
+      "publishedAt": "2026-12-13T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Gordia 4.2 role claim surfaces",
+      "body": "WuWa Timeline claims Gordia is Version 4.2's Tune Rupture main DPS, flagged as very early and highly subject to change. Earlier guesses had her as a Havoc sub-DPS and a healer. No second source yet.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "WuWa Timeline (@wuwaguy) on X",
+          "url": "https://x.com/wuwaguy/status/2132118974213304613"
+        }
+      ],
+      "characters": [],
+      "link": "/leaks"
+    },
+    {
+      "id": "2026-12-13-amethyst-story-beat",
+      "kind": "leak",
+      "tag": "Single leak",
+      "publishedAt": "2026-12-13T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Amethyst story moment claimed",
+      "body": "Tieba conversations relayed by WuWa Timeline claim Amethyst comforts Rover in the story, possibly with a head-pat. One forum thread through one reshare account; nothing datamined backs it.",
+      "spoiler": true,
+      "sources": [
+        {
+          "name": "WuWa Timeline (@wuwaguy) on X",
+          "url": "https://x.com/wuwaguy/status/2132144630389223816"
+        }
+      ],
+      "characters": [],
+      "link": "/leaks"
+    },
     {
       "id": "2026-12-13-splash-art-stills",
       "kind": "leak",

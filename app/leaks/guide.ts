@@ -463,6 +463,12 @@ const CAST: GuideClaim[] = [
     when: "4.3?",
   },
   {
+    tag: "Single leak",
+    lead: "Gordia as a Tune Rupture main DPS?",
+    text: "A December 13 post (WuWa Timeline, @wuwaguy) claims Gordia is Version 4.2's Tune Rupture main DPS, flagged by the poster as very early info and highly subject to change. Earlier guesses had her as a Havoc sub-DPS and a healer; this is the first Tune Rupture claim, and no second source backs it yet. Source: [@wuwaguy on X](https://x.com/wuwaguy/status/2132118974213304613).",
+    when: "4.2?",
+  },
+  {
     tag: "Repeated leak",
     lead: "Amethyst (also Aimoshesh / Aimoxishen)",
     text: ": an anti-Resonance humanoid weapon, most often placed in Version 4.1 Phase 1, with one leak graphic tagging her Glacio. The same Seele graphic behind Anna's file names her in the 3.8 story (single leak; see Anna's section). Around that core: a November 15 post guesses she will be blue-themed (speculation: it reuses 3.8 flashback stills); a November 16 post guesses she and Shorekeeper get VFX skins later in 4.x (speculation: the poster themself calls it cope; the fan illustration travelling with that post is shown here, credited to its artist); a November 17 Tieba reshare claims three forms and a clone mechanic (speculation: the poster flags it as suspect and possibly mixed up with Fusion Rover). A November 22 post (WuWa Timeline) firms the role up (Glacio main DPS, subject to change) and adds her own mech or puppet, flagging the whole post as grain-of-salt. She was not among the seven Kuro revealed on November 17, so her 4.1 placement stays a leak claim.",
@@ -473,6 +479,24 @@ const CAST: GuideClaim[] = [
     lead: "Amethyst and Eris as the cycle's two leads?",
     text: "A November 17 post (@Wutheringnewss) claims 4.x is built as a “main push” in two halves: Amethyst headlining the first half, and Eris, named in earlier coverage as Fractsidus' Vice Architect, the second. The account is tiny and cites no source, so this is the weakest sourcing on the page; the pairing itself is the new part.",
     when: "4.x?",
+  },
+  {
+    tag: "Single leak",
+    lead: "Amethyst's in-game model, first render.",
+    text: "A December 13 post on the leaks subreddit, credited to Team Gemberry78, shows a chest-up render of Amethyst's in-game model: long silver-blue hair, a blue flower accessory, violet eyes, and a white high-collared outfit with a starry blue chest panel. It is the first model render of her to circulate; earlier sightings were 2D art and descriptions. No watermark or source link came with it, so extraction from the game client is unproven, and the image is not hosted here. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yjxowb/amethyst_pic_by_gemberry/).",
+    when: "4.1?",
+  },
+  {
+    tag: "Single leak",
+    lead: "Amethyst again, a closer shot.",
+    text: "A second render surfaced the same day (December 13, via GameData Leaks): a tighter close-up, hand to her chin, with a blurred second figure at the frame's edge, as if from a story scene. Same standing as the render above: no source link, extraction unproven, image not hosted here. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yjycg9/another_amethyst_pic_via_gamedata_leaks/).",
+    when: "4.1?",
+  },
+  {
+    tag: "Single leak",
+    lead: "Amethyst comforts Rover, per Tieba talk.",
+    text: "A December 13 post (WuWa Timeline, @wuwaguy, relaying Tieba conversations) claims Amethyst comforts Rover in the story, possibly with a head-pat. One forum thread through one reshare account; nothing datamined backs it. Source: [@wuwaguy on X](https://x.com/wuwaguy/status/2132144630389223816).",
+    when: "4.1?",
   },
   {
     tag: "Single leak",
