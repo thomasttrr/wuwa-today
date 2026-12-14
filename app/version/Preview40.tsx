@@ -201,7 +201,7 @@ export default function Preview40() {
         <Rows
           rows={[
             { lead: "The other five", text: "Elements, weapons and kits" },
-            { lead: "Events", text: "Events and log-in rewards" },
+            { lead: "Events", text: "Events and login rewards" },
             { lead: "Glenn", text: "Who he is" },
           ]}
         />

@@ -43,7 +43,7 @@ export const guide: Guide = {
       id: "endings",
       chip: "Endings",
       title: "The 12 endings",
-      intro: "Names and requirements, grouped the way the game groups them. Game8 and GameWith's full guides agree on this list, name for name. Stats count at the ending choice.",
+      intro: "Names and requirements, grouped the way the game lists them. Stats are checked at the ending choice.",
       kind: "rows",
       rows: [
         { lead: "Academic Titan", tag: "Stat", text: "Knowledge 850 and Thinking 600." },
@@ -190,7 +190,7 @@ export const guide: Guide = {
       kind: "rows",
       rows: [
         { lead: "Wrong organization at the summer split (run 1)", text: "It closes the other companion's route for that run, and there's no way back in." },
-        { lead: "Skipping the Mar 16 Shorekeeper line (run 2)", text: "No Piano Score means no The Real World, for the whole run." },
+        { lead: "Skipping the Mar 16 Shorekeeper line (run 2)", text: "No Piano Score locks you out of “The Real World” for the whole run." },
         { lead: "Dipping below 2,000,000 Badges", text: "One shopping trip in November can quietly cost you The Great Rover." },
         { lead: "Leaving Buling and Popularity until December", text: "School Idol needs 50,000+ Popularity and the Dec 1 choice. December is too late to build either." },
         { lead: "Overwriting your only save after an ending", text: "Without the Dec 2 save, every other ending costs another playthrough." },
@@ -213,7 +213,7 @@ export const guide: Guide = {
           text: "The per-objective splits come from Game8's objectives list. The 1,200 Astrite total is from Kuro's official event preview.",
         },
         {
-          lead: "The “four Abby endings” rumour",
+          lead: "The “four Abby endings” rumor",
           text: "One Game8 route page mentions four Abby endings. Both complete ending lists show exactly one, Me and Abby, so this page follows the lists.",
         },
       ],

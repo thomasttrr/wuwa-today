@@ -155,7 +155,7 @@ export const ECHO_SETS: EchoSet[] = [
     twoPc: "Healing Bonus +10%.",
     fivePc:
       "Healing a Resonator in the team increases the ATK of all Resonators in the team by 10% for 30s. Effects of the same name cannot be stacked. While the effect is active, if the Resonator gains Unison or triggers Unison Response, their ATK is further increased by 15%.",
-    who: "Its user is confirmed: Lily, the 3.8 Spectro healer whose kit Kuro showed at the Nov 6 broadcast: a healer who gathers enemies and triggers Unison. Pick by team, the same split as her build page: Flower for Unison teams, Rejuvenating Glow for Echo teams and general play. Beta calculations found the two close; neither wins everywhere. Older healers (Shorekeeper, Verina) still get more from their existing sets. Flower is Lily's set, not a general healer upgrade.",
+    who: "Lily's Unison set: she heals, gathers enemies, and triggers Unison. Pick by team, the same split as her build page: Flower for Unison teams, Rejuvenating Glow for Echo teams and general play. Older healers (Shorekeeper, Verina) still get more from their existing sets. Flower is Lily's set, not a general healer upgrade.",
     faces: ["lily"],
     members: [
       {
@@ -211,7 +211,7 @@ export const ECHO_SETS: EchoSet[] = [
     twoPc: "Energy Regen +10%.",
     fivePc:
       "Upon inflicting Havoc Bane, gain Xuanling's Feather: +20% Crit Rate and +35% Heavy Attack DMG Bonus for 15s. Upon inflicting Glacio Chafe, gain Chongming's Feather: for every 1% of the wearer's Energy Regen, +0.1% ATK to all Resonators in the team (up to +25%), lasting 10s.",
-    who: "One set, two jobs, and both belong to the December 3 reruns. Yangyang: Xuanling runs the Havoc Bane half as her damage set. Suisui runs the Glacio Chafe half as a team buffer, and she needs 250%+ Energy Regen to cash the full +25% team ATK. Nobody else in the roster uses this set; if you are not pulling on December 3, skip it.",
+    who: "One set, two jobs, and both belong to the Phase 2 reruns. Yangyang: Xuanling runs the Havoc Bane half as her damage set. Suisui runs the Glacio Chafe half as a team buffer, and she needs 250%+ Energy Regen to cap the full +25% team ATK. Nobody else in the roster uses this set; if you aren't building Xuanling or Suisui, skip it.",
     faces: ["yangyang-xuanling", "suisui"],
     members: [
       {
@@ -279,7 +279,7 @@ export const ECHO_SETS: EchoSet[] = [
     twoPc: "Glacio DMG +10%.",
     fivePc:
       "Inflicting Glacio Chafe increases Glacio DMG dealt by 10% for 15s and grants the Snowfall effect for 15s (can be triggered once every 25s). While Snowfall is active, dealing Resonance Liberation DMG removes it and increases Crit Rate by 25% for 6s; dealing Liberation DMG again extends that by 4s, up to 6 times. Casting an Outro Skill instead removes Snowfall and grants the incoming Resonator +25% Glacio DMG Bonus for 15s. When Snowfall is removed, only one of the two effects can trigger.",
-    who: "Hiyuki's set: she applies Glacio Chafe constantly, so both Snowfall payoffs are built around her rotation, and she headlines the December 3 reruns. Lucilla runs it as a Glacio sub-DPS. Nobody else applies Chafe reliably enough to keep the set fed.",
+    who: "Hiyuki's set: she applies Glacio Chafe constantly, so both Snowfall payoffs are built around her rotation, and she headlines the Phase 2 reruns. Lucilla runs it as a Glacio sub-DPS. Nobody else applies Chafe reliably enough to keep the set fed.",
     faces: ["hiyuki", "lucilla"],
     members: [
       {

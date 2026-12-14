@@ -26,7 +26,7 @@ export default function OfflinePage({ version }: { version: string }) {
     <article className="lost">
       <header className="lost-head">
         <h1>You’re offline</h1>
-        <p className="lost-sub">This page isn’t saved on this phone yet. Pages you’ve opened before still work.</p>
+        <p className="lost-sub">This page isn’t saved on this device yet. Pages you’ve opened before still work.</p>
       </header>
       <div className="lost-body">
         <div className="lost-rows">
@@ -37,7 +37,7 @@ export default function OfflinePage({ version }: { version: string }) {
           {saved?.map((p) => (
             <a key={p.href} href={p.href} className="lost-row nf-focus">
               <b>{p.label}</b>
-              <span className="lost-hint">Saved on this phone</span>
+              <span className="lost-hint">Saved on this device</span>
             </a>
           ))}
         </div>

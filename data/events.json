@@ -401,14 +401,14 @@
       "type": "limited"
     },
     {
-      "description": "A permanent challenge against the Calamity Effigy. Its rewards aren\u2019t confirmed yet.",
+      "description": "A permanent Tactical Hologram challenge against the Calamity Effigy across six difficulties.",
       "endsAt": null,
       "href": "/calamity-effigy",
       "hrefLabel": "Calamity Effigy guide",
       "id": "tactical-hologram-sparring",
       "image": "/images/events/tactical-hologram-sparring.webp",
       "name": "Tactical Hologram: Sparring",
-      "rewards": "Challenge rewards (verify in-game)",
+      "rewards": "120 Astrite (first clears), Calamity Effigy icon, Sparring Coins, Premium Tuners, Shell Credit",
       "startsAt": "2026-11-12T10:00:00+08:00",
       "status": "upcoming",
       "timeNote": "Permanent content added with Version 3.8 on Nov 12, 2026, per the preview broadcast.",
@@ -456,7 +456,7 @@
     },
     {
       "astrite": 400,
-      "description": "The final phase of the Adversity Vanguard cycle: a boss rush across Stability Accords and Singularity Expansion, where boss health carries between teams and every Resonator has limited Vigor. The cycle ends Dec 22 \u2014 unspent Encrypted Data is wiped with it.",
+      "description": "The final phase of the Adversity Vanguard cycle: a boss rush across Stability Accords and Singularity Expansion, where boss health carries between teams and every Resonator has limited Vigor. The cycle ends Dec 22, and unspent Encrypted Data is wiped with it.",
       "endsAt": "2026-12-22T03:59:00+08:00",
       "href": "/endstate-matrix",
       "hrefLabel": "Endstate Matrix guide",

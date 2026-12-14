@@ -44,7 +44,7 @@ export const versionEvents: GameEvent[] =
 /* Event groups, in the order a player cares about them. */
 export const EVENT_GROUPS: { type: GameEvent["type"]; label: string }[] = [
   { type: "limited", label: "Limited events and convenes" },
-  { type: "login", label: "Log-in rewards" },
+  { type: "login", label: "Login rewards" },
   { type: "leisure", label: "Leisure" },
   { type: "spending", label: "Spending events" },
   { type: "exploration", label: "Exploration" },

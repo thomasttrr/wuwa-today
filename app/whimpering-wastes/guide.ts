@@ -71,7 +71,7 @@ export const guide: Guide = {
           text: "The final stage, and the one the teams below are built for. Two halves, each fought with its own team of three, chasing the highest score before the timer ends.",
         },
       ],
-      note: "Every stage is scored on clear speed: faster clears earn more points, and points pay out at set milestones. Before a stage you pick Golden Tokens, strong buffs tied to mechanics like Havoc Bane or Echo Skill damage. The tokens change every cycle, which is why the best teams change with them. In Infinite Torrents tokens have unlimited uses, so the whole run is about building around this cycle's set.",
+      note: "Every stage is scored on clear speed: faster clears earn more points, and points pay out at set milestones. Before a stage you pick Golden Tokens, strong buffs tied to mechanics like Havoc Bane or Echo Skill damage. The tokens change every cycle, which is why the best teams change with them. In Infinite Torrents, tokens have unlimited uses, so the whole run is about building around this cycle's set.",
     },
     {
       id: "rewards",

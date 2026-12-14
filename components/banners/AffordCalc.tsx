@@ -139,7 +139,7 @@ export default function AffordCalc({
   return (
     <section id="afford" className="bn-sec" aria-labelledby="bn-calc">
       <h2 id="bn-calc">Can you afford it?</h2>
-      <p className="bn-sec-sub">Enter what you have. The headline is the worst case, so covered means certain.</p>
+      <p className="bn-sec-sub">Enter what you have. The main result assumes worst-case pity, so “Covered” means guaranteed.</p>
 
       {targets.length > 1 && (
         <div className="bn-targets" role="group" aria-label="Target date">
@@ -199,7 +199,7 @@ export default function AffordCalc({
       <div className="bn-switches">
         <Switch
           on={a.input.guaranteed}
-          label="My next 5★ is guaranteed, I lost my last 50/50"
+          label="My next 5★ is guaranteed (I lost my last 50/50)"
           onToggle={() => update((c) => ({ ...c, input: { ...c.input, guaranteed: !c.input.guaranteed } }))}
         />
         <Switch

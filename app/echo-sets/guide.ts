@@ -118,7 +118,7 @@ export const guide: Guide = {
         {
           lead: "Eastern Xuan Peaks and Western Fang Peaks Tacet Fields",
           tag: "Mengzhou",
-          text: "Song of Feathered Trace. The December 3 pre-farm for Xuanling and Suisui; Suisui wants Energy Regen rolls above all.",
+          text: "Song of Feathered Trace. The set for Xuanling and Suisui (Phase 2 reruns); Suisui wants Energy Regen rolls above all.",
         },
         {
           lead: "Mount Gjallar Tacet Field",
@@ -128,7 +128,7 @@ export const guide: Guide = {
         {
           lead: "Chord Cleansing, Dec 14–21",
           tag: "Event",
-          text: "The recurring event doubles Tacet Field echo drops and echo leveling materials for a week. You get three double claims a day at the usual 60 Waveplates each, they refresh at the 04:00 server reset, and unused claims do not carry over, so spend all three every day. Unlock is Union Level 19. Aim them at the field for the set you are building: it is the cheapest window of the patch to finish both Electro sets and Flower.",
+          text: "The recurring event doubles Tacet Field echo drops and echo leveling materials for a week. You get three double claims a day at the usual 60 Waveplates each. Claims refresh at the 04:00 server reset and do not carry over, so spend all three every day. Unlock is Union Level 19. Aim them at the field for the set you are building: it is the cheapest window of the patch to finish both Electro sets and Flower.",
         },
       ],
       note: "Echoes roll their Sonata from the set list above when they drop, so a member echo found in the overworld can land on either of its two Sonatas. Tacet Fields are how you aim at one set.",

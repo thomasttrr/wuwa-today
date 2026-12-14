@@ -27,8 +27,8 @@ const ANNA: GuideClaim[] = [
   },
   {
     tag: "Single leak",
-    lead: "Fusion Rectifier Sub-DPS on Tune Break, the latest word.",
-    text: "Every tracker agrees she is Fusion. The latest role tags (@wuwaguy, November 19) read Fusion, Rectifier, Sub-DPS and Tune Break, plus DMG Amplifier and Hybrid. Her weapon has moved with every round of leaks: Pistols or Rectifier early on, then a Rectifier around a reworked Tune Break, then a Fusion Broadblade hybrid dealing Basic Attack damage (November 10 render) that takes scythe form (FS, November 13, flaired Reliable). Latest word wins until Kuro says otherwise.",
+    lead: "Sub-DPS on Tune Break (role leak).",
+    text: "Kuro confirmed Fusion and Rectifier on November 20. The leaked role tags (@wuwaguy, November 19) list her as a Sub-DPS, DMG Amplifier and Hybrid built around Tune Break. Earlier leaks had her on Pistols or a Broadblade before her Rectifier (which swings like a scythe) was revealed.",
   },
   {
     tag: "Datamined",
@@ -105,8 +105,8 @@ const LUCIELLE: GuideClaim[] = [
   },
   {
     tag: "Single leak",
-    lead: "Spectro Pistols Sub-DPS (healer, DMG amplifier, Tune Strain): the latest word, in the Phase 2 slot.",
-    text: "@wuwaguy (November 19; the post still spells her Lucille) tags her Spectro, Pistols, Sub-DPS, a healer and DMG amplifier on Tune Strain. The trail behind it: Fusion, then Havoc, then Electro Flare, then narrowed to Electro or Spectro (Seele and Fractured Shores, November 13). Latest word wins; the trail stays a leak until Kuro confirms it.",
+    lead: "Sub-DPS healer and DMG amplifier on Tune Strain (role leak), Phase 2 slot.",
+    text: "Kuro confirmed Spectro and Pistols on November 20. The leaked role tags (@wuwaguy, November 19) place her in Phase 2 as a Sub-DPS healer and DMG amplifier built around Tune Strain.",
   },
   {
     tag: "Speculation",
@@ -141,7 +141,7 @@ const LUCIELLE: GuideClaim[] = [
   {
     tag: "Single leak",
     lead: "The beta footage pile.",
-    text: "Gameplay landed November 28 (Seele; @wuwaguy; the FS copy is partly glitched, with a fixed cut following on November 29), and @wuwaguy's early kit summary reads her as the Spectro Pistols healer her role tags promised, healing off her own HP through her Heartforge mechanic. Also circulating: her menu animations in a longer solo cut (FS, 2:16), a minute of idles (Sleepy), more gameplay (Sleepy, November 29), a full showcase at just under two minutes (@wuwaguy, November 29), an 18-second clip of an exploration mechanism of her own (@wuwaguy, November 29; shown, not described), a numbers comparison against Mornye (Mawla, November 29; Mornye's name is itself still leak-grade), and photo collections across two volumes (Pero, November 29). Videos and images only; none are hosted here.",
+    text: "Gameplay landed November 28 (Seele; @wuwaguy; the FS copy is partly glitched, with a fixed cut following on November 29), and @wuwaguy's early kit summary reads her as the Spectro Pistols healer her role tags promised, healing off her own HP through her Heartforge mechanic. Also circulating: her menu animations in a longer solo cut (FS, 2:16), a minute of idles (Sleepy), more gameplay (Sleepy, November 29), a full showcase at just under two minutes (@wuwaguy, November 29), an 18-second clip of an exploration mechanism of her own (@wuwaguy, November 29; shown, not described), a numbers comparison against Mornye (Mawla, November 29), and photo collections across two volumes (Pero, November 29).",
   },
   {
     tag: "Datamined",
@@ -254,7 +254,7 @@ const REGION: GuideClaim[] = [
   {
     tag: "Single leak",
     lead: "The beta client's size.",
-    text: "A Seele installer screenshot (November 19) shows the game updating 3.8.1 to 4.0.0: the full pack downloads at 56.51 GiB and needs 67.81 GB of space, the aggregator post travelling with it says 68.81 GiB, and the screenshot's own figure is the one printed here. The sizes exclude video files, hotfix patches and voice packs. For scale, the 3.0 pack was about 93 GB.",
+    text: "A Seele installer screenshot (November 19) shows the game updating 3.8.1 to 4.0.0: the full pack downloads at 56.51 GiB and needs 67.81 GB of space. The aggregator post travelling with it says 68.81 GiB, so we print the screenshot's own figure here. The sizes exclude video files, hotfix patches and voice packs. For scale, the 3.0 pack was about 93 GB.",
   },
   {
     tag: "Repeated leak",
@@ -553,20 +553,20 @@ const TIMELINE: GuideRow[] = [
 
 const ANNA_ART: ClaimMedia = {
   src: "/images/leaks/official-drip-anna.webp",
-  alt: "Official drip art of Anna from Kuro's November 17 reveal",
+  alt: "Official drip art of Anna from Kuro's November 18 reveal",
   width: 720,
   height: 844,
   spoiler: false,
-  credit: "Official art, Kuro's November 17 drip.",
+  credit: "Official art, Kuro's November 18 playable drip.",
 };
 
 const LUCIELLE_ART: ClaimMedia = {
   src: "/images/leaks/official-drip-lucielle.webp",
-  alt: "Official drip art of Lucielle from Kuro's November 17 reveal",
+  alt: "Official drip art of Lucielle from Kuro's November 19 reveal",
   width: 1280,
   height: 720,
   spoiler: false,
-  credit: "Official art, Kuro's November 17 drip.",
+  credit: "Official art, Kuro's November 19 playable drip.",
 };
 
 const FAN_ART: ClaimMedia = {
@@ -632,7 +632,7 @@ const SOURCES: GuideRow[] = [
   },
   {
     lead: "Where the trackers disagree",
-    text: "Lucielle's element above all: this page says so instead of picking a winner.",
+    text: "When sources conflict (such as beta values or banner slots), this page notes the disagreement instead of picking a winner. Leaked images, videos, and 3D model files are summarized in text and never hosted here.",
   },
 ];
 
@@ -699,7 +699,7 @@ export const guide: Guide = {
       id: "sources",
       chip: "Sources",
       title: "Sources and how this page is kept",
-      intro: "Checked November 29, 2026. The beta opened November 28, and this page was condensed the same weekend: overlapping claims merged, every fact kept.",
+      intro: "Last updated December 10, 2026. Overlapping claims from the beta are merged so every fact stays in one place.",
       kind: "rows",
       rows: SOURCES,
     },

@@ -65,7 +65,7 @@ export const GLOSSARY: GlossaryGroup[] = [
       ["BiS", "Short for best in slot. It means the best choice for that spot."],
       ["Signature weapon", "The weapon made for that character. It usually fits them best."],
       ["Forte", "A character's skill tree. You spend materials to make their skills stronger."],
-      ["Resonance Chain", "Extra copies of a character. Each copy unlocks a small bonus."],
+      ["Resonance Chain", "Extra copies of a character (S1 to S6). Each copy unlocks a new passive or skill upgrade."],
       ["Intro", "What happens when a character enters the fight."],
       ["Outro", "What happens when a character leaves the fight and the next one comes in. Some characters give the next one a boost as they leave."],
     ],

@@ -35,7 +35,7 @@ export const guide: Guide = {
         {
           lead: "DLSS frame generation",
           tag: "PC, DirectX 12",
-          text: "RTX 40 cards and up. RTX 50 cards get DLSS 4 multi frame generation at 2x to 4x, and DLSS 4.5 adds 5x and 6x on RTX 50 (driver 595.97 or newer). Needs Windows hardware-accelerated GPU scheduling switched on. Since 2.1, 2.6 and 3.6.",
+          text: "RTX 40 cards and up. RTX 50 cards get DLSS 4 Multi Frame Generation at 2x to 4x, and DLSS 4.5 adds 5x and 6x on RTX 50 (driver 595.97 or newer). Needs Windows hardware-accelerated GPU scheduling switched on. Since 2.1, 2.6 and 3.6.",
         },
         {
           lead: "FSR 3 frame generation",
@@ -112,7 +112,7 @@ export const guide: Guide = {
               text: "Turn on 120 FPS if your card and processor unlock it, and use DLSS Quality with frame generation at 2x first. Reach for 4x to 6x only if motion still feels rough.",
             },
             { lead: "Ray tracing at Medium", text: "The sweet spot. High is there if your card shrugs Medium off." },
-            { lead: "Render Distance high", text: "This tier is the one the top of the slider is for." },
+            { lead: "Render Distance high", text: "High-end PCs are what the top of the slider is built for." },
           ],
         },
         {

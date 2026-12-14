@@ -37,13 +37,13 @@ export const guide: Guide = {
           lead: "Baizhi",
           tag: "Glacio",
           element: "Glacio",
-          text: "From the tutorial Convene at Huaxu Academy: talk to Mortefi. Reroll guides report it; a second source is still pending.",
+          text: "From the tutorial Convene at Huaxu Academy (talk to Mortefi).",
         },
         {
           lead: "Sanhua",
           tag: "Glacio",
           element: "Glacio",
-          text: "A launch-era log-in reward (Gifts of Thawing Frost, day 5). How she's earned today may vary by patch; check the current log-in events in game.",
+          text: "Originally a day-5 login reward (Gifts of Thawing Frost). Check your current login events in-game to see if she is active.",
         },
         { lead: "Yuanwu", tag: "Electro", element: "Electro", text: "Clear the Stable Zone in the Tower of Adversity." },
       ],
@@ -133,7 +133,7 @@ export const guide: Guide = {
         {
           lead: "New Voyage Companions",
           tag: "Unverified",
-          text: "Game8 documents it as a newer beginner flow. It opens at Union Level 5 plus story progress at the Jinzhou City Gate, for 31 days.",
+          text: "A newer beginner banner that opens at Union Level 5 (after reaching Jinzhou City Gate in the story) and stays open for 31 days.",
         },
         {
           lead: "What it offers",
@@ -181,7 +181,7 @@ export const guide: Guide = {
         {
           lead: "Limited banners with the rest",
           tag: "Do this",
-          text: "Spend Lustrous Tides and Astrite on limited featured character Convenes, the only place to get limited 5★s. [Banners](/banners) shows what's up now.",
+          text: "Spend Radiant Tides and Astrite on limited featured character Convenes, the only place to get limited 5★s. [Banners](/banners) shows what's up now.",
         },
         {
           lead: "Never the standard banner",
@@ -256,7 +256,7 @@ export const guide: Guide = {
       rows: [
         {
           lead: "Spending Astrite on the standard banner",
-          text: "It gives the same 5★s as Beginner's Choice, slowly, with no featured Resonator to work toward. Instead, save Astrite and Lustrous Tides for limited character Convenes: limited Resonators return only on reruns, and standard ones never leave.",
+          text: "It gives the same 5★s as Beginner's Choice, slowly, with no featured Resonator to work toward. Instead, save Astrite and Radiant Tides for limited character Convenes: limited Resonators return only on reruns, and standard ones never leave.",
         },
         {
           lead: "Leveling every character",
@@ -272,7 +272,7 @@ export const guide: Guide = {
         },
         {
           lead: "Ignoring the Data Bank",
-          text: "Echo quality is your main gear progression, and the Data Bank gates it: players farm for hours on a low phase and never see a 5★ Echo. Instead, level the Data Bank as it unlocks, and save Tuners and EXP for purple and gold Echoes.",
+          text: "Echo quality is your main gear progression, and the Data Bank gates it: if you farm on a low SOL3 Phase, you won't see a 5★ Echo. Instead, level the Data Bank as it unlocks, and save Tuners and EXP for purple and gold Echoes.",
         },
       ],
       note: "Back after a break? 3.8 made farming kinder. A Material Locator in the Guidebook and the Ascension Planner jumps you to the challenge that drops what you need; Blitz Mode restarts a cleared challenge as you claim it (a limited test, rolling out gradually); and Rover keeps one saved Echo set per element.",

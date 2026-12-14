@@ -77,7 +77,7 @@ export const guide: Guide = {
           text: "The clock. At 3 minutes, damage dealt and taken starts climbing every 10 seconds, up to +60%. At 4 minutes it jumps to +100% damage dealt and taken, and healing stops working (100% less healing). With a 5-minute limit, the last minute is a pure damage race. Stalling is the one plan this fight is built to beat.",
         },
       ],
-      note: "The stack values are the fight's own in-game text, confirmed by Game8's full guide on Nov 13, 2026. They replaced the launch-day summary this page carried until then.",
+      note: "The stack values above come from the fight's in-game description.",
     },
     {
       id: "stages",
@@ -127,7 +127,7 @@ export const guide: Guide = {
           text: "Build your damage around any other element. Aero units in support slots are fine; it's the Aero damage itself that the resistance eats.",
         },
       ],
-      note: "Players are already clearing Stage VI: a Hiyuki team has done it in under three minutes, and even a solo Chixia has cleared it, so a well-built team of any element but Aero has the damage. Proven teams will be added here as they settle.",
+      note: "Players are already clearing Stage VI with teams like Hiyuki (under three minutes) and even solo Chixia, so any well-built non-Aero team has enough damage. Proven teams will be added here as they settle.",
     },
     {
       id: "tips",

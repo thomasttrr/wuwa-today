@@ -9,9 +9,9 @@ const total = GLOSSARY.reduce((n, g) => n + g.terms.length, 0);
 
 export const guide: Guide = {
   title: "Glossary",
-  sub: "Every build word on this site, explained the way you would explain it to someone who has never played.",
+  sub: "Every build term on this site, explained in plain English for new players.",
   facts: [
-    { value: String(total), text: "build words, each in plain words." },
+    { value: String(total), text: "build terms, explained in plain English." },
     { value: "DPS", text: "the one who stays in and does the damage." },
     { value: "Crit", text: "extra-strong hits: how often, and how hard." },
     { value: "5-pc", text: "five matching Echoes for a set's full bonus." },

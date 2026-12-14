@@ -50,7 +50,7 @@ export const guide: Guide = {
         },
         {
           lead: "Phases",
-          text: `A phase opens 7 days after a version update, at 04:00 server time. Phase IV opened ${OPEN_DAY}, 7 days after 3.8 launched ${LAUNCH_DAY}, as the three phases before it did. Rewards and phase tasks reset with each new phase, and there is one phase per version. Some seller blogs say weekly; Game8 and SenseOS, working from Kuro's own text, both say per phase.`,
+          text: `A phase opens 7 days after a version update, at 04:00 server time. Phase IV opened ${OPEN_DAY}, 7 days after 3.8 launched ${LAUNCH_DAY}. Rewards and phase tasks reset once per version (per phase, not weekly).`,
         },
       ],
       note: "New in 3.8: you can swap Resonators within your team before a challenge starts. Tower of Adversity and Whimpering Wastes got the same change.",
@@ -99,7 +99,7 @@ export const guide: Guide = {
       id: "circuits",
       chip: "Circuits",
       title: "Power Circuits",
-      intro: "Each stage's buff pays for a certain kind of team, so bring the team the circuit wants, not just your strongest three. Checked against the live Phase IV on Nov 29, 2026 (Game8's stage guide, updated Nov 19). The names match last phase's, but the effects changed, so last phase's team logic doesn't carry over.",
+      intro: "Each stage's buff rewards a specific team type, so match the circuit rather than bringing your general best three. The circuit names match Phase III, but the effects changed, so old team picks don't carry over.",
       kind: "rows",
       rows: [
         {
@@ -158,13 +158,13 @@ export const guide: Guide = {
           text: "Singularity Expansion only, and equal to every element. Damage to it scores 1.1× points, beating it pays 1,000 more, and a kill makes your team immune to damage and interruption for 15s.",
         },
       ],
-      note: "The October leaks named this board for Phase IV, and the live phase matched. Their phase tasks, 15,000 Singularity points with a team that includes Lily and beating Denia three times, are part of the same picture.",
+      note: "Phase IV tasks include scoring 15,000 points in Singularity Expansion with Lily on a team and defeating Denia three times.",
     },
     {
       id: "teams",
       chip: "Teams",
       title: "Teams for Phase IV",
-      intro: "Game8's rated teams for Phase IV, by the circuit they run. Phase III's lists are gone: the circuits changed too much. Each Resonator fights once and healers and supports twice, so swap out anyone you've already used. Shorekeeper is Game8's usual stand-in for a support.",
+      intro: "Recommended teams for Phase IV, grouped by circuit. Each Resonator fights once (healers and supports twice), so swap out anyone you've already used. Shorekeeper is the default stand-in support.",
       kind: "teams",
       groups: [
         {

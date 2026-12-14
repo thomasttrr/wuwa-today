@@ -45,7 +45,7 @@ export const guide: Guide = {
     { value: "800", text: "Astrite every 28-day cycle from a full Hazard Zone clear." },
     { value: formatServerDay(T.resetEnd), text: "This cycle ends at 04:00 server time, when the Hazard Zone resets." },
     { value: "15", text: "Union Level unlocks it, through the Alone in the Abyss quest." },
-    { value: "4+", text: "different teams a full clear takes. Vigor stops one team clearing everything." },
+    { value: "4+", text: "different teams needed for a full clear. Vigor stops one team from clearing everything." },
   ],
   sections: [
     {
