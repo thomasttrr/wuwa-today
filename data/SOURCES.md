@@ -1733,3 +1733,22 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   December 13): one forum thread through one reshare account;
   Single leak, news item spoiler-flagged
   https://x.com/wuwaguy/status/2132144630389223816 .
+
+## Leaks page: Beta_4.0.4 datamine note (2026-12-14)
+
+- encore.moe lists a Beta_4.0.4 build (ResVer 4.0.4, checked
+  December 14). The Beta_4.0.3 to Beta_4.0.4 diff touches only
+  Anna and Lucielle, no weapon changes, one Echo and seven terms
+  besides. Anna: fatal-blow save gains a minimum Blood Frenzy
+  threshold, Outro effect limited to first cast, Dodge Counter
+  renamed, S6 changes. Lucielle: healing cut, Moby Jr. caps
+  lowered, Resonance Skill Concerto Regen 10 to 12, still short
+  of the December 5 summary's 20, so page values stay on the
+  December 5 summary
+  https://encore.moe/diff?lang=en&firstGameVer=4.0.0&secondGameVer=4.0.0&firstVer=Beta_4.0.3&secondVer=Beta_4.0.4 .
+- Same push, routine upkeep: the three December 11 broadcast
+  codes (NEWFEDERATION, CHAPTEROFTHEYEAR, MECHREADY) expired
+  December 13 08:00 PT and moved from codes.json active to
+  codes-excluded.json expired; their December 11 news items got
+  expiry correction lines. WUTHERINGGIFT remains the only active
+  code.

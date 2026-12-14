@@ -1,9 +1,30 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-14T03:45:00+08:00",
+    "updatedAt": "2026-12-15T02:45:00+08:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-14-beta-404",
+      "kind": "leak",
+      "tag": "Datamined",
+      "publishedAt": "2026-12-14T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Version 4.0 beta database now shows Beta_4.0.4",
+      "body": "encore.moe now lists a Beta_4.0.4 build. The step from Beta_4.0.3 touches only Anna and Lucielle: Anna's save and S6 change, Lucielle's healing is cut and her Concerto Regen rises to 12. The leaks page keeps the December 5 values for now.",
+      "spoiler": true,
+      "sources": [
+        {
+          "name": "encore.moe",
+          "url": "https://encore.moe/diff?lang=en&firstGameVer=4.0.0&secondGameVer=4.0.0&firstVer=Beta_4.0.3&secondVer=Beta_4.0.4"
+        }
+      ],
+      "characters": [
+        "anna",
+        "lucielle"
+      ],
+      "link": "/leaks"
+    },
     {
       "id": "2026-12-13-amethyst-renders",
       "kind": "leak",
@@ -126,7 +147,8 @@
       "link": "/",
       "code": "NEWFEDERATION",
       "rewards": "100 Astrite, 3 Premium Resonance Potion, 2 Advanced Revival Inhaler",
-      "expiresAt": "2026-12-13T08:00:00-08:00"
+      "expiresAt": "2026-12-13T08:00:00-08:00",
+      "correction": "This code expired on December 13, 2026 at 8:00 AM PT."
     },
     {
       "id": "2026-12-11-code-chapteroftheyear",
@@ -150,7 +172,8 @@
       "link": "/",
       "code": "CHAPTEROFTHEYEAR",
       "rewards": "100 Astrite, 2 Premium Enclosure Tank III, 40,000 Shell Credit",
-      "expiresAt": "2026-12-13T08:00:00-08:00"
+      "expiresAt": "2026-12-13T08:00:00-08:00",
+      "correction": "This code expired on December 13, 2026 at 8:00 AM PT."
     },
     {
       "id": "2026-12-11-code-mechready",
@@ -174,7 +197,8 @@
       "link": "/",
       "code": "MECHREADY",
       "rewards": "100 Astrite, 20 Premium Tuner, 5 Advanced Sealed Tube",
-      "expiresAt": "2026-12-13T08:00:00-08:00"
+      "expiresAt": "2026-12-13T08:00:00-08:00",
+      "correction": "This code expired on December 13, 2026 at 8:00 AM PT."
     },
     {
       "id": "2026-12-10-tga-strider-trailer",

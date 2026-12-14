@@ -252,6 +252,11 @@ const REGION: GuideClaim[] = [
     text: "encore.moe lists a Beta_4.0.3 build (ResVer 4.0.3, checked December 10). Beta_4.0.2 is no longer selectable there, so the newest step cannot be isolated: the only diff on offer runs from Beta_4.0.0 to Beta_4.0.3. One value also conflicts: the encore.moe diff puts Lucielle's Resonance Skill Concerto Regen at 16 to 10, while the December 5 summary above recorded 10 to 20. The kit-change claims in the Anna and Lucielle sections keep the December 5 values until that conflict settles. Source: [encore.moe](https://encore.moe/?lang=en).",
   },
   {
+    tag: "Datamined",
+    lead: "The beta database moved to Beta_4.0.4.",
+    text: "encore.moe now lists a Beta_4.0.4 build (ResVer 4.0.4, checked December 14). This time the newest step can be isolated: the Beta_4.0.3 to Beta_4.0.4 diff touches only Anna and Lucielle, with no weapon changes, one Echo and seven terms besides. Anna's fatal-blow save gains a minimum resource threshold, one Outro effect is limited to its first cast, her Dodge Counter is renamed, and her S6 changes. Lucielle's healing numbers are cut, her Moby Jr. caps come down, and her Resonance Skill Concerto Regen rises from 10 to 12. That still does not match the December 5 summary's 20, so the kit-change claims in the Anna and Lucielle sections keep the December 5 values until the conflict settles. Source: [encore.moe diff](https://encore.moe/diff?lang=en&firstGameVer=4.0.0&secondGameVer=4.0.0&firstVer=Beta_4.0.3&secondVer=Beta_4.0.4).",
+  },
+  {
     tag: "Single leak",
     lead: "The beta client's size.",
     text: "A Seele installer screenshot (November 19) shows the game updating 3.8.1 to 4.0.0: the full pack downloads at 56.51 GiB and needs 67.81 GB of space. The aggregator post travelling with it says 68.81 GiB, so we print the screenshot's own figure here. The sizes exclude video files, hotfix patches and voice packs. For scale, the 3.0 pack was about 93 GB.",

@@ -14,6 +14,21 @@
   ],
   "expired": [
     {
+      "code": "NEWFEDERATION",
+      "expiredAt": "2026-12-13",
+      "notes": "Version 4.0 Preview Special Broadcast livestream code; expired Dec 13, 2026 08:00 PT"
+    },
+    {
+      "code": "CHAPTEROFTHEYEAR",
+      "expiredAt": "2026-12-13",
+      "notes": "Version 4.0 Preview Special Broadcast livestream code; expired Dec 13, 2026 08:00 PT"
+    },
+    {
+      "code": "MECHREADY",
+      "expiredAt": "2026-12-13",
+      "notes": "Version 4.0 Preview Special Broadcast livestream code; expired Dec 13, 2026 08:00 PT"
+    },
+    {
       "code": "TRAINOFSOULS",
       "expiredAt": "2026-11-08",
       "notes": "Version 3.8 livestream code"
