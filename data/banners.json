@@ -179,7 +179,7 @@
       ],
       "startsAt": "2026-10-22T10:00:00+08:00",
       "status": "active",
-      "timeNote": "Phase 2 4-star rate-ups per current aggregator consensus (Game8 banner page, Sportskeeda, FandomWire, GuruGamer \u2014 Oct 2026): Lumi, Danjin, Chixia. An earlier Game8 wiki snapshot listed Yangyang instead; corrected Oct 15, 2026. Still awaiting the in-game Convene notice for official confirmation.",
+      "timeNote": "Phase 2 4-star rate-ups per current aggregator consensus (Game8 banner page, Sportskeeda, FandomWire, GuruGamer \u2014 Oct 2026): Lumi, Danjin, Chixia. An earlier Game8 wiki snapshot listed Yangyang instead; corrected Oct 15, 2026.",
       "version": "3.7",
       "weapons": [
         {
@@ -271,11 +271,7 @@
       ],
       "startsAt": "2026-11-12T09:41:00+08:00",
       "status": "upcoming",
-      "timeNote": "Lineup, featured weapons and convene titles confirmed at the Nov 6, 2026 preview broadcast: Bloom of Yesterday's Dreamsoil (Lily), When the Runes Glitter (Sigrika), Wanderer Knows No Far and Near (Qiuyuan). Titles also confirmed in Kuro Games' 3.8 press release. Phase flip times remain estimates until the in-game Convene notice.",
-      "uncertainFields": [
-        "startsAt",
-        "endsAt"
-      ],
+      "timeNote": "Lineup, featured weapons and convene titles confirmed at the Nov 6, 2026 preview broadcast: Bloom of Yesterday's Dreamsoil (Lily), When the Runes Glitter (Sigrika), Wanderer Knows No Far and Near (Qiuyuan). Titles also confirmed in Kuro Games' 3.8 press release.",
       "version": "3.8",
       "weapons": [
         {
@@ -367,11 +363,7 @@
       ],
       "startsAt": "2026-12-03T10:00:00+08:00",
       "status": "upcoming",
-      "timeNote": "Lineup, featured weapons and convene titles confirmed at the Nov 6, 2026 preview broadcast: Voices on Azure Feathers (Yangyang: Xuanling), Blessings From Dewy Winds (Suisui), Thousand Futures Mirrored in Snow (Hiyuki). Titles also confirmed in Kuro Games' 3.8 press release. Phase dates and the 4-star lineup remain estimates until the in-game Convene notice.",
-      "uncertainFields": [
-        "startsAt",
-        "endsAt"
-      ],
+      "timeNote": "Lineup, featured weapons and convene titles confirmed at the Nov 6, 2026 preview broadcast: Voices on Azure Feathers (Yangyang: Xuanling), Blessings From Dewy Winds (Suisui), Thousand Futures Mirrored in Snow (Hiyuki). Titles also confirmed in Kuro Games' 3.8 press release.",
       "version": "3.8",
       "weapons": [
         {

@@ -57,7 +57,7 @@ export function versionTabs(current: VersionSpan, nextBlock: Next, previews: rea
     state: ended ? "past" : "live",
     top: ended ? "Ended" : "Live now",
     name: current.version,
-    left: !dated ? "Dates not in yet" : ended ? formatServerDay(current.endsAt) : `${relSpan(stop - now)} left`,
+    left: !dated ? "Dates not announced yet" : ended ? formatServerDay(current.endsAt) : `${relSpan(stop - now)} left`,
     fill: !dated ? 0 : ended ? 100 : Math.max(0, Math.min(100, ((now - start) / (stop - start)) * 100)),
   };
   if (!hasTab(next, previews)) return [live];
@@ -73,7 +73,7 @@ export function versionTabs(current: VersionSpan, nextBlock: Next, previews: rea
       state: out ? "live" : "soon",
       top: out ? "Out now" : `From ${formatServerDay(next.launchAt)}`,
       name: next.version,
-      left: out ? "Notes not in yet" : days === 0 ? "today" : days === 1 ? "in 1 day" : `in ${days} days`,
+      left: out ? "Notes not written yet" : days === 0 ? "today" : days === 1 ? "in 1 day" : `in ${days} days`,
       fill: out ? 100 : 0,
     },
   ];

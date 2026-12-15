@@ -11,7 +11,7 @@ import "./outfits-select.css";
 export const metadata: Metadata = pageMeta({
   path: "/outfits",
   title: "Wuthering Waves outfits and cosmetics catalog",
-  description: "Every outfit, accessory, weapon skin, bike skin and Echo skin in Wuthering Waves, with the official art, who it is for and how to get it.",
+  description: "The outfits, accessories, weapon skins, bike skins and Echo skins in Wuthering Waves, with the official art, who each is for and how to get it.",
 });
 
 const items = buildCatalog();
@@ -29,7 +29,7 @@ export default function OutfitsPage() {
         items={items}
         shelves={shelves}
         newest={newestVersion().toFixed(1)}
-        sub={`${outfitCount} outfits, then ${items.length - outfitCount} skins and bits.`}
+        sub={`${outfitCount} outfits, then ${items.length - outfitCount} skins, accessories and more.`}
         stamp={`Catalog verified ${formatServerDate(outfitsMeta.updatedAt)}. Art © Kuro Games. Where no official art exists anywhere, the tile says so instead of guessing.`}
       />
     </>

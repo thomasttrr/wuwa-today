@@ -74,7 +74,7 @@ export default function PhasePanel({
     timer =
       now < Date.parse(at)
         ? { label: "Starts in", when: `${formatServerWeekday(at)}, time not announced`, value: `${days} day${days === 1 ? "" : "s"}`, pct: null }
-        : { label: "Out since", when: formatServerWeekday(at), value: "Banners not in yet", pct: null };
+        : { label: "Out since", when: formatServerWeekday(at), value: "Banners not listed yet", pct: null };
   } else if (tab.state === "soon") {
     timer = { label: "Starts in", when: heroWhen(phase.startsAt), value: longSpan(Date.parse(phase.startsAt) - now), pct: null };
   } else if (tab.state === "live") {
@@ -84,7 +84,7 @@ export default function PhasePanel({
   }
   const pill = tab.leak ? "Not announced" : tab.state === "live" ? "Live" : tab.state === "past" ? "Ended" : "Next";
   const title = panelTitle(tab, rows?.title ?? null);
-  const showPickOne = !tab.leak && tab.state !== "past" && pickOne && now < Date.parse(pickOne.endsAt);
+  const showPickOne = !tab.leak && tab.state === "live" && pickOne && now < Date.parse(pickOne.endsAt);
 
   return (
     <>
@@ -107,7 +107,7 @@ export default function PhasePanel({
 
       {tab.leak ? (
         <>
-          <p className="bn-note">Kuro hasn’t announced the 4.0 banners. These lineups come from leaks, graded the same way as News.</p>
+          <p className="bn-note">Kuro confirmed Anna for Phase 1 on Dec 22 and Lucielle for Phase 2 on Jan 14 at the Dec 11 broadcast.</p>
           {V4_PHASES.map((p) => (
             <div key={p.short}>
               <div className="bn-sub-head">
@@ -217,7 +217,7 @@ export default function PhasePanel({
       {showPickOne && pickOne && (
         <div className="bn-pick">
           <h3>Pick-one banner, until {formatServerWeekday(pickOne.endsAt)}</h3>
-          <p>{pickOne.name} runs for the whole version. Choose one of these four as your rate-up, and change it any time.</p>
+          <p>{pickOne.name} runs for the whole of Version 3.8. Choose one of these four as your rate-up, and change it any time.</p>
           {pickOne.pool.map((p) => {
             const isOwned = !!p.slug && owned.has(p.slug);
             const ownsPartner = !!p.ifSlug && owned.has(p.ifSlug);

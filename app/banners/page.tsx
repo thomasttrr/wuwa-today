@@ -17,7 +17,7 @@ import "./banners-select.css";
 export const metadata: Metadata = pageMeta({
   path: "/banners",
   title: "Wuthering Waves banners and who to pull",
-  description: "Current Wuthering Waves banners with live countdowns: who is featured, who to pull for your account, and who is waiting longest for a rerun.",
+  description: "Current and announced Wuthering Waves banners with live countdowns: who is featured now, Anna and Lucielle in 4.0, who to pull, and the longest rerun waits.",
 });
 
 const data = RERUN_DATA;

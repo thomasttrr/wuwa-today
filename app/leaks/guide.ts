@@ -13,7 +13,7 @@ const ANNA: GuideClaim[] = [
   {
     tag: "Repeated leak",
     lead: "She opens Version 4.0",
-    text: "as the Phase 1 banner and the player's guide into the New Federation: every roadmap summary puts her first. Kuro has not announced the banner order; the slot itself rests on the leaks.",
+    text: "as the Phase 1 banner and the player's guide into the New Federation: every roadmap summary puts her first. Kuro confirmed the slot at the December 11 preview broadcast: Anna opens Phase 1 on December 22.",
   },
   {
     tag: "In-game lore",
@@ -47,7 +47,7 @@ const ANNA: GuideClaim[] = [
   },
   {
     tag: "Single leak",
-    lead: "Her Resonance Chain is out, S1 to S6.",
+    lead: "Her Resonance Chain names are out.",
     text: "Nanako's beta cards (November 28): Scarlet Verdict, New Moon Eclipsed, Full Moon Crowned, Beyond the Sun, Within the Shade, Flawed Justice, and May My Reverie Never End. Her fourth chain raises her ATK by 20%, and the chain runs through her Bloodthirst stacks and her two Resonance Modes: Tune Rupture and Tune Concord. Beta text; subject to change.",
   },
   {
@@ -101,7 +101,7 @@ const LUCIELLE: GuideClaim[] = [
   {
     tag: "Repeated leak",
     lead: "Cowboy styling, and an affectionate read",
-    text: ": that part of the description has been consistent since Seele's original 4.x character list. The ears are official now; the cowboy styling is still the leak.",
+    text: "That part of the description has been consistent since Seele's original 4.x character list. The ears are official now; the cowboy styling is still the leak.",
   },
   {
     tag: "Single leak",
@@ -111,7 +111,7 @@ const LUCIELLE: GuideClaim[] = [
   {
     tag: "Speculation",
     lead: "A Hsin + Suoming team link",
-    text: ": if she is an off-field sub-DPS, she would tighten that rotation rather than replace anyone in it.",
+    text: "If she is an off-field sub-DPS, she would tighten that rotation rather than replace anyone in it.",
   },
   {
     tag: "Single leak",
@@ -269,7 +269,7 @@ const REGION: GuideClaim[] = [
   {
     tag: "Repeated leak",
     lead: "The 4.0 banners, per Nanoka.",
-    text: "Phase 1: Anna, with Aemeath and Mornye rerunning; four-stars Chixia, Mortefi and Lumi. Phase 2: Lucielle, with Qingxiao and Denia rerunning; four-stars Aalto, Yangyang and Buling. One part is disputed in plain sight: an early version also slotted the Cyberpunk pair Lucy and Rebecca into Phase 1; a later version dropped them, and GameData Leaks (November 28) says the pair are “new roles, not collab roles return”, a line readers argue over. (A lone earlier post also tipped Qingxiao for a Phase 1 rerun, which would have been her first; Nanoka's chart puts her in Phase 2.) Kuro has announced none of this.",
+    text: "Phase 1: Anna, with Aemeath and Mornye rerunning; four-stars Chixia, Mortefi and Lumi. Phase 2: Lucielle, with Qingxiao and Denia rerunning; four-stars Aalto, Yangyang and Buling. One part was disputed in plain sight: an early version also slotted the Cyberpunk pair Lucy and Rebecca into Phase 1; a later version dropped them, and GameData Leaks (November 28) says the pair are “new roles, not collab roles return”, a line readers argue over. (A lone earlier post also tipped Qingxiao for a Phase 1 rerun, which would have been her first; Nanoka's chart puts her in Phase 2.) Kuro confirmed this order at the December 11 preview broadcast, and added the Cyberpunk pair, Lucy and Rebecca, rerunning for the whole version.",
   },
   {
     tag: "Speculation",
@@ -561,9 +561,9 @@ const CAST: GuideClaim[] = [
 const TIMELINE: GuideRow[] = [
   { lead: "Nov 17, 2026", text: "Kuro reveals 4.0: the trailer and all seven character drips land in one evening." },
   { lead: "Nov 28, 2026", text: "The 4.0 closed beta opens, and the datamine flood follows the same morning." },
-  { lead: "Dec 21, 2026", text: "Version 3.8 ends, the last patch of the 3.X arc." },
+  { lead: "Dec 21, 2026", text: "Version 3.8's last full day, the end of the 3.X arc." },
   { lead: "Dec 22, 2026", tag: "Launch", text: "Version 4.0 launches (UTC+8): the New Federation." },
-  { lead: "Mid-January 2027", text: "Phase 2, Lucielle's projected banner window." },
+  { lead: "Jan 14, 2027", text: "Phase 2 opens: Lucielle's banner, with Qingxiao and Denia rerunning." },
   { lead: "Early Feb 2027", text: "Version 4.1 on the 42-day cycle, Amethyst's rumored slot." },
 ];
 
@@ -654,7 +654,7 @@ const SOURCES: GuideRow[] = [
 
 export const guide: Guide = {
   title: "4.0+ leaks",
-  sub: "Everything leaked or rumored about Version 4.0 and later. Kuro revealed 4.0 and its seven-character cast on November 17; past that reveal it is all leak and rumor, so every claim here carries its evidence tag and names its source. Kuro's official side lives on the Version page.",
+  sub: "Everything leaked or rumored about Version 4.0 and later. Kuro revealed 4.0 and its seven-character cast on November 17 and confirmed the banner order at the December 11 preview broadcast; everything else here is leak and rumor, so every claim carries its evidence tag and names its source. Kuro's official side lives on the Version page.",
   facts: [
     { value: "Dec 22", text: "Version 4.0 opens the New Federation." },
     { value: "7", text: "Resonators Kuro revealed on November 17." },
@@ -666,7 +666,7 @@ export const guide: Guide = {
       id: "timeline",
       chip: "Timeline",
       title: "The timeline",
-      intro: "Dates from the official reveal are confirmed; the rest are estimates worked out from the game's 42-day version cycle.",
+      intro: "Dates from Kuro's reveal and the December 11 broadcast are confirmed; the rest are estimates worked out from the game's 42-day version cycle.",
       kind: "rows",
       rows: TIMELINE,
       note: "How the tags work: the bars beside each claim are its evidence strength. Datamined means seen in game data or model files. Repeated leak means several trackers agree. Single leak is one source so far. Speculation is community inference. In-game lore is checkable in the live game today, and Official means Kuro has published it: a trailer, a drip post, a notice.",
@@ -675,7 +675,7 @@ export const guide: Guide = {
       id: "anna",
       chip: "Anna",
       title: "Anna",
-      intro: "Officially revealed, and Phase 1 per the leaks. Kuro drip-marketed her on November 17 and 18; her leaked model renders sat here until her design became official, and what is left is what Kuro still has not said.",
+      intro: "Officially revealed, and confirmed for Phase 1 at the December 11 broadcast. Kuro drip-marketed her on November 17 and 18; her leaked model renders sat here until her design became official, and what is left is what Kuro still has not said.",
       kind: "claims",
       claims: withMedia(ANNA, "She opens Version 4.0", ANNA_ART),
     },
@@ -683,7 +683,7 @@ export const guide: Guide = {
       id: "lucille",
       chip: "Lucielle",
       title: "Lucielle",
-      intro: "Officially revealed on November 17, animal ears and all, with her Spectro Pistols kit announced on November 20. Her Phase 2 slot is still leak-grade.",
+      intro: "Officially revealed on November 17, animal ears and all, with her Spectro Pistols kit announced on November 20. Kuro confirmed her Phase 2 slot at the December 11 broadcast.",
       kind: "claims",
       claims: withMedia(LUCIELLE, "The name is settled", LUCIELLE_ART),
     },
@@ -715,7 +715,7 @@ export const guide: Guide = {
       id: "sources",
       chip: "Sources",
       title: "Sources and how this page is kept",
-      intro: "Last updated December 10, 2026. Overlapping claims from the beta are merged so every fact stays in one place.",
+      intro: "Last updated December 15, 2026. Overlapping claims from the beta are merged so every fact stays in one place.",
       kind: "rows",
       rows: SOURCES,
     },

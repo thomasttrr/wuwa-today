@@ -83,7 +83,7 @@ export default function LaunchChecklist() {
     lead: "On Steam? You need a reinstall",
     text: (
       <>
-        Steam&apos;s download method is being replaced by Kuro&apos;s Official Launcher. Uninstall the old package completely, install the new
+        Steam&apos;s download method was replaced by Kuro&apos;s Official Launcher. Uninstall the old package completely, install the new
         Official Launcher through Steam, then pick a resource tier (UHD, HD or SD) inside it. Your account and progress are not touched. The
         full install needs about {launch.steamStorageGb} GB free on PC, and Steam gets no pre-download for {launch.version}; that starts with
         Version 4.0.
@@ -98,8 +98,8 @@ export default function LaunchChecklist() {
         Launch checklist
       </h2>
       <p className="gd-intro">
-        The dates around the update itself: pre-download, downtime, and the one deadline that costs you {launch.compensation.split(" + ")[0]}{" "}
-        if you miss it. {launch.verifiedVia}
+        Still open from the {launch.version} launch: your compensation claim, worth {launch.compensation.split(" + ")[0]}{" "}
+        until Version 4.0 arrives, and the Steam reinstall. {launch.verifiedVia}
       </p>
       <div className="gd-rows">
         {rows.map((r) => (

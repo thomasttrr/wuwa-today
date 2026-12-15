@@ -103,7 +103,7 @@ export function affordTargets(
     const end = Date.parse(p.endsAt);
     if (Number.isFinite(end) && end > now) {
       const day = formatServerDay(p.endsAt);
-      out.push({ id: p.id, label: `End of ${p.label} (${day})`, shortDate: day, atMs: end, estimated: true });
+      out.push({ id: p.id, label: `End of ${p.id.split("-")[0]} ${p.label} (${day})`, shortDate: day, atMs: end, estimated: true });
     }
   }
   if (next?.launchAt && !phases.some((p) => p.id.startsWith(`${next.version}-`))) {
@@ -229,7 +229,7 @@ export function affordOutcome(plan: AffordPlan, extraAstrite: number, isProjecte
   const have = Math.floor(totalAstrite / per) + i.radiant + (weapon ? i.forging : 0);
   const estSuffix = isProjected ? " (estimated)" : "";
 
-  const note = `Worst case for ${i.copies === 1 ? "one copy" : `${i.copies} copies`}${weapon ? " and the signature weapon" : ""}: ${pullsWord(worstTotal)}. You ${isProjected ? "project" : "have"} ${fmt(have)}.`;
+  const note = `Worst case for ${i.copies === 1 ? "one copy" : `${i.copies} copies`}${weapon ? " and the signature weapon" : ""}: ${pullsWord(worstTotal)}. You ${isProjected ? "project" : "have"} ${pullsWord(have)}.`;
 
   let title: string;
   let sub: string | null = null;
@@ -252,7 +252,7 @@ export function affordOutcome(plan: AffordPlan, extraAstrite: number, isProjecte
       const spareRes = Math.max(0, i.radiant - result.lucky.resonatorPulls);
       const spareWpn = weapon ? Math.max(0, i.forging - result.lucky.weaponPulls) : 0;
       const spare = Math.floor(result.lucky.verdict.spareAstrite / per) + spareRes + spareWpn;
-      luckyLine = `Win every 50/50: ${pullsWord(luckyTotal)} at most (${spare ? `covered, ${fmt(spare)} to spare` : "covered"})`;
+      luckyLine = `Win every 50/50: ${pullsWord(luckyTotal)} at most (${spare ? `covered, ${pullsWord(spare)} to spare` : "covered"})`;
     } else if (result.lucky.verdict.kind === "short") {
       luckyLine = `Win every 50/50: ${pullsWord(luckyTotal)} at most (short by ${pullsWord(result.lucky.verdict.pulls)})`;
     }

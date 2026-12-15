@@ -17,7 +17,7 @@ export const guide: Guide = {
   facts: [
     { value: "120", text: "Astrite for first clears, 20 a stage." },
     { value: "27", text: "Union Level unlocks it, after the Four Chime Shaftpost." },
-    { value: "+100%", text: "damage from Electro Flare, its biggest weakness." },
+    { value: "+100%", text: "damage taken from Electro Flare, its biggest weakness." },
     { value: "5 min", text: "a try. At 4 minutes damage doubles both ways and healing stops." },
   ],
   sections: [
@@ -127,7 +127,7 @@ export const guide: Guide = {
           text: "Build your damage around any other element. Aero units in support slots are fine; it's the Aero damage itself that the resistance eats.",
         },
       ],
-      note: "Players are already clearing Stage VI with teams like Hiyuki (under three minutes) and even solo Chixia, so any well-built non-Aero team has enough damage. Proven teams will be added here as they settle.",
+      note: "Players are already clearing Stage VI with teams like Hiyuki (under three minutes) and even solo Chixia, so any well-built non-Aero team has enough damage.",
     },
     {
       id: "tips",
@@ -156,5 +156,5 @@ export const guide: Guide = {
     },
   ],
   sources:
-    "Sources: Kuro's official 3.8 posts (Nov 10, 2026), Game8 and the Wuthering Waves wiki, cross-checked Nov 13, 2026. That check settled the three gaps this page launched with: the Impeccable numbers, the per-stage rewards and the mid-fight heal, which is the Phase 2 trigger. See also [Version 3.8](/version) and [Teams](/teams).",
+    "Sources: Kuro's official 3.8 posts (Nov 10, 2026), Game8 and the Wuthering Waves wiki, cross-checked Nov 13, 2026. See also [Version 3.8](/version) and [Teams](/teams).",
 };

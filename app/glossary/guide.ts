@@ -25,5 +25,5 @@ export const guide: Guide = {
     kind: "rows" as const,
     rows: g.terms.map(([term, def]) => ({ id: `term-${termSlug(term)}`, lead: term, text: def })),
   })),
-  sources: "Written for this site. Each term links from the [Resonator pages](/characters) and the search.",
+  sources: "Written for this site. Terms are linked from the [Resonator pages](/characters) and the search.",
 };

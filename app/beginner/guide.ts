@@ -10,7 +10,7 @@ export const guide: Guide = {
   title: "Beginner guide",
   sub: "New to Solaris-3? Your free roster, the beginner banners, three starter teams and the mistakes that cost Astrite.",
   facts: [
-    { value: "6", text: "Resonators you can own without spending." },
+    { value: "5", text: "Resonators you can own without spending, plus Sanhua when her login event runs." },
     { value: "UL 45", text: "A free 5★ weapon, once per account." },
     { value: "80", text: "pulls at most to your Beginner's Choice 5★." },
     { value: "160", text: "pulls is the worst case for a limited 5★." },
@@ -22,7 +22,7 @@ export const guide: Guide = {
       aliases: ["roster"],
       chip: "First week",
       title: "Your free roster",
-      intro: "Every one of these is earnable without spending: a full team before you touch a banner.",
+      intro: "Five of these are earnable without spending, a full team before you touch a banner; Sanhua depends on her login event.",
       kind: "rows",
       rows: [
         {
@@ -63,7 +63,7 @@ export const guide: Guide = {
             { value: "UL 15", unit: "milestone", astrite: 400, rest: "Lustrous Tide ×5. Keep pushing the main story." },
             { value: "UL 25", unit: "milestone", astrite: 0, rest: "Lustrous Tide ×15, Crystal Solvent ×2. Hold the Solvent for now (see [Mistakes](/beginner#mistakes))." },
             { value: "UL 35", unit: "milestone", astrite: 0, rest: "Lustrous Tide ×15, Crystal Solvent ×4. Still too early to spend on refills." },
-            { value: "UL 45", unit: "Winter Brume", astrite: 1000, rest: "A 5★ weapon selector: a free 5★ weapon, once per account." },
+            { value: "UL 45", unit: "milestone", astrite: 1000, rest: "Winter Brume selector: a free 5★ weapon, once per account." },
           ],
         },
         {
@@ -275,7 +275,7 @@ export const guide: Guide = {
           text: "Echo quality is your main gear progression, and the Data Bank gates it: if you farm on a low SOL3 Phase, you won't see a 5★ Echo. Instead, level the Data Bank as it unlocks, and save Tuners and EXP for purple and gold Echoes.",
         },
       ],
-      note: "Back after a break? 3.8 made farming kinder. A Material Locator in the Guidebook and the Ascension Planner jumps you to the challenge that drops what you need; Blitz Mode restarts a cleared challenge as you claim it (a limited test, rolling out gradually); and Rover keeps one saved Echo set per element.",
+      note: "Back after a break? 3.8 made farming kinder. A Material Locator in the Guidebook and the Ascension Planner jump you to the challenge that drops what you need; Blitz Mode restarts a cleared challenge as you claim it (a limited test, rolling out gradually); and Rover keeps one saved Echo set per element.",
     },
   ],
   sources:

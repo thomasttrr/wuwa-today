@@ -9,7 +9,7 @@ import "../guide-select.css";
 export const metadata: Metadata = pageMeta({
   path: "/lahai-roi-blocks",
   title: "Lahai-Roi Blocks Turnabout guide (3.8)",
-  description: "How Lahai-Roi Blocks: Turnabout works in Wuthering Waves 3.8: score targets, the rotate feature, clearing Hard mode, and the 400 Astrite rewards.",
+  description: "How Lahai-Roi Blocks: Turnabout worked in Wuthering Waves 3.8: score targets, the rotate feature, Hard mode, and the 400 Astrite rewards.",
 });
 
 /* The guide template (components/guide/GuidePage.tsx) with the event's

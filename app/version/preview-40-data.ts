@@ -70,7 +70,7 @@ export const SEVEN: StripCard[] = [
     "Future & Falsehoods",
     "10:20 PM",
     "Official character card art of Lucielle: long blonde hair, animal ears, green eyes, red and black outfit with white fur trim",
-    "The animal ears are real: her official card settles the oldest argument in her leak file. Green eyes, and a red and black outfit trimmed with white fur.",
+    "The animal ears are real: her official card settles the oldest argument from the leaks. Green eyes, and a red and black outfit trimmed with white fur.",
     "Not visible on her card",
   ),
   card(

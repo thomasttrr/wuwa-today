@@ -9,8 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = ["", "/banners", "/version", "/news", "/events", "/characters", "/teams", "/leaks", "/calamity-effigy", "/endstate-matrix", "/tower-of-adversity", "/whimpering-wastes", "/solaris-endings", "/lahai-roi-blocks", "/beginner", "/echo-sets", "/outfits", "/glossary", "/graphics-settings"].map(
     (p) => ({
       url: `${BASE}${p}`,
-      lastModified: new Date(),
-      changeFrequency: "daily" as const,
       priority: p === "" ? 1 : 0.8,
     })
   );
@@ -20,8 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const characterPages = characters.map((c) => ({
     url: `${BASE}/characters/${c.slug}`,
-    lastModified: new Date(c.pull_verdict.published_at),
-    changeFrequency: "weekly" as const,
     priority: 0.7,
   }));
 

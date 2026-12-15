@@ -116,7 +116,7 @@ describe("after the version ends", () => {
   });
   it("says the leak tab's version is out once launch day passes", () => {
     const leak = bannerTabs(PHASES, NEXT, at("2026-12-23T12:00:00+08:00"))[2];
-    expect(leak).toMatchObject({ state: "live", top: "Out now", left: "Banners not in yet", fill: 100 });
+    expect(leak).toMatchObject({ state: "live", top: "Out now", left: "Banners not listed yet", fill: 100 });
   });
   it("says what's next when nothing is running and nothing is scheduled", () => {
     expect(idleLine(NEXT, AFTER)).toBe("Version 4.0 launches Tue Dec 22. Kuro hasn’t announced its banners yet.");

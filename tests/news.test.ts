@@ -214,8 +214,8 @@ describe("page copy", () => {
     expect(newsSummary(5, null, "3.8")).toBe("Everything since 3.8 began, newest first.");
   });
   it("says what an empty tab means", () => {
-    expect(newsEmptyText("code", "3.8", true)).toBe("No new codes since 3.8 began. Kuro’s standing code still works.");
-    expect(newsEmptyText("code", "3.8", false)).toBe("No new codes since 3.8 began.");
+    expect(newsEmptyText("code", "3.8", true)).toBe("No new working codes in 3.8. Kuro’s standing code still works.");
+    expect(newsEmptyText("code", "3.8", false)).toBe("No new working codes in 3.8.");
     expect(newsEmptyText("leak", "3.8", true)).toBe("Nothing in this tab since 3.8 began.");
   });
   it("says how far back the page goes", () => {

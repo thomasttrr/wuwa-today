@@ -4,7 +4,7 @@ import type { Cosmetic, Shelf, ShelfKey } from "./types";
 /** Shelf order and copy. Outfits first; the odd kinds share the last shelf. */
 export const SHELVES: Shelf[] = [
   { key: "outfits", title: "Outfits", blurb: "Full costume changes for Resonators, deluxe and signature.", shape: "wide" },
-  { key: "accessories", title: "Accessories", blurb: "Hats, ribbons and trinkets worn on top of any outfit.", shape: "square" },
+  { key: "accessories", title: "Accessories", blurb: "Hats, ribbons and trinkets made for one Resonator, worn on top of their outfit.", shape: "square" },
   { key: "weapons", title: "Weapon skins", blurb: "New looks for a Resonator's weapon. Stats stay the same.", shape: "square" },
   { key: "flight", title: "Gliders and wings", blurb: "Traversal cosmetics for gliding and flight.", shape: "square" },
   { key: "echoes", title: "Echo skins", blurb: "Alternate looks for the Echoes you summon in combat.", shape: "square", preview: 12 },

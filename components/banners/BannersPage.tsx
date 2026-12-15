@@ -133,10 +133,10 @@ function FeaturedStage({
             </div>
             <p className="bn-stage-name">{leadFive?.name ?? LEAD.name}</p>
             <p className="bn-stage-meta">
-              {leadFive ? `${leadFive.element}, ${leadFive.weapon}, leaked 4.0 Phase 1` : "Leaked 4.0 lineup"}
+              {leadFive ? `${leadFive.element}, ${leadFive.weapon}, 4.0 Phase 1` : "4.0 lineup"}
             </p>
             <div className="bn-stage-card">
-              <p className="bn-stage-note">Kuro hasn’t announced the 4.0 banners yet. Lineups come from leaks.</p>
+              <p className="bn-stage-note">Kuro confirmed Anna for Phase 1 on Dec 22 and Lucielle for Phase 2 on Jan 14 at the Dec 11 broadcast.</p>
               <Link href="/leaks" className="bn-stage-link bn-focus">
                 Read every 4.0 leak
               </Link>

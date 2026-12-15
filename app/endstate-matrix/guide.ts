@@ -93,7 +93,7 @@ export const guide: Guide = {
           ],
         },
       ],
-      note: `Phase and cycle tasks pay the Encrypted Data. Medals run alongside: Singularity medals from B at 12,000 points up to the Rainbow Crown at 58,000, and cycle medals for finishing 7 Challenge Tasks and for finishing them all. Kuro's 3.8 patch notes end the cycle on ${END_DAY} at 03:59. Unspent Data is wiped, the sigil and the projection can't be earned after, and no third cycle has been announced.`,
+      note: `Phase and cycle tasks pay the Encrypted Data. Medals run alongside: Singularity medals from B at 12,000 points up to the Rainbow Crown at 58,000, and cycle medals for finishing 7 Challenge Tasks and for finishing them all. Kuro's 3.8 patch notes end the cycle on ${END_DAY} at 03:59. Unspent Data is wiped, the sigil and the projection can't be earned after, and a third cycle is datamined for Version 4.0 but not yet announced by Kuro.`,
     },
     {
       id: "circuits",
@@ -209,11 +209,11 @@ export const guide: Guide = {
             team(["aemeath", "lynae", "mornye"], "Game8's pick for Tune Rupture."),
             team(["qingxiao", "denia", "mornye"]),
             team(["luuk-herssen", "denia", "mornye"]),
-            team(["lucy", "rebecca", "mornye"]),
+            team(["lucy", "rebecca", "mornye"], "Existing owners only this phase; their rerun starts December 22, after Phase IV ends."),
           ],
         },
       ],
-      note: "A recorded full clear backs the shape of these lists: 137,809 points across 9 teams in Round 3, with healers spread across them. It was Phase III's: Phrolova, Cantarella and Buling; Galbrena, Lupa and Shorekeeper; Hiyuki, Lucilla and Suisui; Luuk, Lynae and Verina; Jingran, Mortefi and Verina; Aemeath, Lynae and Mornye; Qingxiao, Denia and Mornye; Yangyang Xuanling, Chisa and Suisui; Hsin, Suoming and Shorekeeper. The shape still holds for Phase IV. [Watch the clear](https://www.youtube.com/watch?v=RIq__HS370k)",
+      note: "A recorded Phase III full clear (137,809 points, 9 teams, healers spread across them) used the same shape as these lists: Phrolova, Cantarella and Buling; Galbrena, Lupa and Shorekeeper; Hiyuki, Lucilla and Suisui; Luuk, Lynae and Verina; Jingran, Mortefi and Verina; Aemeath, Lynae and Mornye; Qingxiao, Denia and Mornye; Yangyang Xuanling, Chisa and Suisui; Hsin, Suoming and Shorekeeper. The shape still holds for Phase IV. [Watch the clear](https://www.youtube.com/watch?v=RIq__HS370k)",
     },
     {
       id: "bonuses",

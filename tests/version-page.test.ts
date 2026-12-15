@@ -26,7 +26,7 @@ describe("the version rail", () => {
   it("launch day, before the site moves to 4.0: 3.8 ended, 4.0 out now and open first", () => {
     const tabs = versionTabs(CURRENT, NEXT, ["4.0"], LAUNCHED);
     expect(tabs[0]).toMatchObject({ top: "Ended", left: "Dec 21", fill: 100 });
-    expect(tabs[1]).toMatchObject({ top: "Out now", left: "Notes not in yet", fill: 100 });
+    expect(tabs[1]).toMatchObject({ top: "Out now", left: "Notes not written yet", fill: 100 });
     expect(openingTab(tabs, "", LAUNCHED, NEXT)).toBe(1);
     expect(openingTab(tabs, "3-8", LAUNCHED, NEXT)).toBe(0);
   });
@@ -67,7 +67,7 @@ describe("the version rail", () => {
 
   it("with no phases for the live version, says the dates aren't in yet instead of NaN", () => {
     const [now, next] = versionTabs({ version: "3.8", startsAt: "", endsAt: "" }, NEXT, ["4.0"], DEC2);
-    expect(now).toMatchObject({ top: "Live now", left: "Dates not in yet", fill: 0 });
+    expect(now).toMatchObject({ top: "Live now", left: "Dates not announced yet", fill: 0 });
     expect(next).toMatchObject({ id: "4-0", left: "in 20 days" });
     expect(JSON.stringify(versionTabs({ version: "3.8", startsAt: "", endsAt: "" }, null, [], DEC2))).not.toMatch(/NaN/);
   });

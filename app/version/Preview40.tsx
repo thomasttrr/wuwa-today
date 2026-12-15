@@ -140,7 +140,7 @@ export default function Preview40() {
       <Sec
         id="gameplay"
         title="The gameplay reveal"
-        intro="Kuro's official gameplay reveal, November 20: the first footage of Anna and Lucielle in combat, and of the machine they will ride in."
+        intro="Kuro's official gameplay reveal, November 20: the first footage of Anna and Lucielle in combat, and of the Strider Mechsuit. The December 10 TGA trailer is below it."
       >
         <figure className="vr-video">
           <iframe
@@ -166,7 +166,7 @@ export default function Preview40() {
           rows={[
             {
               lead: "Anna and Lucielle, fighting",
-              text: "The video names them as Version 4.0's two new Resonators and shows both in combat for the first time. Anna sweeps a scythe-like weapon through fights; her Resonator Preview, posted the same evening, classes it as a Rectifier, and her attribute as Fusion. Lucielle fights with Pistols alongside a conjured Tacetite creature, a Glaucoros; her attribute is Spectro. Their banner order is still not stated anywhere official.",
+              text: "The video names them as Version 4.0's two new Resonators and shows both in combat for the first time. Anna sweeps a scythe-like weapon through fights; her Resonator Preview, posted the same evening, classes it as a Rectifier, and her attribute as Fusion. Lucielle fights with Pistols alongside a conjured Tacetite creature, a Glaucoros; her attribute is Spectro. Their banner order was confirmed at the December 11 preview broadcast.",
             },
             {
               lead: "The Strider Mechsuit",
@@ -195,13 +195,14 @@ export default function Preview40() {
             { lead: "Designs", text: "Every design above, exactly as shown on the cards" },
             { lead: "Anna and Lucielle kits", text: "Shown in full at the preview broadcast (Dec 11), with their material lists" },
             { lead: "Banner order", text: "Anna in Phase 1 from December 22, Lucielle in Phase 2 from January 14 (preview broadcast, Dec 11)" },
+            { lead: "Cyberpunk collab", text: "Lucy and Rebecca rerun for the whole of Version 4.0 from December 22 (preview broadcast, Dec 11)" },
+            { lead: "Events", text: "The 4.0 event slate was shown at the preview broadcast (Dec 11)" },
           ]}
         />
         <h3 className="gd-team-head">Not yet announced</h3>
         <Rows
           rows={[
             { lead: "The other five", text: "Elements, weapons and kits" },
-            { lead: "Events", text: "Events and login rewards" },
             { lead: "Glenn", text: "Who he is" },
           ]}
         />
@@ -224,7 +225,7 @@ export default function Preview40() {
               lead: "Dec 3",
               text: (
                 <>
-                  Version 3.8 Phase 2 opens: Xuanling, Suisui and Hiyuki return.{" "}
+                  Version 3.8 Phase 2 opened: Xuanling, Suisui and Hiyuki returned.{" "}
                   <Link href="/banners#phase-2" prefetch={false} className="gd-link">
                     Phase 2 on Banners
                   </Link>
@@ -242,8 +243,8 @@ export default function Preview40() {
         <p className="gd-note">
           Sources: Kuro&apos;s official @Wuthering_Waves posts of November 17 to 20, 2026 (the reveal trailer, the seven character cards,
           both playable drips, the pre-registration announcement, the official gameplay reveal and the Resonator Previews), with the
-          attribute and weapon announcements cross-checked against Game8&apos;s character pages of November 21. The broadcast date comes
-          from the Version 4.0 Preview Special Broadcast premiere page on Kuro&apos;s official YouTube channel. Art mirrored via the
+          attribute and weapon announcements cross-checked against Game8&apos;s character pages of November 21. The December 10 TGA trailer and the December 11 preview
+          broadcast (banner order, kits, collab rerun) are Kuro&apos;s official posts and video. Art mirrored via the
           wiki&apos;s uploads of the same official art and shown unedited.
         </p>
       </Sec>

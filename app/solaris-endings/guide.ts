@@ -192,7 +192,7 @@ export const guide: Guide = {
         { lead: "Wrong organization at the summer split (run 1)", text: "It closes the other companion's route for that run, and there's no way back in." },
         { lead: "Skipping the Mar 16 Shorekeeper line (run 2)", text: "No Piano Score locks you out of “The Real World” for the whole run." },
         { lead: "Dipping below 2,000,000 Badges", text: "One shopping trip in November can quietly cost you The Great Rover." },
-        { lead: "Leaving Buling and Popularity until December", text: "School Idol needs 50,000+ Popularity and the Dec 1 choice. December is too late to build either." },
+        { lead: "Leaving Buling and Popularity until December in-game", text: "School Idol needs 50,000+ Popularity and the Dec 1 in-game choice. December in-game is too late to build either." },
         { lead: "Overwriting your only save after an ending", text: "Without the Dec 2 save, every other ending costs another playthrough." },
         { lead: "Spreading stats evenly on run 1", text: "The 850 endings, and possibly the final evaluation, need stacked stats, not balance." },
       ],

@@ -85,7 +85,7 @@ function RotationEndedNote({ target }: { target: string }) {
   if (!now || now.getTime() < Date.parse(target)) return null;
   return (
     <p className="gd-note tm-ended" role="status">
-      This rotation has reset. The teams below are from the last one until the next data update.
+      This rotation has reset. The teams below are from the last one; the new rotation&apos;s picks are not in yet.
     </p>
   );
 }
@@ -263,7 +263,7 @@ export default function TeamsExplorer({ data, sub, foot }: { data: PackedTeamsMo
         ]
       : mode === "tower"
         ? [
-            { id: "tower", label: "This reset" },
+            { id: "tower", label: "Last reset" },
             ...model.tower.towers.map((tw) => ({ id: `tower-${tw.id}`, label: towerName(tw), count: n(tw.teams) })),
             { id: "keep-out", label: "Keep out" },
           ]
@@ -306,7 +306,7 @@ export default function TeamsExplorer({ data, sub, foot }: { data: PackedTeamsMo
       </>
     ) : mode === "tower" ? (
       <>
-        <Sec id="tower" title="Tower of Adversity" intro="Which teams to send up which tower this reset.">
+        <Sec id="tower" title="Tower of Adversity" intro="Which teams went up which tower last cycle.">
           <RotationEndedNote target={tower.nextReset} />
           <div className="gd-rows">
             <ResetRow target={tower.nextReset} zone="Hazard Zone" start={tower.resetStart} end={tower.resetEnd} />
@@ -346,7 +346,7 @@ export default function TeamsExplorer({ data, sub, foot }: { data: PackedTeamsMo
             {list(tw.teams)}
           </Sec>
         ))}
-        <Sec id="keep-out" title="Keep out this reset">
+        <Sec id="keep-out" title="Keep out last cycle">
           <div className="gd-rows">
             {tower.keepOut.map((k) => (
               <div key={k.element} className="gd-row">

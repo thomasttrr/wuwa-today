@@ -255,7 +255,7 @@ function Tags({ item, newest }: { item: Cosmetic; newest?: string }) {
     <span className="od-tags">
       {item.isNew && <span className="gd-tag od-new">{newest ? `New in ${newest}` : "New"}</span>}
       <span className="gd-tag">{item.kind}</span>
-      {item.versionShort && <span className="gd-tag">{item.versionShort}</span>}
+      {item.versionShort && !(item.isNew && newest === item.versionShort) && <span className="gd-tag">{item.versionShort}</span>}
     </span>
   );
 }
@@ -326,7 +326,7 @@ function QuickLook({ item, pos, total, onStep }: { item: Cosmetic; pos: number; 
         ) : (
           <b>{item.character}</b>
         )}
-        , version {item.version}.
+        {item.versionShort ? `, version ${item.versionShort}` : ""}.
       </p>
       <p className="od-ql-desc">{item.description}</p>
       <div className="sheet-rows">

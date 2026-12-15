@@ -99,7 +99,7 @@
     ],
     "uncertain_or_prerelease": false
   },
-  "game_version": "3.7",
+  "game_version": "3.8",
   "name": "Roccia",
   "profile": {
     "element": "Havoc",
@@ -215,7 +215,7 @@
   },
   "tier_badge": {
     "label": "Excellent",
-    "note": "Rated A overall on the current 3.7 lists — A as a Sub-DPS, and A in both Tower of Adversity and Whimpering Wastes. One 3.7 list places her in B.",
+    "note": "Rated A overall on the current lists — A as a Sub-DPS, and A in both Tower of Adversity and Whimpering Wastes. One 3.7 list places her in B.",
     "tier": "A",
     "uncertain_or_prerelease": false
   },

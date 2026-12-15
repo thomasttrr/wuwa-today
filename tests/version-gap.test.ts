@@ -35,7 +35,7 @@ describe("the hero card between versions", () => {
     expect(versionStatus(phases, next, at("2026-12-22T12:00:00+08:00"))).toMatchObject({
       tag: "Banner ended",
       timerLabel: "Version 4.0 is out",
-      count: "Banners not in yet",
+      count: "Banners not listed yet",
       target: null,
       pct: 100,
       link: { href: "/banners", text: "See the leaked lineup" },

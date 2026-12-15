@@ -33,7 +33,7 @@ export function buildCatalog(): Cosmetic[] {
       characterSlug: o.characterSlug && char ? o.characterSlug : null,
       kind: o.kind,
       version: o.version,
-      versionShort: versionNum(o.version) > 0 ? o.version : null,
+      versionShort: /^\d+\.\d+$/.test(o.version) ? o.version : null,
       isNew: versionNum(o.version) === newest,
       availability: o.availability,
       description: o.description,

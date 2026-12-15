@@ -215,7 +215,7 @@ export function versionStatus(
     when,
     target: null,
     pct: 100,
-    count: "Banners not in yet",
+    count: "Banners not listed yet",
     link: { href: "/banners", text: "See the leaked lineup" },
   };
 }

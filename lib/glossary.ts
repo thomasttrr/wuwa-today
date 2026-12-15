@@ -42,7 +42,7 @@ export const GLOSSARY: GlossaryGroup[] = [
       ["Heavy ATK DMG Bonus", "Extra damage for heavy attacks."],
       ["Resonance Skill DMG", "Extra damage for the character's skill attack."],
       ["Resonance Liberation DMG", "Extra damage for the character's biggest special attack."],
-      ["Negative Status", "A weakening effect that certain attacks stick on an enemy. Each element has its own (below). They also chew through a boss's Vibration Strength fast, which is why the Calamity Effigy fight rewards bringing them."],
+      ["Negative Status", "A weakening effect that certain attacks stick on an enemy. Four elements have one so far (below). They also chew through a boss's Vibration Strength fast, which is why the Calamity Effigy fight rewards bringing them."],
       ["Electro Flare", "Electro's Negative Status. Stacks up to 10 and weakens the enemy's attack power (up to −10%). Applied by Hsin, Electro Rover, and Buling."],
       ["Havoc Bane", "Havoc's Negative Status. Its stacks build up on their own; at full stacks it bursts for Havoc damage and spreads to nearby enemies. Yangyang: Xuanling's whole kit is built on it."],
       ["Glacio Chafe", "Glacio's Negative Status. Each stack deals Glacio damage and slows the enemy; at 10 stacks the target freezes solid. Applied by Suisui, Lucilla, and Hiyuki."],

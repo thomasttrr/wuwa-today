@@ -522,7 +522,7 @@
     "resetStart": "2026-11-09",
     "resetEnd": "2026-12-07",
     "nextReset": "2026-12-07T04:00:00-05:00",
-    "resetLine": "The Hazard Zone resets every 28 days \u2014 next reset Monday, December 7, 2026 at 4:00 AM server time (4:00 AM ET on the America server).",
+    "resetLine": "The Hazard Zone resets every 28 days. The cycle below ran November 9 to December 7, 2026, and reset on December 7 at 4:00 AM ET (America server reset); the current cycle is not in yet.",
     "notes": [
       "Bosses also resist their own element: a boss takes about a third less damage from its own element, every reset.",
       "A full clear needs at least 4 different teams \u2014 the game's Vigor system stops one team clearing everything, and no character can be spent twice."
@@ -790,7 +790,7 @@
     "resetStart": "2026-11-23",
     "resetEnd": "2026-12-21",
     "nextReset": "2026-12-21T04:00:00-05:00",
-    "resetLine": "Respawning Waters (Chasm stages 7\u201311 and Infinite Torrents) resets every 28 days \u2014 next reset Monday, December 21, 2026 at 4:00 AM server time (4:00 AM ET on the America server). Forbidden Waters (stages 1\u20136) never resets.",
+    "resetLine": "Respawning Waters (Chasm stages 7\u201311 and Infinite Torrents) resets every 28 days \u2014 next reset Monday, December 21, 2026 at 4:00 AM ET (America server reset). Forbidden Waters (stages 1\u20136) never resets.",
     "teamsLine": "Best teams below are for Infinite Torrents, split by half. 1st half starts with full Concerto Energy; 2nd half starts with full Resonance Energy.",
     "tokens": [
       {

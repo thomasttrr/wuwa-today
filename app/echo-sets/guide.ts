@@ -28,11 +28,11 @@ const echoIcon = (name: string) => ECHO_SETS.map((s) => iconOf(s, name)).find(Bo
 
 export const guide: Guide = {
   title: "Echo sets",
-  sub: "The five Sonata sets worth farming in 3.8: what each one does, who wears it and where it drops.",
+  sub: "The five Sonata sets worth farming right now: what each one does, who wears it and where it drops.",
   facts: [
-    { value: "5", text: "sets: the three newest and the two the Dec 3 reruns use." },
+    { value: "5", text: "sets: the three newest and the two the current Phase 2 reruns use." },
     { value: "3", text: "weekly claims of Suhsin, the 4-cost both Electro sets want." },
-    { value: "90", text: "free echoes a day from the Tacet Discord Nest." },
+    { value: "90", text: "free echoes a day at most from the Tacet Discord Nest." },
     { value: "Dec 14", text: "Chord Cleansing doubles Tacet Field drops for a week." },
   ],
   sections: [
@@ -41,14 +41,14 @@ export const guide: Guide = {
       chip: "Five sets",
       title: "The five sets",
       intro:
-        "The short version: farm Heart of Sworn Vigil for Hsin or Suoming, Flash of Electric Reflection for the Electro Rover sub-DPS slot in the same teams, and Flower of Tinged Yearning if you pull Lily. All three live in the Simulacrum Nexus of Mengzhou, unlocked through Main Quest Chapter IV Act IV, “Simulacrum of the Heart.” Pulling on December 3 instead? Song of Feathered Trace is the farm for Yangyang: Xuanling and Suisui, and Wishes of Quiet Snowfall is Hiyuki's.",
+        "The short version: farm Heart of Sworn Vigil for Hsin or Suoming, Flash of Electric Reflection for the Electro Rover sub-DPS slot in the same teams, and Flower of Tinged Yearning if you pulled Lily. All three live in the Simulacrum Nexus of Mengzhou, unlocked through Main Quest Chapter IV Act IV, “Simulacrum of the Heart.” Pulling on the current Phase 2 banners? Song of Feathered Trace is the farm for Yangyang: Xuanling and Suisui, and Wishes of Quiet Snowfall is Hiyuki's.",
       kind: "sets",
       sets: ECHO_SETS.map(card),
     },
     {
       id: "new-echoes",
       chip: "New echoes",
-      title: "The new echoes",
+      title: "The 3.7 echoes",
       intro: "3.7 added five new echoes plus a weekly-boss Reminiscence. Only the main-slot effects matter for builds; the rest are set pieces.",
       kind: "rows",
       rows: [
@@ -128,7 +128,7 @@ export const guide: Guide = {
         {
           lead: "Chord Cleansing, Dec 14–21",
           tag: "Event",
-          text: "The recurring event doubles Tacet Field echo drops and echo leveling materials for a week. You get three double claims a day at the usual 60 Waveplates each. Claims refresh at the 04:00 server reset and do not carry over, so spend all three every day. Unlock is Union Level 19. Aim them at the field for the set you are building: it is the cheapest window of the patch to finish both Electro sets and Flower.",
+          text: "The recurring event doubles Tacet Field echo drops and echo leveling materials for a week. You get three double claims a day at the usual 60 Waveplates each. Claims refresh at the 04:00 server reset and do not carry over, so spend all three every day; the event ends at 03:59 server time on Dec 21, making Dec 20 the last full day of claims. Unlock is Union Level 19. Aim them at the field for the set you are building: it is the cheapest window of the patch to finish both Electro sets and Flower.",
         },
       ],
       note: "Echoes roll their Sonata from the set list above when they drop, so a member echo found in the overworld can land on either of its two Sonatas. Tacet Fields are how you aim at one set.",

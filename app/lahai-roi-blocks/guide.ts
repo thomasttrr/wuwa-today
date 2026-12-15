@@ -1,5 +1,4 @@
-import { eventById, statusFromDates } from "@/lib/data";
-import { formatServerDay } from "@/lib/dates";
+import { eventById } from "@/lib/data";
 import type { Guide } from "@/lib/guide";
 
 /* The Lahai-Roi Blocks guide's content, drawn by components/guide/GuidePage.
@@ -7,12 +6,10 @@ import type { Guide } from "@/lib/guide";
    Game8's guide and Kuro's 3.8 notice on Nov 13, 2026. */
 
 const EVENT = eventById("lahai-roi-blocks-turnabout");
-const OPENS = formatServerDay(EVENT.startsAt); // "Nov 19"
-const OPENED = statusFromDates(EVENT) === "upcoming" ? `opens ${OPENS}` : `opened ${OPENS}`;
 
 export const guide: Guide = {
   title: "Lahai-Roi Blocks",
-  sub: `Startorch Academy's block puzzle is back as ${EVENT.name}, and this time the pieces rotate.`,
+  sub: `Startorch Academy's block puzzle returned as ${EVENT.name}, and this time the pieces rotate. The event has ended; this page is kept for reference.`,
   quest: { id: "lahai-roi-blocks-turnabout", period: "event" },
   facts: [
     { value: "400", text: "Astrite, the headline reward. Clear Hard on every stage." },
@@ -94,18 +91,18 @@ export const guide: Guide = {
     },
     {
       id: "unknowns",
-      chip: "To confirm",
-      title: "Still to confirm",
-      intro: "Two details rest on one source each.",
+      chip: "Unconfirmed",
+      title: "Unconfirmed details",
+      intro: "Two details rested on one source each while the event ran.",
       kind: "rows",
       rows: [
         {
           lead: "The one-time reset",
-          text: "Only Game8's event guide mentions the reset of your moves after your first clog.",
+          text: "Only Game8's event guide mentions a one-time move reset after your first jam.",
         },
         {
           lead: "Rotation",
-          text: `Kuro's 3.8 notice confirms it, but Game8's guide hadn't added it when this page was checked on Nov 13. The event ${OPENED}, and this page hasn't been rechecked against the live event yet.`,
+          text: "Kuro's 3.8 notice confirms rotation; Game8's guide hadn't added it when this page was checked on Nov 13.",
         },
       ],
     },

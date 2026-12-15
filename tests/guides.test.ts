@@ -157,7 +157,7 @@ describe("the Echo sets guide", () => {
   });
   it("follows the sets with the new echoes and the farming plan", () => {
     expect(echoSets.sections.map((s) => s.id)).toEqual(["sets", "new-echoes", "farming"]);
-    expect(echoSets.sections.map((s) => s.title)).toEqual(["The five sets", "The new echoes", "The farming plan"]);
+    expect(echoSets.sections.map((s) => s.title)).toEqual(["The five sets", "The 3.7 echoes", "The farming plan"]);
   });
   it("counts set faces among the guide's faces", () => {
     expect(guideFaceSlugs(echoSets)).toEqual(expect.arrayContaining(["hsin", "suoming", "hiyuki"]));
@@ -276,7 +276,7 @@ describe("the Graphics settings guide", () => {
 
 describe("the Lahai-Roi Blocks guide", () => {
   it("has its four chips", () => {
-    expect(chips(lahai)).toEqual(["How it plays", "Tips", "Rewards", "To confirm"]);
+    expect(chips(lahai)).toEqual(["How it plays", "Tips", "Rewards", "Unconfirmed"]);
   });
 
   it("walks a stage in its four steps, in order", () => {

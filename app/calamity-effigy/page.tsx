@@ -9,7 +9,7 @@ import "../guide-select.css";
 export const metadata: Metadata = pageMeta({
   path: "/calamity-effigy",
   title: "Calamity Effigy guide: unlock, rewards, teams",
-  description: "The Calamity Effigy hologram fight in Wuthering Waves 3.8: unlock, the Forged Might and Impeccable mechanism, all six difficulties, rewards, and teams.",
+  description: "The Calamity Effigy hologram fight in Wuthering Waves: unlock, the Forged Might and Impeccable mechanism, all six difficulties, rewards, and teams.",
 });
 
 /* The guide template (components/guide/GuidePage.tsx) with the fight's

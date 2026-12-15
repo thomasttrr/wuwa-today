@@ -82,7 +82,7 @@ export function bannerTabs(
     tabs.push(
       now < launch
         ? { id: "leak", name: next.version, state: "soon", leak: true, top: `From ${formatServerDay(next.launchAt)}`, left: `in ${days} day${days === 1 ? "" : "s"}`, fill: 0 }
-        : { id: "leak", name: next.version, state: "live", leak: true, top: "Out now", left: "Banners not in yet", fill: 100 },
+        : { id: "leak", name: next.version, state: "live", leak: true, top: "Out now", left: "Banners not listed yet", fill: 100 },
     );
   }
   return tabs;

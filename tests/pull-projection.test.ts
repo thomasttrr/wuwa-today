@@ -33,7 +33,7 @@ describe("pull-projection", () => {
   it("lists Right now, un-ended phases, and announced next launch", () => {
     const targets = affordTargets(PHASES, NEXT, NOW);
     expect(targets.map((t) => t.id)).toEqual(["now", "3.8-phase-2", "next-launch"]);
-    expect(targets[1].label).toBe("End of Phase 2 (Dec 21)");
+    expect(targets[1].label).toBe("End of 3.8 Phase 2 (Dec 21)");
     expect(targets[2].label).toBe("4.0 launch (Dec 22)");
   });
 

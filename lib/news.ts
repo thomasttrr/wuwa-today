@@ -207,7 +207,7 @@ export function newsSummary(newCount: number, seen: NewsSeen | null, version: st
 
 /** What an empty tab says. */
 export function newsEmptyText(tab: NewsTab, version: string, hasStandingCode: boolean): string {
-  if (tab === "code") return `No new codes since ${version} began.${hasStandingCode ? " Kuro’s standing code still works." : ""}`;
+  if (tab === "code") return `No new working codes in ${version}.${hasStandingCode ? " Kuro’s standing code still works." : ""}`;
   return `Nothing in this tab since ${version} began.`;
 }
 
@@ -272,8 +272,8 @@ export function newsCodeLine(
   const since = startedAt ? Date.parse(startedAt) : NaN;
   const added = live.addedAt ? Date.parse(live.addedAt) : NaN;
   if (added >= since) return `New code: ${live.code}`;
-  return `No new codes since ${version} began. ${live.code} still works.`;
+  return `No new working codes in ${version}. ${live.code} still works.`;
 }
 
 /** The how-to-read line under the desktop index. */
-export const NEWS_HOW_TO = "More bars, surer story: five is Kuro or the game files, one is a guess. Spoilers stay covered.";
+export const NEWS_HOW_TO = "More bars means stronger evidence: five bars is Kuro or the game files, one bar is a guess. Spoilers stay covered.";

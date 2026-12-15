@@ -11,7 +11,7 @@ import "./teams-select.css";
 export const metadata: Metadata = pageMeta({
   path: "/teams",
   title: "Best Wuthering Waves teams and comps",
-  description: "Wuthering Waves team comps: the best teams overall, this reset's Tower and Whimpering Wastes picks, and F2P and budget teams, with how each trio works.",
+  description: "Wuthering Waves team comps: the best teams overall, Tower of Adversity and Whimpering Wastes picks, and F2P and budget teams, with how each trio works.",
 });
 
 export default function TeamsPage() {
@@ -32,7 +32,7 @@ export default function TeamsPage() {
             <span className="gd-lead">
               <b>Tower of Adversity</b>
             </span>
-            <p>The original endgame: the current Hazard Zone cycle, the effects on each tower, the 800-Astrite reward and the best teams.</p>
+            <p>The original endgame: the Hazard Zone cycle, the effects on each tower, the 800-Astrite reward and the best teams.</p>
           </Link>
           <Link href="/whimpering-wastes" prefetch={false} className="gd-row tm-row-link">
             <span className="gd-lead">

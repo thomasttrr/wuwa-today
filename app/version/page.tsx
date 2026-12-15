@@ -41,8 +41,8 @@ import "./version-select.css";
 
 export const metadata: Metadata = pageMeta({
   path: "/version",
-  title: `Wuthering Waves ${bannerMeta.version}: events, codes, what's new`,
-  description: `Everything in Wuthering Waves Version ${bannerMeta.version}: the new Resonator, what changed, every event, the preview codes and the new cosmetics, on one page.`,
+  title: `Wuthering Waves ${bannerMeta.version} and 4.0: what's new`,
+  description: `Version ${bannerMeta.version} live now and Version 4.0 launching December 22: Anna, Lucielle, the Cyberpunk collab rerun, every event and what changed, on one page.`,
 });
 
 /* The live version's data (and which sections it draws) is assembled at
@@ -161,7 +161,7 @@ function Live() {
               <b>Banners</b>
             </span>
             <p>
-              Both {V} phases with live countdowns, who to pull for your account, and who is waiting longest for a rerun.
+              Both {V} phases, the live countdown, who to pull for your account, and who is waiting longest for a rerun.
             </p>
           </Link>
         </div>

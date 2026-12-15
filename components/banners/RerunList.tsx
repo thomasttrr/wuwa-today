@@ -59,7 +59,7 @@ export default function RerunList({
   return (
     <section id="reruns" className="bn-sec" aria-labelledby="bn-wait">
       <h2 id="bn-wait">Waiting for a rerun</h2>
-      <p className="bn-sec-sub">Every limited 5★, by phases since their last banner. A phase is about three weeks.</p>
+      <p className="bn-sec-sub">Every limited 5★ except collabs, by phases since their last banner. A phase is about three weeks. Lucy and Rebecca return December 22 for the whole of Version 4.0.</p>
       {(onNow || pickOneLive) && (
         <p className="bn-wait-line">
           <b>On a banner now:</b> {onNow && `${onNow}.`}

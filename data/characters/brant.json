@@ -101,7 +101,7 @@
     ],
     "uncertain_or_prerelease": false
   },
-  "game_version": "3.7",
+  "game_version": "3.8",
   "name": "Brant",
   "profile": {
     "element": "Fusion",
@@ -254,7 +254,7 @@
   },
   "tier_badge": {
     "label": "Strong",
-    "note": "Rated A overall on the current lists (S as Sub-DPS and in Tower of Adversity); another current 3.7 list also places him in A.",
+    "note": "Rated A overall on the current lists (S as Sub-DPS and in Tower of Adversity); another current list also places him in A.",
     "tier": "A",
     "uncertain_or_prerelease": false
   },

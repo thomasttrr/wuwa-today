@@ -8,8 +8,8 @@ import "../guide-select.css";
 
 export const metadata: Metadata = pageMeta({
   path: "/echo-sets",
-  title: "Echo sets guide: 3.8 Sonata Effects",
-  description: "Wuthering Waves 3.8 Sonata Effects: Sworn Vigil, Electric Reflection, Tinged Yearning and more, with set bonuses, member echoes, farming spots and users.",
+  title: "Echo sets guide: Sonata Effects worth farming",
+  description: "Wuthering Waves Sonata Effects: Sworn Vigil, Electric Reflection, Tinged Yearning and more, with set bonuses, member echoes, farming spots and users.",
 });
 
 /* The guide template (components/guide/GuidePage.tsx) with the content from

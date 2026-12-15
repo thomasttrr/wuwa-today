@@ -1764,3 +1764,17 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   Gemberry78, watermarked, via the WuWa News aggregator
   (December 15). Written claim only, sheet not hosted
   https://t.me/waves_wuthering/14048 .
+- Site-wide copy cleanup (December 15, 2026, Tom's order):
+  three read-only audits (character JSONs, guides/pages/
+  components/lib, top-level data) for out-of-date, wrong and
+  poorly worded reader copy; fixes applied same day. Facts
+  relied on: December 11 broadcast banner order and collab
+  rerun; Static Mist Outro ATK 10% R1 to 20% R5 and the
+  Union Level 45 Winter Brume selector (already reflected
+  in Lily's note; Chisa's Lustrous Razor wording corrected
+  to name the selector); Lupa S+ per data/tier-list.json;
+  Tragicomedy is Roccia's signature per roccia.json; team
+  member elements per each character's own profile.
+  Held for Tom: pull-plans rewrite, source-credit sweep in
+  outfits/character copy, Tower Season 43 sync (second
+  source), 4.0 events build, collab presentation.

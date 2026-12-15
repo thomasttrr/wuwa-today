@@ -72,7 +72,7 @@ describe("the code line", () => {
     expect(newsCodeLine([standing, { code: "NEW40", expiresAt: null, addedAt: "2026-12-01" }], now, "2026-11-12T10:00:00+08:00", "3.8")).toBe("New code: NEW40");
   });
   it("says there's none new, and which code still works", () => {
-    expect(newsCodeLine([standing], now, "2026-11-12T10:00:00+08:00", "3.8")).toBe("No new codes since 3.8 began. WUTHERINGGIFT still works.");
+    expect(newsCodeLine([standing], now, "2026-11-12T10:00:00+08:00", "3.8")).toBe("No new working codes in 3.8. WUTHERINGGIFT still works.");
   });
   it("says so when nothing works", () => {
     expect(newsCodeLine([], now, null, "3.8")).toBe("No working codes right now.");
@@ -120,7 +120,7 @@ describe("the left half's markup", () => {
     const week = head.slice(head.indexOf("nw-week"));
     expect(week).toMatch(/4 stories/);
     expect(week.match(/class="ev-bars"/g)).toHaveLength(3);
-    expect(week).toContain("No new codes since 3.8 began. WUTHERINGGIFT still works.");
+    expect(week).toContain("No new working codes in 3.8. WUTHERINGGIFT still works.");
   });
 
   it("leaves the lead story out when there's no Official item", () => {
