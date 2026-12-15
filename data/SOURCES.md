@@ -1752,3 +1752,15 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   codes-excluded.json expired; their December 11 news items got
   expiry correction lines. WUTHERINGGIFT remains the only active
   code.
+
+## Leaks page: enemy Def/Res UI and Amethyst turnaround (2026-12-15)
+
+- Enemy defense tiers and resistance icons: in-game images via
+  FS on r/WutheringWavesLeaks (December 14, flaired Reliable),
+  new UI under the enemy HP bar, data attributed in comments to
+  Rabby datamining, tiers read as 1 to 3
+  https://www.reddit.com/r/WutheringWavesLeaks/comments/1yl6hkd/40_new_enemies_def_res_ui_via_fs/ .
+- Amethyst four-view full-body turnaround sheet: Team
+  Gemberry78, watermarked, via the WuWa News aggregator
+  (December 15). Written claim only, sheet not hosted
+  https://t.me/waves_wuthering/14048 .

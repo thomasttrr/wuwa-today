@@ -1,9 +1,45 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-15T02:45:00+08:00",
+    "updatedAt": "2026-12-15T22:55:00+08:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-15-amethyst-turnaround",
+      "kind": "leak",
+      "tag": "Datamined",
+      "publishedAt": "2026-12-15T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Amethyst full-body turnaround sheet surfaces",
+      "body": "A watermarked Team Gemberry78 sheet shows Amethyst's full-body model from four sides, after the December 13 renders. Recorded on the leaks page; the sheet is not hosted.",
+      "spoiler": true,
+      "sources": [
+        {
+          "name": "WuWa News aggregator",
+          "url": "https://t.me/waves_wuthering/14048"
+        }
+      ],
+      "characters": [],
+      "link": "/leaks"
+    },
+    {
+      "id": "2026-12-15-enemy-def-res-ui",
+      "kind": "leak",
+      "tag": "Datamined",
+      "publishedAt": "2026-12-15T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Enemy defense tiers and resistance icons surface",
+      "body": "In-game images via FS show a new enemy UI under the HP bar in Version 4.0: a defense tier icon and an elemental resistance icon. The data is attributed to Rabby datamining. Recorded on the leaks page; images not hosted.",
+      "spoiler": true,
+      "sources": [
+        {
+          "name": "r/WutheringWavesLeaks",
+          "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1yl6hkd/40_new_enemies_def_res_ui_via_fs/"
+        }
+      ],
+      "characters": [],
+      "link": "/leaks"
+    },
     {
       "id": "2026-12-14-beta-404",
       "kind": "leak",

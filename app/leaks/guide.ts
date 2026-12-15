@@ -257,6 +257,11 @@ const REGION: GuideClaim[] = [
     text: "encore.moe now lists a Beta_4.0.4 build (ResVer 4.0.4, checked December 14). This time the newest step can be isolated: the Beta_4.0.3 to Beta_4.0.4 diff touches only Anna and Lucielle, with no weapon changes, one Echo and seven terms besides. Anna's fatal-blow save gains a minimum resource threshold, one Outro effect is limited to its first cast, her Dodge Counter is renamed, and her S6 changes. Lucielle's healing numbers are cut, her Moby Jr. caps come down, and her Resonance Skill Concerto Regen rises from 10 to 12. That still does not match the December 5 summary's 20, so the kit-change claims in the Anna and Lucielle sections keep the December 5 values until the conflict settles. Source: [encore.moe diff](https://encore.moe/diff?lang=en&firstGameVer=4.0.0&secondGameVer=4.0.0&firstVer=Beta_4.0.3&secondVer=Beta_4.0.4).",
   },
   {
+    tag: "Datamined",
+    lead: "Enemies gain defense tiers and resistance icons.",
+    text: "In-game images posted December 14 (FS, via the leaks subreddit, flaired Reliable) show a new enemy UI under the HP bar: a defense tier icon and an elemental resistance icon, on a large red and white mech boss. Comments attribute the underlying data to Rabby datamining and read the tiers as 1 to 3. If it ships, enemy bulk and elemental resistance become readable at a glance instead of hidden. The images are not hosted here. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yl6hkd/40_new_enemies_def_res_ui_via_fs/).",
+  },
+  {
     tag: "Single leak",
     lead: "The beta client's size.",
     text: "A Seele installer screenshot (November 19) shows the game updating 3.8.1 to 4.0.0: the full pack downloads at 56.51 GiB and needs 67.81 GB of space. The aggregator post travelling with it says 68.81 GiB, so we print the screenshot's own figure here. The sizes exclude video files, hotfix patches and voice packs. For scale, the 3.0 pack was about 93 GB.",
@@ -501,6 +506,12 @@ const CAST: GuideClaim[] = [
     tag: "Single leak",
     lead: "Amethyst comforts Rover, per Tieba talk.",
     text: "A December 13 post (WuWa Timeline, @wuwaguy, relaying Tieba conversations) claims Amethyst comforts Rover in the story, possibly with a head-pat. One forum thread through one reshare account; nothing datamined backs it. Source: [@wuwaguy on X](https://x.com/wuwaguy/status/2132144630389223816).",
+    when: "4.1?",
+  },
+  {
+    tag: "Datamined",
+    lead: "Amethyst's full model, four views.",
+    text: "A December 15 sheet from Team Gemberry78, watermarked, shows Amethyst's full-body model from the back, front and both sides: very long pale silver-blue hair past her hips, a short layered white dress, wide translucent bell sleeves and long trailing panels. Unlike the December 13 renders, this one carries the team's watermark, the same mark as their earlier model sheets. The sheet is not hosted here. Source: [WuWa News aggregator](https://t.me/waves_wuthering/14048).",
     when: "4.1?",
   },
   {
