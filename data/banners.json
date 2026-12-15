@@ -12,7 +12,7 @@
     "revealAt": "2026-11-17T22:05:00-05:00",
     "revealLabel": "Nov 17",
     "launchLabel": "Dec 22, 2026",
-    "launchAt": "2026-12-22T00:00:00+08:00"
+    "launchAt": "2026-12-22T11:00:00+08:00"
   },
   "banners": [
     {
@@ -452,11 +452,10 @@
         "https://www.u7buy.com/blog/wuwa-4-0-banners/",
         "https://gachafans.com/wuwa/news/version-4-0-preview-broadcast-recap-codes"
       ],
-      "startsAt": "2026-12-22T10:00:00+08:00",
+      "startsAt": "2026-12-22T11:00:00+08:00",
       "status": "upcoming",
-      "timeNote": "Lineup, featured weapons and convene titles confirmed at the Dec 11, 2026 preview broadcast: Night Drowned in Crimson (Anna), Take Flight in Spring (Aemeath), Distant May the Starlights Be (Mornye). Phase flip times remain estimates until the in-game Convene notice.",
+      "timeNote": "Lineup, featured weapons and convene titles confirmed at the Dec 11, 2026 preview broadcast: Night Drowned in Crimson (Anna), Take Flight in Spring (Aemeath), Distant May the Starlights Be (Mornye). Maintenance ends December 22 at 11:00 (UTC+8) per Kuro's December 15 notice; the phase end remains an estimate until the in-game Convene notice.",
       "uncertainFields": [
-        "startsAt",
         "endsAt"
       ],
       "version": "4.0",

@@ -1778,3 +1778,14 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   Held for Tom: pull-plans rewrite, source-credit sweep in
   outfits/character copy, Tower Season 43 sync (second
   source), 4.0 events build, collab presentation.
+- Version 4.0 maintenance notice (Kuro, December 15, 2026):
+  pre-download December 20 10:00 (UTC+8), maintenance
+  December 22 04:00-11:00 (UTC+8), compensation Astrite
+  x300 + Crystal Solvent x2 for accounts with a character
+  and Mail unlocked before maintenance, claimable until
+  the next version. Package sizes PC 31 GB (56 GB free),
+  Android/iOS 20 GB (22 GB free). Relayed by EarlyGG,
+  Gwisted, Kaption and Timesaver, December 15. Applied:
+  news item, /version road-to-launch rows, 4.0 Phase 1
+  startsAt and nextVersion launchAt set to maintenance end
+  (11:00 UTC+8), startsAt no longer an estimate.

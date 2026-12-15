@@ -1,9 +1,31 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-15T12:45:00-05:00",
+    "updatedAt": "2026-12-15T18:45:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-15-v40-maintenance-notice",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-12-15T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Version 4.0 maintenance and pre-download times are out",
+      "body": "Kuro's notice: pre-download opens December 20 at 10:00 (UTC+8), maintenance runs December 22, 04:00 to 11:00 (UTC+8), and eligible accounts get Astrite x300 plus Crystal Solvent x2 by mail. Create a character and unlock Mail before maintenance to qualify.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "EarlyGG",
+          "url": "https://earlygg.com/news/wuthering-waves-4-0-update-maintenance-banners-events"
+        },
+        {
+          "name": "Gwisted",
+          "url": "https://gwisted.com/news/wuthering-waves-version-4-0-homebound-into-twilight-scars-and-all-maintenance-scheduled-da052c63526c4fbca3067c40cf977304"
+        }
+      ],
+      "characters": [],
+      "link": "/version"
+    },
     {
       "id": "2026-12-15-amethyst-turnaround",
       "kind": "leak",

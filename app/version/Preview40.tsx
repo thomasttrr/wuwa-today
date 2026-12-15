@@ -236,8 +236,9 @@ export default function Preview40() {
               lead: "Dec 11",
               text: "The Version 4.0 Preview Special Broadcast aired at 19:00 (UTC+8): the confirmed banner order, the full Anna and Lucielle kits, and the stream redeem codes.",
             },
+            { lead: "Dec 20", text: "Version 4.0 pre-download opens at 10:00 (UTC+8). PC needs 56 GB free for the 31 GB package; Android and iOS need 22 GB free for 20 GB." },
             { lead: "Dec 21", text: "Version 3.8 ends, the last day of the 3.x arc." },
-            { lead: "Dec 22", text: <strong>Version 4.0 launches. Embers of the Everbright opens the New Federation.</strong> },
+            { lead: "Dec 22", text: <strong>Maintenance 04:00 to 11:00 (UTC+8), then Version 4.0 launches. Embers of the Everbright opens the New Federation.</strong> },
           ]}
         />
         <p className="gd-note">
