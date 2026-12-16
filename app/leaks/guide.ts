@@ -168,6 +168,11 @@ const LUCIELLE: GuideClaim[] = [
     lead: "Her banner splash art, fullscreen and uncropped.",
     text: "Fullscreen stills of Lucielle's banner splash art surfaced on December 12 (u/NathLWX, Reddit): the same art as the animated banner clip, converted from the game's Spine files, but uncropped and with a transparent background, showing the full sign-frame and extended ribbons. The stills are not hosted here. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yjmc10/anna_and_lucielle_fullscreen_splash_art/).",
   },
+  {
+    tag: "Speculation",
+    lead: "A fan-made model download circulates on Patreon.",
+    text: "A downloadable Lucielle model by kallenz sits behind a paywall on Patreon (about December 5), with no claim of extraction from the beta client, so it reads as fan-made. Recorded here, never hosted: model files are not hosted on this site. Source: [Patreon post](https://patreon.com/kallenz/posts/model-wuthering-177374612).",
+  },
 ];
 
 const REGION: GuideClaim[] = [
@@ -715,7 +720,7 @@ export const guide: Guide = {
       id: "sources",
       chip: "Sources",
       title: "Sources and how this page is kept",
-      intro: "Last updated December 15, 2026. Overlapping claims from the beta are merged so every fact stays in one place.",
+      intro: "Last updated December 16, 2026. Overlapping claims from the beta are merged so every fact stays in one place.",
       kind: "rows",
       rows: SOURCES,
     },

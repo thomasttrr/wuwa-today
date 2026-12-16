@@ -1789,3 +1789,9 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   news item, /version road-to-launch rows, 4.0 Phase 1
   startsAt and nextVersion launchAt set to maintenance end
   (11:00 UTC+8), startsAt no longer an estimate.
+- Lucielle fan-made model download (kallenz, Patreon,
+  about December 5, 2026): zip behind a paywall, no
+  extraction claim, graded fan-made. Approved by Tom
+  December 16. Published as one Speculation claim in
+  Lucielle's /leaks section plus a news item; no file
+  hosted or downloaded, post-page link only.

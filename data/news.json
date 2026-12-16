@@ -1,9 +1,29 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-15T18:45:00-05:00",
+    "updatedAt": "2026-12-16T13:50:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-16-lucielle-fan-model",
+      "kind": "leak",
+      "tag": "Speculation",
+      "publishedAt": "2026-12-16T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "A fan-made Lucielle model download circulates",
+      "body": "A downloadable Lucielle model by kallenz sits behind a paywall on Patreon, with no claim of extraction from the beta client, so it reads as fan-made. Recorded on the leaks page, never hosted here.",
+      "spoiler": true,
+      "sources": [
+        {
+          "name": "Patreon",
+          "url": "https://patreon.com/kallenz/posts/model-wuthering-177374612"
+        }
+      ],
+      "characters": [
+        "lucielle"
+      ],
+      "link": "/leaks"
+    },
     {
       "id": "2026-12-15-v40-maintenance-notice",
       "kind": "notice",
