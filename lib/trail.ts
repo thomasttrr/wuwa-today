@@ -2,6 +2,7 @@
    so Back returns to where you were (and how far down) instead of guessing a
    parent page. A dock tab starts a fresh trail. Client-safe. */
 import { DOCK } from "./nav";
+import { isSafeSitePath } from "./url";
 
 export const TRAIL_KEY = "wuwa-today-trail";
 
@@ -19,10 +20,8 @@ function isEntry(x: unknown): x is TrailEntry {
   if (!x || typeof x !== "object") return false;
   const e = x as Record<string, unknown>;
   return (
-    typeof e.href === "string" &&
     // Same-site paths only: a tampered trail can't send Back off the site.
-    e.href.startsWith("/") &&
-    !e.href.startsWith("//") &&
+    isSafeSitePath(e.href) &&
     typeof e.label === "string" &&
     typeof e.scrollY === "number" &&
     Number.isFinite(e.scrollY)

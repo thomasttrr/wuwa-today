@@ -42,17 +42,20 @@ export function weeklyBossNeed(where: string, qty: string): number | null {
   return Number.isFinite(n) && n > 0 ? Math.floor(n) : null;
 }
 
+const UNSAFE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
 export function parseFarming(raw: string | null): FarmingState {
   if (!raw) return EMPTY_FARMING;
   try {
     const v = JSON.parse(raw) as Record<string, unknown>;
-    if (!v || typeof v !== "object") return EMPTY_FARMING;
+    if (!v || typeof v !== "object" || Array.isArray(v)) return EMPTY_FARMING;
     const pinned = Array.isArray(v.pinned)
-      ? [...new Set(v.pinned.filter((x): x is string => typeof x === "string" && x.length > 0))].slice(0, MAX_PINNED)
+      ? [...new Set(v.pinned.filter((x): x is string => typeof x === "string" && x.length > 0 && !UNSAFE_KEYS.has(x)))].slice(0, MAX_PINNED)
       : [];
     const done: Record<string, string[]> = {};
-    if (v.done && typeof v.done === "object") {
+    if (v.done && typeof v.done === "object" && !Array.isArray(v.done)) {
       for (const [slug, arr] of Object.entries(v.done as Record<string, unknown>)) {
+        if (UNSAFE_KEYS.has(slug)) continue;
         if (Array.isArray(arr)) {
           const clean = [...new Set(arr.filter((x): x is string => typeof x === "string" && x.length > 0))];
           if (clean.length > 0) done[slug] = clean;
@@ -60,8 +63,9 @@ export function parseFarming(raw: string | null): FarmingState {
       }
     }
     const weeklyHave: Record<string, number> = {};
-    if (v.weeklyHave && typeof v.weeklyHave === "object") {
+    if (v.weeklyHave && typeof v.weeklyHave === "object" && !Array.isArray(v.weeklyHave)) {
       for (const [slug, count] of Object.entries(v.weeklyHave as Record<string, unknown>)) {
+        if (UNSAFE_KEYS.has(slug)) continue;
         if (typeof count === "number" && Number.isFinite(count) && count >= 0) {
           weeklyHave[slug] = Math.floor(count);
         }

@@ -153,6 +153,9 @@ describe("splitLinks", () => {
 
   it("keeps a link to anywhere else as its plain label", () => {
     expect(splitLinks("[bad](javascript:alert(1))")).toEqual([{ text: "bad" }]);
+    expect(splitLinks("[bad](http://example.com)")).toEqual([{ text: "bad" }]);
+    expect(splitLinks("[bad](//evil.example)")).toEqual([{ text: "bad" }]);
+    expect(splitLinks("[bad](/\\evil.example)")).toEqual([{ text: "bad" }]);
   });
 
   it("leaves stray brackets alone", () => {

@@ -1,6 +1,7 @@
 /* data/rigs.json (written by `npm run rigs`) and what the pages get from it (lib/rigs.ts). */
 import { createHash } from "node:crypto";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
 import rendersData from "@/data/renders.json";
 import rigsData from "@/data/rigs.json";
@@ -74,12 +75,24 @@ describe("data/rigs.json", () => {
   });
 
   it("names every file by its content, so the host can let phones keep it for a year", () => {
-    // vercel.json caches /rigs/ as immutable: a changed rig must arrive under a new name.
-    for (const dir of fs.readdirSync("public/rigs"))
-      for (const name of fs.readdirSync(`public/rigs/${dir}`)) expect(name).toMatch(/^[a-z-]+\.[0-9a-f]{10}(-\d+)?\.(json|atlas|webp|png)$/);
+    // vercel.json caches content-hashed rig assets as immutable without matching arbitrary unhashed 404 paths.
     const vercel = JSON.parse(fs.readFileSync("vercel.json", "utf8"));
-    const rule = vercel.headers.find((h: { source: string }) => h.source === "/rigs/(.*)");
-    expect(rule?.headers).toContainEqual({ key: "Cache-Control", value: "public, max-age=31536000, immutable" });
+    const rule = vercel.headers.find((h: { source: string }) => h.source.startsWith("/rigs/"));
+    expect(rule?.source).toBeTruthy();
+    expect(rule.source).not.toBe("/rigs/(.*)");
+    expect(rule.headers).toContainEqual({ key: "Cache-Control", value: "public, max-age=31536000, immutable" });
+
+    const require = createRequire(import.meta.url);
+    const { pathToRegexp } = require("next/dist/compiled/path-to-regexp") as { pathToRegexp: (p: string) => RegExp };
+    const matcher = pathToRegexp(rule.source);
+    for (const dir of fs.readdirSync("public/rigs")) {
+      for (const name of fs.readdirSync(`public/rigs/${dir}`)) {
+        expect(name).toMatch(/^[a-z-]+\.[0-9a-f]{10}(-\d+)?\.(json|atlas|webp|png)$/);
+        expect(matcher.test(`/rigs/${dir}/${name}`), `/rigs/${dir}/${name}`).toBe(true);
+      }
+    }
+    expect(matcher.test("/rigs/hsin/hsin.json")).toBe(false);
+    expect(matcher.test("/rigs/hsin/nonexistent")).toBe(false);
   });
 
   it("leaves no stray files in public/rigs", () => {

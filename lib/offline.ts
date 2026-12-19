@@ -3,14 +3,15 @@
    pure pieces the pages use. Client-safe: no lib/data.ts import. */
 
 import { pageName } from "./nav";
+import { isSafeSitePath } from "./url";
 
 /** The service worker's caches. public/sw.js names the same four
     (tests/offline-sw.test.ts checks); bump the version in both to start
     every phone afresh. */
-export const SHELL_CACHE = "shell-v1";
-export const PAGES_CACHE = "pages-v1";
-export const ASSETS_CACHE = "assets-v1";
-export const IMAGES_CACHE = "images-v1";
+export const SHELL_CACHE = "shell-v2";
+export const PAGES_CACHE = "pages-v2";
+export const ASSETS_CACHE = "assets-v2";
+export const IMAGES_CACHE = "images-v2";
 
 const titleCase = (slug: string) =>
   slug
@@ -31,7 +32,7 @@ export function savedPageList(urls: readonly string[], version: string): { href:
     } catch {
       continue;
     }
-    if (href === "/offline" || seen.has(href)) continue;
+    if (!isSafeSitePath(href) || href === "/offline" || seen.has(href)) continue;
     seen.add(href);
     const res = /^\/characters\/([^/]+)$/.exec(href);
     const label = pageName(href, version) ?? (res ? titleCase(res[1]) : titleCase(href.split("/").filter(Boolean).pop() ?? ""));

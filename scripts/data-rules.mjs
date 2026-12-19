@@ -20,12 +20,27 @@ export const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:
 export const isDate = (s) => typeof s === "string" && ISO.test(s) && !Number.isNaN(Date.parse(s));
 export const notDate = (s) => (typeof s === "string" && /^\d{4}-\d{2}-\d{2}/.test(s) && !ISO.test(s) ? `${s} (needs a UTC offset, e.g. +08:00)` : s);
 
-/** True for an absolute http(s) URL that `new URL()` accepts. */
-export const isHttpUrl = (s) => {
+const SAME_ORIGIN_BASE = "https://wuwa-today.vercel.app";
+
+/** True for an absolute https:// URL that `new URL()` accepts. */
+export const isHttpsUrl = (s) => {
   if (typeof s !== "string") return false;
   try {
-    const u = new URL(s);
-    return u.protocol === "https:" || u.protocol === "http:";
+    return new URL(s).protocol === "https:";
+  } catch {
+    return false;
+  }
+};
+
+/** Alias retained for callers/tests: external data URLs must use https://. */
+export const isHttpUrl = isHttpsUrl;
+
+/** True for a same-site path starting with a single "/" (rejecting "//", "/\\", or cross-origin tricks). */
+export const isSafeSitePath = (s) => {
+  if (typeof s !== "string" || !s.startsWith("/") || s.startsWith("//") || s.startsWith("/\\")) return false;
+  if (/[\r\n]/.test(s)) return false;
+  try {
+    return new URL(s, SAME_ORIGIN_BASE).origin === SAME_ORIGIN_BASE;
   } catch {
     return false;
   }
@@ -76,14 +91,14 @@ export function checkNews(file, r, ctx = {}) {
       else if (v.length > max) r.err(w, `${field} is ${v.length} characters, ${max} at most`);
     }
     if (!Array.isArray(n.sources) || n.sources.length === 0) r.err(w, "needs at least one source");
-    else for (const s of n.sources) if (!s?.name || !isHttpUrl(s.url)) r.err(w, `each source needs a name and an http(s) url: ${s?.url}`);
+    else for (const s of n.sources) if (!s?.name || !isHttpsUrl(s.url)) r.err(w, `each source needs a name and an https url: ${s?.url}`);
     if (n.kind === "code") {
       if (!n.code) r.err(w, "code items need the code");
       if (!n.rewards) r.err(w, "code items need the rewards");
       if (!("expiresAt" in n) || (n.expiresAt !== null && !isDate(n.expiresAt))) r.err(w, "code items need expiresAt (a date with an offset, or null)");
     }
     if (n.link !== undefined) {
-      if (typeof n.link !== "string" || !n.link.startsWith("/")) r.err(w, `link must be a path on this site: ${n.link}`);
+      if (!isSafeSitePath(n.link)) r.err(w, `link must be a path on this site: ${n.link}`);
       else if (ctx.appRoutes && !ctx.appRoutes.has(n.link.split(/[?#]/)[0])) r.err(w, `link points at a page that doesn't exist: ${n.link}`);
     }
   }
@@ -103,8 +118,8 @@ export function checkBanners(file, ctx, r) {
     if (isDate(b.startsAt) && isDate(b.endsAt) && Date.parse(b.endsAt) <= Date.parse(b.startsAt)) r.err(w, "endsAt is not after startsAt");
     if (!Array.isArray(b.characters) || b.characters.length === 0) r.err(w, "no characters");
     if (b.image && !ctx.publicFile(b.image)) r.err(w, `image not found in public/: ${b.image}`);
-    // /banners prints each source's host name; a malformed URL would fail the build there.
-    for (const s of b.sources ?? []) if (!isHttpUrl(s)) r.err(w, `source is not an http(s) URL: ${s}`);
+    // /banners prints each source's host name; a malformed or non-https URL would fail the build there.
+    for (const s of b.sources ?? []) if (!isHttpsUrl(s)) r.err(w, `source is not an https URL: ${s}`);
   }
   checkBannerOverlaps(file.banners ?? [], r);
   for (const h of file.history ?? []) if (h.id) bannerIds.add(h.id);
@@ -166,7 +181,10 @@ export function checkEvents(file, ctx, r) {
     if (!isDate(e.startsAt)) r.err(w, `startsAt is not a date: ${notDate(e.startsAt)}`);
     if (e.endsAt !== null && e.endsAt !== undefined && !isDate(e.endsAt)) r.err(w, `endsAt is not a date: ${notDate(e.endsAt)}`);
     if (isDate(e.startsAt) && isDate(e.endsAt) && Date.parse(e.endsAt) <= Date.parse(e.startsAt)) r.err(w, "endsAt is not after startsAt");
-    if (e.href && e.href.startsWith("/") && !ctx.appRoutes.has(e.href.split(/[?#]/)[0])) r.err(w, `href points at a page that doesn't exist: ${e.href}`);
+    if (e.href !== undefined) {
+      if (!isSafeSitePath(e.href)) r.err(w, `href must be a path on this site: ${e.href}`);
+      else if (!ctx.appRoutes.has(e.href.split(/[?#]/)[0])) r.err(w, `href points at a page that doesn't exist: ${e.href}`);
+    }
     if (typeof e.hrefLabel === "string" && e.hrefLabel.includes("→")) r.err(w, "hrefLabel has an arrow; the link says where it goes without one");
     if ("astrite" in e && e.astrite !== null && !(Number.isInteger(e.astrite) && e.astrite >= 0)) {
       r.err(w, `astrite must be a whole number of Astrite or null, got ${e.astrite}`);
@@ -276,6 +294,12 @@ export function checkCharacters(files, ctx, r) {
     for (const rw of b.ranked_weapons ?? []) if (rw.icon && !ctx.publicFile(rw.icon)) r.err(w, `weapon icon not found in public/: ${rw.icon}`);
     if (!preRelease && (!Array.isArray(b.echo_sets) || b.echo_sets.length === 0)) r.err(w, "build.echo_sets is empty");
 
+    for (const s of c.sources ?? []) {
+      const fUrl = s?.file;
+      if (typeof fUrl === "string" && /^[a-z][a-z0-9+.-]*:/i.test(fUrl) && !isHttpsUrl(fUrl)) {
+        r.err(w, `source URL must use https: ${fUrl}`);
+      }
+    }
     for (const t of c.teams ?? []) {
       for (const m of t.members ?? []) {
         if (m.slug && !slugs.has(m.slug)) r.warn(w, `team "${t.name}" member slug "${m.slug}" has no character file`);
@@ -337,7 +361,8 @@ export function checkPrydwenTiers(file, knownTiers, r) {
 // ---------- codes ----------
 const isKuroUrl = (s) => {
   try {
-    return /(^|\.)kurogames\.com$/i.test(new URL(s).hostname);
+    const u = new URL(s);
+    return u.protocol === "https:" && /(^|\.)kurogames\.com$/i.test(u.hostname);
   } catch {
     return false;
   }
@@ -351,7 +376,7 @@ export function checkCodes(codes, dead, r, now = Date.now()) {
     if (c.expiresAt !== null && c.expiresAt !== undefined && !isDate(c.expiresAt)) r.err(w, `expiresAt is not a date: ${notDate(c.expiresAt)}`);
     // The two-source rule, enforced: an active code needs at least two
     // independent verifiedBy URLs, or one official Kuro Games URL.
-    const sources = (Array.isArray(c.verifiedBy) ? c.verifiedBy : []).filter(isHttpUrl);
+    const sources = (Array.isArray(c.verifiedBy) ? c.verifiedBy : []).filter(isHttpsUrl);
     if (!sources.some(isKuroUrl) && sources.length < 2)
       r.err(w, "active codes need at least 2 verifiedBy sources, or 1 official Kuro source (two-source rule)");
   }
@@ -435,8 +460,8 @@ export function checkConveneRules(file, r) {
   const f = "convene-rules.json";
   const meta = file?._meta ?? {};
   const sources = Array.isArray(meta.sources) ? meta.sources : [];
-  if (sources.filter(isHttpUrl).length < 2) r.err(f, "_meta.sources needs at least two http(s) URLs (two-source rule)");
-  for (const s of sources) if (!isHttpUrl(s)) r.err(f, `_meta.sources has a bad URL: ${s}`);
+  if (sources.filter(isHttpsUrl).length < 2) r.err(f, "_meta.sources needs at least two https URLs (two-source rule)");
+  for (const s of sources) if (!isHttpsUrl(s)) r.err(f, `_meta.sources has a bad URL: ${s}`);
   if (!DAY.test(meta.checked ?? "") || Number.isNaN(Date.parse(meta.checked))) r.err(f, `_meta.checked must be a YYYY-MM-DD date, got ${meta.checked}`);
   const posInt = (v) => Number.isInteger(v) && v > 0;
   if (!posInt(file?.astritePerPull)) r.err(f, `astritePerPull must be a positive whole number, got ${file?.astritePerPull}`);
@@ -477,4 +502,24 @@ export function checkReruns(file, r) {
     if (e.pickOne !== undefined && !versions.includes(e.pickOne)) r.err(f, `${name}: pickOne ${e.pickOne} is not in versions`);
   }
   if (!Array.isArray(file?.excluded)) r.err(f, "excluded must be a list of names");
+}
+
+// ---------- outfits: Showroom cosmetics catalog ----------
+const OUTFIT_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+export function checkOutfits(file, ctx, r) {
+  const ids = new Set();
+  for (const o of file?.items ?? []) {
+    const w = `outfits.json ${o?.id ?? o?.name ?? "(no id)"}`;
+    if (!o?.id) r.err(w, "missing id");
+    else if (ids.has(o.id)) r.err(w, "duplicate id");
+    else if (!OUTFIT_ID.test(o.id)) r.err(w, `id must be lowercase words joined by hyphens: ${o.id}`);
+    if (o?.id) ids.add(o.id);
+    if (o?.image) {
+      if (!isSafeSitePath(o.image)) r.err(w, `image must be a path in public/: ${o.image}`);
+      else if (ctx?.publicFile && !ctx.publicFile(o.image)) r.err(w, `image not found in public/: ${o.image}`);
+    }
+    for (const s of o?.sources ?? []) {
+      if (!isHttpsUrl(s)) r.err(w, `source is not an https URL: ${s}`);
+    }
+  }
 }

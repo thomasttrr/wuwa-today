@@ -44,6 +44,7 @@ import {
   checkEventByIdCalls,
   checkEvents,
   checkNews,
+  checkOutfits,
   checkPrydwenTiers,
   checkRedirects,
   checkRenders,
@@ -97,6 +98,7 @@ export async function collect(root = DEFAULT_ROOT) {
   const eventIds = checkEvents(readJson("data/events.json"), { publicFile, appRoutes }, r);
   checkEventByIdCalls(appSources, eventIds, r);
   checkNews(readJson("data/news.json"), r, { appRoutes });
+  checkOutfits(readJson("data/outfits.json"), { publicFile }, r);
 
   const charFiles = fs
     .readdirSync(rel("data/characters"))

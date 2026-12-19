@@ -36,7 +36,16 @@ describe("parseTrail", () => {
     expect(parseTrail(null)).toEqual([]);
     expect(parseTrail('{"href":"/a"}')).toEqual([]);
     expect(
-      parseTrail(JSON.stringify([{ href: "/a", label: "A", scrollY: 1 }, { href: 5, label: "B", scrollY: 0 }, null, { href: "https://evil.example", label: "X", scrollY: 0 }])),
+      parseTrail(
+        JSON.stringify([
+          { href: "/a", label: "A", scrollY: 1 },
+          { href: 5, label: "B", scrollY: 0 },
+          null,
+          { href: "https://evil.example", label: "X", scrollY: 0 },
+          { href: "//evil.example", label: "Y", scrollY: 0 },
+          { href: "/\\evil.example", label: "Z", scrollY: 0 },
+        ]),
+      ),
     ).toEqual([{ href: "/a", label: "A", scrollY: 1 }]);
   });
 });

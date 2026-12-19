@@ -23,6 +23,11 @@ describe("savedPageList", () => {
       { href: "/news", label: "News" },
     ]);
   });
+
+  it("drops unsafe or protocol-relative paths", () => {
+    const urls = [origin + "/news", origin + "//evil.example", origin + "/\\evil.example", "not a url"];
+    expect(savedPageList(urls, "3.8")).toEqual([{ href: "/news", label: "News" }]);
+  });
 });
 
 describe("offlineStripText", () => {

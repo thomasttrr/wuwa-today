@@ -8,6 +8,7 @@ import {
   checkEventByIdCalls,
   checkEvents,
   checkNews,
+  checkOutfits,
   checkPrydwenTiers,
   checkRedirects,
   checkRenders,
@@ -17,6 +18,8 @@ import {
   createReport,
   isDate,
   isHttpUrl,
+  isHttpsUrl,
+  isSafeSitePath,
   notDate,
 } from "../scripts/data-rules.mjs";
 import { collect } from "../scripts/check-data.mjs";
@@ -45,11 +48,25 @@ describe("dates", () => {
     expect(notDate("2026-12-03T03:59:00")).toMatch(/needs a UTC offset/);
     expect(notDate("soon")).toBe("soon");
   });
-  it("isHttpUrl rejects junk and non-web schemes", () => {
+  it("isHttpsUrl / isHttpUrl rejects non-https schemes and junk", () => {
+    expect(isHttpsUrl("https://www.youtube.com/watch?v=1")).toBe(true);
     expect(isHttpUrl("https://www.youtube.com/watch?v=1")).toBe(true);
-    expect(isHttpUrl("youtube.com/watch")).toBe(false);
-    expect(isHttpUrl("javascript:alert(1)")).toBe(false);
-    expect(isHttpUrl(undefined)).toBe(false);
+    expect(isHttpsUrl("http://example.com/a")).toBe(false);
+    expect(isHttpsUrl("youtube.com/watch")).toBe(false);
+    expect(isHttpsUrl("javascript:alert(1)")).toBe(false);
+    expect(isHttpsUrl("data:text/html,hi")).toBe(false);
+    expect(isHttpsUrl("ftp://example.com/file")).toBe(false);
+    expect(isHttpsUrl(undefined)).toBe(false);
+  });
+
+  it("isSafeSitePath allows single-slash site paths and rejects scheme or protocol-relative URLs", () => {
+    expect(isSafeSitePath("/")).toBe(true);
+    expect(isSafeSitePath("/banners#phase-2")).toBe(true);
+    expect(isSafeSitePath("//evil.example/x")).toBe(false);
+    expect(isSafeSitePath("/\\evil.example/x")).toBe(false);
+    expect(isSafeSitePath("https://evil.example/x")).toBe(false);
+    expect(isSafeSitePath("javascript:alert(1)")).toBe(false);
+    expect(isSafeSitePath("/ok\r\nSet-Cookie: a=1")).toBe(false);
   });
 });
 
@@ -89,7 +106,7 @@ describe("checkBanners", () => {
     expect(all).toMatch(/startsAt is not a date: 2026-12-03T04:00:00 \(needs a UTC offset/);
     expect(all).toMatch(/no characters/);
     expect(all).toMatch(/image not found in public\/: \/x.webp/);
-    expect(all).toMatch(/source is not an http\(s\) URL: not a url/);
+    expect(all).toMatch(/source is not an https URL: not a url/);
     expect(all).toMatch(/_meta: missing version/);
   });
 
@@ -140,6 +157,14 @@ describe("checkEvents", () => {
     const r = createReport();
     checkEvents({ events: [ev({ href: "/no-such-page" })] }, ctx([]), r);
     expect(r.errors.join()).toMatch(/href points at a page that doesn't exist: \/no-such-page/);
+  });
+
+  it("rejects non-site event hrefs including protocol-relative, https, and javascript", () => {
+    for (const bad of ["https://evil.example", "//evil.example", "/\\evil.example", "javascript:alert(1)"]) {
+      const r = createReport();
+      checkEvents({ events: [ev({ href: bad })] }, ctx([]), r);
+      expect(r.errors.join(), bad).toMatch(/href must be a path on this site/);
+    }
   });
 
   it("requires the thumbnail for event art and says how to make it", () => {
@@ -231,7 +256,11 @@ describe("checkNews", () => {
   it("rejects an unknown kind", () => one([item({ kind: "rumour" })], "unknown kind"));
   it("rejects an unknown tag", () => one([item({ tag: "Hearsay" })], "unknown tag"));
   it("needs an offset on publishedAt", () => one([item({ publishedAt: "2026-11-27T12:00:00" })], "needs a UTC offset"));
-  it("needs http source urls", () => one([item({ sources: [{ name: "x", url: "ftp://x.y" }] })], "http"));
+  it("needs https source urls", () => {
+    one([item({ sources: [{ name: "x", url: "ftp://x.y" }] })], "https");
+    one([item({ sources: [{ name: "x", url: "http://x.y" }] })], "https");
+    one([item({ sources: [{ name: "x", url: "javascript:alert(1)" }] })], "https");
+  });
   it("needs at least one source", () => one([item({ sources: [] })], "source"));
   it("caps the headline at 60 characters", () => one([item({ headline: "h".repeat(61) })], "61 characters"));
   it("caps the body at 320 characters", () => one([item({ body: "b".repeat(321) })], "321 characters"));
@@ -248,6 +277,14 @@ describe("checkNews", () => {
     const r = createReport();
     checkNews({ items: [item({ link: "/leaks" }), item({ id: "b", link: "/no-such-page" })] }, r, { appRoutes: new Set(["/leaks"]) });
     expect(r.errors).toEqual(["news.json b: link points at a page that doesn't exist: /no-such-page"]);
+  });
+
+  it("rejects protocol-relative and backslash news links", () => {
+    for (const bad of ["//evil.example", "/\\evil.example", "https://evil.example", "javascript:alert(1)"]) {
+      const r = createReport();
+      checkNews({ items: [item({ link: bad })] }, r, { appRoutes: new Set(["/leaks"]) });
+      expect(r.errors.join(), bad).toMatch(/link must be a path on this site/);
+    }
   });
 });
 
@@ -396,6 +433,34 @@ describe("checkCharacters and checkTierList", () => {
     expect(all).toMatch(/banner_id "9.9-phase-1" is not a banner/);
   });
 
+  it("rejects non-https URLs in character sources while keeping relative repo paths", () => {
+    const r = createReport();
+    const ok = launched("lily", {
+      sources: [
+        { file: "data/tier-list.json", note: "internal" },
+        { file: "https://wutheringwaves.kurogames.com/en/main", note: "official" },
+      ],
+    });
+    const bad = launched("hsin", {
+      sources: [
+        { file: "http://example.com/guide", note: "insecure" },
+        { file: "javascript:alert(1)", note: "bad" },
+      ],
+    });
+    checkCharacters(
+      [
+        { name: "lily.json", data: ok },
+        { name: "hsin.json", data: bad },
+      ],
+      ctx("@/data/characters/lily.json @/data/characters/hsin.json"),
+      r,
+    );
+    expect(r.errors).toEqual([
+      "data/characters/hsin.json: source URL must use https: http://example.com/guide",
+      "data/characters/hsin.json: source URL must use https: javascript:alert(1)",
+    ]);
+  });
+
   it("tier list: unplaced, double-placed, unknown slug and badge mismatch", () => {
     const r = createReport();
     const chars = checkCharacters(
@@ -463,6 +528,18 @@ describe("checkCodes", () => {
     );
     expect(r.errors).toEqual([]);
     expect(r.warnings).toEqual([]);
+  });
+
+  it("rejects plaintext http:// sources even on kurogames.com", () => {
+    const r = createReport();
+    checkCodes(
+      { active: [{ code: "INSECURE", expiresAt: null, verifiedBy: ["http://wutheringwaves.kurogames.com/en/main/news"] }] },
+      {},
+      r,
+    );
+    expect(r.errors).toEqual([
+      "codes.json INSECURE: active codes need at least 2 verifiedBy sources, or 1 official Kuro source (two-source rule)",
+    ]);
   });
 
   it("warns, without failing, when the active list has gone 30 days without a re-check", () => {
@@ -603,7 +680,7 @@ describe("checkConveneRules", () => {
     const f = good();
     f._meta = { checked: "Nov 29", sources: ["https://a.example/pity"] };
     expect(run(f)).toEqual([
-      "convene-rules.json: _meta.sources needs at least two http(s) URLs (two-source rule)",
+      "convene-rules.json: _meta.sources needs at least two https URLs (two-source rule)",
       "convene-rules.json: _meta.checked must be a YYYY-MM-DD date, got Nov 29",
     ]);
   });
@@ -669,5 +746,44 @@ describe("checkReruns", () => {
     const f = good();
     f.last[0].element = "Wind";
     expect(run(f).join("\n")).toMatch(/Wind/);
+  });
+});
+
+describe("checkOutfits", () => {
+  const outfit = (over: Record<string, unknown> = {}) => ({
+    id: "jinhsi-peach-blossom",
+    name: "Peach Blossom",
+    image: "/images/outfits/jinhsi-peach-blossom.webp",
+    sources: ["https://wutheringwaves.kurogames.com/en/main/news"],
+    ...over,
+  });
+
+  it("passes valid outfits", () => {
+    const r = createReport();
+    checkOutfits({ items: [outfit()] }, allFiles, r);
+    expect(r.errors).toEqual([]);
+  });
+
+  it("rejects bad ids, duplicates, missing/unsafe images, and non-https sources", () => {
+    const r = createReport();
+    checkOutfits(
+      {
+        items: [
+          outfit(),
+          outfit(),
+          outfit({ id: "Bad ID", image: "//evil.example/a.png", sources: ["javascript:alert(1)", "http://example.com/a"] }),
+          outfit({ id: "missing-img", image: "/images/outfits/missing.webp", sources: ["https://example.com/ok"] }),
+        ],
+      },
+      noFiles,
+      r,
+    );
+    const all = r.errors.join("\n");
+    expect(all).toMatch(/duplicate id/);
+    expect(all).toMatch(/id must be lowercase words joined by hyphens: Bad ID/);
+    expect(all).toMatch(/image must be a path in public\/: \/\/evil\.example\/a\.png/);
+    expect(all).toMatch(/source is not an https URL: javascript:alert\(1\)/);
+    expect(all).toMatch(/source is not an https URL: http:\/\/example\.com\/a/);
+    expect(all).toMatch(/image not found in public\/: \/images\/outfits\/missing\.webp/);
   });
 });

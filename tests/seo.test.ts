@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { Metadata } from "next";
 import { characterSlugs } from "@/lib/characters";
 import { SITE_URL, breadcrumbLd, websiteLd } from "@/lib/seo";
+import { serializeJsonLd } from "@/components/JsonLd";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import { UTILITY_ROUTES } from "./resolves";
@@ -173,6 +174,18 @@ describe("JSON-LD", () => {
       const src = fs.readFileSync(path.join(root, "app", route, "page.tsx"), "utf8");
       expect(src, route).toContain("breadcrumbLd(");
     }
+  });
+
+  it("serializeJsonLd escapes HTML-significant characters and line separators", () => {
+    const payload = { name: "</script><script>alert(1)</script>&\u2028\u2029" };
+    const out = serializeJsonLd(payload);
+    expect(out).not.toContain("<");
+    expect(out).not.toContain(">");
+    expect(out).not.toContain("&");
+    expect(out).not.toContain("\u2028");
+    expect(out).not.toContain("\u2029");
+    expect(out).toContain("\\u003c/script\\u003e");
+    expect(JSON.parse(out)).toEqual(payload);
   });
 });
 

@@ -22,7 +22,7 @@ const req = (path: string, over: Partial<FakeReq> = {}): FakeReq => ({
 });
 const nav = (path: string) => req(path, { mode: "navigate" });
 
-function load(pages: Record<string, string> = {}) {
+function load(pages: Record<string, string> = {}, customFetch?: (url: URL) => Response | Promise<Response>) {
   const handlers: Record<string, (e: unknown) => void> = {};
   const net = { online: true, hits: [] as string[] };
   const stores = new Map<string, Map<string, Response>>();
@@ -53,6 +53,7 @@ function load(pages: Record<string, string> = {}) {
     const url = new URL(typeof r === "string" ? r : r.url, ORIGIN);
     net.hits.push(url.pathname);
     if (!net.online) throw new TypeError("Failed to fetch");
+    if (customFetch) return customFetch(url);
     const body = pages[url.pathname];
     return body === undefined ? new Response("missing", { status: 404 }) : new Response(body, { status: 200 });
   };
@@ -127,6 +128,31 @@ describe("pages", () => {
     const sw = load();
     expect((await sw.get(nav("/nope")))!.status).toBe(404);
     expect(sw.cached(PAGES_CACHE)).toEqual([]);
+  });
+
+  it("never caches redirected or non-basic responses", async () => {
+    const fakeRes = (over: Record<string, unknown>) => {
+      const base = new Response("body", { status: 200 });
+      return Object.create(base, {
+        ok: { value: true },
+        status: { value: 200 },
+        redirected: { value: false, ...("redirected" in over ? { value: over.redirected } : {}) },
+        type: { value: "basic", ...("type" in over ? { value: over.type } : {}) },
+        clone: { value: () => base.clone() },
+        text: { value: () => base.text() },
+      }) as Response;
+    };
+    const sw = load({}, (url) => {
+      if (url.pathname === "/redirected") return fakeRes({ redirected: true });
+      if (url.pathname === "/_next/static/chunks/opaque.js") return fakeRes({ type: "opaque" });
+      if (url.pathname === "/search-index.json") return fakeRes({ type: "cors" });
+      return new Response("ok", { status: 200 });
+    });
+    await sw.get(nav("/redirected"));
+    await sw.get(req("/_next/static/chunks/opaque.js"));
+    await sw.get(req("/search-index.json"));
+    expect(sw.cached(PAGES_CACHE)).toEqual([]);
+    expect(sw.cached(ASSETS_CACHE)).toEqual([]);
   });
 });
 

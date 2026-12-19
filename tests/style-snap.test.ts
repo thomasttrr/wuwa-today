@@ -74,3 +74,35 @@ describe("a capture", () => {
     expect(src.indexOf("contentDocument.head.append(")).toBeLessThan(src.indexOf("walk(f.contentDocument)"));
   });
 });
+
+describe("serve.mjs local hardening", () => {
+  it("binds only to 127.0.0.1 and validates loopback Host/Origin and path containment", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const { isLocalHost, isLocalOrigin, resolveWithin, safeSnapName } = await import("../scripts/style-snap/serve.mjs");
+
+    const src = fs.readFileSync("scripts/style-snap/serve.mjs", "utf8");
+    expect(src).toContain('.listen(port, "127.0.0.1"');
+
+    expect(isLocalHost("127.0.0.1:4320", 4320)).toBe(true);
+    expect(isLocalHost("localhost:4320", 4320)).toBe(true);
+    expect(isLocalHost("evil.example:4320", 4320)).toBe(false);
+    expect(isLocalHost("localhost:9999", 4320)).toBe(false);
+    expect(isLocalHost(undefined, 4320)).toBe(false);
+
+    expect(isLocalOrigin(undefined, 4320)).toBe(true);
+    expect(isLocalOrigin("http://127.0.0.1:4320", 4320)).toBe(true);
+    expect(isLocalOrigin("http://localhost:4320", 4320)).toBe(true);
+    expect(isLocalOrigin("https://evil.example", 4320)).toBe(false);
+
+    const root = path.resolve("out");
+    expect(resolveWithin(root, "/index.html")).toBe(path.join(root, "index.html"));
+    expect(resolveWithin(root, "/../../etc/passwd")).toBeNull();
+    expect(resolveWithin(root, "..\\secret.txt")).toBeNull();
+
+    expect(safeSnapName("before", false)).toBe("before");
+    expect(safeSnapName("home@375x812", true)).toBe("home@375x812");
+    expect(safeSnapName("../evil", false)).toBe("evil");
+    expect(safeSnapName("..", false)).toBe("");
+  });
+});

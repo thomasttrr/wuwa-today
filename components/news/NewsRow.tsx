@@ -5,6 +5,7 @@ import { useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import useNow from "@/components/useNow";
 import { agoLabel, clockLabel, newsLinkLabel, type NewsItem } from "@/lib/news";
+import { isHttpsUrl, isSafeSitePath } from "@/lib/url";
 import EvidenceTag from "./EvidenceTag";
 import useRevealed from "./useRevealed";
 
@@ -60,6 +61,9 @@ export default function NewsRow({
   };
   const time = when === "clock" ? clockLabel(item) : agoLabel(item, clock?.getTime() ?? buildNow);
 
+  const safeSources = item.sources.filter((s) => isHttpsUrl(s.url));
+  const safeLink = item.link && isSafeSitePath(item.link) ? item.link : null;
+
   return (
     <div className="nf-item" id={item.id}>
       <button type="button" className="nf-row nf-focus" aria-expanded={open} aria-controls={panel} onClick={toggle}>
@@ -107,10 +111,10 @@ export default function NewsRow({
               </p>
             )}
             <span className="nf-foot">
-              {item.sources.length > 0 && (
+              {safeSources.length > 0 && (
                 <span>
-                  {item.sources.length > 1 ? "Sources: " : "Source: "}
-                  {item.sources.map((s, i) => (
+                  {safeSources.length > 1 ? "Sources: " : "Source: "}
+                  {safeSources.map((s, i) => (
                     <span key={s.url}>
                       {i > 0 && ", "}
                       <a href={s.url} target="_blank" rel="noopener noreferrer" className="nf-focus">
@@ -120,9 +124,9 @@ export default function NewsRow({
                   ))}
                 </span>
               )}
-              {item.link && (
-                <Link href={item.link} className="nf-more nf-focus">
-                  {newsLinkLabel(item.link, version)}
+              {safeLink && (
+                <Link href={safeLink} className="nf-more nf-focus">
+                  {newsLinkLabel(safeLink, version)}
                 </Link>
               )}
               <Link href={`/news#${item.id}`} className="nf-more nf-focus">

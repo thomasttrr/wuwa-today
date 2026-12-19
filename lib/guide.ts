@@ -6,6 +6,7 @@
 import type { StripCard } from "@/lib/cards";
 import { formatServerClock, formatServerWeekday, formatSpan } from "@/lib/dates";
 import { LEAK_TAG_STRENGTH, type LeakTag } from "@/lib/leak-tags";
+import { isHttpsUrl, isSafeSitePath } from "@/lib/url";
 
 /** A big value and the one line that explains it. */
 export interface GuideFact {
@@ -302,8 +303,8 @@ export function splitLinks(text: string): RichPart[] {
   for (const m of text.matchAll(LINK)) {
     push(text.slice(i, m.index));
     const [whole, label, href] = m;
-    const site = href.startsWith("/") && !href.startsWith("//");
-    if (site || href.startsWith("https://")) out.push({ text: label, href, external: !site });
+    const site = isSafeSitePath(href);
+    if (site || isHttpsUrl(href)) out.push({ text: label, href, external: !site });
     else push(label);
     i = m.index + whole.length;
   }
@@ -413,8 +414,8 @@ export function checkGuide(
     if (str.includes("→")) errors.push(`an arrow in "${str}"`);
     // splitLinks shows any other link as plain text, so a typo would pass quietly.
     for (const [whole, , href] of str.matchAll(LINK)) {
-      const site = href.startsWith("/") && !href.startsWith("//");
-      if (!site && !href.startsWith("https://")) errors.push(`a link that won't work: ${whole}`);
+      const site = isSafeSitePath(href);
+      if (!site && !isHttpsUrl(href)) errors.push(`a link that won't work: ${whole}`);
     }
     for (const part of splitLinks(str)) {
       if (!("href" in part) || part.external) continue;

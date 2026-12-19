@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { outfits } from "@/lib/data";
 import { getCharacter } from "@/lib/characters";
-import { sourceHost } from "@/lib/url";
+import { isHttpsUrl, sourceHost } from "@/lib/url";
 import { shelfFor, versionNum } from "./shelves";
 import type { Cosmetic } from "./types";
 
@@ -41,7 +41,7 @@ export function buildCatalog(): Cosmetic[] {
       thumb: thumbOf(image),
       imageAlt: o.imageAlt,
       imageCredit: o.imageCredit,
-      sources: (o.sources ?? []).map((url) => ({ url, host: sourceHost(url) })),
+      sources: (o.sources ?? []).filter(isHttpsUrl).map((url) => ({ url, host: sourceHost(url) })),
       shelf: shelfFor(o.kind),
     };
   });

@@ -111,7 +111,7 @@ export default function Preview40() {
       >
         {DRIPS.map((d) => (
           <figure key={d.name} className="vr-drip" style={{ "--c": elementColor(d.element) } as CSSProperties}>
-            <a className="vr-drip-art" href={d.art} target="_blank" rel="noopener" aria-label={`Open ${d.name}'s drip art full size`}>
+            <a className="vr-drip-art" href={d.art} target="_blank" rel="noopener noreferrer" aria-label={`Open ${d.name}'s drip art full size`}>
               {/* eslint-disable-next-line @next/next/no-img-element -- static export. */}
               <img src={d.art} alt={d.alt} width={d.w} height={d.h} loading="lazy" decoding="async" />
             </a>

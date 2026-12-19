@@ -11,7 +11,7 @@ export default function RichText({ text }: { text: string }) {
         !("href" in part) ? (
           <Fragment key={i}>{part.text}</Fragment>
         ) : part.external ? (
-          <a key={i} href={part.href} target="_blank" rel="noreferrer" className="gd-link nf-focus">
+          <a key={i} href={part.href} target="_blank" rel="noopener noreferrer" className="gd-link nf-focus">
             {part.text}
           </a>
         ) : (

@@ -1,8 +1,11 @@
+import fs from "node:fs";
+import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { hashId, samePageHash } from "@/lib/hash";
 import { getCharacter, getCharacterByName } from "@/lib/characters";
 import { banners } from "@/lib/data";
 import { farmHrefs, getPrefarmGuide, prefarmGuides, prefarmHref } from "@/lib/prefarm";
+import { isHttpsUrl, isSafeSitePath } from "@/lib/url";
 
 describe("hashId", () => {
   afterEach(() => {
@@ -87,5 +90,42 @@ describe("home 4.0 takeover gate", () => {
     expect(hasV4Takeover({ version: "4.0" }, true)).toBe(false);
     expect(hasV4Takeover({ version: "4.1", launchLabel: "Feb 2, 2027" }, true)).toBe(false);
     expect(hasV4Takeover(null, true)).toBe(false);
+  });
+});
+
+describe("URL validation and external link hygiene", () => {
+  it("isHttpsUrl allows only https URLs", () => {
+    expect(isHttpsUrl("https://wutheringwaves.kurogames.com/en/main")).toBe(true);
+    expect(isHttpsUrl("http://example.com")).toBe(false);
+    expect(isHttpsUrl("javascript:alert(1)")).toBe(false);
+    expect(isHttpsUrl("//example.com")).toBe(false);
+    expect(isHttpsUrl(null)).toBe(false);
+  });
+
+  it("isSafeSitePath allows only single-slash same-origin paths", () => {
+    expect(isSafeSitePath("/")).toBe(true);
+    expect(isSafeSitePath("/events#tower")).toBe(true);
+    expect(isSafeSitePath("//evil.example")).toBe(false);
+    expect(isSafeSitePath("/\\evil.example")).toBe(false);
+    expect(isSafeSitePath("https://evil.example")).toBe(false);
+    expect(isSafeSitePath("javascript:alert(1)")).toBe(false);
+    expect(isSafeSitePath("/a\nb")).toBe(false);
+  });
+
+  it("gives every target=_blank link in app/ and components/ rel=noopener noreferrer", () => {
+    const walk = (dir: string, acc: string[] = []): string[] => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) walk(p, acc);
+        else if (/\.(tsx|ts)$/.test(e.name)) acc.push(p);
+      }
+      return acc;
+    };
+    for (const file of [...walk("app"), ...walk("components")]) {
+      const src = fs.readFileSync(file, "utf8");
+      for (const m of src.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) {
+        expect(m[0], file).toMatch(/\brel="noopener noreferrer"/);
+      }
+    }
   });
 });

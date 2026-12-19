@@ -78,4 +78,14 @@ describe("farming-tracker", () => {
     const chisa = index.find((c) => c.slug === "chisa");
     expect(chisa?.items.some((i) => i.weeklyMax === 26)).toBe(true);
   });
+
+  it("ignores unsafe prototype keys and malformed shapes when parsing storage", () => {
+    const poisoned = '{"pinned":["lily"],"done":{"__proto__":["x"],"constructor":["y"],"lily":["ok"]},"weeklyHave":{"prototype":5,"lily":3}}';
+    const parsed = parseFarming(poisoned);
+    expect(parsed.done).toEqual({ lily: ["ok"] });
+    expect(parsed.weeklyHave).toEqual({ lily: 3 });
+    expect(Object.prototype.hasOwnProperty.call(parsed.done, "__proto__")).toBe(false);
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+    expect(parseFarming("[]")).toEqual({ pinned: [], done: {}, weeklyHave: {} });
+  });
 });

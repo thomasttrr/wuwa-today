@@ -23,8 +23,9 @@ jobs:
   boundary-check:
     if: github.event.schedule != '0 9 * * *'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Fire the deploy hook if a phase boundary just passed
         env:
           HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
@@ -33,6 +34,13 @@ jobs:
             echo "::notice::VERCEL_DEPLOY_HOOK_URL secret is not set yet - skipping."
             exit 0
           fi
+          case "$HOOK" in
+            https://api.vercel.com/v1/integrations/deploy/*) ;;
+            *)
+              echo "::error::VERCEL_DEPLOY_HOOK_URL does not match the Vercel Deploy Hook prefix."
+              exit 1
+              ;;
+          esac
           DUE=$(python3 - <<'PY'
           import json, datetime, sys
           SERVER_TZ = datetime.timezone(datetime.timedelta(hours=8))
@@ -76,7 +84,7 @@ jobs:
           if [ -n "$DUE" ]; then
             echo "Phase boundary passed:"
             echo "$DUE"
-            curl -fsS -X POST "$HOOK"
+            curl -fsS --connect-timeout 10 --max-time 30 -o /dev/null -X POST "$HOOK"
             echo "Deploy hook fired."
           else
             echo "No phase boundary in the last 70 minutes."
@@ -85,6 +93,7 @@ jobs:
   daily-fallback:
     if: github.event.schedule == '0 9 * * *'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Fire the deploy hook (daily fallback)
         env:
@@ -94,5 +103,12 @@ jobs:
             echo "::notice::VERCEL_DEPLOY_HOOK_URL secret is not set yet - skipping."
             exit 0
           fi
-          curl -fsS -X POST "$HOOK"
+          case "$HOOK" in
+            https://api.vercel.com/v1/integrations/deploy/*) ;;
+            *)
+              echo "::error::VERCEL_DEPLOY_HOOK_URL does not match the Vercel Deploy Hook prefix."
+              exit 1
+              ;;
+          esac
+          curl -fsS --connect-timeout 10 --max-time 30 -o /dev/null -X POST "$HOOK"
           echo "Deploy hook fired (daily fallback)."

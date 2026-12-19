@@ -86,4 +86,16 @@ describe("recurring resets", () => {
     raw = stepWeeklyBosses(raw, 1, CYCLES, before, 8);
     expect(weeklyBossesUsed(parseRecurring(raw), CYCLES, before, 8)).toBe(0);
   });
+
+  it("ignores unsafe prototype keys and malformed shapes when parsing storage", () => {
+    const poisoned =
+      '{"doneKey":{"__proto__":"bad","constructor":"bad","tower":"2026-12-07"},"doneUntil":{"prototype":999,"tower":1234},"bosses":{"key":"2026-12-07","used":2}}';
+    const parsed = parseRecurring(poisoned);
+    expect(parsed.doneKey).toEqual({ tower: "2026-12-07" });
+    expect(parsed.doneUntil).toEqual({ tower: 1234 });
+    expect(Object.prototype.hasOwnProperty.call(parsed.doneKey, "__proto__")).toBe(false);
+    expect(Object.prototype.hasOwnProperty.call(parsed.doneUntil, "prototype")).toBe(false);
+    expect(parsed.bosses).toEqual({ key: "2026-12-07", used: 2 });
+    expect(parseRecurring("[]")).toEqual({ doneKey: {}, doneUntil: {}, bosses: null });
+  });
 });

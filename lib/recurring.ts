@@ -106,20 +106,24 @@ export function cycleBoundary(
   return { key: serverDateKey(until, offsetHours), until, estimated: true };
 }
 
+const UNSAFE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
 export function parseRecurring(raw: string | null): RecurringState {
   if (!raw) return EMPTY_RECURRING;
   try {
     const v = JSON.parse(raw) as Record<string, unknown>;
-    if (!v || typeof v !== "object") return EMPTY_RECURRING;
+    if (!v || typeof v !== "object" || Array.isArray(v)) return EMPTY_RECURRING;
     const doneKey: Record<string, string> = {};
-    if (v.doneKey && typeof v.doneKey === "object") {
+    if (v.doneKey && typeof v.doneKey === "object" && !Array.isArray(v.doneKey)) {
       for (const [k, val] of Object.entries(v.doneKey as Record<string, unknown>)) {
+        if (UNSAFE_KEYS.has(k)) continue;
         if (typeof val === "string" && val.length > 0) doneKey[k] = val;
       }
     }
     const doneUntil: Record<string, number> = {};
-    if (v.doneUntil && typeof v.doneUntil === "object") {
+    if (v.doneUntil && typeof v.doneUntil === "object" && !Array.isArray(v.doneUntil)) {
       for (const [k, val] of Object.entries(v.doneUntil as Record<string, unknown>)) {
+        if (UNSAFE_KEYS.has(k)) continue;
         if (typeof val === "number" && Number.isFinite(val)) doneUntil[k] = val;
       }
     }
