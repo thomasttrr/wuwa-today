@@ -1,9 +1,27 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-16T13:50:00-05:00",
+    "updatedAt": "2026-12-19T05:35:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-18-lucielle-claimed-art",
+      "kind": "leak",
+      "tag": "Single leak",
+      "publishedAt": "2026-12-18T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Claimed official Lucielle artwork surfaces",
+      "body": "New artwork of Lucielle on a dock with her polearm was posted on December 18 with the game logo on it. Neither post credits a source and the official account had not posted it, so its status is unverified. The image is not hosted here.",
+      "spoiler": true,
+      "sources": [
+        {
+          "name": "Scyrptor on X",
+          "url": "https://x.com/Scyrptor/status/2134106592035688692"
+        }
+      ],
+      "characters": [],
+      "link": "/leaks"
+    },
     {
       "id": "2026-12-16-lucielle-fan-model",
       "kind": "leak",

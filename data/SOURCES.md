@@ -1795,3 +1795,5 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   December 16. Published as one Speculation claim in
   Lucielle's /leaks section plus a news item; no file
   hosted or downloaded, post-page link only.
+
+- 2026-12-19: Claimed official Lucielle dock artwork (Scyrptor and WuWa Universe on X, Dec 18 about 21:00 ET, Single leak, source unattributed, official status unverified) published to /leaks and news on Tom's approval. Image not hosted. https://x.com/Scyrptor/status/2134106592035688692

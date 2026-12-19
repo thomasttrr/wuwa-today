@@ -172,6 +172,10 @@ const LUCIELLE: GuideClaim[] = [
     tag: "Speculation",
     lead: "A fan-made model download circulates on Patreon.",
     text: "A downloadable Lucielle model by kallenz sits behind a paywall on Patreon (about December 5), with no claim of extraction from the beta client, so it reads as fan-made. Recorded here, never hosted: model files are not hosted on this site. Source: [Patreon post](https://patreon.com/kallenz/posts/model-wuthering-177374612).",
+  },  {
+    tag: "Single leak",
+    lead: "Claimed official Lucielle artwork surfaced.",
+    text: "New artwork of Lucielle on a wooden dock by the water, polearm in hand and a small radio beside her, was posted on December 18 (Scyrptor and WuWa Universe, X) with the game logo on it. Neither post credits a source and the official account had not posted it, so whether it is official drip art is unverified. The image is not hosted here. Source: [Scyrptor on X](https://x.com/Scyrptor/status/2134106592035688692).",
   },
 ];
 
@@ -720,7 +724,7 @@ export const guide: Guide = {
       id: "sources",
       chip: "Sources",
       title: "Sources and how this page is kept",
-      intro: "Last updated December 16, 2026. Overlapping claims from the beta are merged so every fact stays in one place.",
+      intro: "Last updated December 19, 2026. Overlapping claims from the beta are merged so every fact stays in one place.",
       kind: "rows",
       rows: SOURCES,
     },

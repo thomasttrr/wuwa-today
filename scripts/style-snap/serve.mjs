@@ -20,7 +20,7 @@ const TYPES = {
 /** Resolve `rel` inside `rootDir`; returns null if it escapes `rootDir`. */
 export function resolveWithin(rootDir, rel) {
   const root = path.resolve(rootDir);
-  const cleaned = rel.replace(/^[/\\]+/, "");
+  const cleaned = rel.replace(/\\/g, "/").replace(/^\/+/, "");
   const target = path.resolve(root, cleaned);
   if (target !== root && !target.startsWith(root + path.sep)) return null;
   return target;
