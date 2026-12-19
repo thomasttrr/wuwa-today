@@ -1,9 +1,27 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-19T05:35:00-05:00",
+    "updatedAt": "2026-12-19T05:45:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-19-v40-event-calendar",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-12-19T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Version 4.0 event calendar is out",
+      "body": "Kuro's official calendar sets the whole version: Phase 1 December 22 to January 14, Phase 2 to February 1, the collab convenes running throughout, and 13 featured events. Every event is now listed with its dates on the Events page.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Kuro Games (official calendar)",
+          "url": "https://wutheringwaves.kurogames.com/en/"
+        }
+      ],
+      "characters": [],
+      "link": "/events"
+    },
     {
       "id": "2026-12-18-lucielle-claimed-art",
       "kind": "leak",

@@ -196,7 +196,9 @@ export default function Preview40() {
             { lead: "Anna and Lucielle kits", text: "Shown in full at the preview broadcast (Dec 11), with their material lists" },
             { lead: "Banner order", text: "Anna in Phase 1 from December 22, Lucielle in Phase 2 from January 14 (preview broadcast, Dec 11)" },
             { lead: "Cyberpunk collab", text: "Lucy and Rebecca rerun for the whole of Version 4.0 from December 22 (preview broadcast, Dec 11)" },
-            { lead: "Events", text: "The 4.0 event slate was shown at the preview broadcast (Dec 11)" },
+            { lead: "Events", text: "The full slate with dates is on Kuro's official Version 4.0 Event Calendar (Dec 19); every event is listed on the Events page" },
+            { lead: "Main Quest", text: "Chapter V Act I, Rustbone's Plaint, from December 22; Calcharo's Tales Quest, Dust on the Old Trail, from January 14, with the free 4-star Broadblade Old Fang" },
+            { lead: "Endstate Matrix", text: "The next cycle, Nightmare's End, runs December 29 to February 2 (official calendar, Dec 19)" },
           ]}
         />
         <h3 className="gd-team-head">Not yet announced</h3>

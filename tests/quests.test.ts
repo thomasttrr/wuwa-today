@@ -18,7 +18,7 @@ const q = questEvents();
 
 describe("questEvents", () => {
   it("takes the events with quest fields, in file order", () => {
-    expect(q).toHaveLength(10);
+    expect(q).toHaveLength(23);
     expect(q[0]).toMatchObject({ id: "ascendant-aces-3-8", astrite: null, reward: "20 Astrite", more: "per trial" });
     expect(q.find((e) => e.id === "lahai-roi-blocks-turnabout")).toMatchObject({ astrite: 400, href: "/lahai-roi-blocks" });
   });
@@ -41,7 +41,7 @@ describe("questLog", () => {
     expect(nov30.ended).toEqual([]);
     expect(stillToClaim(nov30.live, new Set())).toBe(2000);
     expect(stillToClaim(nov30.live, new Set(["lahai-roi-blocks-turnabout"]))).toBe(1600);
-    expect(unlocking(nov30.upcoming)).toEqual({ astrite: 1000, from: "2026-12-03T10:00:00+08:00" });
+    expect(unlocking(nov30.upcoming)).toEqual({ astrite: 2100, from: "2026-12-03T10:00:00+08:00" });
   });
 
   it("orders live by soonest end, upcoming by soonest start, ended newest first", () => {
@@ -53,6 +53,19 @@ describe("questLog", () => {
       "lollo-campaign-groundwork",
       "whither-the-wind",
       "chord-cleansing-3-8",
+      "square-up-game-of-fate",
+      "new-federation-an-invitation",
+      "gifts-of-wilderness",
+      "buffalo-gold-rush",
+      "new-fed-old-scars",
+      "mechsuit-prime",
+      "back-to-solaris-4-0",
+      "traces-of-the-past",
+      "bountiful-crescendo-4-0",
+      "dream-in-the-shell",
+      "sync-simulation",
+      "beyond-the-waves-sierra-buffalo",
+      "chord-cleansing-4-0",
     ]);
     const dec18 = questLog(q, at("2026-12-18T12:00:00+08:00"));
     expect(dec18.ended[0].id).toBe("lollo-campaign-groundwork"); // ended Dec 17
@@ -71,9 +84,9 @@ describe("questLog", () => {
     expect(questLog([open], at("2026-10-01T00:00:00Z")).upcoming).toEqual([open]);
   });
 
-  it("has nothing unlocking when no upcoming event pays Astrite", () => {
+  it("counts the 4.0 Astrite still unlocking after Dec 15", () => {
     const later = questLog(q, at("2026-12-15T00:00:00+08:00"));
-    expect(unlocking(later.upcoming)).toEqual({ astrite: 0, from: null });
+    expect(unlocking(later.upcoming)).toEqual({ astrite: 1100, from: "2026-12-22T11:00:00+08:00" });
   });
 });
 

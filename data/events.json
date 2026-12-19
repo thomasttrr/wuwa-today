@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "comment": "Active and upcoming in-game events. Times in server time (UTC+8) unless noted; end dates from community coverage are estimates \u2014 mark timeNote accordingly. Current version: 3.8.",
-    "updatedAt": "2026-11-16T11:05:00-05:00"
+    "comment": "Active and upcoming in-game events. Times in server time (UTC+8) unless noted; end dates from community coverage are estimates \u2014 mark timeNote accordingly. Current version: 3.8, with Version 4.0 events from Kuro's official calendar.",
+    "updatedAt": "2026-12-19T05:40:00-05:00"
   },
   "events": [
     {
@@ -475,6 +475,253 @@
       "status": "upcoming",
       "timeNote": "Phase IV opens Nov 19, 2026 at 04:00 server time. Matrix phases open seven days after a version update, the pattern every earlier phase of the cycle followed. The cycle end (Dec 22, 03:59 UTC+8) is from Kuro's official Version 3.8 patch notes.",
       "type": "recurring"
+    },
+    {
+      "astrite": null,
+      "description": "A ranked Tacetite dice game across the New Federation: challenge opponents, collect dice variants and collectibles. It stays in the game after Version 4.0 as a permanent leisure event; the February 1 date is the limited-time reward window.",
+      "endsAt": "2027-02-01T03:59:00+08:00",
+      "id": "square-up-game-of-fate",
+      "image": "/images/events/square-up-game-of-fate.webp",
+      "name": "Square Up: Game of Fate",
+      "quest": {
+        "more": "in limited rewards",
+        "reward": "Phantom Echo",
+        "rewards": "Astrite, Phantom Echo: Wreck Shark, a limited-time title and upgrade materials in the limited window.",
+        "todo": "Play the ranked dice game across the New Federation. The event is permanent; its limited rewards end February 1."
+      },
+      "rewards": "Astrite, Phantom Echo: Wreck Shark, a limited-time title, upgrade materials",
+      "startsAt": "2026-12-22T11:00:00+08:00",
+      "status": "upcoming",
+      "timeNote": "Dates from Kuro's official Version 4.0 Event Calendar (Dec 19, 2026); exact start and end hours follow the usual version pattern until the in-game notice.",
+      "type": "permanent"
+    },
+    {
+      "astrite": 300,
+      "description": "A limited-time Main Quest reward track: finish Chapter V Act I during Version 4.0 for the full payout. A fast track lets newer accounts jump in after reaching Jinzhou and registering the terminal.",
+      "endsAt": "2027-02-01T03:59:00+08:00",
+      "id": "new-federation-an-invitation",
+      "image": "/images/events/new-federation-an-invitation.webp",
+      "name": "New Federation: An Invitation",
+      "quest": {
+        "more": "for the Main Quest",
+        "reward": "300 Astrite",
+        "rewards": "300 Astrite for completing Chapter V Act I during Version 4.0.",
+        "todo": "Complete Chapter V Act I, Rustbone's Plaint, before Version 4.0 ends."
+      },
+      "rewards": "300 Astrite",
+      "startsAt": "2026-12-22T11:00:00+08:00",
+      "status": "upcoming",
+      "timeNote": "Dates from Kuro's official Version 4.0 Event Calendar (Dec 19, 2026); exact start and end hours follow the usual version pattern until the in-game notice.",
+      "type": "limited"
+    },
+    {
+      "astrite": null,
+      "description": "A seven-day login event for Version 4.0: log in on seven days during the version to collect every tide.",
+      "endsAt": "2027-02-01T03:59:00+08:00",
+      "id": "gifts-of-wilderness",
+      "image": "/images/events/gifts-of-wilderness.webp",
+      "name": "Gifts of Wilderness",
+      "quest": {
+        "more": "over seven logins",
+        "reward": "10 Tides",
+        "rewards": "5 Radiant Tide and 5 Lustrous Tide over seven login days.",
+        "todo": "Log in on seven days during Version 4.0. The tides do not need consecutive days."
+      },
+      "rewards": "5 Radiant Tide, 5 Lustrous Tide",
+      "startsAt": "2026-12-22T11:00:00+08:00",
+      "status": "upcoming",
+      "timeNote": "Dates from Kuro's official Version 4.0 Event Calendar (Dec 19, 2026); exact start and end hours follow the usual version pattern until the in-game notice.",
+      "type": "login"
+    },
+    {
+      "astrite": 800,
+      "description": "A Phase 2 login event: log in across the second half of Version 4.0 for Astrite and the Silence Mechsuit livery.",
+      "endsAt": "2027-02-01T03:59:00+08:00",
+      "id": "dream-in-the-shell",
+      "image": "/images/events/dream-in-the-shell.webp",
+      "name": "Dream in the Shell",
+      "quest": {
+        "more": "plus a livery",
+        "reward": "800 Astrite",
+        "rewards": "800 Astrite and the Silence Mechsuit livery over the login days.",
+        "todo": "Log in across Phase 2, from January 14. Do not leave the last login days to the final weekend."
+      },
+      "rewards": "800 Astrite, Mechsuit Livery: Silence, upgrade materials",
+      "startsAt": "2027-01-14T10:00:00+08:00",
+      "status": "upcoming",
+      "timeNote": "Dates from Kuro's official Version 4.0 Event Calendar (Dec 19, 2026); exact start and end hours follow the usual version pattern until the in-game notice.",
+      "type": "login"
+    },
+    {
+      "astrite": null,
+      "description": "An exploration event in Sierra Buffalo: complete regional exploration objectives around the new area. The calendar shows no end date, so it reads as open-ended until Kuro's notice says otherwise.",
+      "endsAt": null,
+      "id": "buffalo-gold-rush",
+      "image": "/images/events/buffalo-gold-rush.webp",
+      "name": "Buffalo Gold Rush",
+      "quest": {
+        "more": "plus a Sigil",
+        "reward": "Astrite",
+        "rewards": "Astrite, the Goldrunner Legend Sigil and upgrade materials.",
+        "todo": "Work through the Sierra Buffalo exploration objectives as you open up the new region."
+      },
+      "rewards": "Astrite, Sigil: Goldrunner Legend, upgrade materials",
+      "startsAt": "2026-12-22T11:00:00+08:00",
+      "status": "upcoming",
+      "timeNote": "Dates from Kuro's official Version 4.0 Event Calendar (Dec 19, 2026); exact start and end hours follow the usual version pattern until the in-game notice.",
+      "type": "permanent"
+    },
+    {
+      "astrite": null,
+      "description": "A photo-collection event and a new chapter of Scale of Past: photograph set sights and landscapes across the New Federation. The calendar shows no end date.",
+      "endsAt": null,
+      "id": "new-fed-old-scars",
+      "image": "/images/events/new-fed-old-scars.webp",
+      "name": "New Fed, Old Scars",
+      "quest": {
+        "more": "for photos",
+        "reward": "Astrite",
+        "rewards": "Astrite and EXP materials for the photo set.",
+        "todo": "Find each listed sight in the New Federation and photograph it."
+      },
+      "rewards": "Astrite, EXP materials",
+      "startsAt": "2026-12-22T11:00:00+08:00",
+      "status": "upcoming",
+      "timeNote": "Dates from Kuro's official Version 4.0 Event Calendar (Dec 19, 2026); exact start and end hours follow the usual version pattern until the in-game notice.",
+      "type": "permanent"
+    },
+    {
+      "astrite": null,
+      "description": "A Strider Mechsuit combat event: fight enhanced enemies in High-Risk Zones across the map, gather combat data, and unlock Simulation battles. The calendar shows no end date.",
+      "endsAt": null,
+      "id": "mechsuit-prime",
+      "image": "/images/events/mechsuit-prime.webp",
+      "name": "Mechsuit Prime",
+      "quest": {
+        "more": "in the mech",
+        "reward": "Astrite",
+        "rewards": "Astrite, Shell Credit and upgrade materials.",
+        "todo": "Take the Strider Mechsuit into the High-Risk Zones and clear the enhanced enemies."
+      },
+      "rewards": "Astrite, Shell Credit, upgrade materials",
+      "startsAt": "2026-12-22T11:00:00+08:00",
+      "status": "upcoming",
+      "timeNote": "Dates from Kuro's official Version 4.0 Event Calendar (Dec 19, 2026); exact start and end hours follow the usual version pattern until the in-game notice.",
+      "type": "permanent"
+    },
+    {
+      "astrite": null,
+      "description": "A leisure photo event: Lucilla sends photos, you deduce the spot on the map and recreate the shot with the 3D Sensing Camera. New stages arrive daily, in Normal and Hard.",
+      "endsAt": "2027-01-14T03:59:00+08:00",
+      "id": "traces-of-the-past",
+      "image": "/images/events/traces-of-the-past.webp",
+      "name": "Traces of the Past",
+      "quest": {
+        "more": "for photo stages",
+        "reward": "Astrite",
+        "rewards": "Astrite and upgrade materials across the daily stages.",
+        "todo": "Work out where each of Lucilla's photos was taken and recreate it. Stages unlock daily, so start before the last days."
+      },
+      "rewards": "Astrite, upgrade materials",
+      "startsAt": "2026-12-31T04:00:00+08:00",
+      "status": "upcoming",
+      "timeNote": "Dates from Kuro's official Version 4.0 Event Calendar (Dec 19, 2026); exact start and end hours follow the usual version pattern until the in-game notice.",
+      "type": "leisure"
+    },
+    {
+      "astrite": null,
+      "description": "A seven-stage combat event: a designated Resonator and the Strider Mechsuit fight together, fill sync meters for buffs, and charge an Overlimit Burst.",
+      "endsAt": "2027-02-01T03:59:00+08:00",
+      "id": "sync-simulation",
+      "image": "/images/events/sync-simulation.webp",
+      "name": "Sync Simulation",
+      "quest": {
+        "more": "across seven stages",
+        "reward": "Astrite",
+        "rewards": "Astrite, Shell Credit and upgrade materials across seven stages.",
+        "todo": "Clear all seven stages with the designated Resonator and the Mechsuit in sync."
+      },
+      "rewards": "Astrite, Shell Credit, upgrade materials",
+      "startsAt": "2027-01-14T10:00:00+08:00",
+      "status": "upcoming",
+      "timeNote": "Dates from Kuro's official Version 4.0 Event Calendar (Dec 19, 2026); exact start and end hours follow the usual version pattern until the in-game notice.",
+      "type": "limited"
+    },
+    {
+      "astrite": null,
+      "description": "The Beyond the Waves format returns with Maji of Lollo Logistics: daily tasks and commissions around Sierra Buffalo in the last stretch of the version.",
+      "endsAt": "2027-02-01T03:59:00+08:00",
+      "id": "beyond-the-waves-sierra-buffalo",
+      "image": "/images/events/beyond-the-waves-sierra-buffalo.webp",
+      "name": "Beyond the Waves: Sierra Buffalo",
+      "quest": {
+        "more": "plus 5 Tides",
+        "reward": "Astrite",
+        "rewards": "5 Lustrous Tide, Astrite, a Crystal Solvent and upgrade materials.",
+        "todo": "Pick up Maji's daily tasks from January 21. It starts late in the version, so do not miss the first days."
+      },
+      "rewards": "5 Lustrous Tide, Astrite, Crystal Solvent, upgrade materials",
+      "startsAt": "2027-01-21T04:00:00+08:00",
+      "status": "upcoming",
+      "timeNote": "Dates from Kuro's official Version 4.0 Event Calendar (Dec 19, 2026); exact start and end hours follow the usual version pattern until the in-game notice.",
+      "type": "limited"
+    },
+    {
+      "astrite": null,
+      "description": "A returning-player web event for Version 4.0: invite returning Rovers back and complete tasks together. Reward amounts for this run are not announced yet.",
+      "endsAt": "2027-02-01T03:59:00+08:00",
+      "id": "back-to-solaris-4-0",
+      "image": "/images/events/back-to-solaris-4-0.webp",
+      "name": "Back to Solaris",
+      "quest": {
+        "more": "with returnees",
+        "reward": "Web rewards",
+        "rewards": "Astrite and other web-event rewards; this run's amounts are not announced yet.",
+        "todo": "Invite a returning Rover and clear the shared tasks together."
+      },
+      "rewards": "Web-event rewards",
+      "startsAt": "2026-12-22T11:00:00+08:00",
+      "status": "upcoming",
+      "timeNote": "Dates from Kuro's official Version 4.0 Event Calendar (Dec 19, 2026); exact start and end hours follow the usual version pattern until the in-game notice.",
+      "type": "web"
+    },
+    {
+      "astrite": null,
+      "description": "Limited-time double leveling material drops. Short one-week window in the middle of Version 4.0.",
+      "endsAt": "2027-01-14T03:59:00+08:00",
+      "id": "bountiful-crescendo-4-0",
+      "image": "/images/events/bountiful-crescendo-4-0.webp",
+      "name": "Bountiful Crescendo",
+      "quest": {
+        "more": "on leveling materials",
+        "reward": "2\u00d7 drops",
+        "rewards": "Twice the usual leveling materials per run.",
+        "todo": "Double drops from leveling material challenges for one week. Spend your Waveplates there before it ends."
+      },
+      "rewards": "Double leveling material drops",
+      "startsAt": "2027-01-07T04:00:00+08:00",
+      "status": "upcoming",
+      "timeNote": "Dates from Kuro's official Version 4.0 Event Calendar (Dec 19, 2026); exact start and end hours follow the usual version pattern until the in-game notice.",
+      "type": "limited"
+    },
+    {
+      "astrite": null,
+      "description": "Limited-time double Echo and Echo leveling material drops for the final week of Version 4.0.",
+      "endsAt": "2027-02-01T03:59:00+08:00",
+      "id": "chord-cleansing-4-0",
+      "image": "/images/events/chord-cleansing-4-0.webp",
+      "name": "Chord Cleansing",
+      "quest": {
+        "more": "and Echo materials",
+        "reward": "2\u00d7 Echo drops",
+        "rewards": "Twice the usual Echoes and Echo materials.",
+        "todo": "Double Echo drops and Echo leveling materials for the last week of 4.0."
+      },
+      "rewards": "Double Echo drops, double Echo leveling materials",
+      "startsAt": "2027-01-25T04:00:00+08:00",
+      "status": "upcoming",
+      "timeNote": "Dates from Kuro's official Version 4.0 Event Calendar (Dec 19, 2026); exact start and end hours follow the usual version pattern until the in-game notice.",
+      "type": "limited"
     }
   ]
 }
