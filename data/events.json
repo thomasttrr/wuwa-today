@@ -1,7 +1,7 @@
 {
   "_meta": {
     "comment": "Active and upcoming in-game events. Times in server time (UTC+8) unless noted; end dates from community coverage are estimates \u2014 mark timeNote accordingly. Current version: 3.8, with Version 4.0 events from Kuro's official calendar.",
-    "updatedAt": "2026-12-19T05:40:00-05:00"
+    "updatedAt": "2026-12-19T19:40:00-05:00"
   },
   "events": [
     {
@@ -722,6 +722,25 @@
       "status": "upcoming",
       "timeNote": "Dates from Kuro's official Version 4.0 Event Calendar (Dec 19, 2026); exact start and end hours follow the usual version pattern until the in-game notice.",
       "type": "limited"
+    },
+    {
+      "astrite": 60,
+      "description": "A pre-launch web event on the official site: sign in on seven days for Astrite and draw attempts, and invite other Rovers for milestone rewards. Rewards land in your in-game mailbox; your character needs Union Level 2.",
+      "endsAt": "2027-01-22T19:00:00+08:00",
+      "id": "new-federation-encounters",
+      "image": "/images/events/new-federation-encounters.webp",
+      "name": "New Federation Encounters",
+      "quest": {
+        "more": "plus invite rewards",
+        "reward": "60 Astrite",
+        "rewards": "60 Astrite across seven sign-ins, plus up to 80 more from inviting 1, 2, 3 and 5 Rovers.",
+        "todo": "Sign in on the official web event page on seven days. It is already running, so start today."
+      },
+      "rewards": "60 Astrite from sign-ins, up to 80 more from invites, draw attempts",
+      "startsAt": "2026-12-12T04:00:00+08:00",
+      "status": "active",
+      "timeNote": "Web event announced by Kuro on December 12, 2026; it runs until January 22, 2027 at 19:00 (UTC+8).",
+      "type": "web"
     }
   ]
 }

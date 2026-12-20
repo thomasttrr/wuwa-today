@@ -1,9 +1,27 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-19T05:45:00-05:00",
+    "updatedAt": "2026-12-19T19:40:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-19-new-federation-encounters",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-12-19T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "New Federation Encounters web event is live",
+      "body": "Kuro's pre-launch web event is already running: sign in on seven days for 60 Astrite and draw attempts, with up to 80 more Astrite from inviting other Rovers. It runs until January 22, 2027.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Kuro Games (official post)",
+          "url": "https://wutheringwaves.kurogames.com/en/"
+        }
+      ],
+      "characters": [],
+      "link": "/events"
+    },
     {
       "id": "2026-12-19-v40-event-calendar",
       "kind": "notice",
