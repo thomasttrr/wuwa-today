@@ -1,7 +1,7 @@
 {
   "_meta": {
     "comment": "Active and upcoming in-game events. Times in server time (UTC+8) unless noted; end dates from community coverage are estimates \u2014 mark timeNote accordingly. Current version: 3.8, with Version 4.0 events from Kuro's official calendar.",
-    "updatedAt": "2026-12-19T19:40:00-05:00"
+    "updatedAt": "2026-12-20T04:40:00-05:00"
   },
   "events": [
     {
@@ -741,6 +741,44 @@
       "status": "active",
       "timeNote": "Web event announced by Kuro on December 12, 2026; it runs until January 22, 2027 at 19:00 (UTC+8).",
       "type": "web"
+    },
+    {
+      "astrite": 800,
+      "description": "Kuro sent 800 Astrite by in-game mail to mark 120 million downloads worldwide. Reach Union Level 2, unlock Mail, and claim the thank-you message before it expires. No code needed.",
+      "endsAt": "2026-12-31T23:59:00+08:00",
+      "id": "120m-downloads-gift",
+      "image": "/images/events/120m-downloads-gift.webp",
+      "name": "120 Million Downloads Gift",
+      "quest": {
+        "more": "in your mail now",
+        "reward": "800 Astrite",
+        "rewards": "800 Astrite by mail, five pulls worth.",
+        "todo": "Open your in-game Mail and claim the 120 million downloads thank-you gift before December 31."
+      },
+      "rewards": "800 Astrite",
+      "startsAt": "2026-12-11T20:20:00+08:00",
+      "status": "active",
+      "timeNote": "Announced by Kuro on December 11, 2026; claim by December 31, 2026 at 23:59 (UTC+8).",
+      "type": "login"
+    },
+    {
+      "astrite": null,
+      "description": "A launch mail gift for Version 4.0: log in after the update and claim Radiant Tides and Crystal Solvent from your mailbox.",
+      "endsAt": "2027-02-01T03:59:00+08:00",
+      "id": "behold-new-federation-mail",
+      "image": "/images/events/behold-new-federation-mail.webp",
+      "name": "Behold, New Federation's Tomorrow!",
+      "quest": {
+        "more": "launch mail gift",
+        "reward": "10 Radiant Tide",
+        "rewards": "10 Radiant Tide and 10 Crystal Solvent by mail.",
+        "todo": "Log in after Version 4.0 launches and claim the mail gift."
+      },
+      "rewards": "10 Radiant Tide, 10 Crystal Solvent",
+      "startsAt": "2026-12-22T11:00:00+08:00",
+      "status": "upcoming",
+      "timeNote": "From Kuro's Version 4.0 preview; exact claim deadline follows the version window until the in-game notice.",
+      "type": "login"
     }
   ]
 }

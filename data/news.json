@@ -1,9 +1,27 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-19T19:40:00-05:00",
+    "updatedAt": "2026-12-20T04:40:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-20-120m-downloads-gift",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-12-20T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "800 Astrite mail gift: claim by December 31",
+      "body": "Kuro sent 800 Astrite by in-game mail for 120 million downloads. Reach Union Level 2, unlock Mail, and claim it before December 31 at 23:59 (UTC+8). No code needed, and it is separate from the Dream in the Shell login event.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Kuro Games (official announcement)",
+          "url": "https://wutheringwaves.kurogames.com/en/"
+        }
+      ],
+      "characters": [],
+      "link": "/events"
+    },
     {
       "id": "2026-12-19-new-federation-encounters",
       "kind": "notice",
