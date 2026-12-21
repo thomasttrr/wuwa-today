@@ -80,6 +80,16 @@ const ANNA: GuideClaim[] = [
     lead: "Her banner splash art, fullscreen and uncropped.",
     text: "Fullscreen stills of Anna's banner splash art surfaced on December 12 (u/NathLWX, Reddit): the same art as the animated banner clip, converted from the game's Spine files, but uncropped and with a transparent background, showing the full birdcage scene. The stills are not hosted here. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yjmc10/anna_and_lucielle_fullscreen_splash_art/).",
   },
+  {
+    tag: "Datamined",
+    lead: "Her S6 title slot is filled in.",
+    text: "The beta data now carries a title for Anna's sixth Resonance Chain node, where the slot sat blank before (Seele, December 20); Lucielle's S6 title was filled in at the same time. The titles themselves are story-flavoured, so they are recorded as existing, not quoted. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1ypl6rz/40_anna_lucielle_s6_titles_via_seele/).",
+  },
+  {
+    tag: "Single leak",
+    lead: "A claimed English voice actor.",
+    text: "A December 21 post (@Satish_exe, X) names Jennifer Losi as Anna's English voice and Abigail Blythe as Lucielle's. The post was only visible in search results and could not be opened directly, so both names are unverified. Source: [@Satish_exe on X](https://x.com/Satish_exe/status/2134883077734420843).",
+  },
 ];
 
 const LUCIELLE: GuideClaim[] = [
@@ -176,6 +186,21 @@ const LUCIELLE: GuideClaim[] = [
     tag: "Single leak",
     lead: "Claimed official Lucielle artwork surfaced.",
     text: "New artwork of Lucielle on a wooden dock by the water, polearm in hand and a small radio beside her, was posted on December 18 (Scyrptor and WuWa Universe, X) with the game logo on it. Neither post credits a source and the official account had not posted it, so whether it is official drip art is unverified. The image is not hosted here. Source: [Scyrptor on X](https://x.com/Scyrptor/status/2134106592035688692).",
+  },
+  {
+    tag: "Datamined",
+    lead: "Her S6 title slot is filled in.",
+    text: "The beta data now carries a title for Lucielle's sixth Resonance Chain node, where the slot sat blank before (Seele, December 20); Anna's S6 title was filled in at the same time. The titles themselves are story-flavoured, so they are recorded as existing, not quoted. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1ypl6rz/40_anna_lucielle_s6_titles_via_seele/).",
+  },
+  {
+    tag: "Single leak",
+    lead: "A claimed English voice actor.",
+    text: "A December 21 post (@Satish_exe, X) names Abigail Blythe as Lucielle's English voice and Jennifer Losi as Anna's. The post was only visible in search results and could not be opened directly, so both names are unverified. Source: [@Satish_exe on X](https://x.com/Satish_exe/status/2134883077734420843).",
+  },
+  {
+    tag: "Single leak",
+    lead: "A kid Lucielle render.",
+    text: "A render of a young Lucielle surfaced on December 21 (Solon Leaks via @Satish_exe, X). What it is for, a story flashback or something else, is not stated. The image is not hosted here. Source: [@Satish_exe on X](https://x.com/Satish_exe/status/2134886630108614798).",
   },
 ];
 
@@ -460,6 +485,21 @@ const REGION: GuideClaim[] = [
     lead: "Two seconds of the underwater city.",
     text: "A 0:02 clip (@wuwaguy, December 9) glimpses an illuminated underwater city during map exploration. No new claim comes with it, and its origin is unverified. Source: [@wuwaguy on X](https://x.com/wuwaguy/status/2130881397124673699).",
   },
+  {
+    tag: "Single leak",
+    lead: "NPC and enemy renders, twenty of them.",
+    text: "A December 21 post (Seele via @wuwaguy, X) collects twenty renders of Version 4.0 story NPCs and enemies. The images are not hosted here. Source: [@wuwaguy on X](https://x.com/wuwaguy/status/2134885778551676962).",
+  },
+  {
+    tag: "Single leak",
+    lead: "An estimated 4.0 story length.",
+    text: "A December 20 post (Sleep via Reddit) puts an estimated length on the Version 4.0 main story. The figure sits behind a spoiler blur and is not quoted here; it is an estimate from one source either way. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1raoy5p/40_estimated_story_length_via_sleep/).",
+  },
+  {
+    tag: "Single leak",
+    lead: "A Nightreign-style co-op mode rumored for 4.2.",
+    text: "A December 20 post (Fractured Shores via Reddit) claims a Dark Tide co-op mode in the style of Elden Ring Nightreign is coming in Version 4.2. The post itself is marked questionable and subject to change. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1ypj165/nightreign_type_coop_rumored_in_42stc_by/).",
+  },
 ];
 
 const CAST: GuideClaim[] = [
@@ -564,6 +604,30 @@ const CAST: GuideClaim[] = [
     lead: "A 4.0 to 4.7 roadmap list on TapTap.",
     text: "An unsourced list on TapTap CN (December 10) lays out a version-by-version roadmap for the whole 4.x cycle. It carries no credits, links or screenshots, and none of its individual claims are recorded here: it stands as the record of an unverified roundup, nothing more. Source: [TapTap CN](https://www.taptap.cn/moment/880132882717216344).",
     when: "4.x?",
+  },
+  {
+    tag: "Single leak",
+    lead: "Amethyst's Outro may repeat.",
+    text: "A December 20 post (Sleep via Reddit) claims Amethyst can repeat her Outro Skill, marked subject to change. No footage or numbers came with it. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1ypjum6/40_about_amethyst_stcvia_sleep/).",
+    when: "4.1?",
+  },
+  {
+    tag: "Single leak",
+    lead: "Amethyst's Origin form has a name: Stabkeeper.",
+    text: "A December 20 post (Sleepy via @Riju1T_T, X) names Amethyst's Origin form Stabkeeper. One source, no image of the form itself attached. Source: [@Riju1T_T on X](https://x.com/Riju1T_T/status/2134693970471252442).",
+    when: "4.1?",
+  },
+  {
+    tag: "Repeated leak",
+    lead: "Amethyst: Glacio Broadblade, two sources.",
+    text: "Seele claimed Amethyst is a Glacio Broadblade user on December 19, marked highly subject to change; Sleep repeated the same claim on December 20 (@wuwaguy, X). Two named sources now, still pre-release and changeable. Source: [@wuwaguy on X](https://x.com/wuwaguy/status/2134839683532423534).",
+    when: "4.1?",
+  },
+  {
+    tag: "Single leak",
+    lead: "Cairn model stills, eight of them.",
+    text: "Eight stills of Cairn's model surfaced on December 20 (Fractured Shores via Reddit). The images are not hosted here. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1ypljxz/some_cairn_pics_via_fs/).",
+    when: "4.1?",
   },
 ];
 
@@ -724,7 +788,7 @@ export const guide: Guide = {
       id: "sources",
       chip: "Sources",
       title: "Sources and how this page is kept",
-      intro: "Last updated December 19, 2026. Overlapping claims from the beta are merged so every fact stays in one place.",
+      intro: "Last updated December 21, 2026. Overlapping claims from the beta are merged so every fact stays in one place.",
       kind: "rows",
       rows: SOURCES,
     },
