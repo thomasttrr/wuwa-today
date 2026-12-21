@@ -1806,3 +1806,5 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
 
 ## 2026-12-21 leak approvals (Tom approved 11 finds in four batches)
 - Published to /leaks + news: 4.0 NPC/enemy renders (Seele via @wuwaguy, Dec 21), kid Lucielle render (Solon via @Satish_exe, Dec 21), claimed EN VAs Anna Jennifer Losi / Lucielle Abigail Blythe (@Satish_exe, Dec 21, unverified, post search-visible only), Amethyst Glacio Broadblade second source (Sleep via @wuwaguy, Dec 20, Repeated leak), Anna/Lucielle S6 titles filled (Seele, Dec 20, Datamined, titles not quoted), 4.2 Nightreign-style Dark Tide co-op rumor (Fractured Shores, Dec 20), Amethyst Outro-repeat claim (Sleep, Dec 20), Amethyst Origin form "Stabkeeper" (Sleepy via @Riju1T_T, Dec 20), Cairn model stills x8 (Fractured Shores, Dec 20), estimated 4.0 story length (Sleep, Dec 20, figure not quoted). Images not hosted.
+
+- 2026-12-21: Cyberpunk collab Final Rerun rules added (Kuro official cards Dec 21, multi-source relay): Lucy/Rebecca convenes Dec 22-Feb 1, no future reruns, separate collab pity, Dreamcatcher/Shadowforge Tide. Lucy/Rebecca verdicts and banner timeNotes updated; news notice added.
