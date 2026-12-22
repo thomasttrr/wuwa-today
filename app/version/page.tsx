@@ -121,7 +121,10 @@ function Live() {
                 </p>
               </div>
             )}
-            {newcomer.profile.uncertain_or_prerelease && (
+            {/* The pre-release flag can outlive launch while the full guide
+                is pending; this note is only true before the banner starts. */}
+            {newcomer.profile.uncertain_or_prerelease &&
+              (!newcomerBanner || Date.parse(newcomerBanner.startsAt) > BUILD_NOW) && (
               <div className="gd-row">
                 <span className="gd-lead">
                   <b>Beta</b>
