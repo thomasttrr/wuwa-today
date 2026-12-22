@@ -6,7 +6,7 @@ import { leakNext } from "./banners-page";
 import { castRuns, knownRuns, RERUN_DATA } from "./banner-runs";
 import { characterSlugs, getCharacter, getCharacterByName } from "./characters";
 import { shortName, tierId, type PhaseWindow } from "./characters-page";
-import { BUILD_NOW, nextVersion, nextVersionPending, selectors } from "./data";
+import { banners, BUILD_NOW, nextVersion, nextVersionPending, selectors } from "./data";
 import { echoGuideHref } from "./echo-guide";
 import { elementColor } from "./elements";
 import { facesFor, type Face } from "./faces";
@@ -30,8 +30,10 @@ export interface ResonatorProps {
   art: { src: string; srcSet: string; w: number; h: number; fx: number; live: LiveRig | null } | null;
   face: string;
   size: { phone: number; desk: number };
-  /** Set when Kuro hasn't released them: the page shows this instead of a build. */
+  /** Set when there is no build yet: the page shows this instead of a build. */
   thin: string | null;
+  /** Their banner has started, so empty sections say advice is still to come, not "until launch". */
+  released: boolean;
   glance: GlanceLine[];
   weapons: { name: string; rarity: number; signature: boolean; note: string; icon: string | null }[];
   /** One icon per set the row names (two for a 2+3 split). */
@@ -163,6 +165,8 @@ export function resonatorProps(slug: string): ResonatorProps | null {
   const { element, weapon_type, rarity, role } = c.profile;
   const b = c.build;
   const thin = b.ranked_weapons.length === 0;
+  const banner = banners.find((x) => x.id === c.pull_verdict.banner_id);
+  const released = !!banner && Date.parse(banner.startsAt) <= BUILD_NOW;
   const tier = tiers.get(slug) ?? null;
   // A thin (unreleased) page has no build yet, but its art is independent
   // of that: when a render exists it runs like any other page's (Tom,
@@ -199,10 +203,13 @@ export function resonatorProps(slug: string): ResonatorProps | null {
     face: `/images/chars/${slug}.webp`,
     size: headSize(name),
     thin: thin
-      ? farming.length
-        ? `Kuro hasn’t released ${name} yet, so there’s no build to show. Builds and teams come after launch; the farming list below is from Kuro’s official material card.`
-        : `Kuro hasn’t released ${name} yet, so there’s no build to show. Builds, teams and farming come after launch.`
+      ? released
+        ? `${name} is live, but the full build, teams and sequence advice are still to come. The farming list below is from Kuro’s official material card.`
+        : farming.length
+          ? `Kuro hasn’t released ${name} yet, so there’s no build to show. Builds and teams come after launch; the farming list below is from Kuro’s official material card.`
+          : `Kuro hasn’t released ${name} yet, so there’s no build to show. Builds, teams and farming come after launch.`
       : null,
+    released,
     glance: glance(b),
     weapons: thin ? [] : b.ranked_weapons
           .slice(0, 3)

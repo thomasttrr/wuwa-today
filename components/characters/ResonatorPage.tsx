@@ -192,7 +192,7 @@ export default function ResonatorPage(p: ResonatorProps) {
 
         <Section id="build">
           {p.thin ? (
-            <Empty>No build until launch.</Empty>
+            <Empty>{p.released ? "Full build advice still to come." : "No build until launch."}</Empty>
           ) : (
             <>
               <h3 className="rp-h3">Weapons, best first</h3>
@@ -287,7 +287,7 @@ export default function ResonatorPage(p: ResonatorProps) {
               </div>
             ))
           ) : (
-            <Empty>No teams until launch.</Empty>
+            <Empty>{p.released ? "Full team advice still to come." : "No teams until launch."}</Empty>
           )}
         </Section>
 
@@ -306,7 +306,7 @@ export default function ResonatorPage(p: ResonatorProps) {
               ))}
             </>
           ) : (
-            <Empty>No sequence advice until launch.</Empty>
+            <Empty>{p.released ? "Full sequence advice still to come." : "No sequence advice until launch."}</Empty>
           )}
         </Section>
 
