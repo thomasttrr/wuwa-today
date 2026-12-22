@@ -8,8 +8,8 @@ import "../guide-select.css";
 
 export const metadata: Metadata = pageMeta({
   path: "/leaks",
-  title: "Wuthering Waves 4.0 leaks and rumors",
-  description: "Everything leaked or rumored about Wuthering Waves 4.0 and beyond: Anna, Lucielle, the New Federation and the 4.x cast, each claim tagged by evidence.",
+  title: "Wuthering Waves 4.x leaks and rumors",
+  description: "What is still unconfirmed after Version 4.0: Lucielle's Phase 2, Amethyst, Cairn and the wider 4.x cast, each claim tagged by evidence.",
 });
 
 /* The guide template (components/guide/GuidePage.tsx) with the content from

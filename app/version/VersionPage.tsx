@@ -187,7 +187,7 @@ export default function VersionPage({
         meta: liveChar.meta,
         note: liveChar.pullShort,
         href: `/characters/${liveChar.slug}`,
-        hrefLabel: `Open ${liveChar.name}’s build`,
+        hrefLabel: `Open ${liveChar.name}’s page`,
       }
     : null;
   const lead: Lead | null = onPreview ? previewLead : liveLead;

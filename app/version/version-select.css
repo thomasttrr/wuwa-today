@@ -217,7 +217,10 @@ body.rs .vr-drip-art { display: block; overflow: hidden; border-radius: 20px; bo
   }
   .vr .vr-sq img { position: absolute; top: -17.333%; left: -12%; width: 166.667%; max-width: none; height: 166.667%; }
   .vr .split-index { margin-top: 0; padding-top: 12px; }
-  .vr-spot-art { height: 460px; }
+  /* The header stage already shows the lead's art on desktop, so the
+     spotlight is a name plate there; phones keep the full render. */
+  .vr-spot { height: 96px; }
+  .vr-spot-art { display: none; }
   .vr-fits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #vr-panel { scroll-margin-top: calc(var(--bar-h) + 16px); }
 }

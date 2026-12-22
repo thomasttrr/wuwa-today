@@ -31,6 +31,7 @@ import {
   renderSrcSet,
   renderFx,
   launchRow,
+  phases,
   LIVE_INDEX,
 } from "./live-data";
 import VersionCodes from "./VersionCodes";
@@ -135,7 +136,7 @@ function Live() {
           </div>
           <p className="vr-links">
             <Link href={`/characters/${newcomer.slug}`} prefetch={false}>
-              {newcomer.name}&apos;s build
+              {newcomer.name}&apos;s page
             </Link>
             {newcomerGuide && (
               <Link href={prefarmHref(newcomerGuide.slug)} prefetch={false}>
@@ -151,6 +152,29 @@ function Live() {
 
       <Sec id="banners" alias="vo-banners" title="Banners">
         <div className="gd-rows">
+          {phases.map((b) => (
+            <div key={b.id} className="gd-row">
+              <span className="gd-lead">
+                <b>{b.phase}</b>
+                <span className="gd-tag">
+                  {formatServerDay(b.startsAt)} to {formatServerDay(b.endsAt)}
+                </span>
+              </span>
+              <p>{b.characters.filter((c) => c.rarity === 5).map((c) => c.name).join(", ")}.</p>
+            </div>
+          ))}
+          {V === "4.0" && (
+            <div className="gd-row">
+              <span className="gd-lead">
+                <b>Collab final rerun</b>
+                <span className="gd-tag">To Feb 1</span>
+              </span>
+              <p>
+                Lucy and Rebecca run alongside both phases for the whole version. Kuro&apos;s Final Rerun cards confirm no future reruns
+                after February 1, and collab pity stays separate from the featured banners.
+              </p>
+            </div>
+          )}
           {launchRow && (
             <div className="gd-row">
               <span className="gd-lead">
