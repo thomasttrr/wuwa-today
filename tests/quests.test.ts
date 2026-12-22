@@ -89,7 +89,7 @@ describe("questLog", () => {
 
   it("counts the 4.0 Astrite still unlocking after Dec 15", () => {
     const later = questLog(q, at("2026-12-15T00:00:00+08:00"));
-    expect(unlocking(later.upcoming)).toEqual({ astrite: 1100, from: "2026-12-22T11:00:00+08:00" });
+    expect(unlocking(later.upcoming)).toEqual({ astrite: 1100, from: "2026-12-22T09:00:00+08:00" });
   });
 });
 

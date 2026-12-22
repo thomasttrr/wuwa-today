@@ -1,18 +1,9 @@
 {
   "_meta": {
     "comment": "Banner schedule. All phase boundary dates are ESTIMATES based on community trackers unless the in-game notice gives an exact time \u2014 mark them as such. Server flip happens at daily reset on the boundary day.",
-    "updatedAt": "2026-12-11T21:58:00-05:00",
-    "version": "3.8",
-    "versionTitle": "Lilies in a Dying Dream"
-  },
-  "nextVersion": {
-    "_comment": "Drives the 'next version' tab on the /banners phase rail, the home page's next-version hero slide and section, and the fallback copy used after the live version ends. Holds only what Kuro has officially announced: version, title, reveal time, launch day. No phase dates, headliner or reruns. When the real banners for this version go into `banners` below, every surface switches to them on its own and the Banners rail shows both versions' phases; delete this block when `_meta.version` moves to this version.",
+    "updatedAt": "2026-12-22T08:10:00-05:00",
     "version": "4.0",
-    "title": "Embers of the Everbright",
-    "revealAt": "2026-11-17T22:05:00-05:00",
-    "revealLabel": "Nov 17",
-    "launchLabel": "Dec 22, 2026",
-    "launchAt": "2026-12-22T11:00:00+08:00"
+    "versionTitle": "Embers of the Everbright"
   },
   "banners": [
     {
@@ -452,7 +443,7 @@
         "https://www.u7buy.com/blog/wuwa-4-0-banners/",
         "https://gachafans.com/wuwa/news/version-4-0-preview-broadcast-recap-codes"
       ],
-      "startsAt": "2026-12-22T11:00:00+08:00",
+      "startsAt": "2026-12-22T09:00:00+08:00",
       "status": "upcoming",
       "timeNote": "Lineup, featured weapons and convene titles confirmed at the Dec 11, 2026 preview broadcast: Night Drowned in Crimson (Anna), Take Flight in Spring (Aemeath), Distant May the Starlights Be (Mornye). Maintenance ends December 22 at 11:00 (UTC+8) per Kuro's December 15 notice. Kuro's official Version 4.0 Event Calendar (Dec 19) confirms Phase 1 runs December 22 to January 14; the exact closing hour follows the usual pattern. The Cyberpunk collab convenes (Lucy, Rebecca) run the whole version alongside both phases, December 22 to February 1; Kuro's December 21 Final Rerun cards confirm no future reruns after that and separate collab pity (Dreamcatcher and Shadowforge Tide).",
       "uncertainFields": [

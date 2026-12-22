@@ -500,6 +500,36 @@ const REGION: GuideClaim[] = [
     lead: "A Nightreign-style co-op mode rumored for 4.2.",
     text: "A December 20 post (Fractured Shores via Reddit) claims a Dark Tide co-op mode in the style of Elden Ring Nightreign is coming in Version 4.2. The post itself is marked questionable and subject to change. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1ypj165/nightreign_type_coop_rumored_in_42stc_by/).",
   },
+  {
+    tag: "Single leak",
+    lead: "A claimed 4.0 launcher animation.",
+    text: "A December 21 post (Seele via WuWa Universe, @WuWa_Verse1, X) shared a video said to be the Version 4.0 launcher animation. One source, and the video is not hosted here. Source: [@WuWa_Verse1 on X](https://x.com/WuWa_Verse1/status/2135112027706192015).",
+  },
+  {
+    tag: "Single leak",
+    lead: "A story CG gallery surfaced before launch.",
+    text: "A December 21 post (Seele via r/WutheringWavesLeaks) shared a gallery said to be Version 4.0 story CGs, marked as spoilers. The contents are not described or hosted here. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yqhaq7/40_some_story_cg_spoiler_warning_dont_not_open_if/).",
+  },
+  {
+    tag: "Single leak",
+    lead: "Image sets and a map screenshot from AboutWuwa.",
+    text: "December 21 posts (@AboutWuwa, X) shared image sets and a map screenshot said to be from Version 4.0. Whether the images are new or reshares is unverified, and they are not hosted here. Source: [@AboutWuwa on X](https://x.com/AboutWuwa/status/2135113458689732738).",
+  },
+  {
+    tag: "Single leak",
+    lead: "Spoiler video sets posted on launch eve.",
+    text: "December 21 posts (Seele Leaks, Telegram) shared nine spoiler-marked videos in three sets. The contents are not described or hosted here. Source: [Seele Leaks on Telegram](https://t.me/Seele_WW_Leak/12470).",
+  },
+  {
+    tag: "Single leak",
+    lead: "A claimed 4.0 login OST video.",
+    text: "A December 21 post (@Naruvt0, X) shared a video said to be the Version 4.0 login screen music. One source, and the video is not hosted here. Source: [@Naruvt0 on X](https://x.com/Naruvt0/status/2135129229465620696).",
+  },
+  {
+    tag: "Single leak",
+    lead: "A claimed code, ABBYANDAPPLE, is unverified.",
+    text: "A December 21 post (Seele Leaks, Telegram) claimed a redemption code, ABBYANDAPPLE. Its validity is unverified, other posts tie it to a claimed avatar promotion, and it is not on the working codes list. Source: [Seele Leaks on Telegram](https://t.me/Seele_WW_Leak/12475).",
+  },
 ];
 
 const CAST: GuideClaim[] = [
@@ -788,7 +818,7 @@ export const guide: Guide = {
       id: "sources",
       chip: "Sources",
       title: "Sources and how this page is kept",
-      intro: "Last updated December 21, 2026. Overlapping claims from the beta are merged so every fact stays in one place.",
+      intro: "Last updated December 22, 2026. Overlapping claims from the beta are merged so every fact stays in one place.",
       kind: "rows",
       rows: SOURCES,
     },

@@ -1,9 +1,59 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-21T07:40:00-05:00",
+    "updatedAt": "2026-12-22T08:10:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-22-version-40-live",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-12-22T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Version 4.0 is live, servers opened early",
+      "body": "Version 4.0 opened ahead of schedule on December 21 US Eastern (December 22 server time). Anna, Aemeath and Mornye headline Phase 1 to January 14, 2027, with the Lucy and Rebecca final collab rerun running to February 1.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Seele Leaks",
+          "url": "https://t.me/Seele_WW_Leak"
+        },
+        {
+          "name": "WuWa Universe",
+          "url": "https://x.com/WuWa_Verse1"
+        }
+      ],
+      "characters": [
+        "anna",
+        "aemeath",
+        "mornye",
+        "lucy",
+        "rebecca"
+      ],
+      "link": "/banners"
+    },
+    {
+      "id": "2026-12-21-launch-eve-leak-media",
+      "kind": "leak",
+      "tag": "Single leak",
+      "publishedAt": "2026-12-21T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Launch-eve leak media: launcher, CGs, OST",
+      "body": "Single-source posts on December 21 shared a claimed 4.0 launcher animation, story CG gallery, spoiler video sets, login OST video and image sets. A claimed ABBYANDAPPLE code is unverified and is not on the working codes list.",
+      "spoiler": true,
+      "sources": [
+        {
+          "name": "Seele Leaks",
+          "url": "https://t.me/Seele_WW_Leak/12470"
+        },
+        {
+          "name": "WuWa Universe",
+          "url": "https://x.com/WuWa_Verse1/status/2135112027706192015"
+        }
+      ],
+      "characters": [],
+      "link": "/leaks"
+    },
     {
       "id": "2026-12-21-collab-final-rerun",
       "kind": "notice",
