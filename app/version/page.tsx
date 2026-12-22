@@ -41,8 +41,8 @@ import "./version-select.css";
 
 export const metadata: Metadata = pageMeta({
   path: "/version",
-  title: `Wuthering Waves ${bannerMeta.version} and 4.0: what's new`,
-  description: `Version ${bannerMeta.version} live now and Version 4.0 launching December 22: Anna, Lucielle, the Cyberpunk collab rerun, every event and what changed, on one page.`,
+  title: `Wuthering Waves ${bannerMeta.version}: what's new`,
+  description: `Version ${bannerMeta.version} live now: Anna on the banner, Lucielle in Phase 2, the Cyberpunk collab final rerun, every event and what changed, on one page.`,
 });
 
 /* The live version's data (and which sections it draws) is assembled at

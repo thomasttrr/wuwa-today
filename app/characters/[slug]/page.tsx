@@ -6,6 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import ResonatorPage from "@/components/characters/ResonatorPage";
 import { characterSlugs, getCharacter } from "@/lib/characters";
+import { banners, BUILD_NOW } from "@/lib/data";
 import { resonatorProps } from "@/lib/resonator-props";
 import "../../guide-select.css";
 import "./resonator-select.css";
@@ -27,8 +28,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!char) return { title: "Character not found" };
   const { element, weapon_type: weapon } = char.profile;
   const base = { path: `/characters/${slug}`, image: shareImage(char.profile.portrait_url) };
-  // Unreleased Resonators carry no build yet, so their title promises none.
+  // No build yet promises none in the title, but a Resonator whose banner
+  // has started is live, not unreleased (Anna at the 4.0 flip).
   if (char.build.ranked_weapons.length === 0) {
+    const banner = banners.find((b) => b.id === char.pull_verdict.banner_id);
+    if (banner && Date.parse(banner.startsAt) <= BUILD_NOW) {
+      return pageMeta({
+        ...base,
+        title: `${char.name}: ${element} ${weapon}, on the banner now`,
+        description: `${char.name} is a live ${element} ${weapon} Resonator in Wuthering Waves ${char.game_version}, on the banner now. The confirmed facts so far, with the full build to follow.`,
+      });
+    }
     return pageMeta({
       ...base,
       title: `${char.name}: ${element} ${weapon}, unreleased`,
