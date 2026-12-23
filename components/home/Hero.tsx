@@ -460,7 +460,7 @@ export default function Hero({
                   <span className="hs-faces">
                     {char.mates.map((m) => (
                       // eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize
-                      <img key={m.slug} src={`/images/chars/${m.slug}.webp`} alt="" />
+                      <img key={m.slug} src={`/images/chars/w280/${m.slug}.webp`} alt="" width={34} height={34} loading="lazy" decoding="async" />
                     ))}
                   </span>
                   <b>{joinNames(char.mates.map((m) => m.name))}</b>

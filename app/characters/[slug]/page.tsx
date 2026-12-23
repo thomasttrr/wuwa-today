@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const char = getCharacter(slug);
   if (!char) return { title: "Character not found" };
   const { element, weapon_type: weapon } = char.profile;
-  const base = { path: `/characters/${slug}`, image: shareImage(char.profile.portrait_url) };
+  const base = { path: `/characters/${slug}`, image: shareImage(char.profile.portrait_url), imageAlt: `${char.name} icon` };
   // No build yet promises none in the title, but a Resonator whose banner
   // has started is live, not unreleased (Anna at the 4.0 flip).
   if (char.build.ranked_weapons.length === 0) {

@@ -13,15 +13,28 @@ type PageMetaInput = {
   description: string;
   /** A public/ path for the share card. */
   image?: string;
+  /** What the share card shows, when the caller knows. */
+  imageAlt?: string;
   /** Skip the "%s | WuWa Today" template (Home). */
   absolute?: boolean;
 };
 
 /** A page's title, description, canonical and share tags in one go.
  *  Next merges openGraph/twitter shallowly, so each page sets them whole. */
-export function pageMeta({ path, title, description, image = DEFAULT_OG_IMAGE, absolute }: PageMetaInput): Metadata {
+export function pageMeta({ path, title, description, image = DEFAULT_OG_IMAGE, imageAlt, absolute }: PageMetaInput): Metadata {
   const full = absolute ? title : `${title} | ${SITE_NAME}`;
-  const images = [{ url: image }];
+  /* Dims only where they are known: the default card is a 1200px square and
+     every Resonator icon in public/images/chars is a 500px square. Anything
+     else ships without dims rather than guessed ones. */
+  const dims =
+    image === DEFAULT_OG_IMAGE
+      ? { width: 1200, height: 1200, alt: "Hsin splash art" }
+      : image.startsWith("/images/chars/")
+        ? { width: 500, height: 500, ...(imageAlt ? { alt: imageAlt } : {}) }
+        : imageAlt
+          ? { alt: imageAlt }
+          : {};
+  const images = [{ url: image, ...dims }];
   return {
     title: absolute ? { absolute: title } : title,
     description,

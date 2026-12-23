@@ -13,6 +13,7 @@ import useScrollSpy from "@/components/shell/useScrollSpy";
 import useNow from "./useNow";
 import useRoster from "./useRoster";
 import { formatServerWeekday, relSpan } from "@/lib/dates";
+import { faceSrcSet } from "@/lib/characters-page";
 import { elementColor } from "@/lib/elements";
 import { hashId } from "@/lib/hash";
 import type { IndexRow } from "@/lib/split-index";
@@ -112,7 +113,7 @@ function MemberFace({ m, owned }: { m: TeamMember; owned: boolean }) {
   const inner = (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
-      <img src={`/images/chars/${m.slug}.webp`} alt="" width={500} height={500} loading="lazy" decoding="async" draggable={false} />
+      <img src={`/images/chars/${m.slug}.webp`} srcSet={faceSrcSet(`/images/chars/${m.slug}.webp`)} sizes="(min-width: 640px) 220px, 55vw" alt="" width={500} height={500} loading="lazy" decoding="async" draggable={false} />
       <span className="gd-face-name" aria-hidden="true">
         {m.name}
       </span>
@@ -538,7 +539,7 @@ export default function TeamsExplorer({ data, sub, foot }: { data: PackedTeamsMo
                         }}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
-                        <img src={`/images/chars/${c.slug}.webp`} alt="" width={500} height={500} loading="lazy" decoding="async" draggable={false} />
+                        <img src={`/images/chars/${c.slug}.webp`} srcSet={faceSrcSet(`/images/chars/${c.slug}.webp`)} sizes="170px" alt="" width={500} height={500} loading="lazy" decoding="async" draggable={false} />
                         <span className="gd-face-name" aria-hidden="true">
                           {c.name}
                         </span>

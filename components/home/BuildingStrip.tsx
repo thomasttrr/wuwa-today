@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
 import useFarmingTracker from "@/components/useFarmingTracker";
+import { faceSrcSet } from "@/lib/characters-page";
 import type { FarmingSummary } from "@/lib/farming-tracker";
 
 let indexPromise: Promise<FarmingSummary[]> | null = null;
@@ -88,7 +89,7 @@ export default function BuildingStrip() {
               <Link href={`/characters/${c.slug}#farming`} className="bd-link nf-focus">
                 <span className="bd-face">
                   {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-                  <img src={c.face} alt="" width={500} height={500} loading="lazy" decoding="async" draggable={false} />
+                  <img src={c.face} srcSet={faceSrcSet(c.face)} sizes="80px" alt="" width={500} height={500} loading="lazy" decoding="async" draggable={false} />
                 </span>
                 <span className="bd-main">
                   <span className="bd-head">

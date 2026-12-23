@@ -13,6 +13,7 @@ import useNow from "@/components/useNow";
 import useRecurring from "@/components/useRecurring";
 import useRoster from "@/components/useRoster";
 import useServerRegion from "@/components/useServerRegion";
+import { faceSrcSet } from "@/lib/characters-page";
 import { farmingItemKey, MAX_PINNED, weeklyBossNeed, weeklyBossRemaining } from "@/lib/farming-tracker";
 import { WEEKLY_BOSS_MAX, weeklyBossesUsed } from "@/lib/recurring";
 import { bannerLine, iconInitials, pullBadge, RP_SECTIONS } from "@/lib/resonator-page";
@@ -124,7 +125,7 @@ export default function ResonatorPage(p: ResonatorProps) {
           ) : (
             <span className="rp-sq rp-art">
               {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
-              <img src={p.face} alt="" width={500} height={500} draggable={false} />
+              <img src={p.face} srcSet={faceSrcSet(p.face)} sizes="(min-width: 1024px) 417px, 293px" alt="" width={500} height={500} draggable={false} />
             </span>
           )}
           {/* Desktop only: on phones the top bar carries the back pill. */}

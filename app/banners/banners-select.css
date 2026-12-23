@@ -383,7 +383,7 @@ body.rs .bn-sec h2 {
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
-.bn .bn-field input::placeholder { color: var(--grey-35); opacity: 1; }
+.bn .bn-field input::placeholder { color: var(--grey-64); opacity: 1; }
 .bn-field-hint { font-size: 12px; font-weight: 700; color: var(--grey-64); }
 .bn-switches { margin-top: 6px; }
 .bn .bn-switch {

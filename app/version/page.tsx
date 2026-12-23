@@ -269,13 +269,25 @@ function Live() {
             {newCosmetics.map((o) => (
               <li key={o.id}>
                 <Link href={`/outfits#${o.id}`} prefetch={false} className="vr-fit">
-                  <span className="vr-fit-img">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- static export. */}
-                    <img src={o.image} alt="" loading="lazy" decoding="async" />
+                  <span className={`vr-fit-img${o.image ? "" : " vr-fit-noart"}`}>
+                    {o.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- static export.
+                      <img src={o.image} alt="" loading="lazy" decoding="async" />
+                    ) : (
+                      <span className="vr-fit-initials" aria-hidden="true">
+                        {o.name
+                          .replace(/^Phantom:\s*/, "")
+                          .split(/\s+/)
+                          .slice(0, 2)
+                          .map((w) => w[0])
+                          .join("")}
+                      </span>
+                    )}
                   </span>
                   <b>{o.name}</b>
                   <span>
                     {o.kind} for {o.character}
+                    {o.image ? "" : ", no art yet"}
                   </span>
                 </Link>
               </li>

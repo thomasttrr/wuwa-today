@@ -22,10 +22,10 @@ function Tile({ char, color, letter }: { char?: Pick<HeroChar, "art" | "face">; 
     <span className="bn-tile" style={{ background: color }}>
       {char?.art ? (
         // eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize
-        <img src={char.art.src} srcSet={char.art.srcSet} sizes={`${Math.round(char.art.tw * 1.12)}px`} style={tileArt(char)} alt="" draggable={false} />
+        <img src={char.art.src} srcSet={char.art.tileSrcSet} sizes={`${Math.round(char.art.tw * 1.12)}px`} style={tileArt(char)} alt="" loading="lazy" fetchPriority="low" draggable={false} />
       ) : char?.face ? (
         // eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize
-        <img className="bn-tile-face" src={char.face} alt="" draggable={false} />
+        <img className="bn-tile-face" src={char.face} alt="" loading="lazy" fetchPriority="low" draggable={false} />
       ) : (
         <b aria-hidden="true">{letter}</b>
       )}

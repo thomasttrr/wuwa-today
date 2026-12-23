@@ -47,10 +47,12 @@ export default function WhoToPull({
                   // eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize
                   <img
                     src={c.art.src}
-                    srcSet={c.art.srcSet}
+                    srcSet={c.art.tileSrcSet}
                     sizes={`${Math.round(c.art.tw * 1.12)}px`}
                     style={{ "--hx": c.art.tx, "--hy": c.art.ty, "--hw": c.art.tw } as CSSProperties}
                     alt=""
+                    loading="lazy"
+                    fetchPriority="low"
                     draggable={false}
                   />
                 ) : (

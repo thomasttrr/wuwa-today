@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { faceSrcSet } from "@/lib/characters-page";
 import type { Face } from "@/lib/faces";
 
 /** A character's face: the icon cropped to the face, the name on a black
@@ -16,7 +17,7 @@ export default function FaceTile({ face, current, owned }: { face: Face; current
       style={{ "--fc": face.color } as CSSProperties}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
-      <img src={face.src} alt="" width={500} height={500} loading="lazy" decoding="async" draggable={false} />
+      <img src={face.src} srcSet={faceSrcSet(face.src)} sizes="(min-width: 640px) 220px, 55vw" alt="" width={500} height={500} loading="lazy" decoding="async" draggable={false} />
       {owned && (
         <span className="gd-face-tick" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="14" height="14">

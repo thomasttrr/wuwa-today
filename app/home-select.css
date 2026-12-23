@@ -572,7 +572,7 @@ html[data-hero-stale] .hs .hs-col { visibility: hidden; animation: hs-unhide 0s 
   font-family: var(--font-display);
   font-size: 18px;
 }
-.wp-input::placeholder { color: var(--grey-42); font-family: var(--font-body); font-size: 14px; }
+.wp-input::placeholder { color: var(--grey-64); font-family: var(--font-body); font-size: 14px; }
 .wp-go {
   min-height: 44px;
   padding: 8px 18px;

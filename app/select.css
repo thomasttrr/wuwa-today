@@ -662,7 +662,7 @@ body.rs .split .split-row[aria-pressed="true"] { background: var(--ink); color: 
 /* The box shows focus (.pm-qbox:focus-within); `.pm .pm-q` outranks body.rs :focus-visible. */
 .pm .pm-q:focus,
 .pm .pm-q:focus-visible { outline: none; }
-.pm-q::placeholder { color: var(--grey-34); opacity: 1; }
+.pm-q::placeholder { color: var(--grey-64); opacity: 1; }
 .pm-q::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 
 /* Black words with an outline in the page colour, so they read over the art. */
