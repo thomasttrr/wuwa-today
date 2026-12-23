@@ -549,10 +549,10 @@
     }
   ],
   "tower": {
-    "resetStart": "2026-11-09",
-    "resetEnd": "2026-12-07",
-    "nextReset": "2026-12-07T04:00:00-05:00",
-    "resetLine": "The Hazard Zone resets every 28 days. The cycle below ran November 9 to December 7, 2026, and reset on December 7 at 4:00 AM ET (America server reset); the current cycle is not in yet.",
+    "resetStart": "2026-12-07",
+    "resetEnd": "2027-01-04",
+    "nextReset": "2027-01-04T04:00:00-05:00",
+    "resetLine": "The Hazard Zone resets every 28 days. This cycle (Season 43) runs December 7, 2026 to January 4, 2027; next reset Monday, January 4, 2027 at 4:00 AM ET (America server reset). Per-tower teams are from Game8 guides checked December 22; no second guide lists this cycle yet.",
     "notes": [
       "Bosses also resist their own element: a boss takes about a third less damage from its own element, every reset.",
       "A full clear needs at least 4 different teams \u2014 the game's Vigor system stops one team clearing everything, and no character can be spent twice."
@@ -563,53 +563,45 @@
         "name": "Resonant Tower",
         "position": "Left",
         "effects": [
-          "Enemy Fusion RES down 10%.",
-          "Using Intro Skills raises Crit DMG 20% and Basic Attack DMG 40% for 18 seconds."
+          "Enemy Aero RES down 10%.",
+          "The team ignores 25% of enemy defence.",
+          "Enemies with status effects on them take 20% more damage."
         ],
         "resist": [
           {
             "label": "All 4 floors",
             "elements": [
-              "Havoc"
+              "Electro"
             ]
           }
         ],
         "teams": [
           {
-            "name": "Heavy Attack",
+            "name": "Aero Erosion",
             "members": [
-              "Jingran",
-              "Iuno",
+              "Cartethyia",
+              "Ciaccona",
+              "Buling"
+            ],
+            "how": "Ciaccona stacks wind marks so Cartethyia hits harder with every mark. Buling heals and boosts skill damage."
+          },
+          {
+            "name": "Havoc Bane",
+            "members": [
+              "Yangyang: Xuanling",
+              "Chisa",
+              "Suisui"
+            ],
+            "how": "Chisa and Suisui strip enemy defence while Xuanling builds marks. Her heavy attacks then cash them in for huge damage."
+          },
+          {
+            "name": "Spectro Frazzle",
+            "members": [
+              "Zani",
+              "Phoebe",
               "Shorekeeper"
             ],
-            "how": "Iuno feeds Jingran heavy-attack buffs and healing, Shorekeeper adds crit buffs; Jingran stays out doing the big damage."
-          },
-          {
-            "name": "Echo Skill (Galbrena)",
-            "members": [
-              "Galbrena",
-              "Qiuyuan",
-              "Shorekeeper"
-            ],
-            "how": "Qiuyuan boosts Echo Skill damage, powering up Galbrena's attacks. Shorekeeper heals and raises crits."
-          },
-          {
-            "name": "Fusion Burst",
-            "members": [
-              "Aemeath",
-              "Denia",
-              "Chisa"
-            ],
-            "how": "Denia burns enemies over time, her buff growing stronger the longer the fight runs. Chisa heals, shields, and cuts defence."
-          },
-          {
-            "name": "Jingran Variant",
-            "members": [
-              "Jingran",
-              "Brant",
-              "Lupa"
-            ],
-            "how": "Lupa boosts team Fusion damage and lowers enemy Fusion resistance. Brant hands Jingran a Fusion boost, healing and shields, and Jingran hits harder when shielded."
+            "how": "Phoebe piles light marks (Spectro Frazzle) on enemies, Zani turns them into her biggest damage. Shorekeeper heals and boosts crits."
           }
         ]
       },
@@ -618,9 +610,9 @@
         "name": "Echoing Tower",
         "position": "Right",
         "effects": [
-          "Enemy Spectro RES down 10%.",
-          "The team ignores 25% of enemy defence.",
-          "Enemies with status effects on them take 20% more damage."
+          "Enemy Glacio RES down 10%.",
+          "Using Intro Skills raises ATK 20% for 15 seconds.",
+          "Using a Resonance Skill raises Resonance Liberation damage 30% for 5 seconds."
         ],
         "resist": [
           {
@@ -630,71 +622,7 @@
           {
             "label": "Floors 2\u20134",
             "elements": [
-              "Fusion"
-            ]
-          }
-        ],
-        "teams": [
-          {
-            "name": "Spectro Frazzle",
-            "members": [
-              "Zani",
-              "Phoebe",
-              "Shorekeeper"
-            ],
-            "how": "Phoebe piles light marks (Spectro Frazzle) on enemies, Zani turns them into her biggest damage. Shorekeeper heals and boosts crits."
-          },
-          {
-            "name": "Spectro Frazzle (Chisa support)",
-            "members": [
-              "Zani",
-              "Phoebe",
-              "Chisa"
-            ],
-            "how": "Phoebe piles light marks on enemies, Zani cashes them in. Chisa stacks the marks higher, cuts defence, and covers healing and shields."
-          },
-          {
-            "name": "Havoc Bane",
-            "members": [
-              "Yangyang: Xuanling",
-              "Chisa",
-              "Suisui"
-            ],
-            "how": "Chisa and Suisui strip enemy defence while Xuanling builds marks; her heavy attacks then cash them in for huge damage."
-          },
-          {
-            "name": "Tune Strain (Spectro)",
-            "members": [
-              "Luuk Herssen",
-              "Denia",
-              "Mornye"
-            ],
-            "how": "Denia damages enemies over time and boosts Luuk's normal attacks on swap-out. Mornye adds buffs and speeds up Tune Breaks."
-          }
-        ]
-      },
-      {
-        "id": "hazard-1-2",
-        "name": "Hazard Tower",
-        "position": "Middle",
-        "floors": "Floors 1\u20132",
-        "effects": [
-          "Enemy Electro RES and Glacio RES down 10%.",
-          "Enemy Fusion RES and Havoc RES up 10%.",
-          "Crit DMG up 25%.",
-          "Glacio damage up 30%."
-        ],
-        "resist": [
-          {
-            "label": "Floor 1",
-            "elements": [
               "Havoc"
-            ]
-          },
-          {
-            "label": "Floor 2",
-            "elements": [
-              "Fusion"
             ]
           }
         ],
@@ -706,52 +634,98 @@
               "Lucilla",
               "Suisui"
             ],
-            "how": "Lucilla and Suisui stack freeze; Hiyuki's biggest hits land hardest on frozen enemies. Suisui also heals."
+            "how": "Lucilla and Suisui stack freeze. Hiyuki's biggest hits land hardest on frozen enemies. Suisui also heals."
           },
           {
-            "name": "Glacio Chafe (Chisa)",
+            "name": "Glacio Skill Team (Zhezhi)",
             "members": [
               "Hiyuki",
-              "Lucilla",
-              "Chisa"
+              "Zhezhi",
+              "Shorekeeper"
             ],
-            "how": "Chisa takes Suisui's slot for more damage: she cuts defence and helps keep freeze stacked for Hiyuki."
+            "how": "Zhezhi buffs Hiyuki's skill damage on swap-out and adds Glacio hits of her own. Shorekeeper heals and raises crits."
           },
           {
-            "name": "Glacio Skill Team",
+            "name": "Glacio Skill Team (Carlotta)",
             "members": [
               "Carlotta",
               "Zhezhi",
               "Shorekeeper"
             ],
-            "how": "Zhezhi's swap-out buff raises Resonance Skill damage \u2014 Carlotta's main damage \u2014 and this tower boosts it further. Shorekeeper heals and boosts crits."
+            "how": "Zhezhi's swap-out buff raises Resonance Skill damage, Carlotta's main damage, and this tower boosts it further. Shorekeeper heals and boosts crits."
+          }
+        ]
+      },
+      {
+        "id": "hazard-1-2",
+        "name": "Hazard Tower: Floors 1\u20132",
+        "position": "Middle",
+        "effects": [
+          "Enemy Electro RES and Havoc RES down 10%.",
+          "Enemy Glacio RES and Aero RES up 10%.",
+          "Crit DMG up 25%.",
+          "Triggering Unison Response grants 30% more Electro damage for 20 seconds."
+        ],
+        "resist": [
+          {
+            "label": "Floor 1",
+            "elements": [
+              "Aero"
+            ]
           },
           {
-            "name": "Heavy Attack Burst",
+            "label": "Floor 2",
+            "elements": [
+              "Glacio"
+            ]
+          }
+        ],
+        "teams": [
+          {
+            "name": "Heavy Attack",
             "members": [
-              "Augusta",
+              "Jingran",
               "Iuno",
               "Shorekeeper"
             ],
-            "how": "Iuno boosts Augusta's heavy attacks and heals her, Shorekeeper raises crits; Augusta does almost all the damage."
+            "how": "Iuno feeds Jingran heavy-attack buffs and healing, Shorekeeper adds crit buffs. Jingran stays out doing the big damage."
+          },
+          {
+            "name": "Tune Rupture",
+            "members": [
+              "Aemeath",
+              "Anna",
+              "Mornye"
+            ],
+            "how": "Anna raises Tune Break Boost and hands Aemeath a 40% ATK Outro. Mornye speeds up Tune Breaks and buffs. Lynae also fits Anna's slot."
+          },
+          {
+            "name": "Fusion Burst",
+            "members": [
+              "Aemeath",
+              "Denia",
+              "Chisa"
+            ],
+            "how": "Denia burns enemies over time, her buff growing stronger the longer the fight runs. Chisa heals, shields, and cuts defence."
           }
         ]
       },
       {
         "id": "hazard-3-4",
-        "name": "Hazard Tower",
+        "name": "Hazard Tower: Floors 3\u20134",
         "position": "Middle",
-        "floors": "Floors 3\u20134",
         "effects": [
-          "Enemy resistance to all elements up 15% \u2014 except Electro and Echo Skill damage, which stay normal.",
-          "The longer a fight runs past 60 seconds, the more damage enemies take, up to 60% more.",
-          "Intro Skills raise team damage 15%.",
-          "Unison Electro damage up 50%.",
-          "Echo Skill damage up 50%."
+          "Effect text not yet verified for this cycle. Clear reports describe a damage-reduction debuff removed by Negative Status and Tunability-Shifting; the exact numbers are still being checked, so this page leaves them out rather than guess."
         ],
         "resist": [
           {
-            "label": "Both floors",
+            "label": "Floor 3",
+            "elements": [
+              "Glacio"
+            ]
+          },
+          {
+            "label": "Floor 4",
             "elements": [
               "Spectro"
             ]
@@ -763,9 +737,27 @@
             "members": [
               "Hsin",
               "Suoming",
+              "Lily"
+            ],
+            "how": "Hsin and Suoming swap fast, building a shared meter that makes both hit harder. Lily heals and stacks ATK and crit buffs."
+          },
+          {
+            "name": "Electro Flare",
+            "members": [
+              "Hsin",
+              "Electro Rover",
+              "Suisui"
+            ],
+            "how": "Electro Rover builds Hsin's Flare marks fast, Suisui boosts her skill damage and heals, then Hsin sets the marks off."
+          },
+          {
+            "name": "Electro (Yinlin)",
+            "members": [
+              "Hsin",
+              "Yinlin",
               "Shorekeeper"
             ],
-            "how": "Hsin and Suoming swap fast, building a shared meter that makes both hit harder. Shorekeeper heals and boosts crits."
+            "how": "Yinlin's puppet keeps hitting from off-field and boosts Hsin's Electro damage on swap-out. Shorekeeper heals and raises crits."
           },
           {
             "name": "Echo Skill",
@@ -775,44 +767,26 @@
               "Shorekeeper"
             ],
             "how": "Qiuyuan boosts Echo Skill damage, Sigrika's main damage source. Shorekeeper heals and raises crits."
-          },
-          {
-            "name": "Phrolova Echo (Qiuyuan)",
-            "members": [
-              "Phrolova",
-              "Qiuyuan",
-              "Cantarella"
-            ],
-            "how": "Qiuyuan's buffs supercharge Echo Skill damage, exactly what Hecate and Cantarella deal. Cantarella also heals, so no separate healer is needed."
-          },
-          {
-            "name": "Echo Skill (Galbrena)",
-            "members": [
-              "Galbrena",
-              "Qiuyuan",
-              "Shorekeeper"
-            ],
-            "how": "Qiuyuan boosts Echo Skill damage, powering up Galbrena's attacks. Shorekeeper heals and raises crits."
           }
         ]
       }
     ],
     "keepOut": [
       {
-        "element": "Fusion",
-        "text": "Keep out of Hazard Floors 1\u20132 \u2014 enemy Fusion RES is up 10% there \u2014 and out of Echoing Floors 2\u20134, where the bosses resist Fusion. Their home this reset is Resonant Tower."
-      },
-      {
-        "element": "Havoc",
-        "text": "Keep out of Resonant Tower \u2014 every boss there resists Havoc \u2014 and out of Hazard Floors 1\u20132, where Havoc RES is up 10%. They park in Echoing Tower this reset."
-      },
-      {
-        "element": "Spectro",
-        "text": "Keep out of Hazard Floors 3\u20134 \u2014 both bosses resist Spectro, and Spectro gets no break from the 15% rise there. Their home this reset is Echoing Tower."
+        "element": "Aero",
+        "text": "Keep out of Hazard Floors 1\u20132: Aero RES is up 10% there and the Floor 1 boss resists Aero. Their home this reset is Resonant Tower."
       },
       {
         "element": "Glacio",
-        "text": "Their home this reset is Hazard Floors 1\u20132. In Hazard Floors 3\u20134 the 15% rise taxes them \u2014 Glacio is not one of the two exempt kinds of damage there."
+        "text": "Keep out of Hazard Floors 1\u20132: Glacio RES is up 10% there and the Floor 2 bosses resist Glacio. Their home this reset is Echoing Tower."
+      },
+      {
+        "element": "Electro",
+        "text": "Keep out of Resonant Tower: every boss there resists Electro. Their home this reset is the Hazard Tower."
+      },
+      {
+        "element": "Havoc",
+        "text": "Keep out of Echoing Floors 2\u20134: the bosses there resist Havoc. Havoc is buffed in Hazard Floors 1\u20132 this reset."
       }
     ]
   },
@@ -952,7 +926,7 @@
     "resetStart": "2026-12-29",
     "resetEnd": "2027-02-01",
     "nextReset": "2026-12-29T04:00:00+08:00",
-    "resetLine": "Adversity Vanguard ended December 22, 2026. The third cycle, Nightmare's End, runs across Versions 4.0 to 4.4 in five phases; Phase I opens December 29, 2026 at 04:00 server time and pays 400 Astrite. The board below is the last Adversity Vanguard phase until Phase I is checked live.",
+    "resetLine": "Adversity Vanguard ended December 22, 2026. The third cycle, Nightmare's End, runs across Versions 4.0 to 4.4 in five phases; Phase I opens December 29, 2026 at 04:00 server time and runs to before the Version 4.1 maintenance (exact close unconfirmed). The board below is the last Adversity Vanguard phase until Phase I is checked live.",
     "notes": [
       "A boss rush with a deep roster: bosses in succession across two zones, boss HP carries between teams, and your weapons and Echo sets lock to each Resonator for the run.",
       "Vigor is per character: everyone carries 1 and spends it by fighting; healers and shielders carry 2, so they can fight twice. One Emergency Resonator each phase gets +1.",

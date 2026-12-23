@@ -43,15 +43,15 @@ export const guide: Guide = {
   sub: "The original endgame: three towers of boss fights in the Hazard Zone. Its effects and enemies reset every 28 days, and a full clear pays 800 Astrite a cycle.",
   facts: [
     { value: "800", text: "Astrite every 28-day cycle from a full Hazard Zone clear." },
-    { value: formatServerDay(T.resetEnd), text: "The cycle below ended at 04:00 ET on this date, when the Hazard Zone reset." },
+    { value: formatServerDay(T.resetEnd), text: "This cycle ends at 04:00 ET on this date, when the Hazard Zone resets." },
     { value: "15", text: "Union Level unlocks it, through the Alone in the Abyss quest." },
     { value: "4+", text: "different teams needed for a full clear. Vigor stops one team from clearing everything." },
   ],
   sections: [
     {
       id: "cycle",
-      chip: "Last cycle",
-      title: "Last cycle",
+      chip: "This cycle",
+      title: "This cycle",
       intro: `The cycle below began ${formatServerDay(T.resetStart)}. ${plain(T.resetLine)}`,
       kind: "rows",
       rows: T.towers.map(towerRow),
@@ -115,12 +115,12 @@ export const guide: Guide = {
       chip: "Teams",
       title: "Best teams",
       intro:
-        "That cycle's proven teams, tower by tower. Each team lists its main damage dealer first, then the sub-DPS and the support.",
+        "This cycle's teams, tower by tower. Each team lists its main damage dealer first, then the sub-DPS and the support.",
       kind: "teams",
       groups: T.towers.map((tw) => ({ head: towerHead(tw), rows: tw.teams.map(teamRow) })),
       note: "The same teams, with roster filtering and every other endgame mode, are on [Teams](/teams#tower). For the score-attack mode, see the [Whimpering Wastes guide](/whimpering-wastes), and for the boss rush, the [Endstate Matrix guide](/endstate-matrix).",
     },
   ],
   sources:
-    "Sources: tower effects and teams farmed in November 2026 from Game8's Tower of Adversity guides, reset dates cross-checked against WuWaBuild. Re-checked December 5, 2026 against Game8 and CHCH GIT, which agree on that cycle's effects and headline teams. Where guides disagree on a number, this page leaves it out.",
+    "Sources: Season 43 cycle December 7, 2026 to January 4, 2027, checked December 22, 2026. Dates cross-checked across GachaFlex and genshin-builds; tower effects checked against in-game screenshots from December 7 to 22; per-tower teams are Game8 only so far. Hazard Floors 3 and 4 effect text is not yet verified, so its numbers are left out rather than guessed.",
 };
