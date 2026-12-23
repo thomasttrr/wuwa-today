@@ -1,9 +1,33 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-22T21:45:00-05:00",
+    "updatedAt": "2026-12-22T22:20:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-23-corrections-anna-square-up",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-12-23T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Corrections: Anna Outro wording, Square Up rewards",
+      "body": "Two fixes from an overnight recheck. Anna's Tune Rupture Outro hands the next Resonator 40% All DMG Amplification, not 40% ATK; two team lines said ATK. Square Up limited rewards run to February 1 at 11:59 server time and include the First Light Mechsuit livery; the event row understated both.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Prydwen Anna guide",
+          "url": "https://www.prydwen.gg/wuthering-waves/characters/anna"
+        },
+        {
+          "name": "Kuro Version 4.0 patch notes",
+          "url": "https://store.steampowered.com/news/app/3513350/view/690901838557349891"
+        }
+      ],
+      "characters": [
+        "anna"
+      ],
+      "link": "/characters"
+    },
     {
       "id": "2026-12-22-anna-guide-tier-list",
       "kind": "notice",

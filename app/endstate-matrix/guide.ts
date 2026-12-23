@@ -206,7 +206,7 @@ export const guide: Guide = {
             team(["aemeath", "lynae", "mornye"], "Game8's pick for Tune Rupture."),
             team(["qingxiao", "denia", "mornye"]),
             team(["luuk-herssen", "denia", "mornye"]),
-            team(["lucy", "rebecca", "mornye"], "Existing owners only this phase; their rerun starts December 22, after Phase IV ends."),
+            team(["lucy", "rebecca", "mornye"], "Existing owners only this phase; their final rerun is live in Version 4.0."),
           ],
         },
       ],

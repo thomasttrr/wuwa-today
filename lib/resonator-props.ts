@@ -138,7 +138,7 @@ function sourcesLine(version: string, refs: readonly { file: string; record: str
       if (!links.has(host)) links.set(host, `[${host}](${url})`);
     }
   }
-  const head = `Data current as of version ${version}.`;
+  const head = `Build last checked in Version ${version}.`;
   return links.size ? `${head} Sources: ${andList([...links.values()])}.` : head;
 }
 

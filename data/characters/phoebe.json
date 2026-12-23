@@ -118,8 +118,8 @@
     "published_at": "2026-10-14",
     "source_guide": "research: community build sources (no site pull guide exists)",
     "uncertain_or_prerelease": false,
-    "verdict": "Phoebe is on the 3.8 Starpath Reverbs II selector (Nov 12 - Dec 21, 2026), alongside Camellya, Roccia, and Brant. Pick her only if you are building around Spectro Frazzle: she is Zani's best partner and makes that team work. Otherwise she sits at A-tier, outside the current meta, so most accounts get more value from Camellya or Brant in this selector.",
-    "verdict_label": "3.8 selector — Zani's Frazzle partner"
+    "verdict": "Phoebe was on the 3.8 Starpath Reverbs II selector (Nov 12 to Dec 21, 2026), alongside Camellya, Roccia, and Brant. Pick her on a rerun only if you are building around Spectro Frazzle: she is Zani's best partner and makes that team work. Otherwise she sits at A-tier, outside the current meta.",
+    "verdict_label": "Wait for a rerun — Zani's Frazzle partner"
   },
   "slug": "phoebe",
   "sources": [
@@ -223,7 +223,7 @@
   },
   "tier_badge": {
     "label": "Excellent",
-    "note": "S on the current 3.8 lists (Nov 2026). The Oct 2026 (3.7) and Sep 2026 (3.6) lists had her at A. The meta no longer revolves around Spectro Frazzle, but she remains Zani's best partner.",
+    "note": "S on the 3.8 lists (December 2026) (Nov 2026). The Oct 2026 (3.7) and Sep 2026 (3.6) lists had her at A. The meta no longer revolves around Spectro Frazzle, but she remains Zani's best partner.",
     "tier": "S",
     "uncertain_or_prerelease": false
   },

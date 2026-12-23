@@ -36,7 +36,7 @@ const towerRow = (tw: Tower): GuideRow => ({
 });
 
 /** The page's meta description, dated from the farmed cycle. */
-export const description = `Wuthering Waves Tower of Adversity: the Hazard Zone cycle (${formatServerDay(T.resetStart)} to ${formatServerDate(T.resetEnd)}), 800 Astrite per cycle, tower effects, and the best teams for every tower.`;
+export const description = `Tower of Adversity: the Hazard Zone cycle (${formatServerDay(T.resetStart)} to ${formatServerDate(T.resetEnd)}), 800 Astrite per cycle, tower effects, and the best teams for every tower.`;
 
 export const guide: Guide = {
   title: "Tower of Adversity",

@@ -10,7 +10,7 @@ import type { ClaimMedia, Guide, GuideClaim, GuideRow } from "@/lib/guide";
    archive keeps the dated record. The cast's cards reuse Version's
    official seven; each card's sheet lists the claims that name that
    Resonator (Anna's and Lucielle's take their whole section). Old anchors
-   #timeline, #anna, #lucille, #region, #wider-cast and #sources are the
+   #timeline, #anna, #lucielle, #region, #wider-cast and #sources are the
    section ids. */
 
 const ANNA: GuideClaim[] = [
@@ -407,7 +407,8 @@ export const guide: Guide = {
       claims: withMedia(ANNA, "Her model files", ANNA_ART),
     },
     {
-      id: "lucille",
+      id: "lucielle",
+      aliases: ["lucille"],
       chip: "Lucielle",
       title: "Lucielle",
       intro: "Officially revealed on November 17, animal ears and all: Spectro Pistols, Phase 2 from January 14. The name is settled as Lucielle (not Lucilla, the Glacio Rectifier already in the game). Until she is live, the kit, weapon and chain claims below are beta-grade and can still change.",

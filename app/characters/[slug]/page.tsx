@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return pageMeta({
     ...base,
     title: `${char.name} build: weapons, Echoes, teams`,
-    description: `${char.name} build for Wuthering Waves ${char.game_version}: best weapons, Echo sets, teams and Resonance Chain priorities for the ${element} ${weapon}.`,
+    description: `${char.name} build: best weapons, Echo sets, teams and Resonance Chain priorities for the ${element} ${weapon} in Wuthering Waves.`,
   });
 }
 

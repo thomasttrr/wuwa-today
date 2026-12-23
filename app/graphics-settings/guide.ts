@@ -163,7 +163,7 @@ export const guide: Guide = {
               text: "Pick Performance for combat-heavy play and Quality when you're exploring or taking photos. That is the trade Kuro describes; the modes' frame rates aren't published.",
             },
             { lead: "PSSR on PS5 Pro", text: "It is there to keep the picture clear up to 4K." },
-            { lead: "Standard PS5 and Series S", text: "No graphics mode choice in 3.8: there is nothing to set." },
+            { lead: "Standard PS5 and Series S", text: "No graphics mode choice as of 3.8: there is nothing to set." },
           ],
         },
       ],

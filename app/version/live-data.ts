@@ -79,7 +79,7 @@ export const newcomerGuide = newcomer ? getPrefarmGuide(newcomer.slug) : undefin
 export type RenderSizes = Record<string, { sizes: { file: string; w: number }[]; focusX?: number }>;
 export const render = newcomer ? (rendersData.renders as RenderSizes)[newcomer.slug] : undefined;
 export const renderSizes = render ? [...render.sizes].sort((a, b) => a.w - b.w) : [];
-export const renderSrc = renderSizes[renderSizes.length - 1]?.file;
+export const renderSrc = renderSizes[0]?.file;
 export const renderSrcSet = renderSizes.map((s) => `${s.file} ${s.w}w`).join(", ");
 export const renderFx = render?.focusX ?? 0.5;
 

@@ -479,20 +479,20 @@
     {
       "astrite": 1200,
       "description": "A ranked Tacetite dice game across the New Federation: challenge opponents, collect dice variants and collectibles. It stays in the game after Version 4.0 as a permanent leisure event; the February 1 date is the limited-time reward window.",
-      "endsAt": "2027-02-01T03:59:00+08:00",
+      "endsAt": "2027-02-01T11:59:00+08:00",
       "id": "square-up-game-of-fate",
       "image": "/images/events/square-up-game-of-fate.webp",
       "name": "Square Up: Game of Fate",
       "quest": {
         "more": "in limited rewards",
         "reward": "1,200 Astrite",
-        "rewards": "1,200 Astrite, Phantom Echo: Wreck Shark, a limited-time title, upgrade materials.",
-        "todo": "Play the ranked dice game across the New Federation. The event is permanent; its limited rewards end February 1."
+        "rewards": "1,200 Astrite, the First Light Mechsuit livery, Phantom Echo: Wreck Shark, the Fate in Your Grasp title, upgrade materials.",
+        "todo": "Play the ranked dice game across the New Federation. The event is permanent; its limited rewards end February 1 at 11:59 server time."
       },
-      "rewards": "1,200 Astrite, Phantom Echo: Wreck Shark, a limited-time title, upgrade materials",
+      "rewards": "1,200 Astrite, First Light Mechsuit livery, Phantom Echo: Wreck Shark, Fate in Your Grasp title, upgrade materials",
       "startsAt": "2026-12-22T09:00:00+08:00",
       "status": "active",
-      "timeNote": "Dates from Kuro's official Version 4.0 Event Calendar (Dec 19, 2026). Version 4.0 opened early on Dec 21 (US Eastern); confirm exact hours in game.",
+      "timeNote": "Limited rewards to February 1, 2027, 11:59 server time (Kuro official preview). Version 4.0 opened early on Dec 21 (US Eastern).",
       "type": "permanent"
     },
     {

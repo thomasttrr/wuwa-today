@@ -234,7 +234,7 @@ function Feature({ item, newest, onOpen }: { item: Cosmetic; newest: string; onO
             sizes="(min-width: 1024px) 664px, 100vw"
             width={1280}
             height={720}
-            alt={item.imageAlt}
+            alt=""
             fetchPriority="high"
             decoding="async"
           />
@@ -311,7 +311,7 @@ function QuickLook({ item, pos, total, onStep }: { item: Cosmetic; pos: number; 
       <div className="od-ql-art">
         {item.image ? (
           // eslint-disable-next-line @next/next/no-img-element -- quick-look art.
-          <img key={item.id} src={item.image} alt={item.imageAlt} decoding="async" />
+          <img key={item.id} src={item.image} alt={item.imageAlt} width={1280} height={720} decoding="async" />
         ) : (
           <span className="od-noart">No official art has been published for this one.</span>
         )}

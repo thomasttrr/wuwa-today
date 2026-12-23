@@ -220,7 +220,7 @@ describe("the Leaks guide", () => {
     expect(leaks.sections.map((s) => [s.id, s.kind])).toEqual([
       ["timeline", "rows"],
       ["anna", "claims"],
-      ["lucille", "claims"],
+      ["lucielle", "claims"],
       ["region", "claims"],
       ["wider-cast", "cards"],
       ["cast-claims", "claims"],
@@ -229,8 +229,8 @@ describe("the Leaks guide", () => {
   });
   it("keeps only the claims launch did not settle: 28 section claims and 21 cast rows", () => {
     const n = (id: string) => section(leaks, id, "claims").claims.length;
-    expect([n("anna"), n("lucille"), n("region")]).toEqual([3, 19, 6]);
-    expect(n("anna") + n("lucille") + n("region")).toBe(28);
+    expect([n("anna"), n("lucielle"), n("region")]).toEqual([3, 19, 6]);
+    expect(n("anna") + n("lucielle") + n("region")).toBe(28);
     expect(n("cast-claims")).toBe(21);
   });
   it("keeps the fan illustration behind its spoiler cover and the official art uncovered", () => {
@@ -254,7 +254,7 @@ describe("the Leaks guide", () => {
     }
     const leads = (id: string) => section(leaks, id, "claims").claims.map((c) => c.lead);
     expect(cards[0].lines.map((l) => l.label)).toEqual(expect.arrayContaining(leads("anna")));
-    expect(cards[1].lines.map((l) => l.label)).toEqual(expect.arrayContaining(leads("lucille")));
+    expect(cards[1].lines.map((l) => l.label)).toEqual(expect.arrayContaining(leads("lucielle")));
     expect(cards.find((c) => c.name === "Simulsys")?.lines.map((l) => l.label)).toContain("Simulsys");
   });
 });

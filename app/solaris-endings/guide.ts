@@ -12,7 +12,7 @@ const CLAIM_BY = `${formatServerDate(EVENT.endsAt)}, ${formatServerClock(EVENT.e
 
 export const guide: Guide = {
   title: "Unwritten Dreams",
-  sub: "Second Coming of Solaris: what each ending needs, and the two runs that collect them all. No story spoilers.",
+  sub: "Second Coming of Solaris: what each ending needs, and the two runs that collect them all. The event ended December 21, 2026; this page is kept for reference. No story spoilers.",
   quest: { id: "second-coming-solaris-unwritten-dreams", period: "event" },
   facts: [
     { value: "1,200", text: "Astrite from the event in total." },

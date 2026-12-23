@@ -271,7 +271,7 @@ function Live() {
                 <Link href={`/outfits#${o.id}`} prefetch={false} className="vr-fit">
                   <span className="vr-fit-img">
                     {/* eslint-disable-next-line @next/next/no-img-element -- static export. */}
-                    <img src={o.image} alt={o.imageAlt} loading="lazy" decoding="async" />
+                    <img src={o.image} alt="" loading="lazy" decoding="async" />
                   </span>
                   <b>{o.name}</b>
                   <span>
