@@ -498,7 +498,7 @@
     {
       "astrite": 300,
       "description": "A limited-time Main Quest reward track: finish Chapter V Act I during Version 4.0 for the full payout. A fast track lets newer accounts jump in after reaching Jinzhou and registering the terminal.",
-      "endsAt": "2027-02-01T03:59:00+08:00",
+      "endsAt": "2027-02-01T11:59:00+08:00",
       "id": "new-federation-an-invitation",
       "image": "/images/events/new-federation-an-invitation.webp",
       "name": "New Federation: An Invitation",
@@ -511,7 +511,7 @@
       "rewards": "300 Astrite",
       "startsAt": "2026-12-22T09:00:00+08:00",
       "status": "active",
-      "timeNote": "Dates from Kuro's official Version 4.0 Event Calendar (Dec 19, 2026). Version 4.0 opened early on Dec 21 (US Eastern); confirm exact hours in game.",
+      "timeNote": "Dates from Kuro official Version 4.0 notices: claim window closes February 1, 2027 at 11:59 server time. Version 4.0 opened early on Dec 21 (US Eastern).",
       "type": "limited"
     },
     {
@@ -764,7 +764,7 @@
     {
       "astrite": null,
       "description": "A launch mail gift for Version 4.0: log in after the update and claim Radiant Tides and Crystal Solvent from your mailbox.",
-      "endsAt": "2027-02-01T03:59:00+08:00",
+      "endsAt": "2027-02-02T03:59:00+08:00",
       "id": "behold-new-federation-mail",
       "image": "/images/events/behold-new-federation-mail.webp",
       "name": "Behold, New Federation's Tomorrow!",
@@ -777,13 +777,13 @@
       "rewards": "10 Radiant Tide, 10 Crystal Solvent",
       "startsAt": "2026-12-22T09:00:00+08:00",
       "status": "active",
-      "timeNote": "From Kuro's Version 4.0 preview; exact claim deadline follows the version window until the in-game notice.",
+      "timeNote": "Kuro 4.0 patch notes: claimable until the next version update, so claim before the February 2 maintenance. Union Level 2 plus Mail.",
       "type": "login"
     },
     {
       "astrite": 400,
       "description": "The third Endstate Matrix cycle, Nightmare's End, opens Phase I on December 29. The boss rush runs across Versions 4.0 to 4.4 in five phases; Phase I stage rewards include 400 Astrite.",
-      "endsAt": "2027-02-01T03:59:00+08:00",
+      "endsAt": "2027-02-02T03:59:00+08:00",
       "href": "/endstate-matrix",
       "hrefLabel": "Endstate Matrix guide",
       "id": "endstate-matrix-nightmares-end",
@@ -798,7 +798,7 @@
       "rewards": "400 Astrite in Phase I, plus materials and medals",
       "startsAt": "2026-12-29T04:00:00+08:00",
       "status": "upcoming",
-      "timeNote": "Phase I opens December 29, 2026 at 04:00 server time, seven days after the 4.0 update. The cycle runs five phases across Versions 4.0 to 4.4; the February 1 end shown is the 4.0 phase window, confirm the exact phase close in game.",
+      "timeNote": "Phase I opens December 29, 2026 at 04:00 server time and runs until the Version 4.1 maintenance on February 2. The cycle runs five phases across Versions 4.0 to 4.4.",
       "type": "recurring"
     },
     {
@@ -819,6 +819,25 @@
       "status": "upcoming",
       "timeNote": "Opens January 14, 2027 at 10:00 server time with Phase 2, per Kuro's official 4.0 calendar. Permanent after that. Stand-in art until official key art is filed.",
       "type": "permanent"
+    },
+    {
+      "astrite": null,
+      "description": "The collab pull-milestone track: pulls on the Lucy and Rebecca convenes count toward milestones up to 420, with Dreamcatcher Tides along the way and a Waveband choice at 160 and 420 pulls. Progress from the Version 3.4 collab carries over.",
+      "endsAt": "2027-02-01T11:59:00+08:00",
+      "id": "sweetdream-tuning",
+      "image": "/images/events/sweetdream-tuning.webp",
+      "name": "Sweetdream Tuning",
+      "quest": {
+        "more": "collab pull milestones",
+        "reward": "30 collab Tides",
+        "rewards": "30 Dreamcatcher Tides across the milestones, plus a Waveband choice at 160 and 420 collab pulls.",
+        "todo": "Pull on the Lucy or Rebecca convenes; milestones count collab pulls only, and 3.4 progress carries over."
+      },
+      "rewards": "30 Dreamcatcher Tide, Waveband choice at 160 and 420 pulls",
+      "startsAt": "2026-12-22T09:00:00+08:00",
+      "status": "active",
+      "timeNote": "Runs the whole collab window, December 22 to February 1 at 11:59 server time, per Kuro official collab notice. Final rerun: unspent collab tides convert to Shell Credit after it ends.",
+      "type": "limited"
     }
   ]
 }

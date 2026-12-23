@@ -64,7 +64,7 @@
         }
       ],
       "confidence": "high",
-      "endsAt": "2026-10-22T04:00:00+08:00",
+      "endsAt": "2026-10-22T09:59:00+08:00",
       "id": "3.7-phase-1",
       "phase": "Phase 1",
       "sources": [
@@ -74,7 +74,7 @@
       ],
       "startsAt": "2026-09-30T10:00:00+08:00",
       "status": "ended",
-      "timeNote": "End date is an estimate based on community trackers (~Oct 21-22). Verify against the in-game Convene notice.",
+      "timeNote": "Phase 1 closed October 22, 2026 at 09:59 server time; Phase 2 opened at 10:00 the same day.",
       "version": "3.7",
       "weapons": [
         {
@@ -661,7 +661,7 @@
       "version": "3.7"
     },
     {
-      "endsAt": "2026-10-22T04:00:00+08:00",
+      "endsAt": "2026-10-22T09:59:00+08:00",
       "id": "3.7-phase-1",
       "note": "Hsin (new, 5\u2605 Electro Rectifier) with Chisa and Iuno reruns.",
       "phase": "Phase 1",

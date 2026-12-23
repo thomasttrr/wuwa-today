@@ -18,7 +18,7 @@ const q = questEvents();
 
 describe("questEvents", () => {
   it("takes the events with quest fields, in file order", () => {
-    expect(q).toHaveLength(28);
+    expect(q).toHaveLength(29);
     expect(q[0]).toMatchObject({ id: "ascendant-aces-3-8", astrite: null, reward: "20 Astrite", more: "per trial" });
     expect(q.find((e) => e.id === "lahai-roi-blocks-turnabout")).toMatchObject({ astrite: 400, href: "/lahai-roi-blocks" });
   });
@@ -63,6 +63,7 @@ describe("questLog", () => {
       "mechsuit-prime",
       "back-to-solaris-4-0",
       "behold-new-federation-mail",
+      "sweetdream-tuning",
       "endstate-matrix-nightmares-end",
       "traces-of-the-past",
       "bountiful-crescendo-4-0",
