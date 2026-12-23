@@ -9,7 +9,7 @@ export const guide: Guide = {
   title: "Graphics settings",
   sub: "The big graphics options, the hardware each one needs and the version that added it. No benchmark numbers: Kuro publishes none, and we don't invent them.",
   facts: [
-    { value: "120", text: "FPS on PC and Mac, on the hardware Kuro lists." },
+    { value: "120", text: "FPS on PC, Mac and iPhone 18 Pro models, on the hardware Kuro lists." },
     { value: "6x", text: "DLSS 4.5 frame generation on RTX 50 cards." },
     { value: "1 to 10", text: "the 3.8 Render Distance slider on PC." },
     { value: "PSSR", text: "PS5 Pro upscaling, new in 3.8." },
@@ -24,8 +24,8 @@ export const guide: Guide = {
       rows: [
         {
           lead: "120 FPS",
-          tag: "PC, Mac",
-          text: "PC: a supported card and processor. NVIDIA RTX 30, 40 and 50 cards from the RTX 3060 up, RTX 20 cards from the 2070 up, and AMD RX 6600 XT and up. Mac: M3 Pro, M3 Max, M4 or M4 Pro. Kuro warns 120 FPS can cause performance problems, glitches or hardware errors on some hardware; if it does, switch it off. Since 1.2 on PC, 2.2 on Mac.",
+          tag: "PC, Mac, iPhone",
+          text: "PC: a supported card and processor. NVIDIA RTX 30, 40 and 50 cards from the RTX 3060 up, RTX 20 cards from the 2070 up, and AMD RX 6600 XT and up. Mac: M3 Pro, M3 Max, M4 or M4 Pro. iPhone 18 Pro and Pro Max reach 120 FPS through Settings, Graphics, Frame Generation (new in 4.0). Kuro warns 120 FPS can cause performance problems, glitches or hardware errors on some hardware; if it does, switch it off. Since 1.2 on PC, 2.2 on Mac, 4.0 on iPhone 18 Pro models.",
         },
         {
           lead: "Ray tracing",
@@ -50,7 +50,7 @@ export const guide: Guide = {
         {
           lead: "Mobile frame generation",
           tag: "Phones",
-          text: "Listed chips only. Vendor frame generation: Snapdragon 8 Elite; Dimensity 9400 and 9400+ (Vulkan on) and Snapdragon 8 Gen 5. Kuro's own frame generation is a beta that started on the Snapdragon 8s Gen 4, with the 8 Gen 3 and 8 Gen 2 planned; Snapdragon 8 Gen 5 joined in 3.6 and Dimensity 9300 and 9300+ in 3.7. Since 2.3, widened through 3.7.",
+          text: "Listed chips only. Vendor frame generation: Snapdragon 8 Elite; Dimensity 9400 and 9400+ (Vulkan on) and Snapdragon 8 Gen 5. Kuro's own frame generation is a beta that started on the Snapdragon 8s Gen 4, with the 8 Gen 3 and 8 Gen 2 planned; Snapdragon 8 Gen 5 joined in 3.6 and Dimensity 9300 and 9300+ in 3.7. On iOS, iPhone 18 Pro and Pro Max get Frame Generation to 120 FPS in 4.0. Since 2.3, widened through 4.0.",
         },
         {
           lead: "Graphics Quality: Performance or Quality",
@@ -88,6 +88,10 @@ export const guide: Guide = {
         {
           lead: "Frame generation needs a decent base frame rate",
           text: "Kuro warns that with a low native frame rate it raises the number but can add input lag and display problems.",
+        },
+        {
+          lead: "4.0 smoothness and storage",
+          text: "Kuro targeted smoothness in 4.0 across exploration, combat and skill casts, with gains varying by platform. On mobile, shader compilation can run while resources download; iOS and Vulkan Android compile in the background. Resource compression shrinks the installed PC client by about 20 GB against 3.8, and Mac gained categorized downloads plus Settings, Other, Resource Cleanup.",
         },
         {
           lead: "Watch the setup load indicator",
@@ -170,5 +174,5 @@ export const guide: Guide = {
     },
   ],
   sources:
-    "Sources, checked Nov 19, 2026: Kuro Games patch notes for Versions 1.2 to 3.8 (the 3.8 notes add the console Graphics Quality option, PSSR and the PC Render Distance slider); SenseOS, “WuWa Graphics Settings: Ray Tracing, DLSS, 120 FPS” (checked against Kuro's posts up to Nov 15, 2026); Game8, “Best Settings for PC and Mobile”. Where the sources don't say (console mode frame rates, a full processor list for 120 FPS, an HDR date), this page says so instead of guessing.",
+    "Sources, checked Dec 22, 2026: Kuro Games patch notes for Versions 1.2 to 4.0 (3.8 added the console Graphics Quality option, PSSR and the PC Render Distance slider; 4.0 added iPhone 18 Pro frame generation, smoothness work, mobile shader compilation and storage compression); SenseOS, “WuWa Graphics Settings: Ray Tracing, DLSS, 120 FPS” (checked against Kuro's posts up to Nov 15, 2026); Game8, “Best Settings for PC and Mobile”. Where the sources don't say (console mode frame rates, a full processor list for 120 FPS, an HDR date), this page says so instead of guessing.",
 };

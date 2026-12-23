@@ -48,7 +48,7 @@ export const GLOSSARY: GlossaryGroup[] = [
       ["Glacio Chafe", "Glacio's Negative Status. Each stack deals Glacio damage and slows the enemy; at 10 stacks the target freezes solid. Applied by Suisui, Lucilla, and Hiyuki."],
       ["Tune Break", "Breaking an enemy's Off-Tune meter. Tune Break Boost makes that break hit harder and feeds buffs that scale with it."],
       ["Tune Rupture", "A Tune mode built around applying Tune Rupture Shifting, then cashing it in for amplified damage. Aemeath and Anna (in Rupture mode) play around it."],
-      ["Tune Concord", "The Tune mode added in Version 4.0, built around Tune Concord Shifting and Basic Attack damage. Anna buffs it in Concord mode; Lucielle answers both modes."],
+      ["Tune Concord", "The Tune mode added in Version 4.0: inflict Tune Concord Shifting, or respond to Tune Concord Interfered, to deal extra damage over time that ignores enemy DEF. Anna buffs Basic Attack carries in Concord mode; Lucielle answers both modes."],
       ["Tune Strain", "A Tune mode built around Tune Strain Shifting and sustained pressure. Anna has no Strain mode, so Strain teams are not her home."],
       ["Spectro Frazzle", "Spectro's Negative Status. It deals Spectro damage over time and burns one of its own stacks away with each tick. Applied by Spectro Rover, Phoebe, and Zani."],
     ],
