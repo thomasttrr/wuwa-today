@@ -19,28 +19,18 @@ const ANNA: GuideClaim[] = [
     lead: "Her model files circulate three ways.",
     text: "encore.moe (the database mirroring the game client) offers a “3D Model Download” for Anna: a .zip of about 30 MB (mesh, textures, materials, animations, props; the format inside is not labeled). A Garry's Mod playermodel port is on Steam Workshop (SheepyLord, November 10, 81 MB, model credited to Kuro, previews matching the datamined renders). A GitHub PMX/FBX set (Phoshco, November 10) has no provenance and reads as fan-made, as does a Blender recreation (qiqi3d, DeviantArt). A fan-made port by Shaoqin (Patreon, December 6) circulates the same way. Recorded here, never hosted: model files are not hosted on this site.",
   },
-  {
-    tag: "Single leak",
-    lead: "Her accessory: a Crown, and it is paid.",
-    text: "Seele's accessories post (November 28) names it; posts via SLL (@wuwaguy) picture the Crown itself and describe it as a paid item, and a Solon render shows her second form wearing it. A text graphic, with no stats or effects attached to any of it.",
-  },
-  {
-    tag: "Single leak",
-    lead: "Two team environmental effects.",
-    text: "“The Sun, Moon and the Red Crescent” triggers when Augusta, Iuno and Anna all use their Liberations together (@wuwaguy, November 29, explaining an earlier title-only FS post). A second, “Moon Goddess Team,” names Hiyuki, Iuno and Anna (@wuwaguy, November 29). Anna and Iuno sit in both trios, which suggests a whole family of these effects.",
-  },
 ];
 
 const LUCIELLE: GuideClaim[] = [
   {
     tag: "Single leak",
     lead: "Her backstory: a Gold Prospector with a mechanical heart.",
-    text: "An early profile post (Seele, via the news channel, November 30) makes Lucielle a member of the Gold Prospectors (an occultist and alchemist whose ability bends probability) and says her heart is mechanical, gained through a deal with Prometheus, the Federation's Sentinel. One limit, stated plainly: the post's body sits behind a spoiler blur, so some of its sentences are only partly readable.",
+    text: "An early profile post (Seele, via the news channel, November 30) makes Lucielle a member of the Gold Prospectors (an occultist and alchemist whose ability bends probability; Kuro official drip wording calls her a Goldrunner from Buffalo Rock) and says her heart is mechanical, gained through a deal with Prometheus, the Federation's Sentinel. One limit, stated plainly: the post's body sits behind a spoiler blur, so some of its sentences are only partly readable.",
   },
   {
-    tag: "Single leak",
-    lead: "Sub-DPS healer and DMG amplifier on Tune Strain (role leak), Phase 2 slot.",
-    text: "Kuro confirmed Spectro and Pistols on November 20. The leaked role tags (@wuwaguy, November 19) place her in Phase 2 as a Sub-DPS healer and DMG amplifier built around Tune Strain.",
+    tag: "Official",
+    lead: "Support healer answering Tune Concord and Tune Rupture, Phase 2 slot.",
+    text: "Kuro confirmed Spectro and Pistols on November 20, and the December 11 preview broadcast showed her as a support who heals the party and buffs its damage, answering both Tune Concord and Tune Rupture teams. An earlier role leak (@wuwaguy, November 19) had her as a Tune Strain sub-DPS; the broadcast supersedes it.",
   },
   {
     tag: "Speculation",
@@ -63,9 +53,9 @@ const LUCIELLE: GuideClaim[] = [
     text: "Nanoka's database diff between the 4.0.0 and 4.0.0+2 builds (December 5): her Heavy Attack, Rod Technique, now costs 20 stamina, up from 10; her Resonance Skill restores 20 Concerto, up from 10, and its cooldown fell from 20 seconds to 16. Her first chain's Quick Draw: Perfect finisher now deals 1450% Spectro damage, up from 720%, counts as Tune Rupture damage instead of Tune Concord, and is unaffected by Off-Tune Level. Her fourth chain gained an effect: Tune Rupture damage from Quick-Draw Duel rises 30%, and defeating a target with it grants Quick Charge, twice per battle at most. Beta text; subject to change.",
   },
   {
-    tag: "Datamined",
+    tag: "Official",
     lead: "Her signature weapon: “Meow.”",
-    text: "The beta weapon card (Nanako, November 28) shows 5-star Pistols at Attack 413 and 77.04% Energy Regen: the same stat line as Lily's Lullaby. Its effect raises Max HP, refunds Concerto Energy off her Liberation, and stacks “Final Blaze” whenever she consumes her own HP, paying out a team ATK buff at three stacks.",
+    text: "Now listed as the Phase 2 featured weapon. The beta weapon card (Nanako, November 28) shows 5-star Pistols at Attack 413 and 77.04% Energy Regen: the same stat line as Lily's Lullaby. Its effect raises Max HP, refunds Concerto Energy off her Liberation, and stacks “Final Blaze” whenever she consumes her own HP, paying out a team ATK buff at three stacks.",
   },
   {
     tag: "Datamined",
@@ -80,7 +70,7 @@ const LUCIELLE: GuideClaim[] = [
   {
     tag: "Datamined",
     lead: "Her dragon is enormous, and she rides it.",
-    text: "A GameData Leak render (November 28) sets the dragon's head beside a character for scale: the head alone dwarfs her. An FS post the same day shows her riding it in the open world, which would make it a real exploration mount. That cuts against the November 20 vehicles claim in the region section, which had the dragon working like Augusta's griffon, in skill and idle animations only; her January 14 launch will settle it.",
+    text: "A GameData Leak render (November 28) sets the dragon's head beside a character for scale: the head alone dwarfs her. An FS post the same day shows her riding it in the open world, which would make it a real exploration mount. Whether it is a true open-world mount or works like Augusta's griffon, in skill and idle animations only, her January 14 launch will settle.",
   },
   {
     tag: "Single leak",
@@ -91,11 +81,6 @@ const LUCIELLE: GuideClaim[] = [
     tag: "Single leak",
     lead: "She carries two Vigors in Endstate Matrix.",
     text: "An FS post (November 28, via @WuWa_Verse1) gives Lucielle 2 Matrix Vigors: the same double-Vigor treatment supports and healers get in the live game, which fits her kit. The Matrix season itself is detailed in the region section.",
-  },
-  {
-    tag: "Single leak",
-    lead: "Her accessory: an eyepatch.",
-    text: "Seele's accessories post (November 28) names it; the first version's image was wrong, and a corrected repost the same afternoon is the one this rests on. A preview via Solon Leaks shows it up close. Readers take it for a sleeping mask; the post just names it. No price or effect details came with any of it.",
   },
   {
     tag: "Datamined",
@@ -110,7 +95,7 @@ const LUCIELLE: GuideClaim[] = [
   {
     tag: "Single leak",
     lead: "Claimed official Lucielle artwork surfaced.",
-    text: "New artwork of Lucielle on a wooden dock by the water, polearm in hand and a small radio beside her, was posted on December 18 (Scyrptor and WuWa Universe, X) with the game logo on it. Neither post credits a source and the official account had not posted it, so whether it is official drip art is unverified. The image is not hosted here. Source: [Scyrptor on X](https://x.com/Scyrptor/status/2134106592035688692).",
+    text: "New artwork of Lucielle on a wooden dock by the water, polearm in hand and a small radio beside her, was posted on December 18 (Scyrptor and WuWa Universe, X) with the game logo on it. Neither post credits a source and the official account had not posted it, so whether it is official drip art is unverified. The polearm in hand also sits oddly with her confirmed Pistols. The image is not hosted here. Source: [Scyrptor on X](https://x.com/Scyrptor/status/2134106592035688692).",
   },
   {
     tag: "Datamined",
@@ -131,19 +116,14 @@ const LUCIELLE: GuideClaim[] = [
 
 const REGION: GuideClaim[] = [
   {
-    tag: "In-game lore",
-    lead: "The New Federation is established lore.",
-    text: "A cyberpunk, technology-worshipping nation (home of Calcharo, Mortefi, Lynae, Verina, Aalto, Encore, and Mornye) with an aristocracy on top and the Lawless Zone, where Calcharo built the Ghost Hounds, at the bottom. Its Sentinel, Prometheus, is named in existing lore dialogue.",
-  },
-  {
     tag: "Datamined",
-    lead: "The Matrix season update, in detail.",
-    text: "Seele's beta post (November 28) names an “Amplification Circuit,” three more Resonators added to the mode, a fatigue reset, a target score of 18,000 points, and five waves after round 2. Encore.moe's beta data prints the season's buffs in four groups. General: enemies take 20% more total damage and 20% more Resonance Skill damage; Negative Status: a target carrying one takes 25% more total damage for 30 seconds, and enemies take 80% more Fusion Burst damage; Basic DMG: gaining a shield pays 25% more total damage for 2 seconds, Echo Skill damage rises 65%, and a Unison Response pays 25% more for 30 seconds; Tune Break: each Shifting state pays the team or the Resonator 20–30% more total damage for 30 seconds. A later post (Seele, November 29) adds one more: +45% end damage, Singularity Expansion only. Datamined from the test build; the season it describes was still ahead when Version 4.0 launched.",
+    lead: "Endstate Matrix: Nightmare's End Phase I opens December 29.",
+    text: "Seele's beta post (November 28) names an “Amplification Circuit,” three more Resonators added to the mode, a fatigue reset, a target score of 18,000 points, and five waves after round 2. Encore.moe's beta data prints the season's buffs in four groups. General: enemies take 20% more total damage and 20% more Resonance Skill damage; Negative Status: a target carrying one takes 25% more total damage for 30 seconds, and enemies take 80% more Fusion Burst damage; Basic DMG: gaining a shield pays 25% more total damage for 2 seconds, Echo Skill damage rises 65%, and a Unison Response pays 25% more for 30 seconds; Tune Break: each Shifting state pays the team or the Resonator 20–30% more total damage for 30 seconds. A later post (Seele, November 29) adds one more: +45% end damage, Singularity Expansion only. Datamined from the test build; Phase I opens December 29 and runs to the February 2 maintenance. The live guide page carries the current circuits.",
   },
   {
     tag: "Single leak",
-    lead: "The 4.0 Tower seasons' buffs are surfacing.",
-    text: "Nanako CC (via the news channel, November 30) posts two seasons of Tower of Adversity buffs from the beta. Season 44 covers the Resonant, Echoing and Hazard Towers, including Havoc RES −10% and Echo Skill damage +6% Attribute DMG. Season 45 brings Electro and Aero RES changes and Crit DMG buffs. Captions and card images only; the full lists stay with the posts.",
+    lead: "Tower seasons 44 and 45 buffs are surfacing.",
+    text: "Nanako CC (via the news channel, November 30) posts two seasons of Tower of Adversity buffs from the beta. Season 44 covers the Resonant, Echoing and Hazard Towers, including Havoc RES −10% and Echo Skill damage +6% Attribute DMG. Season 45, which starts around February 1 in Version 4.1 on the 28-day cycle, brings Electro and Aero RES changes and Crit DMG buffs. Captions and card images only; the full lists stay with the posts.",
   },
   {
     tag: "Single leak",
@@ -167,12 +147,12 @@ const CAST: GuideClaim[] = [
     tag: "Single leak",
     lead: "Their Tacet Marks, read from the official art.",
     text: "One reader's pass over the drip cards (Tyson, November 17) puts them at: April's right eye, Gordia's inner right thigh, Cairn's right shoulder, and Simulsys's upper left thigh. Lucielle's and Iya's marks are not visible in their cards.",
-    when: "4.0",
+    when: "4.x",
   },
   {
     tag: "Single leak",
     lead: "The banner order, per Seele's chart.",
-    text: "A chart posted on November 17 (Seele, via the leaks subreddit, flaired “Questionable”) pairs them up: 4.0 Anna and Lucielle, 4.1 Amethyst and Cairn, 4.2 Iya and Gordia, 4.3 Simulsys and April. The 4.0 pair and Amethyst's 4.1 slot match what this page already had; the new parts are Cairn beside Amethyst and the 4.2 and 4.3 pairings. The chart itself flags the info as early and subject to change.",
+    text: "A chart posted on November 17 (Seele, via the leaks subreddit, flaired “Questionable”) pairs them up: 4.0 Anna and Lucielle, 4.1 Amethyst and Cairn, 4.2 Iya and Gordia, 4.3 Simulsys and April. The 4.0 pair landed as charted; the new parts are Cairn beside Amethyst and the 4.2 and 4.3 pairings. The chart itself flags the info as early and subject to change.",
     when: "4.0 – 4.3?",
   },
   {
@@ -196,7 +176,7 @@ const CAST: GuideClaim[] = [
   {
     tag: "Single leak",
     lead: "Amethyst and Eris as the cycle's two leads?",
-    text: "A November 17 post (@Wutheringnewss) claims 4.x is built as a “main push” in two halves: Amethyst headlining the first half, and Eris, named in earlier coverage as Fractsidus' Vice Architect, the second. The account is tiny and cites no source, so this is the weakest sourcing on the page; the pairing itself is the new part.",
+    text: "A November 17 post (@Wutheringnewss) claims 4.x is built as a “main push” in two halves: Amethyst headlining the first half, and Eris, named in earlier coverage as Fractsidus' Vice Architect, the second. The account is tiny and cites no source, so the sourcing is very weak; the pairing itself is the new part.",
     when: "4.x?",
   },
   {
@@ -323,7 +303,7 @@ const FAN_ART: ClaimMedia = {
   height: 947,
   spoiler: true,
   credit:
-    "Fan illustration by Ima Dei Tup (the artist's watermark runs across it), shared with Riju's November 16 VFX-skins speculation. It is not official art and not a leak; it is shown, credited and covered because it travels with the claim.",
+    "Fan illustration by Ima Dei Tup (the artist's watermark runs across it), shared with Riju's November 16 VFX-skins speculation. It depicts Shorekeeper and Aemeath, not Amethyst. It is not official art and not a leak; it is shown, credited and covered because it travels with the claim.",
 };
 
 /** The claims with an image on the one whose lead starts with `lead`. */
@@ -359,7 +339,7 @@ const CARDS: StripCard[] = [
 const SOURCES: GuideRow[] = [
   {
     lead: "Retired at launch",
-    text: "On December 22, 2026, the claims Version 4.0's launch answered left this page: Anna's kit, weapon, chains and beta footage; the region, map, bosses, Echo sets and systems that are now live; the beta-build trackers; the pre-launch exploration and Strider videos; and the launch-eve media posts (launcher animation, story CGs, spoiler videos, login music). The claimed code ABBYANDAPPLE left with them: it never verified, no code tracker confirms it, and it is not a working code. The dated record of all of it stays in the news archive; this page is the current record, not the archive.",
+    text: "On December 22, 2026, the claims Version 4.0's launch answered left this page: Anna's kit, weapon, chains and beta footage; the region, map, bosses, Echo sets and systems that are now live; the beta-build trackers; the pre-launch exploration and Strider videos; and the launch-eve media posts (launcher animation, story CGs, spoiler videos, login music). The claimed code ABBYANDAPPLE left with them: it never verified, no code tracker confirms it, and it is not a working code. A later overnight pass retired four more the official record answered: Anna Crown and Lucielle eyepatch accessories (both now official patch-note accessories, Crown of Silver Thorns and Sleepy Cat, listed on the Outfits page), Anna two team environmental effects (checkable in game since launch and absent from her live teams), and the New Federation lore row (the region is live). The dated record of all of it stays in the news archive; this page is the current record, not the archive.",
   },
   {
     lead: "The 4.x list and the banners",
@@ -367,15 +347,15 @@ const SOURCES: GuideRow[] = [
   },
   {
     lead: "The images",
-    text: "The art on this page is Kuro's official November 17 drip and card art, uncovered and labeled official. The one exception is the VFX-skins illustration in the wider cast: fan art by Ima Dei Tup, shared via Riju's November 16 post, credited to the artist and kept behind its spoiler cover.",
+    text: "The art on this page is Kuro's official November 18 and 19 drip art, uncovered and labeled official. The one exception is the VFX-skins illustration in the wider cast: fan art by Ima Dei Tup, shared via Riju's November 16 post, credited to the artist and kept behind its spoiler cover.",
   },
   {
     lead: "The retired leak images",
-    text: "Anna's render set came via WuWaLand (reshared by WuWa Universe on X, November 9 and 10, and mirrored in the PTT C_Chat leak thread), Lucielle's bust portrait via StepLeaks (October 29), and Anna's in-game story stills via Sleepy (November 11, relayed by the WuWa News channel and PTT). They left this page on November 23, 2026, once Kuro's reveals had shown both designs; the claims that cite them stay as the written record.",
+    text: "Anna's render set came via WuWaLand (reshared by WuWa Universe on X, November 9 and 10, and mirrored in the PTT C_Chat leak thread), Lucielle's bust portrait via StepLeaks (October 29), and Anna's in-game story stills via Sleepy (November 11, relayed by the WuWa News channel and PTT). They left this page on November 23, 2026, once Kuro's reveals had shown both designs.",
   },
   {
     lead: "Where the trackers disagree",
-    text: "When sources conflict (such as beta values or banner slots), this page notes the disagreement instead of picking a winner. Leaked images, videos, and 3D model files are summarized in text and never hosted here.",
+    text: "When sources conflict (such as beta values or banner slots), this page notes the disagreement instead of picking a winner. The wider-cast claims conflict openly: the masked and nano-tech males pointed at 4.1 and a 4.3 assassin sit against the only-two-males claim, and both sit against the banner-order chart fixed pairs; none of the three is treated as settled. Leaked images, videos, and 3D model files are summarized in text and never hosted here.",
   },
 ];
 
