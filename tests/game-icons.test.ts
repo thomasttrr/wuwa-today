@@ -57,7 +57,7 @@ describe("materialIcon", () => {
       const src = materialIcon(m);
       if (src) expect(exists(src), `${m}: ${src}`).toBe(true);
     }
-    expect(materials.filter((m) => !materialIcon(m)).sort()).toEqual(["\"Blood and Marrow\"", "Bloom of Hearkening", "Cagebreaker's Slough", "LF / MF / HF / FF Warborn Core", "Rain-Etched Stone series", "To Tomorrow"].sort());
+    expect(materials.filter((m) => !materialIcon(m)).sort()).toEqual(["Bloom of Hearkening"]);
   });
 });
 
@@ -70,13 +70,13 @@ describe("weaponIcon", () => {
     expect(weaponIcon("Bloodpact's Pledge")).toBeNull();
   });
 
-  it("covers every top-three weapon but the five with no file", () => {
-    expect(topWeapons.filter((w) => !weaponIcon(w)).sort()).toEqual(["Amity Accord", "Bloodpact's Pledge", "Comet Flare", "Hollow Mirage", "Nightmare's Desire"]);
+  it("covers every top-three weapon but the four with no file", () => {
+    expect(topWeapons.filter((w) => !weaponIcon(w)).sort()).toEqual(["Amity Accord", "Bloodpact's Pledge", "Comet Flare", "Hollow Mirage"]);
   });
 
   it("gives every signature weapon in search an image that exists", () => {
     for (const s of buildWeaponSearchItems()) {
-      if (s.label === "Bloodpact's Pledge" || s.label === "Nightmare's Desire") continue;
+      if (s.label === "Bloodpact's Pledge") continue;
       expect(s.image, s.label).toBeTruthy();
       expect(exists(s.image!), s.label).toBe(true);
     }
@@ -114,8 +114,8 @@ describe("echoSetIcons", () => {
     expect(setNames("Gusts of Welkin or Windward Pilgrimage", SONATA_SETS)).toEqual(["Gusts of Welkin", "Windward Pilgrimage"]);
   });
 
-  it("finds at least one icon for every set a build names, but Thorns of Ambition", () => {
-    for (const s of sets) if (s !== "Thorns of Ambition") expect(echoSetIcons(s).length, s).toBeGreaterThan(0);
+  it("finds at least one icon for every set a build names", () => {
+    for (const s of sets) expect(echoSetIcons(s).length, s).toBeGreaterThan(0);
   });
 });
 
