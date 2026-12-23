@@ -1,9 +1,33 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-22T08:10:00-05:00",
+    "updatedAt": "2026-12-22T21:45:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-22-anna-guide-tier-list",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-12-22T12:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Anna guide live, tier list ranked for 4.0",
+      "body": "Anna's build, teams, sequences and pull verdict are published from launch-week guides checked December 22. She enters the tier list at SS sub-DPS, Rebecca rises to S+ and Brant to S, and who-to-pull plans are rewritten for 4.0. Event Astrite rewards are filled in across the 4.0 calendar.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "wuwabuild Anna build",
+          "url": "https://www.wuwabuild.com/resonators/anna/build"
+        },
+        {
+          "name": "GachaFans 4.0 tier list",
+          "url": "https://gachafans.com/wuwa/tier-lists/tower-of-adversity"
+        }
+      ],
+      "characters": [
+        "anna"
+      ],
+      "link": "/characters"
+    },
     {
       "id": "2026-12-22-version-40-live",
       "kind": "notice",
