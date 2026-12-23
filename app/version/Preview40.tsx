@@ -58,12 +58,8 @@ export default function Preview40() {
       >
         <Rows
           rows={[
-            { lead: "Launches Dec 22, 2026", text: "Server time (UTC+8). The New Federation opens." },
-            { lead: "No Version 3.9", text: "The game jumps straight from 3.8 to 4.0. Version 3.8 ends on December 21, and 4.0 opens the next day." },
-            {
-              lead: "Pre-registration",
-              text: "Open since November 18. Pre-register on Kuro's official page, linked from their character posts, and claim Astrite ×100 in-game after 4.0 goes live. Each of the seven sends a welcome message as you register.",
-            },
+            { lead: "Live since Dec 21, 2026", text: "Servers opened early on December 21 (US Eastern), ahead of the scheduled December 22, 11:00 (UTC+8). The New Federation is open. Version 4.0 itself is titled Homebound, Into Twilight, Scars and All; Embers of the Everbright is the Chapter of the Year arc it opens." },
+            { lead: "No Version 3.9", text: "The game jumped straight from 3.8 to 4.0. Version 3.8 ended on December 21, and 4.0 opened the same evening (US Eastern)." },
           ]}
         />
       </Sec>
@@ -76,7 +72,7 @@ export default function Preview40() {
               text: (
                 <>
                   The seven Resonators below, the New Federation&apos;s city, and the version&apos;s full title on the end card:{" "}
-                  <strong>Embers of the Everbright, Chapter of the Year</strong>, coming December 22 (UTC+8).
+                  <strong>Embers of the Everbright, Chapter of the Year</strong>, the year-long arc Version 4.0 opened.
                 </>
               ),
             },

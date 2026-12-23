@@ -28,27 +28,27 @@ const echoIcon = (name: string) => ECHO_SETS.map((s) => iconOf(s, name)).find(Bo
 
 export const guide: Guide = {
   title: "Echo sets",
-  sub: "The five Sonata sets worth farming right now: what each one does, who wears it and where it drops.",
+  sub: "The Sonata sets worth farming in Version 4.0: the two new sets, the five recent farms, who wears each and where it drops.",
   facts: [
-    { value: "5", text: "sets: the three newest and the two the current Phase 2 reruns use." },
+    { value: "2", text: "new sets in 4.0: Thorns of Ambition for Anna, Vow for Tomorrow for Lucielle." },
     { value: "3", text: "weekly claims of Suhsin, the 4-cost both Electro sets want." },
     { value: "90", text: "free echoes a day at most from the Tacet Discord Nest." },
-    { value: "Dec 14", text: "Chord Cleansing doubles Tacet Field drops for a week." },
+    { value: "Jan 25", text: "Chord Cleansing doubles Tacet Field drops for a week, from January 25." },
   ],
   sections: [
     {
       id: "sets",
-      chip: "Five sets",
-      title: "The five sets",
+      chip: "Sets to farm",
+      title: "The sets to farm",
       intro:
-        "The short version: farm Heart of Sworn Vigil for Hsin or Suoming, Flash of Electric Reflection for the Electro Rover sub-DPS slot in the same teams, and Flower of Tinged Yearning if you pulled Lily. All three live in the Simulacrum Nexus of Mengzhou, unlocked through Main Quest Chapter IV Act IV, “Simulacrum of the Heart.” Pulling on the current Phase 2 banners? Song of Feathered Trace is the farm for Yangyang: Xuanling and Suisui, and Wishes of Quiet Snowfall is Hiyuki's.",
+        "Version 4.0 added two Sonata sets in the New Federation. Thorns of Ambition is Anna's Tune Concord set: 2-piece Fusion DMG +10%, and at 5 pieces a self-heal (Truce) plus Tune Concord Shifting (Compulsion) makes her Outro give the incoming Resonator +40% ATK for 15s, with Polemos as the main Echo. Vow for Tomorrow is built for Lucielle: 2-piece Healing Bonus +10%, and at 5 pieces healing allies (Dusk) plus deducting her own HP (Dawn) grants nearby teammates up to +25% All-Attribute DMG Bonus for 30s, scaling with her Energy Regen. In Tune Rupture Anna instead runs the older Pact of Neonlight Leap with Hyvatia. The five sets below are the recent farms for Hsin, Suoming, Lily, Xuanling, Suisui and Hiyuki.",
       kind: "sets",
       sets: ECHO_SETS.map(card),
     },
     {
       id: "new-echoes",
       chip: "New echoes",
-      title: "The 3.7 echoes",
+      title: "The 3.7 echoes, still farmed",
       intro: "3.7 added five new echoes plus a weekly-boss Reminiscence. Only the main-slot effects matter for builds; the rest are set pieces.",
       kind: "rows",
       rows: [
@@ -94,9 +94,14 @@ export const guide: Guide = {
       id: "farming",
       chip: "Farming plan",
       title: "The farming plan",
-      intro: "Two regions feed all five sets. Spend Waveplates in this order.",
+      intro: "The New Federation feeds the two 4.0 sets; Mengzhou and Lahai-Roi feed the five below. Spend Waveplates in this order.",
       kind: "list",
       rows: [
+        {
+          lead: "New Federation fields and nests",
+          tag: "Version 4.0",
+          text: "Thorns of Ambition and Vow for Tomorrow drop only on the new New Federation Echoes (Polemos, Ceto, Wreck Shark, Wreckborn Siren and friends). Farm these first if you pulled Anna, and bank Vow pieces ahead of Lucielle on January 14.",
+        },
         {
           lead: "Heart of Flames Tacet Field",
           tag: "Simulacrum Nexus",
@@ -118,7 +123,7 @@ export const guide: Guide = {
         {
           lead: "Eastern Xuan Peaks and Western Fang Peaks Tacet Fields",
           tag: "Mengzhou",
-          text: "Song of Feathered Trace. The set for Xuanling and Suisui (Phase 2 reruns); Suisui wants Energy Regen rolls above all.",
+          text: "Song of Feathered Trace. The set for Xuanling and Suisui; Suisui wants Energy Regen rolls above all.",
         },
         {
           lead: "Mount Gjallar Tacet Field",
@@ -126,14 +131,14 @@ export const guide: Guide = {
           text: "Wishes of Quiet Snowfall for Hiyuki and Lucilla. It shares the field with Reel of Spliced Memories, so expect split drops.",
         },
         {
-          lead: "Chord Cleansing, Dec 14–21",
+          lead: "Chord Cleansing, Jan 25 to Feb 1",
           tag: "Event",
-          text: "The recurring event doubles Tacet Field echo drops and echo leveling materials for a week. You get three double claims a day at the usual 60 Waveplates each. Claims refresh at the 04:00 server reset and do not carry over, so spend all three every day; the event ends at 03:59 server time on Dec 21, making Dec 20 the last full day of claims. Unlock is Union Level 19. Aim them at the field for the set you are building: it is the cheapest window of the patch to finish both Electro sets and Flower.",
+          text: "The recurring event doubles Tacet Field echo drops and echo leveling materials for a week. You get three double claims a day at the usual 60 Waveplates each. Claims refresh at the 04:00 server reset and do not carry over, so spend all three every day. The Version 4.0 run is January 25 to February 1, 2027 (server time), per Kuro's official 4.0 calendar. Unlock is Union Level 19. Aim them at the field for the set you are building: it is the cheapest window of the patch to finish both Electro sets and Flower.",
         },
       ],
       note: "Echoes roll their Sonata from the set list above when they drop, so a member echo found in the overworld can land on either of its two Sonatas. Tacet Fields are how you aim at one set.",
     },
   ],
   sources:
-    "Set bonuses, member lists and farm routes checked against the official Version 3.7 patch notes, Game8's Sonata Effect pages, the Wuthering Waves Wiki, EnjoyGM's 3.7 echo sets guide, Mone's 3.7 echoes guide and Prydwen's echo database. Feathered Trace and Quiet Snowfall checked against Game8 and the Wiki on November 13, 2026; Feathered Trace's Heavy Attack bonus is +35% (the Wiki and three guides), and Game8's 25% is the outlier. Flower of Tinged Yearning's numbers match Lily's live build at the 3.8 launch. The [Hsin](/characters/hsin) and [Suoming](/characters/suoming) pages carry the per-character versions.",
+    "Set bonuses, member lists and farm routes checked against the official Version 3.7 patch notes, Game8's Sonata Effect pages, the Wuthering Waves Wiki, EnjoyGM's 3.7 echo sets guide, Mone's 3.7 echoes guide and Prydwen's echo database. Feathered Trace and Quiet Snowfall checked against Game8 and the Wiki on November 13, 2026; Feathered Trace's Heavy Attack bonus is +35% (the Wiki and three guides), and Game8's 25% is the outlier. Flower of Tinged Yearning's numbers match Lily's live build at the 3.8 launch. The 4.0 sets were checked December 22, 2026 against Kuro's official Version 4.0 patch notes (5-piece text) plus Game8, wuwabuild and tlnd.cc for the 2-piece bonuses and main Echoes. The [Hsin](/characters/hsin) and [Suoming](/characters/suoming) pages carry the per-character versions.",
 };

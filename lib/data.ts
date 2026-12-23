@@ -63,7 +63,7 @@ export interface BannerHistoryEntry {
 /** Officially announced facts about the next version, before its banners are. */
 export interface NextVersion {
   version: string;
-  /** Official version title, e.g. "Embers of the Everbright". */
+  /** Official version title, e.g. "Homebound, Into Twilight, Scars and All". */
   title?: string;
   /** ISO time of the preview broadcast. */
   revealAt: string;

@@ -156,5 +156,5 @@ export const guide: Guide = {
     },
   ],
   sources:
-    "Sources: Kuro's official 3.8 posts (Nov 10, 2026), Game8 and the Wuthering Waves wiki, cross-checked Nov 13, 2026. See also [Version 3.8](/version) and [Teams](/teams).",
+    "Sources: Kuro's official 3.8 posts (Nov 10, 2026), Game8 and the Wuthering Waves wiki, cross-checked Nov 13, 2026. See also [Version 4.0](/version) and [Teams](/teams).",
 };

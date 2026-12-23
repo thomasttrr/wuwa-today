@@ -16,11 +16,11 @@ const team = (faces: [string, string, string], why?: string): TeamRow => (why ? 
 
 export const guide: Guide = {
   title: "Endstate Matrix",
-  sub: "The boss-rush endgame. Adversity Vanguard, Phase IV: the last phase of the cycle.",
-  quest: { id: "endstate-matrix-adversity-vanguard", period: "phase" },
+  sub: "The boss-rush endgame. Nightmare's End, the third cycle, opens Phase I on December 29.",
+  quest: { id: "endstate-matrix-nightmares-end", period: "phase" },
   facts: [
     { value: "400", text: "Astrite for clearing the phase. Rewards reset each phase, not each week." },
-    { value: END_DAY, text: "Encrypted Data is wiped when the cycle ends. Spend it first." },
+    { value: "Dec 29", text: "Phase I of Nightmare's End opens at 04:00 server time." },
     { value: "24", text: "Tower of Adversity Crests to unlock, plus 3,500 points in Whimpering Wastes." },
     { value: "5,000", text: "points per team is the pace to aim for. Boss health carries over." },
   ],
@@ -50,10 +50,10 @@ export const guide: Guide = {
         },
         {
           lead: "Phases",
-          text: `A phase opens 7 days after a version update, at 04:00 server time. Phase IV opened ${OPEN_DAY}, 7 days after 3.8 launched ${LAUNCH_DAY}. Rewards and phase tasks reset once per version (per phase, not weekly).`,
+          text: `A phase opens 7 days after a version update, at 04:00 server time. Nightmare's End Phase I opens December 29, 2026, and the cycle runs five phases across Versions 4.0 to 4.4. Rewards and phase tasks reset once per version (per phase, not weekly). The board below is the last Adversity Vanguard phase, kept until Phase I is checked live.`,
         },
       ],
-      note: "New in 3.8: you can swap Resonators within your team before a challenge starts. Tower of Adversity and Whimpering Wastes got the same change.",
+      note: "Since 3.8 you can swap Resonators within your team before a challenge starts. Tower of Adversity and Whimpering Wastes got the same change.",
     },
     {
       id: "rewards",
@@ -93,7 +93,7 @@ export const guide: Guide = {
           ],
         },
       ],
-      note: `Phase and cycle tasks pay the Encrypted Data. Medals run alongside: Singularity medals from B at 12,000 points up to the Rainbow Crown at 58,000, and cycle medals for finishing 7 Challenge Tasks and for finishing them all. Kuro's 3.8 patch notes end the cycle on ${END_DAY} at 03:59. Unspent Data is wiped, the sigil and the projection can't be earned after, and a third cycle is datamined for Version 4.0 but not yet announced by Kuro.`,
+      note: `Phase and cycle tasks pay the Encrypted Data. Medals run alongside: Singularity medals from B at 12,000 points up to the Rainbow Crown at 58,000, and cycle medals for finishing 7 Challenge Tasks and for finishing them all. Kuro's 3.8 patch notes end the cycle on ${END_DAY} at 03:59. Unspent Data is wiped, the sigil and the projection can't be earned after, and the third cycle, Nightmare's End, opens December 29.`,
     },
     {
       id: "circuits",
@@ -125,7 +125,7 @@ export const guide: Guide = {
       aliases: ["board"],
       chip: "Bosses",
       title: "Bosses",
-      intro: "Both zones run these bosses in this order. This is Phase IV's board, checked against the live phase.",
+      intro: "Both zones ran these bosses in this order. This is the final Adversity Vanguard board; the Nightmare's End board replaces it once Phase I is checked live after December 29.",
       kind: "list",
       rows: [
         {

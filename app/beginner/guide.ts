@@ -141,7 +141,7 @@ export const guide: Guide = {
         },
         {
           lead: "Which one you'll see",
-          text: "We haven't verified which flow fresh accounts see first in 3.8. If yours shows New Voyage Companions instead of Beginner's Choice, that's your current flow.",
+          text: "We haven't verified which flow fresh accounts see first in 4.0. If yours shows New Voyage Companions instead of Beginner's Choice, that's your current flow.",
         },
       ],
     },
@@ -279,5 +279,5 @@ export const guide: Guide = {
     },
   ],
   sources:
-    "Sources: Game8 (Beginner's Choice, New Voyage Companions, Union Level), Rock Paper Shotgun (pity, the voucher), Eurogamer (the banner list), ScreenRant and shattered.io (pity rules), beebom (the Echo system), Pocket Tactics and Siliconera (Union Level rewards), and beginner guides by sportskeeda, techbloat and z2u. Baizhi's tutorial Convene has one strong source so far. Beginner banners last re-verified in 3.7; Echo details as of 3.8.",
+    "Sources: Game8 (Beginner's Choice, New Voyage Companions, Union Level), Rock Paper Shotgun (pity, the voucher), Eurogamer (the banner list), ScreenRant and shattered.io (pity rules), beebom (the Echo system), Pocket Tactics and Siliconera (Union Level rewards), and beginner guides by sportskeeda, techbloat and z2u. Baizhi's tutorial Convene has one strong source so far. Beginner banners last re-verified in 3.7; Echo details as of 3.8; Version 4.0 did not announce a beginner flow change.",
 };

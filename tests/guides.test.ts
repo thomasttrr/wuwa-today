@@ -98,11 +98,11 @@ describe("the Endstate Matrix guide", () => {
   });
 
   it("ticks the Matrix's own event, by phase", () => {
-    expect(matrix.quest).toEqual({ id: "endstate-matrix-adversity-vanguard", period: "phase" });
+    expect(matrix.quest).toEqual({ id: "endstate-matrix-nightmares-end", period: "phase" });
   });
 
-  it("dates the wipe from the event's end", () => {
-    expect(matrix.facts[1].value).toBe(formatServerDay(eventById("endstate-matrix-adversity-vanguard").endsAt!));
+  it("dates Phase I from the new cycle event's start", () => {
+    expect(matrix.facts[1].value).toBe(formatServerDay(eventById("endstate-matrix-nightmares-end").startsAt));
   });
 });
 
@@ -157,7 +157,7 @@ describe("the Echo sets guide", () => {
   });
   it("follows the sets with the new echoes and the farming plan", () => {
     expect(echoSets.sections.map((s) => s.id)).toEqual(["sets", "new-echoes", "farming"]);
-    expect(echoSets.sections.map((s) => s.title)).toEqual(["The five sets", "The 3.7 echoes", "The farming plan"]);
+    expect(echoSets.sections.map((s) => s.title)).toEqual(["The sets to farm", "The 3.7 echoes, still farmed", "The farming plan"]);
   });
   it("counts set faces among the guide's faces", () => {
     expect(guideFaceSlugs(echoSets)).toEqual(expect.arrayContaining(["hsin", "suoming", "hiyuki"]));
@@ -377,10 +377,10 @@ describe("links shared before the new layout", () => {
 });
 
 describe("facts kept from the old pages", () => {
-  it("the Matrix says when Phase IV opened and when 3.8 launched", () => {
+  it("the Matrix says when Nightmare's End Phase I opens", () => {
     const text = JSON.stringify(matrix);
-    expect(text).toContain("Phase IV opened Nov 19");
-    expect(text).toContain("3.8 launched Nov 12");
+    expect(text).toContain("Nightmare's End Phase I opens December 29");
+    expect(text).toContain("five phases across Versions 4.0 to 4.4");
   });
 
   it("Lahai-Roi gives the event's official name", () => {

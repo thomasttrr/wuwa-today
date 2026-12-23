@@ -16,7 +16,7 @@ export interface V4Resonator {
 
 /** The version this file describes. The home takeover only uses it for this version. */
 export const V4_VERSION = "4.0";
-export const V4_TITLE = "Embers of the Everbright";
+export const V4_TITLE = "Homebound, Into Twilight, Scars and All";
 export const V4_TRAILER = "Beneath Promeus's Embrace";
 /** Start of launch day in server time (UTC+8). Kuro gave the date, not the hour. */
 export const V4_LAUNCH_DAY = "2026-12-22T00:00:00+08:00";
