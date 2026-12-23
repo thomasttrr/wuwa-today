@@ -1,4 +1,4 @@
-import { banners, eventById } from "@/lib/data";
+import { eventById } from "@/lib/data";
 import { formatServerDay } from "@/lib/dates";
 import type { Guide, TeamRow } from "@/lib/guide";
 
@@ -8,9 +8,6 @@ import type { Guide, TeamRow } from "@/lib/guide";
 
 const PHASE = eventById("endstate-matrix-adversity-vanguard");
 const END_DAY = formatServerDay(PHASE.endsAt!); // "Dec 22"
-const OPEN_DAY = formatServerDay(PHASE.startsAt); // "Nov 19"
-/** 3.8's launch: its first banner's start. */
-const LAUNCH_DAY = formatServerDay(banners.filter((b) => b.version === "3.8").map((b) => b.startsAt).sort()[0]); // "Nov 12"
 
 const team = (faces: [string, string, string], why?: string): TeamRow => (why ? { why, faces } : { faces });
 

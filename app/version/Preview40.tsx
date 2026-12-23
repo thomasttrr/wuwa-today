@@ -180,8 +180,8 @@ export default function Preview40() {
         <h3 className="gd-team-head">Confirmed by Kuro</h3>
         <Rows
           rows={[
-            { lead: "Title", text: "Embers of the Everbright, Chapter of the Year" },
-            { lead: "Launch", text: "December 22, 2026 (UTC+8)" },
+            { lead: "Title", text: "Homebound, Into Twilight, Scars and All; Embers of the Everbright is the Chapter of the Year arc it opens" },
+            { lead: "Launch", text: "Live since December 21, 2026 (US Eastern), ahead of the scheduled December 22, 11:00 (UTC+8)" },
             { lead: "No Version 3.9", text: "3.8 is the last 3.x patch" },
             { lead: "Seven Resonators", text: "Anna, April, Gordia, Lucielle, Cairn, Iya, Simulsys" },
             { lead: "Two new five-stars", text: "Anna (drip, Nov 18) and Lucielle (drip, Nov 19), named as 4.0's new Resonators in the gameplay reveal (Nov 20)" },
@@ -190,10 +190,10 @@ export default function Preview40() {
             { lead: "The Strider Mechsuit", text: "A wearable mech for exploration and combat (gameplay reveal, Nov 20)" },
             { lead: "Designs", text: "Every design above, exactly as shown on the cards" },
             { lead: "Anna and Lucielle kits", text: "Shown in full at the preview broadcast (Dec 11), with their material lists" },
-            { lead: "Banner order", text: "Anna in Phase 1 from December 22, Lucielle in Phase 2 from January 14 (preview broadcast, Dec 11)" },
+            { lead: "Banner order", text: "Anna in Phase 1 (live, to January 14), Lucielle in Phase 2 from January 14 (preview broadcast, Dec 11)" },
             { lead: "Cyberpunk collab", text: "Lucy and Rebecca are on their final rerun for the whole of Version 4.0, to February 1, 2027, with no future reruns (Kuro final rerun cards, Dec 21)" },
             { lead: "Events", text: "The full slate with dates is on Kuro's official Version 4.0 Event Calendar (Dec 19); every event is listed on the Events page" },
-            { lead: "Main Quest", text: "Chapter V Act I, Rustbone's Plaint, from December 22; Calcharo's Tales Quest, Dust on the Old Trail, from January 14, with the free 4-star Broadblade Old Fang" },
+            { lead: "Main Quest", text: "Chapter V Act I, Rustbone's Plaint, live since launch; Calcharo&apos;s Tales Quest, Dust on the Old Trail, from January 14, with the free 4-star Broadblade Old Fang" },
             { lead: "Endstate Matrix", text: "The next cycle, Nightmare's End, runs December 29 to February 2 (official calendar, Dec 19)" },
           ]}
         />
@@ -207,7 +207,7 @@ export default function Preview40() {
         <p className="gd-note">The rumor versions of all of these are on {leaks}; when Kuro makes any of them official, they move here.</p>
       </Sec>
 
-      <Sec id="next" title="What happens next">
+      <Sec id="next" title="The road here, and what is next">
         <Rows
           rows={[
             {
@@ -234,9 +234,10 @@ export default function Preview40() {
               lead: "Dec 11",
               text: "The Version 4.0 Preview Special Broadcast aired at 19:00 (UTC+8): the confirmed banner order, the full Anna and Lucielle kits, and the stream redeem codes.",
             },
-            { lead: "Dec 20", text: "Version 4.0 pre-download opens at 10:00 (UTC+8). PC needs 56 GB free for the 31 GB package; Android and iOS need 22 GB free for 20 GB." },
-            { lead: "Dec 21", text: "Version 3.8 ends, the last day of the 3.x arc." },
-            { lead: "Dec 22", text: <strong>Maintenance 04:00 to 11:00 (UTC+8), then Version 4.0 launches. Embers of the Everbright opens the New Federation.</strong> },
+            { lead: "Dec 20", text: "Version 4.0 pre-download opened at 10:00 (UTC+8)." },
+            { lead: "Dec 21", text: "Version 3.8 ended and servers opened early that evening (US Eastern), ahead of schedule." },
+            { lead: "Jan 14", text: <strong>Phase 2 opens: Lucielle, Qingxiao and Denia, plus Calcharo&apos;s Tales Quest with the free Old Fang.</strong> },
+            { lead: "Feb 1", text: "Version 4.0 and the collab final rerun end. Lucy and Rebecca do not rerun again." },
           ]}
         />
         <p className="gd-note">

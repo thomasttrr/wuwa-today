@@ -12,7 +12,7 @@ export const PREVIEW_40_INDEX: IndexRow[] = [
   { id: "drip", label: "Playable drip" },
   { id: "gameplay", label: "Gameplay reveal" },
   { id: "confirmed", label: "Confirmed so far" },
-  { id: "next", label: "What happens next" },
+  { id: "next", label: "Road here, and next" },
 ];
 
 const card = (
