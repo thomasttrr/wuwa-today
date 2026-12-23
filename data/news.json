@@ -1,14 +1,39 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-22T22:20:00-05:00",
+    "updatedAt": "2026-12-22T22:45:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
     {
+      "id": "2026-12-23-corrections-audit",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-12-23T11:00:00+08:00",
+      "timeKnown": false,
+      "headline": "Corrections: event closing hours, Sweetdream Tuning",
+      "body": "An overnight audit fixed three event closing times: the Invitation closes February 1 at 11:59 server time, Endstate Matrix Phase I runs to the February 2 maintenance, and the Behold mail is claimable until the next update. Sweetdream Tuning is now on the Events page.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Kuro Version 4.0 patch notes",
+          "url": "https://store.steampowered.com/news/app/3513350/view/690901838557349891"
+        },
+        {
+          "name": "Kaption collab notice summary",
+          "url": "https://kaption.one/news/wuthering-waves-lucy-rebecca-last-banners/"
+        }
+      ],
+      "characters": [
+        "lucy",
+        "rebecca"
+      ],
+      "link": "/events"
+    },
+    {
       "id": "2026-12-23-corrections-anna-square-up",
       "kind": "notice",
       "tag": "Official",
-      "publishedAt": "2026-12-23T12:00:00+08:00",
+      "publishedAt": "2026-12-23T10:00:00+08:00",
       "timeKnown": false,
       "headline": "Corrections: Anna Outro wording, Square Up rewards",
       "body": "Two fixes from an overnight recheck. Anna's Tune Rupture Outro hands the next Resonator 40% All DMG Amplification, not 40% ATK; two team lines said ATK. Square Up limited rewards run to February 1 at 11:59 server time and include the First Light Mechsuit livery; the event row understated both.",
@@ -69,6 +94,10 @@
         {
           "name": "WuWa Universe",
           "url": "https://x.com/WuWa_Verse1"
+        },
+        {
+          "name": "Kuro Version 4.0 patch notes",
+          "url": "https://store.steampowered.com/news/app/3513350/view/690901838557349891"
         }
       ],
       "characters": [
@@ -226,7 +255,8 @@
         }
       ],
       "characters": [],
-      "link": "/events"
+      "link": "/events",
+      "correction": "Update: Sweetdream Tuning, the collab pull-milestone track, is now listed on the Events page too."
     },
     {
       "id": "2026-12-18-lucielle-claimed-art",
@@ -286,7 +316,8 @@
         }
       ],
       "characters": [],
-      "link": "/version"
+      "link": "/version",
+      "correction": "Update: patch notes added a separate 300 Astrite bug-fix compensation, 600 Astrite total with the maintenance compensation."
     },
     {
       "id": "2026-12-15-amethyst-turnaround",
@@ -669,7 +700,8 @@
           "name": "WuWa News, relaying Kuro's post",
           "url": "https://t.me/waves_wuthering/13883"
         }
-      ]
+      ],
+      "correction": "Update: the collab is Pizza Hut Japan, December 1, 2026 to January 11, 2027. The Select 4 set carries a one-per-account in-game code valid to May 31, 2027."
     },
     {
       "id": "2026-11-30-promeus-lore",
@@ -964,7 +996,8 @@
           "url": "https://wutheringwaves.kurogames.com/en/main"
         }
       ],
-      "link": "/version#4-0"
+      "link": "/version#4-0",
+      "correction": "Pre-registration has closed. Pre-registered accounts claim the 100 Astrite in game now that 4.0 is live."
     },
     {
       "id": "2026-11-17-v40-date",
@@ -981,7 +1014,8 @@
           "url": "https://wutheringwaves.kurogames.com/en/main"
         }
       ],
-      "link": "/version#4-0"
+      "link": "/version#4-0",
+      "correction": "Correction: Embers of the Everbright is the year-long chapter title. Version 4.0 itself is Homebound, Into Twilight, Scars and All, and it opened early on December 21 US Eastern."
     },
     {
       "id": "2026-11-17-seven",
@@ -998,7 +1032,8 @@
           "url": "https://wutheringwaves.kurogames.com/en/main"
         }
       ],
-      "link": "/version#4-0"
+      "link": "/version#4-0",
+      "correction": "Correction: the seven are the 4.x Chapter of the Year cast. Only Anna and Lucielle are in Version 4.0 itself."
     },
     {
       "id": "2026-11-12-v38-live",
