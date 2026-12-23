@@ -116,7 +116,14 @@ export default function Hero({
   }, [cast, phases]);
 
   useEffect(() => {
-    const later = () => window.setTimeout(() => setWarm(true), 0);
+    // Warming downloads every cast render; skip it on Save-Data / 2G and
+    // wait for idle so it never competes with the first paint.
+    const conn = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (conn?.saveData || conn?.effectiveType === "slow-2g" || conn?.effectiveType === "2g") return;
+    const later = () =>
+      typeof window.requestIdleCallback === "function"
+        ? window.requestIdleCallback(() => setWarm(true), { timeout: 2000 })
+        : window.setTimeout(() => setWarm(true), 0);
     if (document.readyState === "complete") {
       const id = later();
       return () => window.clearTimeout(id);

@@ -116,16 +116,16 @@ export default function WaveplateBar() {
         </span>
 
         <div className="wp-spend" role="group" aria-label="Spend Waveplates">
-          <button type="button" className="wp-chip nf-focus" onClick={() => spend(30, Date.now())} title="Weekly boss (first 3 claims)">
+          <button type="button" className="wp-chip nf-focus" onClick={() => spend(30, Date.now())} title="Weekly boss (first 3 claims)" aria-label="Spend 30 Waveplates, weekly boss">
             -30
           </button>
-          <button type="button" className="wp-chip nf-focus" onClick={() => spend(40, Date.now())} title="Forgery challenge">
+          <button type="button" className="wp-chip nf-focus" onClick={() => spend(40, Date.now())} title="Forgery challenge" aria-label="Spend 40 Waveplates, Forgery challenge">
             -40
           </button>
-          <button type="button" className="wp-chip nf-focus" onClick={() => spend(60, Date.now())} title="World boss or Tacet Field">
+          <button type="button" className="wp-chip nf-focus" onClick={() => spend(60, Date.now())} title="World boss or Tacet Field" aria-label="Spend 60 Waveplates, world boss or Tacet Field">
             -60
           </button>
-          <button type="button" className="wp-chip nf-focus" onClick={() => setWaveplates(0, Date.now())} title="Reset to 0">
+          <button type="button" className="wp-chip nf-focus" onClick={() => setWaveplates(0, Date.now())} title="Reset to 0" aria-label="Reset Waveplates to 0">
             0
           </button>
         </div>

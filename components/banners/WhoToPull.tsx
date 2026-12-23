@@ -27,7 +27,7 @@ export default function WhoToPull({
     <section id="who" className="bn-sec" aria-labelledby="bn-who">
       <h2 id="bn-who">Who to pull</h2>
       <p className="bn-sec-sub">
-        One pick for Version {PULL_PLANS.version} per kind of account, from each Resonator’s pull verdict. Phase 1 picks have ended; Xuanling, Suisui and Hiyuki run until Dec 21.
+        One pick for Version {PULL_PLANS.version} per kind of account, from each Resonator’s pull verdict. Anna, Aemeath and Mornye run in Phase 1 until Jan 14.
         {stale && ` These were written for ${PULL_PLANS.version}, before ${version}.`}
       </p>
       <div className="bn-seg" role="group" aria-label="Your account">

@@ -267,7 +267,7 @@ export default function PauseMenu({
           {/* Rank 1: the Menu's character moves, the page's holds still behind it. */}
           <LiveArt rig={art.live ?? null} rank={1} className="pm-art" style={artStyle(art)}>
             {/* eslint-disable-next-line @next/next/no-img-element -- full-body render placed in CSS; export is unoptimized. */}
-            <img src={art.src} srcSet={art.srcSet} sizes="760px" alt="" draggable={false} />
+            <img src={art.src} srcSet={art.srcSet} sizes="(min-width: 1024px) 760px, 560px" alt="" decoding="async" fetchPriority="low" draggable={false} />
           </LiveArt>
         </div>
       )}

@@ -125,7 +125,7 @@ export default function ResonatorPage(p: ResonatorProps) {
           ) : (
             <span className="rp-sq rp-art">
               {/* eslint-disable-next-line @next/next/no-img-element -- a static export: next/image can't resize */}
-              <img src={p.face} srcSet={faceSrcSet(p.face)} sizes="(min-width: 1024px) 417px, 293px" alt="" width={500} height={500} draggable={false} />
+              <img src={p.face} srcSet={faceSrcSet(p.face)} sizes="(min-width: 1024px) 417px, 293px" alt="" width={500} height={500} decoding="async" fetchPriority="high" draggable={false} />
             </span>
           )}
           {/* Desktop only: on phones the top bar carries the back pill. */}
@@ -351,7 +351,7 @@ export default function ResonatorPage(p: ResonatorProps) {
                           type="button"
                           role="checkbox"
                           aria-checked={done}
-                          aria-label={`${m.name}, ${done ? "farmed" : "not farmed"}`}
+                          aria-label={m.name}
                           className="rp-farm-check rp-focus"
                           onClick={() => toggleItem(p.slug, key)}
                         >

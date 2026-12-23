@@ -93,7 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <nav className="ft-index" aria-label="Site" id="site-index">
             {footerGroups(version).map((g) => (
               <div key={g.group} className="ft-group">
-                <h2>{g.group}</h2>
+                <p className="ft-group-name">{g.group}</p>
                 <ul>
                   {g.items.map((i) => (
                     <li key={i.href}>
