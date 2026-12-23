@@ -40,11 +40,11 @@ export const guide: Guide = {
       rows: [
         {
           lead: "1st half",
-          text: "Starts with Concerto Energy restored to 100%. Enemies: Chop Chop, Fusion Warrior, Rage Against the Statue and Snip Snap.",
+          text: "Starts with Concerto Energy restored to 100%. Enemies: Abyssal Gladius, Calcified Junrock, Glacio Predator and Roseshroom.",
         },
         {
           lead: "2nd half",
-          text: "Starts with Resonance Energy restored to 100%. Enemies: Chop Chop, Fusion Warrior, Geospider S4 and Rocksteady Guardian.",
+          text: "Starts with Resonance Energy restored to 100%. Enemies: Abyssal Gladius, Calcified Junrock, Glacio Dreadmane and Mining Drone.",
         },
       ],
     },
@@ -117,5 +117,5 @@ export const guide: Guide = {
     },
   ],
   sources:
-    "Sources: cycle data farmed and checked Nov 24, 2026, the morning after the reset. Token effects and dates are cross-checked across current guides; where guides disagree on a number, this page leaves it out.",
+    "Sources: cycle data farmed Dec 22, 2026 from Game8 Version 4.0 Whimpering Wastes pages; reset dates and all three token effects cross-checked against genshin-builds Season 25 data. Enemy lineups and teams are Game8 only so far, and its resistance warning conflicts with itself, so the conflict is labelled above rather than settled.",
 };
