@@ -51,9 +51,9 @@ describe("the icons on a Resonator page", () => {
   });
 
   it("keeps build tiles out of a thin page, but its farming rows get tiles", () => {
-    // Anna is unreleased (no weapons or echo sets to tile), but her farming
-    // list was published at the Dec 11, 2026 broadcast, so it renders.
-    const html = page("anna");
+    // Lucielle is unreleased (no weapons or echo sets to tile), but her
+    // farming list was published at the Dec 11, 2026 broadcast, so it renders.
+    const html = page("lucielle");
     expect(html).not.toContain("rp-weapons");
     expect(html).toContain('class="rp-farm"');
   });

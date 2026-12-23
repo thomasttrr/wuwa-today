@@ -257,7 +257,7 @@ describe("pull plans", () => {
   it("has the four accounts, F2P by default", () => {
     expect(PULL_PLANS.accounts.map((a) => a.id)).toEqual(["new", "f2p", "low", "vet"]);
     expect(DEFAULT_ACCOUNT).toBe("f2p");
-    expect(PULL_PLANS.accounts.find((a) => a.id === "low")?.picks).toEqual(["sigrika", "qiuyuan"]);
+    expect(PULL_PLANS.accounts.find((a) => a.id === "low")?.picks).toEqual(["anna", "aemeath"]);
   });
 });
 

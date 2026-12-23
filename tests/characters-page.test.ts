@@ -83,16 +83,16 @@ describe("rosterProps", () => {
 
   it("has seven tier groups in order, ranked faces in the tier list's order", () => {
     expect(props.groups.map((g) => [g.tier, g.label, g.faces.length])).toEqual([
-      ["SS", "Meta-defining", 15],
-      ["S+", "Top-tier", 11],
+      ["SS", "Meta-defining", 16],
+      ["S+", "Top-tier", 12],
       ["S", "Excellent", 11],
-      ["A", "Strong", 11],
+      ["A", "Strong", 10],
       ["B", "Situational", 7],
       ["C", "Niche or outclassed", 6],
-      ["4.0", "Not ranked yet", 2],
+      ["4.0", "Not ranked yet", 1],
     ]);
     expect(props.groups[0].faces[0].slug).toBe("denia");
-    expect(props.groups[6].faces.map((f) => f.slug)).toEqual(["anna", "lucielle"]);
+    expect(props.groups[6].faces.map((f) => f.slug)).toEqual(["lucielle"]);
     for (const [i, t] of editorial.tiers.entries()) {
       expect(props.groups[i].faces.map((f) => f.slug)).toEqual(t.members.map((m) => m.slug));
     }
@@ -119,7 +119,7 @@ describe("rosterProps", () => {
   });
 
   it("says when the list was ranked, and how to read it", () => {
-    expect(props.sub).toBe("Ranked for 3.8 and checked Dec 4. Tap a face for the build.");
+    expect(props.sub).toBe("Ranked for 4.0 and checked Dec 22. Tap a face for the build.");
     expect(props.note).toBe(
       `${editorial.note} Within a tier, the order is the ranking. Community rankings by game mode are on [Prydwen](${buildTierModel().meta.sourceUrl}).`,
     );

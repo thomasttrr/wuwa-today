@@ -79,7 +79,7 @@ describe("glance", () => {
     expect(resonatorProps("camellya")!.glance[3]).toMatchObject({ k: "Energy Regen", v: "No fixed target in current guides" });
   });
   it("is empty without weapons", () => {
-    expect(glance(getCharacter("anna")!.build)).toEqual([]);
+    expect(glance(getCharacter("lucielle")!.build)).toEqual([]);
   });
   it("names each main stat and piece once, though a build lists two 3-costs", () => {
     expect(resonatorProps("galbrena")!.glance[2]).toEqual({
@@ -185,7 +185,7 @@ describe("materialTiers", () => {
   });
 
   it("shows a thin page for Resonators Kuro hasn't released", () => {
-    for (const slug of ["anna", "lucielle"]) {
+    for (const slug of ["lucielle"]) {
       const p = resonatorProps(slug)!;
       const name = getCharacter(slug)!.name;
       expect(p.thin).toBe(

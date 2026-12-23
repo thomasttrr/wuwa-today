@@ -21,7 +21,7 @@ describe("the December tier recheck", () => {
   });
 
   it("is stamped as re-checked in December", () => {
-    expect(list.updatedAt).toBe("2026-12-04");
-    expect(list.note).toMatch(/December 4, 2026/);
+    expect(list.updatedAt).toBe("2026-12-22");
+    expect(list.note).toMatch(/December 22, 2026/);
   });
 });
