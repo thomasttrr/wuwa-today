@@ -169,7 +169,7 @@
         "https://game8.co/games/Wuthering-Waves/archives/456482"
       ],
       "startsAt": "2026-10-22T10:00:00+08:00",
-      "status": "active",
+      "status": "ended",
       "timeNote": "Phase 2 4-star rate-ups per current aggregator consensus (Game8 banner page, Sportskeeda, FandomWire, GuruGamer \u2014 Oct 2026): Lumi, Danjin, Chixia. An earlier Game8 wiki snapshot listed Yangyang instead; corrected Oct 15, 2026.",
       "version": "3.7",
       "weapons": [
@@ -261,7 +261,7 @@
         "https://www.invenglobal.com/articles/28282/wuthering-waves-version-38-special-broadcast-teases-soul-train-to-new-federation-and-year-end-special-event"
       ],
       "startsAt": "2026-11-12T09:41:00+08:00",
-      "status": "upcoming",
+      "status": "ended",
       "timeNote": "Lineup, featured weapons and convene titles confirmed at the Nov 6, 2026 preview broadcast: Bloom of Yesterday's Dreamsoil (Lily), When the Runes Glitter (Sigrika), Wanderer Knows No Far and Near (Qiuyuan). Titles also confirmed in Kuro Games' 3.8 press release.",
       "version": "3.8",
       "weapons": [
@@ -353,7 +353,7 @@
         "https://www.invenglobal.com/articles/28282/wuthering-waves-version-38-special-broadcast-teases-soul-train-to-new-federation-and-year-end-special-event"
       ],
       "startsAt": "2026-12-03T10:00:00+08:00",
-      "status": "upcoming",
+      "status": "ended",
       "timeNote": "Lineup, featured weapons and convene titles confirmed at the Nov 6, 2026 preview broadcast: Voices on Azure Feathers (Yangyang: Xuanling), Blessings From Dewy Winds (Suisui), Thousand Futures Mirrored in Snow (Hiyuki). Titles also confirmed in Kuro Games' 3.8 press release.",
       "version": "3.8",
       "weapons": [
@@ -444,7 +444,7 @@
         "https://gachafans.com/wuwa/news/version-4-0-preview-broadcast-recap-codes"
       ],
       "startsAt": "2026-12-22T09:00:00+08:00",
-      "status": "upcoming",
+      "status": "active",
       "timeNote": "Lineup, featured weapons and convene titles confirmed at the Dec 11, 2026 preview broadcast: Night Drowned in Crimson (Anna), Take Flight in Spring (Aemeath), Distant May the Starlights Be (Mornye). Servers opened early on December 21 (US Eastern), ahead of the scheduled December 22 11:00 (UTC+8). Kuro's official Version 4.0 Event Calendar (Dec 19) confirms Phase 1 runs December 22 to January 14; the exact closing hour follows the usual pattern. The Cyberpunk collab convenes (Lucy, Rebecca) run the whole version alongside both phases, December 22 to February 1; Kuro's December 21 Final Rerun cards confirm no future reruns after that and separate collab pity (Dreamcatcher and Shadowforge Tide).",
       "uncertainFields": [
         "endsAt"

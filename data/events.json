@@ -25,7 +25,7 @@
       "rewards": "Astrite, event items",
       "rewardsUnconfirmed": true,
       "startsAt": "2026-09-30T10:00:00+08:00",
-      "status": "active",
+      "status": "ended",
       "timeNote": "Dates/times from the official Version 3.7 patch notes as reported by coverage; verify in-game.",
       "type": "leisure"
     },
@@ -38,7 +38,7 @@
       "rewards": "Exploration rewards, Astrite",
       "rewardsUnconfirmed": true,
       "startsAt": "2026-09-30T10:00:00+08:00",
-      "status": "active",
+      "status": "ended",
       "timeNote": "Dates from the official Version 3.7 patch notes as reported by coverage; verify in-game.",
       "type": "exploration"
     },
@@ -51,7 +51,7 @@
       "rewards": "Daily login rewards",
       "rewardsUnconfirmed": true,
       "startsAt": "2026-09-30T10:00:00+08:00",
-      "status": "active",
+      "status": "ended",
       "timeNote": "Dates from the official Version 3.7 patch notes as reported by coverage; verify in-game.",
       "type": "login"
     },
@@ -64,7 +64,7 @@
       "rewards": "Web-event rewards",
       "rewardsUnconfirmed": true,
       "startsAt": "2026-09-30T10:00:00+08:00",
-      "status": "active",
+      "status": "ended",
       "timeNote": "End date from the official Version 3.7 patch notes (2026-11-11 23:59 UTC+8); start date is an estimate \u2014 verify in-game.",
       "type": "web"
     },
@@ -89,7 +89,7 @@
       "name": "Version 3.7 Login Events",
       "rewards": "Radiant Tides, Lustrous Tides (per community coverage)",
       "startsAt": "2026-09-30T10:00:00+08:00",
-      "status": "active",
+      "status": "ended",
       "timeNote": "Reward counts from community coverage (gurugamer.com); verified entries below carry official details.",
       "type": "login"
     },
@@ -101,7 +101,7 @@
       "name": "Moonlit Path (returns)",
       "rewards": "5\u2605 selector: Carlotta / Shorekeeper / Phoebe (980-ring tier)",
       "startsAt": "2026-09-30T10:00:00+08:00",
-      "status": "active",
+      "status": "ended",
       "timeNote": "Details from leak/community coverage; verify the milestone track in-game before spending.",
       "type": "spending"
     },
@@ -149,7 +149,7 @@
       "rewards": "Astrite, event items",
       "rewardsUnconfirmed": true,
       "startsAt": "2026-10-22T10:00:00+08:00",
-      "status": "active",
+      "status": "ended",
       "timeNote": "Dates/times from the official Version 3.7 patch notes as reported by coverage; verify in-game.",
       "type": "leisure"
     },
@@ -161,7 +161,7 @@
       "name": "Gifts of Singing Drizzle",
       "rewards": "10 Radiant Tides, 100 Premium Tuner, 5 Crystal Solvent",
       "startsAt": "2026-10-22T10:00:00+08:00",
-      "status": "active",
+      "status": "ended",
       "timeNote": "Reward breakdown from the official Version 3.7 patch notes as reported by coverage; verify in-game.",
       "type": "login"
     },
@@ -173,7 +173,7 @@
       "name": "Beyond the Waves: Land of Xuanfang",
       "rewards": "Astrite, Lustrous Tide, Crystal Solvent, Premium Tuner, event materials (per Game8 guide)",
       "startsAt": "2026-10-29T04:00:00+08:00",
-      "status": "active",
+      "status": "ended",
       "timeNote": "Dates from the official Version 3.7 patch notes as reported by coverage; verify in-game.",
       "type": "exploration"
     },
@@ -185,7 +185,7 @@
       "name": "Chord Cleansing",
       "rewards": "Double Echo drops, double Echo leveling materials",
       "startsAt": "2026-11-04T04:00:00+08:00",
-      "status": "active",
+      "status": "ended",
       "timeNote": "Dates from Game8's event schedule; verify in-game.",
       "type": "limited"
     },
@@ -202,20 +202,20 @@
       "type": "community"
     },
     {
-      "description": "Recurring character-trial event: test the current 3.7 featured Resonators in dedicated trial stages. Each completed trial grants Astrite plus upgrade materials. Phase 1 trials (Hsin, Chisa, Iuno, Buling, Youhu, Taoqi) refresh for the Phase 2 lineup (Suoming, Lynae, Lucilla, Lumi, Chixia, Danjin) at the banner flip.",
+      "description": "Recurring character-trial event: test the 3.7 featured Resonators in dedicated trial stages. Each completed trial grants Astrite plus upgrade materials. Phase 1 trials (Hsin, Chisa, Iuno, Buling, Youhu, Taoqi) refresh for the Phase 2 lineup (Suoming, Lynae, Lucilla, Lumi, Chixia, Danjin) at the banner flip.",
       "endsAt": "2026-11-11T03:59:00+08:00",
       "id": "ascendant-aces",
       "image": "/images/events/ascendant-aces.webp",
       "name": "Ascendant Aces",
       "rewards": "Astrite x20 per trial, Advanced/Medium Resonance Potions, Energy Cores, Shell Credits (claimable once per trial Resonator)",
       "startsAt": "2026-09-30T10:00:00+08:00",
-      "status": "active",
+      "status": "ended",
       "timeNote": "Sep 30 - Nov 11 per Game8's event guide and event schedule; unlocked by default, no Union Level requirement.",
       "type": "trial"
     },
     {
       "astrite": null,
-      "description": "Recurring character-trial event: test the current 3.8 featured Resonators in dedicated trial stages. Each completed trial grants Astrite plus upgrade materials. Phase 1 trials (Lily, Sigrika, Qiuyuan, Youhu, Aalto, Yangyang) refresh for the Phase 2 lineup (Yangyang: Xuanling, Suisui, Hiyuki, Danjin, Baizhi, Yuanwu) at the banner flip.",
+      "description": "Recurring character-trial event: test the 3.8 featured Resonators in dedicated trial stages. Each completed trial grants Astrite plus upgrade materials. Phase 1 trials (Lily, Sigrika, Qiuyuan, Youhu, Aalto, Yangyang) refresh for the Phase 2 lineup (Yangyang: Xuanling, Suisui, Hiyuki, Danjin, Baizhi, Yuanwu) at the banner flip.",
       "endsAt": "2026-12-21T03:59:00+08:00",
       "id": "ascendant-aces-3-8",
       "image": "/images/events/ascendant-aces-3-8.webp",
@@ -229,7 +229,7 @@
       },
       "rewards": "Astrite x20 per trial, Advanced/Medium Resonance Potions, Energy Cores, Shell Credits (claimable once per trial Resonator)",
       "startsAt": "2026-11-12T10:00:00+08:00",
-      "status": "active",
+      "status": "ended",
       "timeNote": "Nov 12 - Dec 21 per Game8's Ascendant Aces guide and event schedule; unlocked by default, no Union Level requirement. The trial lineup refreshes at the Dec 3 banner flip.",
       "type": "trial"
     },
@@ -241,7 +241,7 @@
       "name": "Starpath Reverbs II",
       "rewards": "Selectable 5-star Resonator convene",
       "startsAt": "2026-11-12T10:00:00+08:00",
-      "status": "upcoming",
+      "status": "ended",
       "timeNote": "Announced at the Nov 6, 2026 preview broadcast; runs during Version 3.8 (Nov 12 \u2013 Dec 21, 2026). Exact times come from the in-game event notice.",
       "type": "limited"
     },
@@ -253,7 +253,7 @@
       "name": "Tideforge Reverbs II",
       "rewards": "Selectable 5-star Weapon convene",
       "startsAt": "2026-11-12T10:00:00+08:00",
-      "status": "upcoming",
+      "status": "ended",
       "timeNote": "Announced at the Nov 6, 2026 preview broadcast; runs during Version 3.8 (Nov 12 \u2013 Dec 21, 2026). Exact times come from the in-game event notice.",
       "type": "limited"
     },
@@ -265,7 +265,7 @@
       "name": "Gifts of Starpath",
       "rewards": "Radiant Tide (bonus pulls)",
       "startsAt": "2026-11-12T10:00:00+08:00",
-      "status": "upcoming",
+      "status": "ended",
       "timeNote": "Announced at the Nov 6, 2026 preview broadcast; runs during Version 3.8 (Nov 12 \u2013 Dec 21, 2026). Exact times come from the in-game event notice.",
       "type": "spending"
     },
@@ -287,7 +287,7 @@
       },
       "rewards": "1,200 Astrite total, Graduation Season sigil, Between Classes avatar, Selfie Pose: Salute, Selfie Expression: Cool, School Headlines photo frame, tuners and more",
       "startsAt": "2026-11-12T10:00:00+08:00",
-      "status": "upcoming",
+      "status": "ended",
       "timeNote": "Announced at the Nov 6, 2026 preview broadcast; runs during Version 3.8 (Nov 12 \u2013 Dec 21, 2026). Exact times come from the in-game event notice.",
       "type": "leisure"
     },
@@ -308,7 +308,7 @@
       },
       "rewards": "400 Astrite, Premium Resonance Potion, Premium Energy Core, Premium Sealed Tube, Forgery Advanced Supply \u2013 Lahai-Roi",
       "startsAt": "2026-11-19T04:00:00+08:00",
-      "status": "upcoming",
+      "status": "ended",
       "timeNote": "Runs Nov 19 \u2013 Dec 3, 2026 (server time), per Kuro's Version 3.8 update notice and Game8's event guide.",
       "type": "leisure"
     },
@@ -327,7 +327,7 @@
       },
       "rewards": "300 Astrite, Title: Beyond the Dreamfield, Premium Sealed Tube, Premium Tuner",
       "startsAt": "2026-12-03T10:00:00+08:00",
-      "status": "upcoming",
+      "status": "ended",
       "timeNote": "On Kuro's official Version 3.8 Event Calendar; exact dates (Dec 3 \u2013 Dec 21) from Game8's event schedule. Verify times in-game.",
       "type": "limited"
     },
@@ -346,7 +346,7 @@
       },
       "rewards": "Lustrous Tide, Radiant Tide",
       "startsAt": "2026-11-12T10:00:00+08:00",
-      "status": "upcoming",
+      "status": "ended",
       "timeNote": "Announced at the Nov 6, 2026 preview broadcast; runs during Version 3.8 (Nov 12 \u2013 Dec 21, 2026). Exact times come from the in-game event notice.",
       "type": "login"
     },
@@ -365,7 +365,7 @@
       },
       "rewards": "300 Astrite, Modifier \u00d75, Premium Tuner \u00d7100, Premium Sealed Tube \u00d710, Shell Credit \u00d720,000",
       "startsAt": "2026-12-07T04:00:00+08:00",
-      "status": "upcoming",
+      "status": "ended",
       "timeNote": "On Kuro's official Version 3.8 Event Calendar; exact dates (Dec 7 \u2013 Dec 21) from Game8's event schedule. Verify times in-game.",
       "type": "login"
     },
@@ -384,7 +384,7 @@
       },
       "rewards": "400 Astrite, Lustrous Tide \u00d75, Premium Resonance Potion, Premium Tuner, Crystal Solvent, Shell Credit",
       "startsAt": "2026-12-03T10:00:00+08:00",
-      "status": "upcoming",
+      "status": "ended",
       "timeNote": "Runs Dec 3 \u2013 Dec 17, 2026 (server time), per Kuro's Version 3.8 update notice and Game8's event guide.",
       "type": "limited"
     },
@@ -396,7 +396,7 @@
       "name": "Hiyuki's Accessory [Flaming Sakura]",
       "rewards": "Accessory: Flaming Sakura (Hiyuki)",
       "startsAt": "2026-11-12T10:00:00+08:00",
-      "status": "upcoming",
+      "status": "ended",
       "timeNote": "Announced at the Nov 6, 2026 preview broadcast; runs during Version 3.8 (Nov 12 \u2013 Dec 21, 2026). Exact times come from the in-game event notice.",
       "type": "limited"
     },
@@ -410,7 +410,7 @@
       "name": "Tactical Hologram: Sparring",
       "rewards": "120 Astrite (first clears), Calamity Effigy icon, Sparring Coins, Premium Tuners, Shell Credit",
       "startsAt": "2026-11-12T10:00:00+08:00",
-      "status": "upcoming",
+      "status": "active",
       "timeNote": "Permanent content added with Version 3.8 on Nov 12, 2026, per the preview broadcast.",
       "type": "permanent"
     },
@@ -429,7 +429,7 @@
       },
       "rewards": "Double leveling material drops",
       "startsAt": "2026-11-26T04:00:00+08:00",
-      "status": "upcoming",
+      "status": "ended",
       "timeNote": "On Kuro's official Version 3.8 Event Calendar; exact dates from Game8's event schedule.",
       "type": "limited"
     },
@@ -450,7 +450,7 @@
       },
       "rewards": "Double Echo drops, double Echo leveling materials",
       "startsAt": "2026-12-14T04:00:00+08:00",
-      "status": "upcoming",
+      "status": "ended",
       "timeNote": "On Kuro's official Version 3.8 Event Calendar; exact dates from Game8's event schedule.",
       "type": "limited"
     },
@@ -472,7 +472,7 @@
       },
       "rewards": "400 Astrite per phase, plus materials, medals and Encrypted Data toward the cycle rewards",
       "startsAt": "2026-11-19T04:00:00+08:00",
-      "status": "upcoming",
+      "status": "ended",
       "timeNote": "Phase IV opens Nov 19, 2026 at 04:00 server time. Matrix phases open seven days after a version update, the pattern every earlier phase of the cycle followed. The cycle end (Dec 22, 03:59 UTC+8) is from Kuro's official Version 3.8 patch notes.",
       "type": "recurring"
     },
