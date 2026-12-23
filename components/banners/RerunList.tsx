@@ -59,7 +59,7 @@ export default function RerunList({
   return (
     <section id="reruns" className="bn-sec" aria-labelledby="bn-wait">
       <h2 id="bn-wait">Waiting for a rerun</h2>
-      <p className="bn-sec-sub">Every limited 5★ except collabs, by phases since their last banner. A phase is about three weeks. Lucy and Rebecca return December 22 for the whole of Version 4.0.</p>
+      <p className="bn-sec-sub">Every limited 5★ except collabs, by phases since their last banner. A phase is about three weeks. Lucy and Rebecca are on their final collab rerun for the whole of Version 4.0, to February 1, 2027, with separate collab pity (Dreamcatcher Tide) and no future reruns.</p>
       {(onNow || pickOneLive) && (
         <p className="bn-wait-line">
           <b>On a banner now:</b> {onNow && `${onNow}.`}
