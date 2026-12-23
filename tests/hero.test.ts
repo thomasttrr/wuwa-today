@@ -94,9 +94,11 @@ describe("livePhaseIndex", () => {
 describe("tileArtFor", () => {
   it("uses a render only with a tuned hero frame, else the square portrait", () => {
     expect(tileArtFor("Lily").art?.src).toContain("lily");
-    expect(tileArtFor("Aemeath")).toEqual({ art: null, face: "/images/chars/aemeath.webp" });
-    expect(tileArtFor("Anna")).toEqual({ art: null, face: "/images/chars/anna.webp" });
-    expect(tileArtFor("Lucielle").face).toBe("/images/chars/lucielle.webp");
+    // The 4.0 banner cast carry tuned tile frames, so their faces centre.
+    expect(tileArtFor("Aemeath").art).toMatchObject({ tx: -26, ty: -8, tw: 190 });
+    expect(tileArtFor("Anna").art).toMatchObject({ tx: -45, ty: -36, tw: 140 });
+    expect(tileArtFor("Lucielle").art).toMatchObject({ tx: -24, ty: -20, tw: 130 });
+    expect(tileArtFor("Brant")).toEqual({ art: null, face: "/images/chars/brant.webp" });
   });
   it("gives nothing for a name the site has no art for", () => {
     expect(tileArtFor("Nobody Real")).toEqual({ art: null, face: null });
@@ -143,7 +145,9 @@ describe("toHeroChar", () => {
       undefined,
       { src: "/r/t-800.webp", srcSet: "/r/t-800.webp 800w", thumbSrcSet: "/r/t-800.webp 800w", w: 800, h: 1600, fx: 0.5 },
     );
-    expect(c.art).toEqual({ src: "/r/t-800.webp", srcSet: "/r/t-800.webp 800w", tileSrcSet: "/r/t-800.webp 800w", fx: 0.5, aspect: 0.5, x: -115, y: 50, w: 620, tx: -60, ty: 0, tw: 160, live: null });
+    // The tile centres on the focus point: tx puts fx at 25px, ty puts the
+    // default fy (0.18 of the 320px-tall tile render) at 23px.
+    expect(c.art).toEqual({ src: "/r/t-800.webp", srcSet: "/r/t-800.webp 800w", tileSrcSet: "/r/t-800.webp 800w", fx: 0.5, aspect: 0.5, x: -115, y: 50, w: 620, tx: -55, ty: -35, tw: 160, live: null });
   });
 });
 

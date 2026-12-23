@@ -24,13 +24,15 @@ const roleWord = (role: string) => role.charAt(0).toLowerCase() + role.slice(1);
 
 function heroArt(render: FullRender | null, slug: string): HeroArt | null {
   if (!render) return null;
+  // No tuned frame: centre the 50px tile on the render's focus point (the
+  // face), instead of a fixed offset that cropped faces out of the tile.
   const frame = render.hero ?? {
     w: 620,
     x: Math.round(195 - render.fx * 620),
     y: 50,
     tw: 160,
-    tx: -60,
-    ty: 0,
+    tx: Math.round(25 - render.fx * 160),
+    ty: Math.round(23 - (render.fy ?? 0.18) * 160 * (render.h / render.w)),
   };
   return { src: render.src, srcSet: render.srcSet, tileSrcSet: render.thumbSrcSet, fx: render.fx, aspect: Math.round((render.w / render.h) * 10_000) / 10_000, ...frame, live: liveFor(slug) };
 }
