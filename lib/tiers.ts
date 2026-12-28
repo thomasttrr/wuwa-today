@@ -14,12 +14,8 @@ import { bestPlacement, PRYDWEN_TIERS } from "@/lib/tier-rank";
 export { PRYDWEN_TIERS };
 
 export type TierRole = "DPS" | "Hybrid" | "Support";
-export type SourceKey = "prydwen" | "value" | "ours";
 
 export const OUR_TIERS = editorial.tiers.map((t) => t.tier);
-export const OUR_TIER_LABELS: Record<string, string> = Object.fromEntries(
-  editorial.tiers.map((t) => [t.tier, t.label])
-);
 
 /** One placement: a tier inside one role, for one mode. */
 export interface Placement {

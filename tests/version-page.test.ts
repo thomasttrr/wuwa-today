@@ -107,7 +107,7 @@ describe("the Version page's files", () => {
   });
 });
 
-describe("the 4.0 preview's seven", () => {
+describe("the seven revealed Resonators", () => {
   it("keeps Kuro's reveal order, each with its official card in public/", async () => {
     const { SEVEN } = await import("../app/version/preview-40-data");
     expect(SEVEN.map((c) => c.name)).toEqual(["Anna", "April", "Gordia", "Lucielle", "Cairn", "Iya", "Simulsys"]);
@@ -126,7 +126,7 @@ describe("the 4.0 preview's seven", () => {
   });
 
   it("keeps the old copy's rules: no em dashes, middle dots or arrows", async () => {
-    const src = fs.readFileSync("app/version/Preview40.tsx", "utf8") + fs.readFileSync("app/version/preview-40-data.ts", "utf8");
+    const src = fs.readFileSync("app/version/preview-40-data.ts", "utf8");
     expect(src).not.toMatch(/[—·→]/);
   });
 });

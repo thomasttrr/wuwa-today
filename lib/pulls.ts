@@ -79,8 +79,6 @@ export function normalizeInput(raw: unknown, rules: ConveneRules = RULES): PullI
   };
 }
 
-export const PULLS_KEY = "wuwa-today:pulls";
-
 /** Stored value to input; anything unreadable gives the defaults. */
 export function parsePulls(raw: string | null): PullInput {
   if (!raw) return DEFAULT_INPUT;

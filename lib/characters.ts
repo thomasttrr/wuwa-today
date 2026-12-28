@@ -182,28 +182,6 @@ export function characterSlugs(): string[] {
   return ALL.map((c) => c.slug);
 }
 
-/** Prev/next navigation following roster order. */
-export function prevNextCharacter(slug: string): {
-  prev: CharacterRecordLoose | null;
-  next: CharacterRecordLoose | null;
-} {
-  const i = ALL.findIndex((c) => c.slug === slug);
-  if (i < 0) return { prev: null, next: null };
-  return {
-    prev: i > 0 ? ALL[i - 1] : null,
-    next: i < ALL.length - 1 ? ALL[i + 1] : null,
-  };
-}
-
-/** Filter option lists, derived from the data. */
-const ELEMENT_ORDER = ["Fusion", "Glacio", "Aero", "Electro", "Havoc", "Spectro"];
-export const CHARACTER_ELEMENTS = ELEMENT_ORDER.filter((e) =>
-  ALL.some((c) => c.profile.element === e)
-);
-export const CHARACTER_WEAPONS = [...new Set(ALL.map((c) => c.profile.weapon_type))].sort();
-export const CHARACTER_ROLES = [...new Set(ALL.map((c) => c.profile.role))];
-export const CHARACTER_RARITIES = [...new Set(ALL.map((c) => c.profile.rarity))].sort((a, b) => b - a);
-
 /** True when every section of the record is flagged pre-release (Suoming). */
 export function isPreRelease(c: CharacterRecordLoose): boolean {
   return (

@@ -175,7 +175,7 @@ export default function VersionPage({
   // The live tab's lead: Banners' featured Resonator for the live phase.
   const raw = useSyncExternalStore(subscribeStorage, readHeroKey, noHeroKey);
   const pick = raw ? readPick(raw, cast, phases, now) : null;
-  const liveChar = featuredChar(livePhaseIndex(phases, now), bannerTabs(phases, null, now), cast, pick === null ? null : (cast[pick] ?? null));
+  const liveChar = featuredChar(livePhaseIndex(phases, now), bannerTabs(phases, now), cast, pick === null ? null : (cast[pick] ?? null));
   const liveLead: Lead | null = liveChar
     ? {
         color: liveChar.color,

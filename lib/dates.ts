@@ -39,18 +39,6 @@ export function formatServerDate(iso: string | null): string {
   });
 }
 
-/** Game date + time in server time, 24h, e.g. "Nov 11, 04:00". */
-export function formatServerDateTime(iso: string): string {
-  return new Date(iso).toLocaleString("en-US", {
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-    timeZone: SERVER_TIME_ZONE,
-  });
-}
-
 /** The time of day in server time, 24h, e.g. "03:59". */
 export function formatServerClock(iso: string): string {
   return new Date(iso).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: SERVER_TIME_ZONE });
@@ -72,28 +60,6 @@ export function formatServerWeekday(iso: string): string {
   const p = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: SERVER_TIME_ZONE }).formatToParts(new Date(iso));
   const part = (type: Intl.DateTimeFormatPartTypes) => p.find((x) => x.type === type)?.value ?? "";
   return `${part("weekday")} ${part("month")} ${part("day")}`;
-}
-
-/**
- * The viewer's own wall clock, e.g. "Tue, Nov 10, 3:00 PM EST".
- * Client-only: the static export has no idea where the viewer is, so call
- * this after hydration (useNow() !== null) and render a server-time
- * fallback before that.
- */
-export function formatLocalDateTime(iso: string | Date): string {
-  return new Date(iso).toLocaleString("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-    timeZoneName: "short",
-  });
-}
-
-/** The viewer's local date, e.g. "Nov 6, 2026". Client-only (see above). */
-export function formatLocalDate(iso: string | Date): string {
-  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
 /** The viewer's local time of day, e.g. "9:00 AM" or "Mon 9:00 AM". Client-only. */

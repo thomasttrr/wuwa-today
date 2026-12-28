@@ -6,8 +6,6 @@ import { newestFirst, type NewsItem } from "./news";
 import type { QuestEvent } from "./quests";
 import outfitsRaw from "../data/outfits.json";
 import versionNotesRaw from "../data/version-notes.json";
-import launchRaw from "../data/launch.json";
-import { formatServerDate } from "./dates";
 import { codesLiveAt, liveNewestFirst, parseBuildNow, statusAt } from "./status";
 
 export type BannerStatus = "active" | "upcoming" | "ended";
@@ -49,15 +47,6 @@ export interface Banner {
   image?: string;
   imageAlt?: string;
   imageCredit?: string;
-}
-
-export interface BannerHistoryEntry {
-  id: string;
-  version: string;
-  phase: string;
-  startsAt: string;
-  endsAt: string;
-  note: string;
 }
 
 /** Officially announced facts about the next version, before its banners are. */
@@ -123,7 +112,6 @@ export interface GameEvent {
 }
 
 export const banners = (bannersRaw as { banners: Banner[] }).banners;
-export const bannerHistory = (bannersRaw as { history: BannerHistoryEntry[] }).history;
 export const bannerMeta = (bannersRaw as { _meta: { version: string; versionTitle: string; updatedAt: string } })._meta;
 
 export interface VersionNote {
@@ -204,7 +192,6 @@ export function questEvents(): QuestEvent[] {
 
 /** News from data/news.json, newest first (Muse writes it; see lib/news.ts). */
 export const news: NewsItem[] = newestFirst((newsRaw as { items: NewsItem[] }).items);
-export const newsMeta = (newsRaw as { _meta: { updatedAt: string } })._meta;
 
 export interface OutfitItem {
   id: string;
@@ -248,7 +235,6 @@ if (activeBanners.length === 0) {
   // See UPDATE_PLAYBOOK.md ("Scheduled redeploys") — rebuild at each phase boundary.
   console.warn("[wuwa-today] No active banner at build time — the home hero will use fallback art.");
 }
-export const upcomingBanners = banners.filter((b) => statusFromDates(b) === "upcoming");
 
 /** True while the next version is announced but its real banners aren't in
  *  banners.json yet. Every "next version" surface keys off this, so entering
@@ -283,14 +269,6 @@ export function noBannerLine(now: number = BUILD_NOW): string {
   }
   return "No live banner right now. Check back after the next version livestream.";
 }
-export const activeEvents = events
-  .filter((e) => statusFromDates(e) === "active")
-  .sort((a, b) => {
-    if (!a.endsAt) return 1;
-    if (!b.endsAt) return -1;
-    return Date.parse(a.endsAt) - Date.parse(b.endsAt);
-  });
-export const upcomingEvents = events.filter((e) => statusFromDates(e) === "upcoming");
 
 /**
  * One event by id, for pages that write about a specific event. Throws at
@@ -303,19 +281,6 @@ export function eventById(id: string): GameEvent {
   return e;
 }
 
-function newest(stamps: string[]): string {
-  return stamps.reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a));
-}
-
-/** Banner/event "last verified" stamp: the most recent of the two files. */
-export function dataUpdatedAt(): string {
-  return newest([bannerMeta.updatedAt, eventsMeta.updatedAt]);
-}
-
-/** When the redeem-code list was last verified (tracked separately — it ages faster). */
-export function codesUpdatedAt(): string {
-  return codesMeta.updatedAt;
-}
 
 // ---------------------------------------------------------------------------
 // Pure date/format helpers live in lib/dates.ts so client components can
@@ -333,24 +298,3 @@ export {
   nextWeeklyReset,
 } from "./dates";
 export type { ServerOption } from "./dates";
-// Empty-state line for the banners page and the homepage tile. When the
-// next banner is the tracked version launch and go-live is still ahead,
-// say so in reader time (ET) instead of only the server date — "Nov 12
-// (server time)" reads as tomorrow night to a US reader on launch day.
-export function nextBannerLine(next: Banner, builtAt: number): string {
-  const name = next.characters[0]?.name ?? "the next banner";
-  const launch = launchRaw as { version: string; goLiveAt: string };
-  const goLive = new Date(launch.goLiveAt).getTime();
-  if (launch.version === next.version && goLive > builtAt) {
-    const dayFmt = new Intl.DateTimeFormat("en-US", {
-      timeZone: "America/New_York", year: "numeric", month: "numeric", day: "numeric",
-    });
-    const tonight = dayFmt.format(goLive) === dayFmt.format(builtAt);
-    const time = new Intl.DateTimeFormat("en-US", {
-      timeZone: "America/New_York", hour: "numeric",
-    }).format(goLive);
-    return `No live banner right now. Next up: ${name} — Version ${next.version} ${next.phase} opens ${tonight ? "tonight" : "on launch day"} after maintenance, ~${time} ET (${formatServerDate(next.startsAt)} server time).`;
-  }
-  return `No live banner right now. Next up: ${name} — Version ${next.version} ${next.phase}, from ${formatServerDate(next.startsAt)} (server time).`;
-}
-

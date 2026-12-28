@@ -15,7 +15,7 @@ const propsOf = (slug: string) => {
 const P1: PhaseWindow = { startsAt: "2026-11-12T09:41:00+08:00", endsAt: "2026-12-03T09:59:00+08:00", number: 45 };
 const P2: PhaseWindow = { startsAt: "2026-12-03T10:00:00+08:00", endsAt: "2026-12-21T11:59:00+08:00", number: 46 };
 const NOW = Date.parse("2026-12-01T12:00:00+08:00");
-const base: PullInfo = { name: "Someone", rarity: 5, runs: [], phases: [P1, P2], last: null, pickOne: null, leak: null };
+const base: PullInfo = { name: "Someone", rarity: 5, runs: [], phases: [P1, P2], last: null, pickOne: null };
 const info = (over: Partial<PullInfo>): PullInfo => ({ ...base, ...over });
 
 describe("plain", () => {
@@ -299,14 +299,6 @@ describe("bannerLine", () => {
     const arriving = info({ runs: [P2] });
     expect(bannerLine(arriving, at("09:59"))).toBe("On the banner from Thu Dec 3, 10:00.");
     expect(bannerLine(arriving, at("10:00"))).toBe("On the banner now, until Mon Dec 21, 11:59.");
-  });
-  it("reports 4.0 leaks", () => {
-    expect(bannerLine(info({ leak: { phase: "4.0 Phase 1", isNew: true } }), NOW)).toBe(
-      "New in 4.0 Phase 1, going by a repeated leak. Kuro hasn’t announced the order.",
-    );
-    expect(bannerLine(info({ leak: { phase: "4.0 Phase 2", isNew: false }, last: { phase: 39, label: "3.5 Phase 1" } }), NOW)).toBe(
-      "A rerun is leaked for 4.0 Phase 2. Last ran in 3.5 Phase 1.",
-    );
   });
   it("names the pick-one pool while it runs", () => {
     const pickOne = { startsAt: P1.startsAt, endsAt: P2.endsAt, pool: ["Phoebe", "Brant", "Camellya", "Roccia"] };

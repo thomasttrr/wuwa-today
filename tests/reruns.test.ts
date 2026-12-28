@@ -15,7 +15,6 @@ const RUNS: Run[] = [
   ...["Yangyang: Xuanling", "Suisui", "Hiyuki"].map((name) => ({ name, phase: 46 })),
   ...["Camellya", "Roccia", "Phoebe", "Brant"].map((name) => ({ name, phase: 46, pickOne: "3.8" })),
 ];
-const LEAKS = { Aemeath: "4.0 Phase 1", Mornye: "4.0 Phase 1", Qingxiao: "4.0 Phase 2", Denia: "4.0 Phase 2" };
 
 describe("phaseNumber", () => {
   it("counts two phases a version from 1.0 Phase 1", () => {
@@ -54,7 +53,7 @@ describe("lastRuns", () => {
 });
 
 describe("waitingRows", () => {
-  const rows = waitingRows(data, RUNS, 45, LEAKS);
+  const rows = waitingRows(data, RUNS, 45);
   it("lists every limited 5-star not on a banner, longest wait first", () => {
     expect(rows).toHaveLength(28);
     expect(rows[0]).toMatchObject({ name: "Carlotta", n: 22, pct: 100 });
@@ -63,10 +62,6 @@ describe("waitingRows", () => {
   it("says where they last ran", () => {
     expect(rows.find((r) => r.name === "Carlotta")?.sub).toBe("Glacio, Pistols. Last ran in 2.6 Phase 1.");
     expect(rows.find((r) => r.name === "Jiyan")?.sub).toBe("Aero, Broadblade. Last on the 3.5 pick-one banner.");
-  });
-  it("tags the 4.0 leak", () => {
-    expect(rows.find((r) => r.name === "Aemeath")?.leak).toBe("4.0 Phase 1");
-    expect(rows.find((r) => r.name === "Zani")?.leak).toBeNull();
   });
   it("leaves out collab characters and whoever is on a banner", () => {
     const names = rows.map((r) => r.name);
@@ -79,7 +74,7 @@ describe("waitingRows", () => {
     for (const r of rows) expect(r.pct).toBeGreaterThanOrEqual(4);
   });
   it("adds Phase 1's cast once Phase 2 is current", () => {
-    const later = waitingRows(data, RUNS, 46, LEAKS);
+    const later = waitingRows(data, RUNS, 46);
     expect(later).toHaveLength(31);
     expect(later.find((r) => r.name === "Lily")).toMatchObject({ n: 1, sub: "Spectro, Pistols. Last ran in 3.8 Phase 1." });
   });

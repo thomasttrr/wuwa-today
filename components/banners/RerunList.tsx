@@ -7,7 +7,6 @@ import { comingPhase, idleLine, runningPhase, waitingAll } from "@/lib/banners-p
 import type { HeroPhase } from "@/lib/hero";
 import type { RerunData, Run } from "@/lib/reruns";
 import { joinNames } from "@/lib/ticker";
-import { V4_PHASES } from "@/lib/v4-banners";
 import type { PhaseRows, PickOne } from "./BannersPage";
 
 const SHOWN = 8;
@@ -28,7 +27,7 @@ export default function RerunList({
   pickOne: PickOne | null;
   reruns: { data: RerunData; runs: Run[] };
   slugByName: Record<string, string>;
-  /** The next version while its leaked lineup is shown; null hides the leak chips. */
+  /** The next version, for the idle line when nothing runs. */
   next: { version: string; launchAt: string } | null;
   now: number;
 }) {
@@ -37,7 +36,7 @@ export default function RerunList({
   const [owned] = useRoster();
 
   // Phases waiting count from the live phase (in a gap, the one about to start).
-  const all = waitingAll(phases, rows, reruns, next !== null, now);
+  const all = waitingAll(phases, rows, reruns, now);
   const filtered = hideOwned
     ? all.filter((w) => {
         const slug = slugByName[w.name];
@@ -100,14 +99,6 @@ export default function RerunList({
                   {isOwned && <span className="bn-owned">Owned</span>}
                 </span>
                 <span>{w.sub}</span>
-                {w.leak && (
-                  <span className="bn-wait-leak">
-                    <span className="bn-stat">
-                      <span>{V4_PHASES.find((p) => p.short === w.leak)?.tag ?? "Repeated leak"}</span>
-                    </span>
-                    Leaked for {w.leak}
-                  </span>
-                )}
               </span>
               <span className="bn-wait-n">
                 <b>{w.n}</b>

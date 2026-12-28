@@ -1,6 +1,6 @@
 # Sources
 
-Every fact in `data/` was checked against these sources. Code data last checked on **2026-11-06** (morning); banner data last checked on **2026-10-16** (morning); event schedule refreshed on **2026-10-15** (morning, official patch-note times for Waking Moon Fishing and Back to Solaris). Source URLs are also stored per-record in the JSON files.
+Every fact in `data/` was checked against these sources. Source URLs are also stored per-record in the JSON files.
 
 ## Codes (re-checked 2026-11-06, morning)
 

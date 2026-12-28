@@ -14,7 +14,6 @@ import { guide as leaks } from "@/app/leaks/guide";
 import { guide as solaris } from "@/app/solaris-endings/guide";
 import { guide as wastes } from "@/app/whimpering-wastes/guide";
 import { LIVE_INDEX } from "@/app/version/live-data";
-import { PREVIEW_40_INDEX } from "@/app/version/preview-40-data";
 import { characters } from "@/lib/characters";
 import { bannerMeta, events, outfits } from "@/lib/data";
 import { ECHO_SETS } from "@/lib/echo-sets";
@@ -51,7 +50,7 @@ const termIds = new Set(GLOSSARY.flatMap((g) => g.terms.map(([t]) => termSlug(t)
 // Version: its tabs, the live sections the page draws today (and their old
 // vo- ids), the 4.0 preview's sections.
 const LIVE = LIVE_INDEX.map((r) => r.id);
-const VERSION_ANCHORS = new Set([tabHash(bannerMeta.version), "4-0", ...LIVE, ...LIVE.map((id) => `vo-${id}`), ...PREVIEW_40_INDEX.map((r) => r.id)]);
+const VERSION_ANCHORS = new Set([tabHash(bannerMeta.version), "4-0", ...LIVE, ...LIVE.map((id) => `vo-${id}`)]);
 const teams = buildTeamsModel();
 /** A guide page's anchors: its sections, their old ids, and the footer. */
 const guideAnchors = (g: Guide) => new Set([...g.sections.flatMap((s) => [s.id, ...(s.aliases ?? [])]), footerId(g) ?? "sources"]);

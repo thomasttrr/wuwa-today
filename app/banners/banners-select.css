@@ -465,8 +465,7 @@ body.rs .bn-sec h2 {
 .bn-wait-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .bn-wait-main > b,
 .bn-wait-title > b { font-size: 16px; font-weight: 900; line-height: 1.25; color: var(--paper); }
-.bn-wait-main > span:not(.bn-wait-leak):not(.bn-wait-title) { font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--grey-64); }
-.bn-wait-leak { display: flex; align-items: center; gap: 8px; margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--grey-90); }
+.bn-wait-main > span:not(.bn-wait-title) { font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--grey-64); }
 .bn-wait-n { display: flex; flex-direction: column; align-items: flex-end; }
 .bn-wait-n b { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1; }
 .bn-wait-n span { font-size: 12px; font-weight: 900; color: var(--grey-64); }

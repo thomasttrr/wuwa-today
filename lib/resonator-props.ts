@@ -2,11 +2,10 @@
    the build, teams, Resonance Chain stops, farming, the pull verdict and the
    banner facts the page re-reads by the clock. Server-side. */
 
-import { leakNext } from "./banners-page";
 import { castRuns, knownRuns, RERUN_DATA } from "./banner-runs";
 import { characterSlugs, getCharacter, getCharacterByName } from "./characters";
 import { shortName, tierId, type PhaseWindow } from "./characters-page";
-import { banners, BUILD_NOW, nextVersion, nextVersionPending, selectors } from "./data";
+import { banners, BUILD_NOW, selectors } from "./data";
 import { echoGuideHref } from "./echo-guide";
 import { elementColor } from "./elements";
 import { facesFor, type Face } from "./faces";
@@ -17,7 +16,6 @@ import { andList, fullPieces, glance, headSize, materialTiers, plain, teamName, 
 import { lastRuns, phaseLabel } from "./reruns";
 import { liveFor } from "./rigs";
 import { buildTierModel } from "./tiers";
-import { V4_PHASES } from "./v4-banners";
 
 export interface ResonatorProps {
   slug: string;
@@ -69,7 +67,6 @@ let shared:
       last: Map<string, { phase: number; pickOne?: string }>;
       tiers: Map<string, string>;
       sharedArt: Set<string>;
-      leaking: boolean;
     }
   | undefined;
 
@@ -99,24 +96,17 @@ function common() {
       .filter((s) => s.length > 1 && !s.every((slug) => slug.endsWith("-rover")))
       .flat(),
   );
-  shared = { cast: castRuns(), last, tiers, sharedArt, leaking: leakNext(nextVersion, nextVersionPending) !== null };
+  shared = { cast: castRuns(), last, tiers, sharedArt };
   return shared;
 }
 
 function pullInfo(slug: string, name: string, rarity: number): PullInfo {
-  const { cast, last, leaking } = common();
+  const { cast, last } = common();
   const ran = last.get(slug);
   const isMe = (n: string) => getCharacterByName(n)?.slug === slug;
   const pick = selectors
     .filter((s) => s.kind === "resonator" && s.pool.some((p) => isMe(p.name)))
     .sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt))[0];
-  let leak: PullInfo["leak"] = null;
-  if (leaking) {
-    for (const p of V4_PHASES) {
-      const five = p.five.find((c) => isMe(c.name));
-      if (five) leak = { phase: p.short, isNew: five.isNew };
-    }
-  }
   return {
     name,
     rarity,
@@ -124,7 +114,6 @@ function pullInfo(slug: string, name: string, rarity: number): PullInfo {
     phases: cast.phases,
     last: ran ? { phase: ran.phase, label: phaseLabel(ran.phase, RERUN_DATA.versions), ...(ran.pickOne ? { pickOne: ran.pickOne } : {}) } : null,
     pickOne: pick ? { startsAt: pick.startsAt, endsAt: pick.endsAt, pool: pick.pool.map((p) => p.name) } : null,
-    leak,
   };
 }
 

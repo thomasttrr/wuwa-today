@@ -33,7 +33,6 @@ export const isHttpsUrl = (s) => {
 };
 
 /** Alias retained for callers/tests: external data URLs must use https://. */
-export const isHttpUrl = isHttpsUrl;
 
 /** True for a same-site path starting with a single "/" (rejecting "//", "/\\", or cross-origin tricks). */
 export const isSafeSitePath = (s) => {

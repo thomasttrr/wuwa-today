@@ -12,7 +12,6 @@ import {
   bannerTabs,
   featuredChar,
   headerColor,
-  leakLead,
   openingPhase,
   panelTitle,
   phaseForHash,
@@ -24,7 +23,6 @@ import { HERO_KEY, readPick, sideArtCrop, type HeroChar, type HeroPhase } from "
 import type { QuestEvent } from "@/lib/quests";
 import type { EndgameCycles } from "@/lib/recurring";
 import type { RerunData, Run } from "@/lib/reruns";
-import { V4_PHASES } from "@/lib/v4-banners";
 import AffordCalc from "./AffordCalc";
 import PhasePanel from "./PhasePanel";
 import RerunList from "./RerunList";
@@ -54,8 +52,6 @@ export interface PickOne {
   pool: { name: string; pickIf: string; slug: string | null; ifSlug: string | null; ifName: string | null }[];
 }
 
-/** The leak tab: its art and colour, from the leaked version’s first 5★. */
-const LEAD = leakLead();
 /** A row tap this soon after a swipe was the end of the swipe. */
 const SWIPE_GUARD_MS = 450;
 /** In-page sections other pages link to. */
@@ -85,7 +81,6 @@ const noHeroKey = (): undefined => undefined;
 function FeaturedStage({
   char,
   art,
-  leak,
   color,
   slide,
   phaseId,
@@ -93,21 +88,18 @@ function FeaturedStage({
 }: {
   char: HeroChar | null;
   art: Pick<HeroChar, "art" | "face"> | null;
-  leak: boolean;
   color: string;
   slide: string;
   phaseId: string;
   swap: number;
 }) {
   const hasArt = !!(art?.art || art?.face);
-  const leadFive = leak ? V4_PHASES[0]?.five[0] : null;
-  if (!char && !leak) return null;
+  if (!char) return null;
 
   return (
     <div className={`bn-stage${hasArt ? "" : " bn-stage-solo"}`}>
       <div key={`${phaseId}-info-${swap}`} className={`bn-stage-info ${slide}`}>
-        {char ? (
-          <>
+        <>
             <div className="bn-stage-pills">
               <span className="bn-stage-tag">{char.isNew ? "New 5★" : "Featured 5★"}</span>
               {char.tier && <span className="bn-stage-tier">{char.tier} tier</span>}
@@ -125,24 +117,7 @@ function FeaturedStage({
                 Open {char.name}’s build
               </Link>
             </div>
-          </>
-        ) : (
-          <>
-            <div className="bn-stage-pills">
-              <span className="bn-stage-tag">Not announced</span>
-            </div>
-            <p className="bn-stage-name">{leadFive?.name ?? LEAD.name}</p>
-            <p className="bn-stage-meta">
-              {leadFive ? `${leadFive.element}, ${leadFive.weapon}, 4.0 Phase 1` : "4.0 lineup"}
-            </p>
-            <div className="bn-stage-card">
-              <p className="bn-stage-note">Kuro confirmed Anna for Phase 1 on Dec 22 and Lucielle for Phase 2 on Jan 14 at the Dec 11 broadcast.</p>
-              <Link href="/leaks" className="bn-stage-link bn-focus">
-                Read every 4.0 leak
-              </Link>
-            </div>
-          </>
-        )}
+        </>
       </div>
 
       {art?.art ? (
@@ -189,8 +164,6 @@ export default function BannersPage({
   rows,
   pickOne,
   next,
-  leakBack,
-  leakArt,
   reruns,
   slugByName,
   cycles,
@@ -204,8 +177,6 @@ export default function BannersPage({
   rows: PhaseRows[];
   pickOne: PickOne | null;
   next: { version: string; launchAt: string } | null;
-  leakBack: Record<string, number>;
-  leakArt: Record<string, Pick<HeroChar, "art" | "face">>;
   reruns: { data: RerunData; runs: Run[] };
   slugByName: Record<string, string>;
   cycles: EndgameCycles;
@@ -217,7 +188,7 @@ export default function BannersPage({
 }) {
   const clock = useNow(1000);
   const now = clock?.getTime() ?? buildNow;
-  const tabs = bannerTabs(phases, next, now);
+  const tabs = bannerTabs(phases, now);
 
   // Until you choose a tab, the page opens on the Home pick's phase (the
   // static HTML, with no pick, on the build's live phase).
@@ -227,7 +198,7 @@ export default function BannersPage({
   const [view, setView] = useState<{ chosen: number | null; dir: number; swap: number }>({ chosen: null, dir: 0, swap: 0 });
 
   const last = tabs.length - 1;
-  const tab = Math.min(view.chosen ?? openingPhase(pickPhase < 0 ? null : pickPhase, phases, now, tabs.length), last);
+  const tab = Math.min(view.chosen ?? openingPhase(pickPhase < 0 ? null : pickPhase, phases, now), last);
   const step = (k: number) => {
     const to = Math.max(0, Math.min(last, k));
     if (to === tab) return;
@@ -243,7 +214,7 @@ export default function BannersPage({
   // would, and shows its panel: on arrival and on every hashchange.
   useEffect(() => {
     const open = () => {
-      const to = phaseForHash(hashId(), bannerTabs(phases, next, Date.now()));
+      const to = phaseForHash(hashId(), bannerTabs(phases, Date.now()));
       if (to === null) return;
       setView((v) => ({ chosen: to, dir: 0, swap: v.swap + 1 }));
       document.getElementById("bn-panel")?.scrollIntoView({ block: "start", behavior: "instant" });
@@ -251,10 +222,10 @@ export default function BannersPage({
     open();
     window.addEventListener("hashchange", open);
     return () => window.removeEventListener("hashchange", open);
-  }, [phases, next]);
+  }, [phases]);
 
   const pickChar = pick === null ? null : (cast[pick] ?? null);
-  const color = headerColor(tab, tabs, cast, pickChar, LEAD.color);
+  const color = headerColor(tab, tabs, cast, pickChar, "var(--el)");
   // The colour band under the phone bar follows the header.
   useEffect(() => {
     const root = document.documentElement;
@@ -315,13 +286,12 @@ export default function BannersPage({
   const t = tabs[tab];
   const slide = view.dir ? `bn-sw-${view.dir > 0 ? "r" : "l"}${view.swap % 2}` : "";
   const panelRows = rows.find((r) => r.id === t.id) ?? null;
-  // On the leak tab, the leaked version's first 5-star.
-  const featuredCharObj = t.leak ? null : featuredChar(tab, tabs, cast, pickChar);
-  const featuredArt = t.leak ? (leakArt[LEAD.name] ?? null) : featuredCharObj;
+  const featuredCharObj = featuredChar(tab, tabs, cast, pickChar);
+  const featuredArt = featuredCharObj;
   const index = bannerIndex({
     title: panelTitle(t, panelRows?.title ?? null),
-    fives: t.leak ? null : cast.filter((c) => c.phaseId === t.id).length,
-    waiting: waitingAll(phases, rows, reruns, next !== null, now).length,
+    fives: cast.filter((c) => c.phaseId === t.id).length,
+    waiting: waitingAll(phases, rows, reruns, now).length,
   });
   const { at, go, barRef, rowRef } = useScrollSpy(index.map((r) => r.id), { deskBar: true });
 
@@ -333,7 +303,6 @@ export default function BannersPage({
         <FeaturedStage
           char={featuredCharObj}
           art={featuredArt}
-          leak={t.leak}
           color={color}
           slide={slide}
           phaseId={t.id}
@@ -378,9 +347,6 @@ export default function BannersPage({
               phase={phases.find((p) => p.id === t.id) ?? null}
               rows={panelRows}
               pickOne={pickOne}
-              leakBack={leakBack}
-              leakArt={leakArt}
-              launchAt={next?.launchAt ?? null}
               farm={farm}
               now={now}
             />

@@ -9,8 +9,6 @@ import {
   featuredChar,
   headerColor,
   idleLine,
-  leakLead,
-  leakNext,
   openingPhase,
   panelTitle,
   parseAfford,
@@ -22,11 +20,9 @@ import {
   serializeAfford,
   type Afford,
 } from "@/lib/banners-page";
-import { elementColor } from "@/lib/elements";
 import type { HeroChar, HeroPhase } from "@/lib/hero";
 import { DEFAULT_INPUT } from "@/lib/pulls";
 import type { QuestEvent } from "@/lib/quests";
-import { V4_PHASES } from "@/lib/v4-banners";
 
 const PHASES: HeroPhase[] = [
   { id: "3.8-phase-1", label: "Phase 1", startsAt: "2026-11-12T09:41:00+08:00", endsAt: "2026-12-03T09:59:00+08:00" },
@@ -41,35 +37,27 @@ const AFTER = at("2026-12-21T12:00:00+08:00");
 
 describe("phaseForHash", () => {
   it("opens a phase from #phase-N while it hasn't ended", () => {
-    const tabs = bannerTabs(PHASES, NEXT, NOV20);
+    const tabs = bannerTabs(PHASES, NOV20);
     expect(phaseForHash("phase-2", tabs)).toBe(1);
-    expect(phaseForHash("phase-1", bannerTabs(PHASES, NEXT, DEC5))).toBeNull();
+    expect(phaseForHash("phase-1", bannerTabs(PHASES, DEC5))).toBeNull();
     expect(phaseForHash("phase-9", tabs)).toBeNull();
     expect(phaseForHash("afford", tabs)).toBeNull();
   });
 });
 
 describe("bannerTabs", () => {
-  it("labels each phase and the leak tab", () => {
-    const [p1, p2, leak] = bannerTabs(PHASES, NEXT, NOV20);
-    expect(p1).toMatchObject({ id: "3.8-phase-1", name: "Phase 1", state: "live", top: "Live now", leak: false });
+  it("labels each phase", () => {
+    const [p1, p2] = bannerTabs(PHASES, NOV20);
+    expect(p1).toMatchObject({ id: "3.8-phase-1", name: "Phase 1", state: "live", top: "Live now" });
     expect(p1.left).toBe("12d 21h left");
     expect(p1.fill).toBeGreaterThan(0);
     expect(p2).toMatchObject({ name: "Phase 2", state: "soon", top: "From Dec 3", left: "in 12d 22h", fill: 0 });
-    expect(leak).toMatchObject({ id: "leak", name: "4.0", state: "soon", top: "From Dec 22", left: "in 32 days", leak: true, fill: 0 });
   });
   it("ends Phase 1 on the second, and starts Phase 2 on time", () => {
-    const gap = bannerTabs(PHASES, NEXT, at("2026-12-03T09:59:30+08:00"));
+    const gap = bannerTabs(PHASES, at("2026-12-03T09:59:30+08:00"));
     expect(gap[0]).toMatchObject({ state: "past", top: "Ended", left: "Dec 3", fill: 100 });
     expect(gap[1].state).toBe("soon");
-    expect(bannerTabs(PHASES, NEXT, at("2026-12-03T10:00:30+08:00"))[1].state).toBe("live");
-  });
-  it("has no leak tab once there's no announced next version", () => {
-    expect(bannerTabs(PHASES, null, NOV20)).toHaveLength(2);
-  });
-  it("has no leak tab once the next version's phases are in", () => {
-    const v4 = [{ id: "4.0-phase-1", label: "Phase 1", startsAt: NEXT.launchAt, endsAt: "2027-01-13T11:59:00+08:00" }];
-    expect(bannerTabs(v4, NEXT, NOV20).map((t) => t.leak)).toEqual([false]);
+    expect(bannerTabs(PHASES, at("2026-12-03T10:00:30+08:00"))[1].state).toBe("live");
   });
 });
 
@@ -109,15 +97,6 @@ describe("comingPhase", () => {
 });
 
 describe("after the version ends", () => {
-  it("opens on the next version's tab, not an ended phase", () => {
-    expect(openingPhase(1, PHASES, AFTER, 3)).toBe(2);
-    expect(openingPhase(1, PHASES, AFTER, 2)).toBe(1);
-    expect(openingPhase(0, PHASES, DEC5, 3)).toBe(1);
-  });
-  it("says the leak tab's version is out once launch day passes", () => {
-    const leak = bannerTabs(PHASES, NEXT, at("2026-12-23T12:00:00+08:00"))[2];
-    expect(leak).toMatchObject({ state: "live", top: "Out now", left: "Banners not listed yet", fill: 100 });
-  });
   it("says what's next when nothing is running and nothing is scheduled", () => {
     expect(idleLine(NEXT, AFTER)).toBe("Version 4.0 launches Tue Dec 22. Kuro hasn’t announced its banners yet.");
     expect(idleLine(NEXT, at("2026-12-23T12:00:00+08:00"))).toBe("Version 4.0 is out. Its banners go up here once Kuro’s notice is checked.");
@@ -125,20 +104,10 @@ describe("after the version ends", () => {
   });
 });
 
-describe("leakNext", () => {
-  it("shows the leak tab only while 4.0 is announced without banners", () => {
-    expect(leakNext({ version: "4.0", launchAt: NEXT.launchAt }, true)).toEqual(NEXT);
-    expect(leakNext({ version: "4.0", launchAt: NEXT.launchAt }, false)).toBeNull();
-    expect(leakNext({ version: "4.0" }, true)).toBeNull();
-    expect(leakNext({ version: "4.1", launchAt: NEXT.launchAt }, true)).toBeNull();
-    expect(leakNext(null, true)).toBeNull();
-  });
-});
-
 describe("headerColor", () => {
   const char = (name: string, phaseId: string, color: string) => ({ name, phaseId, color }) as HeroChar;
   const cast = [char("Lily", "3.8-phase-1", "#lily"), char("Sigrika", "3.8-phase-1", "#sig"), char("Xuanling", "3.8-phase-2", "#xuan")];
-  const tabs = bannerTabs(PHASES, NEXT, NOV20);
+  const tabs = bannerTabs(PHASES, NOV20);
   it("uses the Home pick on that pick's phase", () => {
     expect(headerColor(0, tabs, cast, cast[1], "#fusion")).toBe("#sig");
   });
@@ -146,7 +115,7 @@ describe("headerColor", () => {
     expect(headerColor(1, tabs, cast, cast[1], "#fusion")).toBe("#xuan");
     expect(headerColor(0, tabs, cast, null, "#fusion")).toBe("#lily");
   });
-  it("is Fusion on the leak tab", () => {
+  it("falls back with no featured Resonator", () => {
     expect(headerColor(2, tabs, cast, cast[1], "#fusion")).toBe("#fusion");
   });
   it("features the Home pick on its own phase, else the phase's first 5★", () => {
@@ -160,19 +129,15 @@ describe("headerColor", () => {
       expect(headerColor(i, tabs, cast, pick, "#fusion")).toBe(featuredChar(i, tabs, cast, pick)!.color);
     }
   });
-  it("takes the leak tab's art and colour from one Resonator, the leaked version's first 5★", () => {
-    const lead = V4_PHASES[0].five[0];
-    expect(leakLead()).toEqual({ name: lead.name, color: elementColor(lead.element) });
-  });
   it("brings the panel into view after a phase pick made below it", () => {
     expect(phasePickScroll({ panelTop: -900, barH: 64 })).toBe(true);
     expect(phasePickScroll({ panelTop: 63, barH: 64 })).toBe(true);
     expect(phasePickScroll({ panelTop: 64, barH: 64 })).toBe(false);
     expect(phasePickScroll({ panelTop: 400, barH: 64 })).toBe(false);
   });
-  it("titles the panel by version and phase, or the leaked version", () => {
+  it("titles the panel by version and phase", () => {
     expect(panelTitle(tabs[1], "Version 3.8, Phase 2")).toBe("Version 3.8, Phase 2");
-    expect(panelTitle(tabs[2], null)).toBe(`Version ${tabs[2].name}`);
+    expect(panelTitle(tabs[1], null)).toBe(tabs[1].name);
   });
   it("indexes the panel, Who to pull, the calculator and the reruns", () => {
     expect(bannerIndex({ title: "Version 3.8, Phase 2", fives: 3, waiting: 28 })).toEqual([

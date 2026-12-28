@@ -103,8 +103,8 @@ errors, so a rebuild never stalls). The tests read a frozen copy of
    five `uncertain_or_prerelease` flags until launch. Run `npm run check`:
    no "banner_id is no-active-banner" warnings left.
 4. `news.json`: the broadcast's official items.
-5. Version page, 4.0 tab: its content lives in `app/version/preview-40-data.ts`,
-   a code file. Adding broadcast facts there is a code edit: run `verify`.
+5. Version page preview tab: only when a written preview exists
+   (`VERSION_PREVIEWS` in `lib/version-page.ts` names its version).
 
 **Launch day** (the rebuild fires at `launchAt` on its own):
 
@@ -122,5 +122,3 @@ errors, so a rebuild never stalls). The tests read a frozen copy of
 5. Renders: a new 5-star without one shows her face on Home's hero, which
    works. Add `renders.json` + files when official art exists.
 
-Afterwards (code, not urgent): `lib/v4-banners.ts`, the leaked lineup,
-stops showing once the real phases are in. Delete it in a cleanup.

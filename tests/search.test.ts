@@ -88,9 +88,9 @@ describe("searchGrouped", () => {
 describe("the search index", () => {
   const index = buildSearchIndex();
 
-  it("finds the 4.0 preview on Version, and the old Version anchors land", () => {
+  it("finds Version 4.0, and the old Version anchors land", () => {
     expect(GUIDE_PAGES).toContainEqual(expect.objectContaining({ href: "/version#4-0", label: "Version 4.0" }));
-    for (const h of ["/version#3-8", "/version#4-0", "/version#vo-new", "/version#trailer", "/version#seven"]) expect(resolves(h), h).toBe(true);
+    for (const h of ["/version#3-8", "/version#4-0", "/version#vo-new"]) expect(resolves(h), h).toBe(true);
   });
 
   it("lands a Version section's link only when the live tab draws that section", () => {

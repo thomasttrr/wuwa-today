@@ -2,14 +2,12 @@
 
 import { Fragment, type CSSProperties } from "react";
 import Link from "next/link";
-import EvidenceTag from "@/components/news/EvidenceTag";
 import useRoster from "@/components/useRoster";
 import { panelTitle, type BannerTab } from "@/lib/banners-page";
-import { formatServerWeekday, serverDaysTo } from "@/lib/dates";
+import { formatServerWeekday } from "@/lib/dates";
 import { elementColor } from "@/lib/elements";
 import { heroWhen, longSpan, type HeroChar, type HeroPhase } from "@/lib/hero";
 import { joinNames } from "@/lib/ticker";
-import { V4_PHASES, V4_WEAPONS } from "@/lib/v4-banners";
 import type { PhaseRows, PickOne } from "./BannersPage";
 
 const backText = (n: number) => `Back after ${n} phase${n === 1 ? "" : "s"}`;
@@ -41,16 +39,12 @@ function Status({ isNew }: { isNew: boolean }) {
   );
 }
 
-/** One phase of the rail: its timer, lineup, weapons and the pick-one box;
- *  on the leak tab, the leaked 4.0 lineup. */
+/** One phase of the rail: its timer, lineup, weapons and the pick-one box. */
 export default function PhasePanel({
   tab,
   phase,
   rows,
   pickOne,
-  leakBack,
-  leakArt,
-  launchAt,
   farm,
   now,
 }: {
@@ -58,23 +52,14 @@ export default function PhasePanel({
   phase: HeroPhase | null;
   rows: PhaseRows | null;
   pickOne: PickOne | null;
-  leakBack: Record<string, number>;
-  /** Each leaked 5-star's tile art, by name. */
-  leakArt: Record<string, Pick<HeroChar, "art" | "face">>;
-  launchAt: string | null;
   /** Each 5-star's farming link by slug; a row shows under those with one. */
   farm: Record<string, string>;
   now: number;
 }) {
   const [owned] = useRoster();
   let timer: { label: string; when: string; value: string; pct: number | null };
-  if (tab.leak || !phase) {
-    const at = launchAt ?? new Date(now).toISOString();
-    const days = serverDaysTo(Date.parse(at), now);
-    timer =
-      now < Date.parse(at)
-        ? { label: "Starts in", when: `${formatServerWeekday(at)}, time not announced`, value: `${days} day${days === 1 ? "" : "s"}`, pct: null }
-        : { label: "Out since", when: formatServerWeekday(at), value: "Banners not listed yet", pct: null };
+  if (!phase) {
+    timer = { label: "Starts in", when: "", value: "", pct: null };
   } else if (tab.state === "soon") {
     timer = { label: "Starts in", when: heroWhen(phase.startsAt), value: longSpan(Date.parse(phase.startsAt) - now), pct: null };
   } else if (tab.state === "live") {
@@ -82,9 +67,9 @@ export default function PhasePanel({
   } else {
     timer = { label: "Ended", when: heroWhen(phase.endsAt), value: "Over", pct: null };
   }
-  const pill = tab.leak ? "Not announced" : tab.state === "live" ? "Live" : tab.state === "past" ? "Ended" : "Next";
+  const pill = tab.state === "live" ? "Live" : tab.state === "past" ? "Ended" : "Next";
   const title = panelTitle(tab, rows?.title ?? null);
-  const showPickOne = !tab.leak && tab.state === "live" && pickOne && now < Date.parse(pickOne.endsAt);
+  const showPickOne = tab.state === "live" && pickOne && now < Date.parse(pickOne.endsAt);
 
   return (
     <>
@@ -105,54 +90,7 @@ export default function PhasePanel({
         )}
       </div>
 
-      {tab.leak ? (
-        <>
-          <p className="bn-note">Kuro confirmed Anna for Phase 1 on Dec 22 and Lucielle for Phase 2 on Jan 14 at the Dec 11 broadcast.</p>
-          {V4_PHASES.map((p) => (
-            <div key={p.short}>
-              <div className="bn-sub-head">
-                <h3>{p.label}</h3>
-                <EvidenceTag tag={p.tag} />
-                {p.sub && <span className="bn-sub-note">{p.sub}</span>}
-              </div>
-              {p.five.map((c) => (
-                <Link key={c.name} href="/leaks" className="bn-five bn-focus">
-                  <Tile char={leakArt[c.name]} color={elementColor(c.element)} letter={c.name.charAt(0)} />
-                  <span className="bn-five-main">
-                    <span className="bn-five-name">
-                      <b>{c.name}</b>
-                      <Status isNew={c.isNew} />
-                    </span>
-                    <span className="bn-five-meta">
-                      {c.element}, {c.weapon}
-                      {c.note ? `. ${c.note}` : ""}
-                    </span>
-                    {leakBack[c.name] !== undefined && <span className="bn-five-back">{backText(leakBack[c.name])}</span>}
-                  </span>
-                </Link>
-              ))}
-              <p className="bn-line">
-                <span>4★ rate-ups:</span> {joinNames(p.four)}
-              </p>
-            </div>
-          ))}
-          <div className="bn-sub-head">
-            <h3>Signature weapons</h3>
-            <EvidenceTag tag={V4_WEAPONS.tag} />
-            <span className="bn-sub-note">{V4_WEAPONS.sub}</span>
-          </div>
-          {V4_WEAPONS.rows.map((w) => (
-            <div key={w.name} className="bn-wpn">
-              <b>{w.name}</b>
-              <span>{w.meta}</span>
-            </div>
-          ))}
-          <Link href="/leaks" className="bn-button bn-focus">
-            Read every 4.0 leak
-          </Link>
-        </>
-      ) : (
-        rows && (
+      {rows && (
           <>
             {rows.five.map(({ char: c, back }) => {
               const isOwned = owned.has(c.slug);
@@ -211,8 +149,7 @@ export default function PhasePanel({
               </>
             )}
           </>
-        )
-      )}
+        )}
 
       {showPickOne && pickOne && (
         <div className="bn-pick">

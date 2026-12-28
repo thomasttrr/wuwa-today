@@ -144,8 +144,6 @@ export interface PullInfo {
   phases: PhaseWindow[];
   last: { phase: number; label: string; pickOne?: string } | null;
   pickOne: { startsAt: string; endsAt: string; pool: string[] } | null;
-  /** Set only while the 4.0 leak stands in for 4.0's banners. */
-  leak: { phase: string; isNew: boolean } | null;
 }
 
 const at = (iso: string) => `${formatServerWeekday(iso)}, ${formatServerClock(iso)}`;
@@ -156,8 +154,6 @@ export function bannerLine(p: PullInfo, now: number): string {
   if (run) {
     return now >= Date.parse(run.startsAt) ? `On the banner now, until ${at(run.endsAt)}.` : `On the banner from ${at(run.startsAt)}.`;
   }
-  if (p.leak?.isNew) return `New in ${p.leak.phase}, going by a repeated leak. Kuro hasn’t announced the order.`;
-  if (p.leak) return `A rerun is leaked for ${p.leak.phase}.${p.last ? ` Last ran in ${p.last.label}.` : ""}`;
   if (p.pickOne && now >= Date.parse(p.pickOne.startsAt) && now < Date.parse(p.pickOne.endsAt)) {
     return `On the pick-one banner now, with ${andList(p.pickOne.pool)} to choose from.`;
   }

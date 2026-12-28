@@ -8,21 +8,7 @@ import { getCharacterByName } from "@/lib/characters";
 import { getPrefarmGuide } from "@/lib/prefarm";
 import type { IndexRow } from "@/lib/split-index";
 import { nextLaunchRow, upcoming, VERSION_PREVIEWS } from "@/lib/version-page";
-import launch from "@/data/launch.json";
 import rendersData from "@/data/renders.json";
-
-/** The launch checklist's gates (data/launch.json, server times). */
-export const T = {
-  predownload: Date.parse(launch.predownloadOpensAt),
-  maintenance: Date.parse(launch.maintenanceStartsAt),
-  goLive: Date.parse(launch.goLiveAt),
-  hideAfter: Date.parse(launch.sectionHideAfter),
-};
-
-/** The checklist shows until the version it launched ends. */
-export function launchSectionActive(now: number): boolean {
-  return now < T.hideAfter;
-}
 
 export const V = bannerMeta.version;
 /* The version after V. Null once Muse has moved `_meta` to it, even if the
@@ -86,7 +72,6 @@ export const renderFx = render?.focusX ?? 0.5;
 export const launchRow = nextLaunchRow(NEXT, VERSION_PREVIEWS);
 
 export const LIVE_INDEX: IndexRow[] = [
-  ...(launchSectionActive(BUILD_NOW) ? [{ id: "launch", label: "Launch checklist" }] : []),
   ...(newcomer ? [{ id: "new", label: "What's new" }] : []),
   { id: "banners", label: "Banners" },
   ...(versionNotes.length ? [{ id: "changes", label: "What changed" }] : []),

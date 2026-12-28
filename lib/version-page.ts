@@ -4,7 +4,6 @@
    version's banners early doesn't move the tabs. All times server time. */
 
 import { formatServerDay, formatServerWeekday, relSpan, serverDaysTo } from "./dates";
-import { V4_VERSION } from "./v4-cast";
 
 export interface VersionSpan {
   version: string;
@@ -27,7 +26,7 @@ export interface VersionTab {
 type Next = { version: string; launchAt?: string } | null;
 
 /** Versions with a written preview on the page. */
-export const VERSION_PREVIEWS: readonly string[] = [V4_VERSION];
+export const VERSION_PREVIEWS: readonly string[] = [];
 
 /** "4.0" gives "4-0", the tab's id and hash. */
 export const tabHash = (version: string): string => version.replace(/\./g, "-");

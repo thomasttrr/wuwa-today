@@ -29,9 +29,6 @@ const WEBP = { quality: 90, smartSubsample: true, effort: 6 };
 const hash10 = (buf) => createHash("sha256").update(buf).digest("hex").slice(0, 10);
 const onDisk = (file) => path.join(ROOT, "public", file);
 
-/** A content-named picture file: <slug>.<10 hex>-<height>.webp. */
-export const DRAWN_NAME = /^\/images\/renders\/([a-z0-9-]+)\.([0-9a-f]{10})-(\d+)\.webp$/;
-
 /**
  * Redraws `slug`'s picture from figure `f` (figure.mjs loadFigure), whose files are `rigId`.
  * Updates `entry` in place and returns { changed, note, place }: note says how the framing was

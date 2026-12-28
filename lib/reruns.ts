@@ -40,8 +40,6 @@ export interface WaitRow {
   /** Phases waited. */
   n: number;
   sub: string;
-  /** "4.0 Phase 1" when a leak puts them on a 4.0 banner. */
-  leak: string | null;
   /** Bar length, 4 to 100. */
   pct: number;
 }
@@ -72,12 +70,7 @@ export function lastRuns(data: RerunData, runs: readonly Run[]): Map<string, { p
 }
 
 /** Everyone not on a banner at phase `now`, longest wait first, then by name. */
-export function waitingRows(
-  data: RerunData,
-  runs: readonly Run[],
-  now: number,
-  leaks: Readonly<Record<string, string>>,
-): WaitRow[] {
+export function waitingRows(data: RerunData, runs: readonly Run[], now: number): WaitRow[] {
   const kit = new Map<string, { element: string; weapon: string }>();
   for (const e of data.last) kit.set(e.name, e);
   for (const r of runs) if (r.element && r.weapon && !kit.has(r.name)) kit.set(r.name, { element: r.element, weapon: r.weapon });
@@ -96,7 +89,6 @@ export function waitingRows(
       color: elementColor(k.element),
       n: now - run.phase,
       sub: `${k.element}, ${k.weapon}. ${where}`,
-      leak: leaks[name] ?? null,
     });
   }
   rows.sort((a, b) => b.n - a.n || (a.name < b.name ? -1 : 1));

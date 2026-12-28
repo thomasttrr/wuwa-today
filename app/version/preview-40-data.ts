@@ -1,19 +1,7 @@
-/* The 4.0 preview's data: the seven official cards (Kuro, Nov 17, in reveal
-   order, five minutes apart) and the tab's sections. Copy from the old
-   /version-4-0 page, facts unchanged, rewritten to the site's copy rules. */
+/* The seven Resonators Kuro revealed for Version 4.0 (official cards,
+   Nov 17, in reveal order). The Leaks page draws them. */
 
 import type { StripCard } from "@/lib/cards";
-import type { IndexRow } from "@/lib/split-index";
-
-export const PREVIEW_40_INDEX: IndexRow[] = [
-  { id: "embers", label: "Embers of the Everbright" },
-  { id: "trailer", label: "The trailer" },
-  { id: "seven", label: "The seven", count: 7 },
-  { id: "drip", label: "Playable drip" },
-  { id: "gameplay", label: "Gameplay reveal" },
-  { id: "confirmed", label: "Confirmed so far" },
-  { id: "next", label: "Road here, and next" },
-];
 
 const card = (
   name: string,
@@ -102,43 +90,3 @@ export const SEVEN: StripCard[] = [
   ),
 ];
 
-/** The two five-stars' full drip art, posted a day apart. */
-export interface Drip {
-  name: string;
-  slug: string;
-  date: string;
-  quote: string;
-  art: string;
-  alt: string;
-  w: number;
-  h: number;
-  element: string;
-  note: string;
-}
-
-export const DRIPS: Drip[] = [
-  {
-    name: "Anna",
-    slug: "anna",
-    date: "Nov 18",
-    quote: "The night is long, and your desires are like wine.",
-    art: "/images/leaks/official-drip-anna.webp",
-    alt: "Official playable drip art of Anna: seated on a balcony railing among thorny vines, red roses and red drapery, red wide-brim hat and white and red gothic dress",
-    w: 720,
-    h: 844,
-    element: "Fusion",
-    note: "A day after the teaser card, Kuro gave Anna the full playable drip: new art, her five stars on show, and an animated version minutes later. She is the first of the seven with a confirmed rarity. Her element and weapon followed on November 20, in her Resonator Preview: Fusion, with a Rectifier, though her gameplay swings it like a scythe.",
-  },
-  {
-    name: "Lucielle",
-    slug: "lucielle",
-    date: "Nov 19",
-    quote: "Relax! From here on out, leave it all to me!",
-    art: "/images/leaks/official-drip-lucielle.webp",
-    alt: "Official playable drip art of Lucielle: long blonde hair and cat ears, seated at a desert outpost beside a large dragon-like mount, holding a long rifle, cactus and hanging gold coins under a sunset sky",
-    w: 1280,
-    h: 720,
-    element: "Spectro",
-    note: "A day after Anna's, Kuro gave Lucielle the same full playable drip. The post names her a cat-eared Goldrunner from Buffalo Rock, working to become a leader everyone can depend on. An animated version five minutes later carried her lore: a deep affinity with Tacetites. She has communed with Remnant Creatures since she was young, gives them shape with Tacetite dust, and fights beside them as comrades; the big creature beside her in the art is one of them. Her element and weapon class came on November 20: Spectro, with Pistols.",
-  },
-];

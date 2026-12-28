@@ -6,12 +6,8 @@ import Link from "next/link";
 import { bannerMeta, BUILD_NOW } from "@/lib/data";
 import { formatServerDay } from "@/lib/dates";
 import { elementColor } from "@/lib/elements";
-import { leakLead } from "@/lib/banners-page";
-import { buildHero, tileArtFor } from "@/lib/hero-data";
+import { buildHero } from "@/lib/hero-data";
 import { prefarmHref } from "@/lib/prefarm";
-import { V4_PHASES } from "@/lib/v4-banners";
-import { VERSION_PREVIEWS } from "@/lib/version-page";
-import LaunchChecklist from "./LaunchChecklist";
 import {
   V,
   NEXT,
@@ -35,7 +31,6 @@ import {
   LIVE_INDEX,
 } from "./live-data";
 import VersionCodes from "./VersionCodes";
-import Preview40, { PREVIEW_40_INDEX } from "./Preview40";
 import VersionPage from "./VersionPage";
 import "../guide-select.css";
 import "./version-select.css";
@@ -66,8 +61,6 @@ function Sec({ id, alias, title, intro, children }: { id: string; alias: string;
 function Live() {
   return (
     <>
-      <LaunchChecklist />
-
       {newcomer && (
         <Sec id="new" alias="vo-new" title="What's new">
           <div className="vr-spot" style={{ "--c": elementColor(newcomer.profile.element) } as CSSProperties}>
@@ -304,14 +297,10 @@ function Live() {
   );
 }
 
-/** Version: the live version's sections, and the next version's preview tab while it has one. */
+/** Version: the live version's sections. */
 export default function VersionRoute() {
   const hero = buildHero([V]);
   const next = NEXT ? { version: NEXT.version, launchAt: NEXT.launchAt } : null;
-  const hasPreview = !!next?.launchAt && VERSION_PREVIEWS.includes(next.version);
-  const ll = hasPreview ? leakLead() : null;
-  const art = ll ? tileArtFor(ll.name) : null;
-  const previewFive = hasPreview ? V4_PHASES[0]?.five[0] ?? null : null;
 
   return (
     <>
@@ -323,26 +312,11 @@ export default function VersionRoute() {
         phases={hero.phases}
         cast={hero.cast}
         live={<Live />}
-        preview={hasPreview ? <Preview40 /> : null}
+        preview={null}
         liveIndex={LIVE_INDEX}
-        previewIndex={hasPreview ? PREVIEW_40_INDEX : []}
-        previewLead={
-          ll && art && next
-            ? {
-                color: ll.color,
-                art: art.art,
-                face: art.face,
-                name: previewFive?.name ?? ll.name,
-                tag: "Announced Dec 11",
-                meta: previewFive ? `${previewFive.element}, ${previewFive.weapon}, ${next.version} Phase 1 from Dec 22` : `The ${next.version} lineup`,
-                note: null,
-                summary: `Kuro announced the ${next.version} banners at the December 11 preview broadcast.`,
-                href: "/banners",
-                hrefLabel: `See the ${next.version} banners`,
-              }
-            : null
-        }
-        previewTitle={NEXT && hasPreview ? (NEXT.title ?? `Version ${NEXT.version}`) : null}
+        previewIndex={[]}
+        previewLead={null}
+        previewTitle={null}
         buildNow={BUILD_NOW}
       />
     </>

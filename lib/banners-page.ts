@@ -3,23 +3,19 @@
    Pure and client-safe; the page passes the clock. */
 
 import plansJson from "@/data/pull-plans.json";
-import { formatServerDay, formatServerWeekday, relSpan, serverDaysTo } from "./dates";
-import { elementColor } from "./elements";
+import { formatServerDay, formatServerWeekday, relSpan } from "./dates";
 import { livePhaseIndex, type HeroChar, type HeroPhase } from "./hero";
 import { DEFAULT_INPUT, normalizeInput, pullsFor, RULES, type PullInput } from "./pulls";
 import { questLog, stillToClaim, unlocking, type QuestEvent } from "./quests";
 import { waitingRows, type RerunData, type Run, type WaitRow } from "./reruns";
 import type { IndexRow } from "./split-index";
-import { V4_PHASES, V4_VERSION, v4Leaks } from "./v4-banners";
 
 /* ---------- the phase rail ---------- */
 
 export interface BannerTab {
-  /** The phase id, or "leak" for the next version's leak tab. */
   id: string;
   name: string;
   state: "live" | "soon" | "past";
-  leak: boolean;
   /** Line over the name: "Live now", "Ended", "From Dec 3". */
   top: string;
   /** Line under it: "12d 21h left", "Dec 3", "in 32 days". */
@@ -42,17 +38,6 @@ export function comingPhase(phases: readonly HeroPhase[], now: number): number |
   return i < 0 ? null : i;
 }
 
-/** The next version for the leak tab: only while it's announced with a
- *  launch day, has no banners in banners.json yet, and is the version the
- *  leaked lineup is for. */
-export function leakNext(
-  next: { version: string; launchAt?: string | null } | null,
-  pending: boolean,
-): { version: string; launchAt: string } | null {
-  if (!next?.launchAt || !pending || next.version !== V4_VERSION) return null;
-  return { version: next.version, launchAt: next.launchAt };
-}
-
 /** What to say when no banner is running and none is scheduled. */
 export function idleLine(next: { version: string; launchAt: string } | null, now: number): string {
   if (!next) return "No banner is running right now.";
@@ -61,38 +46,21 @@ export function idleLine(next: { version: string; launchAt: string } | null, now
     : `Version ${next.version} is out. Its banners go up here once Kuro’s notice is checked.`;
 }
 
-/** One tab per phase, then the next version's leak tab while it has no phases here. */
-export function bannerTabs(
-  phases: readonly HeroPhase[],
-  next: { version: string; launchAt: string } | null,
-  now: number,
-): BannerTab[] {
-  const tabs: BannerTab[] = phases.map((p) => {
+/** One tab per phase. */
+export function bannerTabs(phases: readonly HeroPhase[], now: number): BannerTab[] {
+  return phases.map((p) => {
     const start = Date.parse(p.startsAt);
     const end = Date.parse(p.endsAt);
-    const base = { id: p.id, name: p.label, leak: false };
-    if (now < start) return { ...base, state: "soon", top: `From ${formatServerDay(p.startsAt)}`, left: `in ${relSpan(start - now)}`, fill: 0 };
-    if (now >= end) return { ...base, state: "past", top: "Ended", left: formatServerDay(p.endsAt), fill: 100 };
+    const base = { id: p.id, name: p.label };
+    if (now < start) return { ...base, state: "soon" as const, top: `From ${formatServerDay(p.startsAt)}`, left: `in ${relSpan(start - now)}`, fill: 0 };
+    if (now >= end) return { ...base, state: "past" as const, top: "Ended", left: formatServerDay(p.endsAt), fill: 100 };
     const fill = Math.min(100, Math.max(0, Math.round((100 * (now - start)) / Math.max(1, end - start))));
-    return { ...base, state: "live", top: "Live now", left: `${relSpan(end - now)} left`, fill };
+    return { ...base, state: "live" as const, top: "Live now", left: `${relSpan(end - now)} left`, fill };
   });
-  if (next && !phases.some((p) => p.id.startsWith(`${next.version}-`))) {
-    const launch = Date.parse(next.launchAt);
-    const days = serverDaysTo(launch, now);
-    tabs.push(
-      now < launch
-        ? { id: "leak", name: next.version, state: "soon", leak: true, top: `From ${formatServerDay(next.launchAt)}`, left: `in ${days} day${days === 1 ? "" : "s"}`, fill: 0 }
-        : { id: "leak", name: next.version, state: "live", leak: true, top: "Out now", left: "Banners not listed yet", fill: 100 },
-    );
-  }
-  return tabs;
 }
 
-/** The Home pick's phase, but never one that has ended while a later one
- *  runs; once every phase has ended, the next version's tab when there is one. */
-export function openingPhase(pickPhase: number | null, phases: readonly HeroPhase[], now: number, tabCount = phases.length): number {
-  const last = phases[phases.length - 1];
-  if (last && now >= Date.parse(last.endsAt) && tabCount > phases.length) return phases.length;
+/** The Home pick's phase, but never one that has ended while a later one runs. */
+export function openingPhase(pickPhase: number | null, phases: readonly HeroPhase[], now: number): number {
   return Math.max(pickPhase ?? 0, livePhaseIndex(phases, now));
 }
 
@@ -106,33 +74,23 @@ export function phaseForHash(hash: string, tabs: readonly BannerTab[]): number |
 }
 
 /** The Resonator a phase tab features (its colour, and its art on desktop):
- *  the Home pick on their own phase, else the phase's first 5-star; none on
- *  the leak tab. */
+ *  the Home pick on their own phase, else the phase's first 5-star. */
 export function featuredChar(tab: number, tabs: readonly BannerTab[], cast: readonly HeroChar[], pick: HeroChar | null): HeroChar | null {
   const t = tabs[tab];
-  if (!t || t.leak) return null;
+  if (!t) return null;
   if (pick && pick.phaseId === t.id) return pick;
   return cast.find((c) => c.phaseId === t.id) ?? null;
 }
 
-/** The header's colour: the featured Resonator's; the leak tab takes its lead's (leakLead). */
+/** The header's colour: the featured Resonator's, else the fallback. */
 export function headerColor(
   tab: number,
   tabs: readonly BannerTab[],
   cast: readonly HeroChar[],
   pick: HeroChar | null,
-  leakColor: string,
+  fallback: string,
 ): string {
-  return featuredChar(tab, tabs, cast, pick)?.color ?? leakColor;
-}
-
-/**
- * The leak tab's lead: the leaked version's first 5★. The tab's art and its
- * colour both come from here, so they can't drift apart.
- */
-export function leakLead(): { name: string; color: string } {
-  const lead = V4_PHASES[0].five[0];
-  return { name: lead.name, color: elementColor(lead.element) };
+  return featuredChar(tab, tabs, cast, pick)?.color ?? fallback;
 }
 
 /**
@@ -144,23 +102,21 @@ export function phasePickScroll({ panelTop, barH }: { panelTop: number; barH: nu
   return panelTop < barH;
 }
 
-/** The phase panel's title: "Version 3.8, Phase 2", or the leaked "Version 4.0". */
+/** The phase panel's title: "Version 4.0, Phase 2". */
 export function panelTitle(tab: BannerTab, rowsTitle: string | null): string {
-  return tab.leak ? `Version ${tab.name}` : (rowsTitle ?? tab.name);
+  return rowsTitle ?? tab.name;
 }
 
 /** Waiting for a rerun: every limited 5-star by phases since their last
- *  banner, counted from the live phase (in a gap, the one about to start).
- *  With `withLeaks`, the next version's leaked returns are marked. */
+ *  banner, counted from the live phase (in a gap, the one about to start). */
 export function waitingAll(
   phases: readonly HeroPhase[],
   rows: readonly { number: number | null }[],
   reruns: { data: RerunData; runs: Run[] },
-  withLeaks: boolean,
   now: number,
 ): WaitRow[] {
   const current = rows[livePhaseIndex(phases, now)];
-  return current?.number ? waitingRows(reruns.data, reruns.runs, current.number, withLeaks ? v4Leaks() : {}) : [];
+  return current?.number ? waitingRows(reruns.data, reruns.runs, current.number) : [];
 }
 
 /** The desktop index: the phase panel (with its 5-star count), Who to pull,

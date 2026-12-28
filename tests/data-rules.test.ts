@@ -17,7 +17,6 @@ import {
   checkTierList,
   createReport,
   isDate,
-  isHttpUrl,
   isHttpsUrl,
   isSafeSitePath,
   notDate,
@@ -48,9 +47,8 @@ describe("dates", () => {
     expect(notDate("2026-12-03T03:59:00")).toMatch(/needs a UTC offset/);
     expect(notDate("soon")).toBe("soon");
   });
-  it("isHttpsUrl / isHttpUrl rejects non-https schemes and junk", () => {
+  it("isHttpsUrl rejects non-https schemes and junk", () => {
     expect(isHttpsUrl("https://www.youtube.com/watch?v=1")).toBe(true);
-    expect(isHttpUrl("https://www.youtube.com/watch?v=1")).toBe(true);
     expect(isHttpsUrl("http://example.com/a")).toBe(false);
     expect(isHttpsUrl("youtube.com/watch")).toBe(false);
     expect(isHttpsUrl("javascript:alert(1)")).toBe(false);

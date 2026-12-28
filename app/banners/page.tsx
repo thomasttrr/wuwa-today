@@ -2,15 +2,13 @@ import type { Metadata } from "next";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import BannersPage, { type FiveRow, type PhaseRows, type PickOne } from "@/components/banners/BannersPage";
-import { leakNext } from "@/lib/banners-page";
 import { farmHrefs } from "@/lib/prefarm";
 import teamsRaw from "@/data/teams.json";
 import { knownRuns, liveVersions, phaseNumberOf, RERUN_DATA } from "@/lib/banner-runs";
 import { characters, getCharacterByName } from "@/lib/characters";
-import { banners, bannerMeta, BUILD_NOW, nextVersion, nextVersionPending, questEvents, selectors } from "@/lib/data";
-import { buildHero, tileArtFor } from "@/lib/hero-data";
+import { banners, bannerMeta, BUILD_NOW, nextVersion, questEvents, selectors } from "@/lib/data";
+import { buildHero } from "@/lib/hero-data";
 import { backAfter, lastRuns, phaseNumber, type Run } from "@/lib/reruns";
-import { V4_PHASES } from "@/lib/v4-banners";
 import "../guide-select.css";
 import "./banners-select.css";
 
@@ -38,7 +36,7 @@ const backBefore = (runs: Run[], name: string, n: number): number | null => {
 export default function BannersRoute() {
   // The live version's phases, then the next version's once its banners are in.
   const hero = buildHero(liveVersions());
-  const next = leakNext(nextVersion ?? null, nextVersionPending);
+  const next = nextVersion?.launchAt ? { version: nextVersion.version, launchAt: nextVersion.launchAt } : null;
   const runs = knownRuns();
   const byId = new Map(banners.map((b) => [b.id, b]));
 
@@ -94,18 +92,6 @@ export default function BannersRoute() {
       }
     : null;
 
-  // The leaked 4.0 reruns: how long each will have waited.
-  const leakBack: Record<string, number> = {};
-  const leakArt = Object.fromEntries(V4_PHASES.flatMap((p) => p.five).map((c) => [c.name, tileArtFor(c.name)]));
-  V4_PHASES.forEach((p, i) => {
-    const n = phaseNumber("4.0", i === 0 ? 1 : 2, data.versions);
-    if (n === null) return;
-    for (const c of p.five) {
-      const back = c.isNew ? null : backBefore(runs, c.name, n);
-      if (back !== null) leakBack[c.name] = back;
-    }
-  });
-
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "Banners", path: "/banners" }])} />
@@ -115,8 +101,6 @@ export default function BannersRoute() {
         rows={rows}
         pickOne={pickOne}
         next={next}
-        leakBack={leakBack}
-        leakArt={leakArt}
         reruns={{ data, runs }}
         slugByName={slugByName}
         cycles={{ towerResetEnd: teamsRaw.tower.resetEnd, wastesResetEnd: teamsRaw.wastes.resetEnd }}
