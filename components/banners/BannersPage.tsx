@@ -47,6 +47,8 @@ export interface PhaseRows {
 
 export interface PickOne {
   name: string;
+  /** The single version its window sits inside, or null when it spans versions. */
+  version: string | null;
   startsAt: string;
   endsAt: string;
   pool: { name: string; pickIf: string; slug: string | null; ifSlug: string | null; ifName: string | null }[];

@@ -74,9 +74,14 @@ export default function BannersRoute() {
   };
 
   const sel = selectors.find((s) => s.kind === "resonator");
+  // The version the pick-one window sits inside, when it sits inside just one.
+  const selVersions = sel
+    ? [...new Set(banners.filter((b) => Date.parse(b.startsAt) < Date.parse(sel.endsAt) && Date.parse(b.endsAt) > Date.parse(sel.startsAt)).map((b) => b.version))]
+    : [];
   const pickOne: PickOne | null = sel
     ? {
         name: sel.name,
+        version: selVersions.length === 1 ? selVersions[0] : null,
         startsAt: sel.startsAt,
         endsAt: sel.endsAt,
         pool: sel.pool.map((p) => {
