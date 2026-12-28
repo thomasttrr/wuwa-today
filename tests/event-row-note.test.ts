@@ -28,6 +28,15 @@ describe("an opened event row", () => {
     expect(row(e)).toMatch(/<span class="ev-dates"><span>Runs [^<]*<\/span><\/span><p class="ev-src">Times verify in-game\.<\/p>/);
   });
 
+  it("draws the key-art thumb, lazy, at a fixed size", () => {
+    const html = row({ ...e, thumb: "/images/events/thumbs/x.webp" });
+    expect(html).toContain('class="ev-art"');
+    expect(html).toContain('src="/images/events/thumbs/x.webp"');
+    expect(html).toContain('loading="lazy"');
+    expect(html).toContain('width="96"');
+    expect(row(e)).not.toContain("ev-art");
+  });
+
   it("prints nothing extra without a note", () => {
     expect(row({ ...e, timeNote: undefined })).not.toContain("ev-src");
   });

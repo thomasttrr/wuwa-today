@@ -19,6 +19,7 @@ import { formatServerDate, formatServerDay } from "@/lib/dates";
 import { buildLayout, checkGuide, chipGroups, groupAstrite, groupSub, guideFaceSlugs, type Guide, type GuideSection } from "@/lib/guide";
 import { buildTeamsModel } from "@/lib/teams";
 import { resolves } from "./resolves";
+import { GUIDES_BY_ROUTE } from "./all-guides";
 
 /* The guides' content (app/<guide>/guide.ts), checked against the data:
    every face a character, every tick a quest event, every link a page. */
@@ -44,7 +45,9 @@ const known = {
   lands: resolves,
 };
 
-const GUIDES: Record<string, Guide> = { matrix, lahai, solaris, effigy, wastes, beginner, glossary, echoSets, graphics, leaks };
+/* Derived from the guide files under app/ (tests/all-guides.ts), never listed by hand:
+   a guide that exists is checked, Tower included. */
+const GUIDES: Record<string, Guide> = Object.fromEntries(GUIDES_BY_ROUTE);
 
 function section<K extends GuideSection["kind"]>(g: Guide, id: string, kind: K): Extract<GuideSection, { kind: K }> {
   const s = g.sections.find((x) => x.id === id);
@@ -54,6 +57,13 @@ function section<K extends GuideSection["kind"]>(g: Guide, id: string, kind: K):
 const chips = (g: Guide) => g.sections.map((s) => s.chip);
 
 describe("every guide", () => {
+  it("is derived from the filesystem, Tower included, and its anchors resolve", () => {
+    expect(GUIDES_BY_ROUTE.has("/tower-of-adversity")).toBe(true);
+    expect(resolves("/tower-of-adversity#cycle")).toBe(true);
+    expect(resolves("/tower-of-adversity#no-such-section")).toBe(false);
+    for (const [route, g] of GUIDES_BY_ROUTE)
+      for (const sec of g.sections) expect(resolves(`${route}#${sec.id}`), `${route}#${sec.id}`).toBe(true);
+  });
   for (const [name, g] of Object.entries(GUIDES)) {
     it(`${name} passes the checker`, () => {
       expect(checkGuide(g, known)).toEqual([]);
@@ -362,11 +372,11 @@ describe("the Whimpering Wastes guide", () => {
 describe("links shared before the new layout", () => {
   // Every section id each guide's old page had (f0ed68d).
   const OLD: Record<string, string[]> = {
-    matrix: ["phase", "how", "rewards", "circuits", "board", "teams", "bonuses"],
-    lahai: ["how", "new", "tips", "rewards", "unknowns"],
-    solaris: ["how", "endings", "run1", "run2", "great-rover", "rewards", "mistakes", "unknowns"],
-    effigy: ["unlock", "boss", "mechanism", "stages", "teams", "tips", "unknowns"],
-    wastes: ["cycle", "how", "rewards", "tokens", "teams"],
+    "/endstate-matrix": ["phase", "how", "rewards", "circuits", "board", "teams", "bonuses"],
+    "/lahai-roi-blocks": ["how", "new", "tips", "rewards", "unknowns"],
+    "/solaris-endings": ["how", "endings", "run1", "run2", "great-rover", "rewards", "mistakes", "unknowns"],
+    "/calamity-effigy": ["unlock", "boss", "mechanism", "stages", "teams", "tips", "unknowns"],
+    "/whimpering-wastes": ["cycle", "how", "rewards", "tokens", "teams"],
   };
   for (const [name, old] of Object.entries(OLD)) {
     it(`${name} still answers every id its old page had`, () => {

@@ -68,6 +68,10 @@ export default function EventRow({
         )}
       </div>
       <button type="button" className="nf-row nf-focus ev-row" aria-expanded={open} aria-controls={panel} onClick={onOpen}>
+        {e.thumb && (
+          // eslint-disable-next-line @next/next/no-img-element -- static export, fixed 96px thumb
+          <img className="ev-art" src={e.thumb} alt="" width={96} height={96} loading="lazy" fetchPriority="low" draggable={false} />
+        )}
         <span className="ev-text">
           <b className="ev-name">{e.name}</b>
           <span className="ev-pay">

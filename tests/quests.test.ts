@@ -22,6 +22,10 @@ describe("questEvents", () => {
     expect(q[0]).toMatchObject({ id: "ascendant-aces-3-8", astrite: null, reward: "20 Astrite", more: "per trial" });
     expect(q.find((e) => e.id === "lahai-roi-blocks-turnabout")).toMatchObject({ astrite: 400, href: "/lahai-roi-blocks" });
   });
+  it("carries the 96px key-art thumb the Events row draws", () => {
+    for (const e of q) expect(e.thumb, e.id).toMatch(/^\/images\/events\/thumbs\/.+\.webp$/);
+    expect(q.find((e) => e.id === "twitch-drops-4-0")?.thumb).toBe("/images/events/thumbs/twitch-drops-4-0.webp");
+  });
   // The Events page prints each event's source note when its row opens.
   it("carries each event's time note, written in the site's plain copy", () => {
     expect(q.find((e) => e.id === "dreamfield-odyssey")?.timeNote).toMatch(/Verify times in-game/);

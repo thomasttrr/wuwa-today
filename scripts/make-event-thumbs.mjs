@@ -1,6 +1,6 @@
 // Generates 96px square thumbnails of each event's key art for the Events
-// timeline labels. Source: the `image` of every event in data/events.json.
-// Output: public/images/events/thumbs/<same file name>.webp. The component
+// rows (components/events/EventRow.tsx draws them at 44px). Source: the `image` of every event in data/events.json.
+// Output: public/images/events/thumbs/<same file name>.webp. questEvents()
 // derives the thumb path from `image` by convention, so data is untouched.
 // Safe to re-run: up-to-date thumbs are skipped; missing, empty or stale ones
 // (art replaced since) are rebuilt, atomically. Run after adding an event —

@@ -151,7 +151,9 @@ body.rs .ev-day .ev-pill.urgent { background: var(--paper); color: var(--ink); }
 .ev-item.ended.done .ev-box { background: var(--grey-35); border-color: var(--grey-35); }
 .ev-lock { display: flex; padding: 14px 12px 0 16px; color: var(--grey-54); }
 
-.ev .ev-row { grid-template-columns: minmax(0, 1fr) auto 28px; column-gap: 10px; padding: 14px 16px 14px 0; }
+.ev .ev-row { grid-template-columns: auto minmax(0, 1fr) auto 28px; column-gap: 10px; padding: 14px 16px 14px 0; align-items: center; }
+.ev-art { width: 44px; height: 44px; border-radius: 9px; object-fit: cover; display: block; }
+.ev-item.ended .ev-art { opacity: 0.55; }
 .ev-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .ev-name { font-size: 16px; font-weight: 900; line-height: 1.25; }
 .ev-item.done:not(.ended) .ev-name { color: var(--grey-54); text-decoration: line-through; text-decoration-thickness: 2px; }

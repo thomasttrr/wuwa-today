@@ -95,6 +95,11 @@ export function checkNews(file, r, ctx = {}) {
       if (!n.code) r.err(w, "code items need the code");
       if (!n.rewards) r.err(w, "code items need the rewards");
       if (!("expiresAt" in n) || (n.expiresAt !== null && !isDate(n.expiresAt))) r.err(w, "code items need expiresAt (a date with an offset, or null)");
+      // An expired code must not keep reading as live: the correction line
+      // is what readers see under the old headline (news is never rewritten).
+      const now = ctx.now ?? Date.now();
+      if (isDate(n.expiresAt) && Date.parse(n.expiresAt) <= now && !n.correction)
+        r.err(w, `code expired ${n.expiresAt} with no correction${/\bis live\b/i.test(n.headline ?? "") ? ' and a headline that still says "is live"' : ""}: add a correction saying it expired`);
     }
     if (n.link !== undefined) {
       if (!isSafeSitePath(n.link)) r.err(w, `link must be a path on this site: ${n.link}`);
@@ -373,6 +378,8 @@ export function checkCodes(codes, dead, r, now = Date.now()) {
     const w = `codes.json ${c.code}`;
     if (deadSet.has(String(c.code).toUpperCase())) r.err(w, "is active but also listed in codes-excluded.json");
     if (c.expiresAt !== null && c.expiresAt !== undefined && !isDate(c.expiresAt)) r.err(w, `expiresAt is not a date: ${notDate(c.expiresAt)}`);
+    if (isDate(c.expiresAt) && Date.parse(c.expiresAt) <= now)
+      r.err(w, `is listed active but expired ${c.expiresAt}: move it to codes-excluded.json`);
     // The two-source rule, enforced: an active code needs at least two
     // independent verifiedBy URLs, or one official Kuro Games URL.
     const sources = (Array.isArray(c.verifiedBy) ? c.verifiedBy : []).filter(isHttpsUrl);
@@ -408,6 +415,26 @@ export function checkRenders(file, ctx, r) {
         else if ((k === "w" || k === "tw") && v <= 0) r.err(w, `hero.${k} must be above 0`);
       }
     }
+  }
+}
+
+/** Banner tile invariant (the Dec 23 cropped-face bug): every live/next
+    5-star in ctx.bannerCast needs a hero frame and a focus point, and the
+    focus point must land inside the 50px tile with an 8px margin:
+    px = tx + focusX*tw, py = ty + focusY*tw*(h/w). */
+export function checkBannerTiles(file, ctx, r) {
+  for (const slug of ctx.bannerCast ?? []) {
+    const w = `renders.json ${slug}`;
+    const rd = file.renders?.[slug];
+    if (!rd) { r.err(w, "banner cast member has no render: add one with hero frame and focus point"); continue; }
+    if (!rd.hero) { r.err(w, "banner cast member needs a hero frame (tx/ty/tw) so the tile centres the face"); continue; }
+    if (typeof rd.focusX !== "number" || typeof rd.focusY !== "number") { r.err(w, "banner cast member needs focusX and focusY (the face centre, 0..1)"); continue; }
+    const big = [...(rd.sizes ?? [])].sort((a, b) => b.w - a.w)[0];
+    if (!big) continue; // checkRenders already reports no sizes
+    const px = rd.hero.tx + rd.focusX * rd.hero.tw;
+    const py = rd.hero.ty + rd.focusY * rd.hero.tw * (big.h / big.w);
+    if (px < 8 || px > 42 || py < 8 || py > 42)
+      r.err(w, `face focus lands at (${px.toFixed(1)}, ${py.toFixed(1)}) in the 50px tile, outside the 8..42 margin: retune hero tx/ty/tw or fix focusX/focusY`);
   }
 }
 

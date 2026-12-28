@@ -25,6 +25,9 @@ export interface QuestEvent {
   timeNote?: string;
   href?: string;
   hrefLabel?: string;
+  /** 96px square key-art thumb (public/images/events/thumbs/), drawn in
+      the Events row. Derived server-side in questEvents(). */
+  thumb?: string;
 }
 
 export const questKey = (version: string): string => `wuwa-today-quests-${version}`;

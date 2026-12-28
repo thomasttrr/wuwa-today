@@ -101,7 +101,7 @@ export interface GameEvent {
   /** Optional link to a dedicated guide page on this site. */
   href?: string;
   hrefLabel?: string;
-  /** Official event key art, shown as the card's top strip. */
+  /** Official event key art; its 96px thumb is drawn in the Events row. */
   image?: string;
   /** Astrite the event pays in total; null when there's no fixed total. Quest-log events only. */
   astrite?: number | null;
@@ -184,6 +184,7 @@ export function questEvents(): QuestEvent[] {
             ...(e.href ? { href: e.href } : {}),
             ...(e.hrefLabel ? { hrefLabel: e.hrefLabel } : {}),
             ...(e.timeNote ? { timeNote: e.timeNote } : {}),
+            ...(e.image ? { thumb: e.image.replace("/images/events/", "/images/events/thumbs/") } : {}),
           },
         ]
       : [],

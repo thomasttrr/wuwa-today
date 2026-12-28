@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   checkBannerOverlaps,
   checkBanners,
+  checkBannerTiles,
   checkCharacters,
   checkCodes,
   checkConveneRules,
@@ -271,6 +272,16 @@ describe("checkNews", () => {
   it("accepts hyphenated ids with digits", () => expect(errorsFor([item({ id: "anna-kit-2" })])).toEqual([]));
   it("keeps notices Official", () => one([item({ kind: "notice", tag: "Single leak" })], "must be Official"));
   it("needs the code on code items", () => one([code({ code: undefined })], "code"));
+  it("flags an expired code headline still reading live, until a correction lands", () => {
+    const expired = code({ headline: "Broadcast code X is live", expiresAt: "2026-12-13T08:00:00-08:00" });
+    const r = createReport();
+    checkNews({ items: [expired] }, r, { now: Date.parse("2026-12-28T12:00:00-05:00") });
+    expect(r.errors).toHaveLength(1);
+    expect(r.errors[0]).toContain('still says "is live"');
+    const fixed = createReport();
+    checkNews({ items: [{ ...expired, correction: "This code expired on December 13, 2026." }] }, fixed, { now: Date.parse("2026-12-28T12:00:00-05:00") });
+    expect(fixed.errors).toEqual([]);
+  });
   it("checks links against the site's pages", () => {
     const r = createReport();
     checkNews({ items: [item({ link: "/leaks" }), item({ id: "b", link: "/no-such-page" })] }, r, { appRoutes: new Set(["/leaks"]) });
@@ -591,6 +602,19 @@ describe("checkRigs", () => {
   });
 });
 
+describe("checkCodes expiry", () => {
+  it("flags an active code past its expiresAt", () => {
+    const r = createReport();
+    checkCodes(
+      { _meta: { updatedAt: "2026-12-28T12:00:00-05:00" }, active: [{ code: "OLDCODE", expiresAt: "2026-12-13T08:00:00-08:00", verifiedBy: ["https://a.example/", "https://b.example/"] }] },
+      { expired: [] },
+      r,
+      Date.parse("2026-12-28T12:00:00-05:00"),
+    );
+    expect(r.errors).toEqual(["codes.json OLDCODE: is listed active but expired 2026-12-13T08:00:00-08:00: move it to codes-excluded.json"]);
+  });
+});
+
 describe("checkRenders", () => {
   it("requires sizes with real files and dimensions", () => {
     const r = createReport();
@@ -635,6 +659,33 @@ describe("checkRenders", () => {
       "renders.json iuno: hero.ty must be a number",
       "renders.json iuno: hero.tw must be a number",
     ]);
+  });
+});
+
+describe("checkBannerTiles", () => {
+  const render = (over: Record<string, unknown> = {}) => ({
+    sizes: [{ file: "/r/x-1400.webp", w: 1000, h: 1400 }],
+    focusX: 0.5, focusY: 0.15,
+    hero: { x: 0, y: 50, w: 620, tx: -55, ty: -10, tw: 160 },
+    ...over,
+  });
+  it("passes a face centred in the tile", () => {
+    const r = createReport();
+    checkBannerTiles({ renders: { anna: render() } }, { bannerCast: ["anna"] }, r);
+    expect(r.errors).toEqual([]);
+  });
+  it("catches the Dec 23 cropped face: focus outside the tile margin", () => {
+    const r = createReport();
+    // Aemeath before the fix: focusX 0.425 (hair) with tx -26, tw 190 put
+    // the focus at x 54.8, outside the 50px tile.
+    checkBannerTiles({ renders: { aemeath: render({ focusX: 0.425, focusY: 0.12, sizes: [{ file: "/r/a.webp", w: 1022, h: 1400 }], hero: { x: -68, y: 50, w: 620, tx: -26, ty: -8, tw: 190 } }) } }, { bannerCast: ["aemeath"] }, r);
+    expect(r.errors).toHaveLength(1);
+    expect(r.errors[0]).toContain("outside the 8..42 margin");
+  });
+  it("requires hero frame and focus point for banner cast", () => {
+    const r = createReport();
+    checkBannerTiles({ renders: { a: render({ hero: undefined }), b: render({ focusY: undefined }) } }, { bannerCast: ["a", "b", "gone"] }, r);
+    expect(r.errors).toHaveLength(3);
   });
 });
 

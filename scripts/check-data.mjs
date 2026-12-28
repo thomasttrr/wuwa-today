@@ -37,6 +37,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   checkBanners,
+  checkBannerTiles,
   checkCharacters,
   checkCodes,
   checkConveneRules,
@@ -125,6 +126,16 @@ export async function collect(root = DEFAULT_ROOT) {
   checkPrydwenTiers(readJson("data/tier-list-prydwen.json"), readJson("data/tier-order.json").prydwen, r);
   const rendersFile = readJson("data/renders.json");
   checkRenders(rendersFile, { publicFile }, r);
+  // Live/next banner cast: current version's phase 5-stars, plus label-only
+  // collab 5-stars whose verdict says they are on the banner now (Lucy/Rebecca).
+  const slugify = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const bannerCast = new Set([
+    ...(bannersFile.banners ?? [])
+      .filter((b) => b.id.startsWith(`${bannersFile._meta?.version}-`) && Date.parse(b.endsAt) > now)
+      .flatMap((b) => (b.characters ?? []).filter((c) => c.rarity === 5).map((c) => slugify(c.name))),
+    ...charFiles.filter((f) => /on the banner now/.test(f.data?.pull_verdict?.verdict_label ?? "")).map((f) => f.name.replace(/\.json$/, "")),
+  ]);
+  checkBannerTiles(rendersFile, { bannerCast }, r);
   const fileSize = (url) => fs.statSync(rel(path.join("public", decodeURI(url)))).size;
   checkRigs(readJson("data/rigs.json"), rendersFile.renders ?? {}, { publicFile, fileSize }, r);
   checkConveneRules(readJson("data/convene-rules.json"), r);
