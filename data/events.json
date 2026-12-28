@@ -1,7 +1,7 @@
 {
   "_meta": {
     "comment": "Active and upcoming in-game events. Times in server time (UTC+8) unless noted; end dates from community coverage are estimates \u2014 mark timeNote accordingly. Current version: 4.0 (live since December 21, 2026 US Eastern), events from Kuro's official calendar.",
-    "updatedAt": "2026-12-22T21:30:00-05:00"
+    "updatedAt": "2026-12-28T07:49:00-05:00"
   },
   "events": [
     {
@@ -668,22 +668,41 @@
     },
     {
       "astrite": null,
-      "description": "A returning-player web event for Version 4.0: invite returning Rovers back and complete tasks together. Reward amounts for this run are not announced yet.",
-      "endsAt": "2027-02-01T03:59:00+08:00",
+      "description": "A returning-player web event for Version 4.0: share your invitation code with up to three Returning Players on your server and complete tasks together for Lucky Coins. Inviters can exchange them for up to Astrite x480 and Shell Credit x300,000; a Returning Player who links once can claim Astrite x50, Advanced Enclosure Tank IV x5 and Shell Credit x50,000. Union Level 8 or higher; rewards arrive by in-game mail.",
+      "endsAt": "2027-02-01T23:59:00+08:00",
       "id": "back-to-solaris-4-0",
       "image": "/images/events/back-to-solaris-4-0.webp",
       "name": "Back to Solaris",
       "quest": {
-        "more": "with returnees",
-        "reward": "Web rewards",
-        "rewards": "Astrite and other web-event rewards; this run's amounts are not announced yet.",
-        "todo": "Invite a returning Rover and clear the shared tasks together."
+        "more": "inviter; 50 returnee",
+        "reward": "480 Astrite max",
+        "rewards": "Up to Astrite x480 and Shell Credit x300,000 for the inviter; Astrite x50, Advanced Enclosure Tank IV x5 and Shell Credit x50,000 for a linked Returning Player.",
+        "todo": "Invite up to three returning Rovers on your server and clear the shared tasks together."
       },
-      "rewards": "Web-event rewards",
+      "rewards": "Up to Astrite x480 for inviters, Astrite x50 for Returning Players, Shell Credit",
       "startsAt": "2026-12-22T09:00:00+08:00",
       "status": "active",
-      "timeNote": "Dates from Kuro's official Version 4.0 Event Calendar (Dec 19, 2026). Version 4.0 opened early on Dec 21 (US Eastern); confirm exact hours in game.",
+      "timeNote": "Kuro's official post (December 22, 2026): Version 4.0 update to February 1, 2027 at 23:59 (UTC+8). Earlier site copy said amounts were not announced; Kuro's post itemises them.",
       "type": "web"
+    },
+    {
+      "astrite": 50,
+      "description": "Version 4.0 Twitch Drops: link your Wuthering Waves account to Twitch, then watch a Drops Enabled Wuthering Waves stream. Rewards by watch time: Shell Credit x25,000 at 15 minutes, Medium Resonance Potion x5 at 30 minutes, Advanced Energy Core x3 at 1 hour, Advanced Energy Bag x2 at 1 hour 30 minutes, and Astrite x50 at 2 hours. Claim each drop from your Twitch Drops Inventory.",
+      "endsAt": "2027-01-19T02:58:59+00:00",
+      "id": "twitch-drops-4-0",
+      "image": "/images/events/twitch-drops-4-0.webp",
+      "name": "Version 4.0 Twitch Drops",
+      "quest": {
+        "more": "at 2 hours watched",
+        "reward": "50 Astrite",
+        "rewards": "Shell Credit x25,000 (15 min), Medium Resonance Potion x5 (30 min), Advanced Energy Core x3 (1 hour), Advanced Energy Bag x2 (1 hour 30 min), Astrite x50 (2 hours).",
+        "todo": "Link your accounts, watch a Drops Enabled stream for 2 hours, then claim in your Twitch Drops Inventory."
+      },
+      "rewards": "Astrite x50, Shell Credit x25,000, potions and energy items",
+      "startsAt": "2026-12-21T19:00:00-08:00",
+      "status": "active",
+      "timeNote": "Kuro's poster says December 21, 2026 at 19:00 to January 21, 2027 at 18:59 Pacific Time, but Twitch campaign trackers list an earlier cutoff of January 19 at 02:58 UTC. This page lists the earlier date to be safe; check your Twitch Drops Inventory for the cutoff on your account.",
+      "type": "community"
     },
     {
       "astrite": null,

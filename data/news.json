@@ -1,9 +1,55 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-22T22:45:00-05:00",
+    "updatedAt": "2026-12-28T07:49:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-28-twitch-drops-back-to-solaris",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-12-28T07:49:00-05:00",
+      "timeKnown": true,
+      "headline": "Twitch Drops added; Back to Solaris rewards fixed",
+      "body": "Version 4.0 Twitch Drops are now on Events: Astrite x50 at 2 hours watched, plus four smaller drops. Kuro's poster ends them January 21 Pacific Time; trackers list January 19 UTC, so the page uses the earlier date. Back to Solaris pays up to Astrite x480 to inviters and x50 to Returning Players, to February 1.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Kuro Games Twitch Drops poster (Facebook)",
+          "url": "https://www.facebook.com/WutheringWaves.Official/posts/pfbid02izczH7JY7h8Z7KCdN76ENNAaaiDC9Dg8pAg4HK1TYbJXaJaKeWe9Jn5VWAA6ERAwl"
+        },
+        {
+          "name": "TTVDrops V4.0 campaign",
+          "url": "https://ttvdrops.org/twitch/campaigns/f0a3ce36-0994-4e5e-8000-23d003174903/"
+        },
+        {
+          "name": "Animon Life 4.0 recap, citing Kuro Dec 22 post",
+          "url": "https://www.animonlifeofficial.com/animon-hub/wuthering-waves-4-0-preview-broadcast-recap-banners-events"
+        }
+      ],
+      "link": "/events"
+    },
+    {
+      "id": "2026-12-27-official-silhouette-teaser",
+      "kind": "reveal",
+      "tag": "Official",
+      "publishedAt": "2026-12-27T22:00:00-05:00",
+      "timeKnown": true,
+      "headline": "Kuro teases an unnamed silhouette: The beginning is",
+      "body": "Kuro's official account posted a silhouette teaser on December 27 with the line The beginning is, followed by two redacted blocks. No name, version or element is official yet. Trackers identify the silhouette as Amethyst; that is a tracker claim, not Kuro confirmation. Recorded on the leaks page.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Wuthering Waves official on X",
+          "url": "https://x.com/Wuthering_Waves/status/2137383059292860713"
+        },
+        {
+          "name": "WuWa Universe identification claim",
+          "url": "https://x.com/WuWa_Verse1/status/2137384197274612168"
+        }
+      ],
+      "link": "/leaks"
+    },
     {
       "id": "2026-12-23-corrections-audit",
       "kind": "notice",

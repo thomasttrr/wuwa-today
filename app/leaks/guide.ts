@@ -269,6 +269,12 @@ const CAST: GuideClaim[] = [
     text: "Eight stills of Cairn's model surfaced on December 20 (Fractured Shores via Reddit). The images are not hosted here. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1ypljxz/some_cairn_pics_via_fs/).",
     when: "4.1?",
   },
+  {
+    tag: "Official",
+    lead: "Kuro's silhouette teaser: “The beginning is ▋▋.”",
+    text: "Kuro's official account posted an unnamed silhouette teaser on December 27: a pale long-haired figure in profile with a blue and red infinity-loop ribbon, captioned “The beginning is ▋▋.” No name, version or element is official yet. WuWa Universe identified the silhouette as Amethyst minutes later; that identification is a tracker claim, not Kuro confirmation. The image is not hosted here. Sources: [Wuthering Waves on X](https://x.com/Wuthering_Waves/status/2137383059292860713), [WuWa Universe on X](https://x.com/WuWa_Verse1/status/2137384197274612168).",
+    when: "4.1?",
+  },
 ];
 
 const TIMELINE: GuideRow[] = [
@@ -423,7 +429,7 @@ export const guide: Guide = {
       id: "sources",
       chip: "Sources",
       title: "Sources and how this page is kept",
-      intro: "Last updated December 22, 2026, after the launch cleanup. Overlapping claims are merged so every fact stays in one place.",
+      intro: "Last updated December 28, 2026, with Kuro's December 27 silhouette teaser. Overlapping claims are merged so every fact stays in one place.",
       kind: "rows",
       rows: SOURCES,
     },
