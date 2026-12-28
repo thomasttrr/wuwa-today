@@ -1843,3 +1843,7 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   https://x.com/Wuthering_Waves/status/2137383059292860713
   https://x.com/WuWa_Verse1/status/2137384197274612168
 - Skipped by Tom Dec 28, not published: 4.1 chapter keywords single leak (@wuwaguy Dec 27) and Henry "Lucielle - Zrypter" Garry's Mod model (Steam Workshop Dec 13). Nothing downloaded.
+
+- 2026-12-28: V4.0 Discord Sign-In Event added to /events (announced Dec 23, 2026, ends Jan 5, 2027 23:59 UTC+8; seven sign-ins paying Astrite 30/30/40 = 100 total, plus Advanced Resonance Potion x3, Advanced Energy Core x3, Shell Credit x30,000, Advanced Sealed Tube x3 by in-game mail; start by Dec 30 for the seventh). Two independent sources checked Dec 28: Tooltip.gg gifts list (full reward order, citing Kuro's post) and KodeGG notes (end time, link-and-sign-in mechanics, mail delivery); GachaHaven Dec 26 recap corroborates Dec 23 start as official community event. Exact start hour not verified, listed from Dec 23. Art: recorded stand-in copied from New Federation Encounters summary art (discord-sign-in-4-0.webp) until official key art is filed; never blank.
+  https://tooltip.gg/wuthering-waves/codes/
+  https://kodegg.com/en/game/wuthering-waves/

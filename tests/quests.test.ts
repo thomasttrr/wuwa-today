@@ -18,7 +18,7 @@ const q = questEvents();
 
 describe("questEvents", () => {
   it("takes the events with quest fields, in file order", () => {
-    expect(q).toHaveLength(30);
+    expect(q).toHaveLength(31);
     expect(q[0]).toMatchObject({ id: "ascendant-aces-3-8", astrite: null, reward: "20 Astrite", more: "per trial" });
     expect(q.find((e) => e.id === "lahai-roi-blocks-turnabout")).toMatchObject({ astrite: 400, href: "/lahai-roi-blocks" });
   });
@@ -45,7 +45,7 @@ describe("questLog", () => {
     expect(nov30.ended).toEqual([]);
     expect(stillToClaim(nov30.live, new Set())).toBe(2000);
     expect(stillToClaim(nov30.live, new Set(["lahai-roi-blocks-turnabout"]))).toBe(1600);
-    expect(unlocking(nov30.upcoming)).toEqual({ astrite: 6920, from: "2026-12-03T10:00:00+08:00" });
+    expect(unlocking(nov30.upcoming)).toEqual({ astrite: 7020, from: "2026-12-03T10:00:00+08:00" });
   });
 
   it("orders live by soonest end, upcoming by soonest start, ended newest first", () => {
@@ -69,6 +69,7 @@ describe("questLog", () => {
       "behold-new-federation-mail",
       "sweetdream-tuning",
       "twitch-drops-4-0",
+      "discord-sign-in-4-0",
       "endstate-matrix-nightmares-end",
       "traces-of-the-past",
       "bountiful-crescendo-4-0",
@@ -97,7 +98,7 @@ describe("questLog", () => {
 
   it("counts the 4.0 Astrite still unlocking after Dec 15", () => {
     const later = questLog(q, at("2026-12-15T00:00:00+08:00"));
-    expect(unlocking(later.upcoming)).toEqual({ astrite: 5060, from: "2026-12-22T09:00:00+08:00" });
+    expect(unlocking(later.upcoming)).toEqual({ astrite: 5160, from: "2026-12-22T09:00:00+08:00" });
   });
 });
 

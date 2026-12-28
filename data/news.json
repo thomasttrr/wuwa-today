@@ -1,9 +1,30 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-28T07:49:00-05:00",
+    "updatedAt": "2026-12-28T16:37:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-28-discord-sign-in-event",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-12-28T16:37:00-05:00",
+      "timeKnown": true,
+      "headline": "Discord Sign-In Event added: 100 Astrite, ends Jan 5",
+      "body": "The V4.0 Discord Sign-In Event is now on Events. Link your Discord and game accounts in the official Discord and sign in on seven days for Astrite x100 in all, plus potions, energy cores, Shell Credit and sealed tubes by mail. It ends January 5 at 23:59 UTC+8, so start by December 30 for the seventh reward.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Tooltip.gg Wuthering Waves codes and gifts",
+          "url": "https://tooltip.gg/wuthering-waves/codes/"
+        },
+        {
+          "name": "KodeGG Wuthering Waves notes",
+          "url": "https://kodegg.com/en/game/wuthering-waves/"
+        }
+      ],
+      "link": "/events"
+    },
     {
       "id": "2026-12-28-twitch-drops-back-to-solaris",
       "kind": "notice",
