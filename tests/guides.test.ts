@@ -81,11 +81,11 @@ describe("the Endstate Matrix guide", () => {
 
   it("pays 400 Astrite a phase, as its first fact says", () => {
     const rewards = section(matrix, "rewards", "rewards");
-    // Wave table rows are the Singularity tasks; the 400 total includes
-    // Stability Accords, whose split guides had not settled on Dec 28.
-    expect(rewards.groups.map(groupAstrite)).toEqual([150, 0]);
+    // Settled Dec 29: eight 50-Astrite tasks, three in Stability Accords
+    // and five in Singularity Expansion.
+    expect(rewards.groups.map(groupAstrite)).toEqual([150, 250, 0]);
     expect(matrix.facts[0].value).toBe("400");
-    expect(groupSub(rewards.groups[1])).toBe("Wiped when the cycle ends");
+    expect(groupSub(rewards.groups[2])).toBe("Wiped when the cycle ends");
   });
 
   it("lists Phase I's bosses in order", () => {
@@ -389,9 +389,9 @@ describe("links shared before the new layout", () => {
 });
 
 describe("facts kept from the old pages", () => {
-  it("the Matrix says when Nightmare's End Phase I opens", () => {
+  it("the Matrix says when Nightmare's End Phase I opened", () => {
     const text = JSON.stringify(matrix);
-    expect(text).toContain("Nightmare's End Phase I opens December 29");
+    expect(text).toContain("Nightmare's End Phase I opened December 29");
     expect(text).toContain("five phases across Versions 4.0 to 4.4");
   });
 
