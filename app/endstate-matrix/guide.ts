@@ -1,25 +1,21 @@
-import { eventById } from "@/lib/data";
-import { formatServerDay } from "@/lib/dates";
 import type { Guide, TeamRow } from "@/lib/guide";
 
 /* The Endstate Matrix guide's content, drawn by components/guide/GuidePage.
-   Phase IV's dates come from data/events.json; everything else was checked
-   against the live phase on Nov 29, 2026. */
-
-const PHASE = eventById("endstate-matrix-adversity-vanguard");
-const END_DAY = formatServerDay(PHASE.endsAt!); // "Dec 22"
+   Nightmare's End Phase I board checked Dec 28, 2026, before the Dec 29
+   opening: bosses and dates from two guides, circuit and team detail from
+   GachaFans alone and labelled on the page until checked live. */
 
 const team = (faces: [string, string, string], why?: string): TeamRow => (why ? { why, faces } : { faces });
 
 export const guide: Guide = {
   title: "Endstate Matrix",
-  sub: "The boss-rush endgame. Nightmare's End, the third cycle, opens Phase I on December 29.",
+  sub: "The boss-rush endgame. Nightmare's End Phase I opens December 29 at 04:00 server time.",
   quest: { id: "endstate-matrix-nightmares-end", period: "phase" },
   facts: [
-    { value: "400", text: "Astrite for clearing the phase. Rewards reset each phase, not each week." },
-    { value: "Dec 29", text: "Phase I of Nightmare's End opens at 04:00 server time." },
+    { value: "400", text: "Astrite for clearing the phase. Stage rewards now count enemy waves defeated, not points." },
+    { value: "Dec 29", text: "Phase I of Nightmare's End opens at 04:00 server time and runs to the 4.1 maintenance." },
     { value: "24", text: "Tower of Adversity Crests to unlock, plus 3,500 points in Whimpering Wastes." },
-    { value: "5,000", text: "points per team is the pace to aim for. Boss health carries over." },
+    { value: "56,000", text: "points in Singularity Expansion skips Stability Accords next phase, rewards included." },
   ],
   sections: [
     {
@@ -31,89 +27,84 @@ export const guide: Guide = {
       rows: [
         {
           lead: "The unlock",
-          text: "Earn 24 Crests in Tower of Adversity and 3,500 points in Whimpering Wastes' Infinite Torrents, each inside one phase of that mode. After that the Matrix stays open.",
+          text: "Earn 24 Crests in Tower of Adversity's Hazard Zone and 3,500 points in Whimpering Wastes' Respawning Waters: Torrents, each inside one phase of that mode. After that the Matrix stays open.",
         },
         {
           lead: "Two zones",
-          text: "Stability Accords is one round of up to 3 teams. Singularity Expansion lets you field as many teams as you need across rounds that get harder. From Round 2 it adds infections, and rounds score ×1.15 and ×1.25.",
+          text: "Stability Accords is one round of up to 3 teams against four bosses. Defeat every wave to open Singularity Expansion, where you field as many teams as you need across rounds that get harder, with Matrix Mimic closing each round.",
         },
         {
           lead: "Health carries over",
-          text: "A boss keeps the damage your earlier teams dealt, so a team that falls short still helps the next one. A deep roster pays here.",
+          text: "A boss keeps the damage your earlier teams dealt, so a team that falls short still helps the next one. Plan which boss each team meets: an Electro team should start on the first, second or third boss, not on Suhsin.",
         },
         {
           lead: "Vigor",
-          text: "Every Resonator has 1 Vigor and spends it by fighting. Healers and supports have 2, so they can fight twice. One Emergency Resonator each phase gets 1 more. Weapons and Echo sets stay locked to each Resonator for the run.",
+          text: "Every Resonator has 1 Vigor and spends it by fighting. Healers and pure supports have 2, so they can fight twice. GachaFans lists Rebecca with extra Vigor in Phase I; that is single-source until checked live on December 29. Weapons and Echo sets stay locked to each Resonator for the run.",
+        },
+        {
+          lead: "Computational Support",
+          text: "New this cycle. Twice per phase, pick three of your own 5-star Resonators with full Vigor to support the deployed team. They spend all their Vigor and enemies take 45% more total damage. Spend it on a team that can finish its boss, and decide before the first run, because a Resonator who has fought no longer qualifies.",
         },
         {
           lead: "Phases",
-          text: `A phase opens 7 days after a version update, at 04:00 server time. Nightmare's End Phase I opens December 29, 2026, and the cycle runs five phases across Versions 4.0 to 4.4. Rewards and phase tasks reset once per version (per phase, not weekly). The board below is the last Adversity Vanguard phase, kept until Phase I is checked live.`,
+          text: "Nightmare's End runs five phases across Versions 4.0 to 4.4, one per version. Phase I opens December 29, 2026 at 04:00 server time and runs until the Version 4.1 maintenance. Scoring 56,000 points in Singularity Expansion skips Stability Accords in the next phase and grants its rewards at once.",
         },
       ],
-      note: "Since 3.8 you can swap Resonators within your team before a challenge starts. Tower of Adversity and Whimpering Wastes got the same change.",
+      note: "Stage reward tasks changed with 4.0: they count enemy waves defeated in total, not accumulated points. Cycle tasks reset each phase; challenge tasks can each be done once per cycle.",
     },
     {
       id: "rewards",
       chip: "Rewards",
       title: "Rewards",
-      intro: "The same table in every phase of the cycle, checked against Kuro's reward pictures. With the other endgame modes, a version's endgame pays 2,000 Astrite: Tower of Adversity 800, Whimpering Wastes 800 and the Matrix 400.",
+      intro: "A phase pays 400 Astrite in stage rewards, Stability Accords included. The wave table below is GachaFans' reading of Kuro's notice, checked December 28; the exact split between the two zones is not settled between guides yet, so treat the rows as the Singularity Expansion tasks and the 400 total as the firm number.",
       kind: "rewards",
       groups: [
         {
-          head: "Stability Accords",
+          head: "Singularity Expansion waves",
           rows: [
-            { value: "4,800", unit: "points", astrite: 50, rest: "Premium Resonance Potion ×5, Shell Credit ×60,000" },
-            { value: "7,200", unit: "points", astrite: 50, rest: "Premium Energy Core ×5, Shell Credit ×80,000" },
-            { value: "10,000", unit: "points", astrite: 50, rest: "Premium Sealed Tube ×5, Shell Credit ×100,000" },
-          ],
-        },
-        {
-          head: "Singularity Expansion",
-          rows: [
-            { value: "12,000", unit: "points", astrite: 50, rest: "Premium Resonance Potion ×5, Shell Credit ×60,000" },
-            { value: "16,000", unit: "points", astrite: 50, rest: "Premium Energy Core ×5, Shell Credit ×80,000" },
-            { value: "21,000", unit: "points", astrite: 50, rest: "Echo Modifier ×5, Shell Credit ×120,000" },
-            { value: "5,000", unit: "with 3 teams", astrite: 50, rest: "Premium Sealed Tube ×15, Shell Credit ×150,000" },
-            { value: "5,000", unit: "with 4 teams", astrite: 50, rest: "Echo Modifier ×5, Shell Credit ×150,000" },
-            { value: "37,000", unit: "points", astrite: 0, rest: "Premium Tuner ×100, Premium Sealed Tube ×15" },
-            { value: "58,000", unit: "points", astrite: 0, rest: "The timed title “Until We Meet Again” and the Rainbow Crown medal" },
-            { value: "5,000", unit: "with 6 teams", astrite: 0, rest: "Morphable Overlord Class Echo ×30, Premium Enclosure Tank ×20" },
+            { value: "2", unit: "waves", astrite: 50, rest: "Premium Resonance Potion x5, Shell Credit" },
+            { value: "3", unit: "waves", astrite: 50, rest: "Premium Energy Core x5, Shell Credit" },
+            { value: "4", unit: "waves", astrite: 50, rest: "Modifiers x5, Shell Credit" },
+            { value: "6", unit: "waves", astrite: 0, rest: "Premium Tuner x100, Premium Sealed Tube x15" },
+            { value: "9", unit: "waves", astrite: 0, rest: "The timed title Echo of Dedication" },
           ],
         },
         {
           head: "Encrypted Data shop",
-          sub: `Wiped ${END_DAY}`,
+          sub: "Wiped when the cycle ends",
           rows: [
-            { value: "100", unit: "Data", astrite: 0, rest: "The sigil “Past the Endstate: Adversity Vanguard”" },
-            { value: "200", unit: "Data", astrite: 0, rest: "Premium Tuner ×300" },
-            { value: "400", unit: "Data", astrite: 0, rest: "The weapon projection “Blade of a Thousand Arts”" },
+            { value: "100", unit: "Data", astrite: 0, rest: "The sigil Past the Endstate: Nightmare's End" },
+            { value: "250", unit: "Data", astrite: 0, rest: "Premium Tuner x300" },
+            { value: "400", unit: "Data", astrite: 0, rest: "A Transducer" },
+            { value: "600", unit: "Data", astrite: 0, rest: "A Transducer" },
+            { value: "800", unit: "Data", astrite: 0, rest: "The weapon projection Yesterday No More" },
           ],
         },
       ],
-      note: `Phase and cycle tasks pay the Encrypted Data. Medals run alongside: Singularity medals from B at 12,000 points up to the Rainbow Crown at 58,000, and cycle medals for finishing 7 Challenge Tasks and for finishing them all. Kuro's 3.8 patch notes end the cycle on ${END_DAY} at 03:59. Unspent Data is wiped, the sigil and the projection can't be earned after, and the third cycle, Nightmare's End, opens December 29.`,
+      note: "Cycle and challenge tasks pay the Encrypted Data. With the other endgame modes, a version's endgame pays 2,000 Astrite: Tower of Adversity 800, Whimpering Wastes 800 and the Matrix 400.",
     },
     {
       id: "circuits",
       chip: "Circuits",
       title: "Power Circuits",
-      intro: "Each stage's buff rewards a specific team type, so match the circuit rather than bringing your general best three. The circuit names match Phase III, but the effects changed, so old team picks don't carry over.",
+      intro: "Each team takes one circuit, so match it to how the team deals damage. These Phase I effects are from GachaFans' December 28 guide alone and get checked live after the December 29 opening.",
       kind: "rows",
       rows: [
         {
           lead: "General Enhancement",
-          text: "Enemies take 20% more total damage, and 20% more Resonance Liberation damage. No conditions, so any strong team works, and Liberation-heavy teams get the most from it.",
-        },
-        {
-          lead: "Enhancement: Negative Status",
-          text: "Enemies with a Negative Status take 25% more total damage for 30s, and Glacio Chafe damage against them rises 80%. This phase's status is Glacio Chafe, Hiyuki's ground.",
-        },
-        {
-          lead: "Basic DMG Enhancement",
-          text: "Gaining a Shield raises your total damage by 25% for 2s. Echo damage rises 65%, and a Unison Response adds 55% total damage for 30s. That's three kinds of team in one circuit: Echo, Unison and shield teams.",
+          text: "20% more total damage and 20% more Resonance Skill damage. No conditions, so any strong team works. GachaFans points Carlotta, Jinhsi and Changli here.",
         },
         {
           lead: "Enhancement: Tune Break",
-          text: "Inflicting Tunability-Shifting gives the whole team 25% more total damage for 30s. Dealing Tune Rupture damage gives that Resonator 30% more for 30s. This phase it leans Tune Rupture, Aemeath's ground.",
+          text: "25% more team damage after Tunability-Shifting, with more for Tune Rupture and Tune Concord. Built for Luuk Herssen, Qingxiao, Aemeath with Lynae, and Anna.",
+        },
+        {
+          lead: "Basic DMG Enhancement",
+          text: "65% more Echo Skill damage, 25% more after a Unison Response, and 25% for 2s after gaining a Shield. Built for Sigrika, Phrolova, Galbrena, Hsin with Suoming, and Augusta with Iuno.",
+        },
+        {
+          lead: "Enhancement: Negative Status",
+          text: "25% more damage against a target with a Negative Status, and 80% more Fusion Burst damage. Built for Aemeath with Denia, Cartethyia, Hiyuki, Yangyang Xuanling and Zani.",
         },
       ],
     },
@@ -122,114 +113,97 @@ export const guide: Guide = {
       aliases: ["board"],
       chip: "Bosses",
       title: "Bosses",
-      intro: "Both zones ran these bosses in this order. This is the final Adversity Vanguard board; the Nightmare's End board replaces it once Phase I is checked live after December 29.",
+      intro: "Phase I runs these four bosses in this order in both zones, with Matrix Mimic closing Singularity Expansion rounds. Each boss resists its own element.",
       kind: "list",
       rows: [
+        {
+          lead: "Impermanence Heron",
+          tag: "Resists Havoc",
+          element: "Havoc",
+          text: "First boss of the round. Leave Havoc teams for later bosses.",
+        },
+        {
+          lead: "Hyvatia",
+          tag: "Resists Spectro",
+          element: "Spectro",
+          text: "Second boss. Tune Rupture answers it well, so Aemeath teams belong here.",
+        },
         {
           lead: "Feilian Beringal",
           tag: "Resists Aero",
           element: "Aero",
-          text: "Takes 20% less damage overall, but each Tune Break landed on it makes it take 12.5% more for the rest of the fight, stacking 4 times. Beating any boss on this board makes your team immune to damage and interruption for 15s.",
+          text: "Third boss. Leave Aero teams for the other bosses.",
         },
         {
-          lead: "Denia",
-          tag: "Resists Fusion",
-          element: "Fusion",
-          text: "Takes 25% more total damage from every Negative Status, Glacio Chafe most of all, and 30% more for 15s after Frostbind lands on her.",
-        },
-        {
-          lead: "Crownless",
-          tag: "Resists Havoc",
-          element: "Havoc",
-          text: "Takes 40% more total damage for 30s from whoever triggers a Unison Response on it.",
-        },
-        {
-          lead: "Sigillum",
-          tag: "Resists Spectro",
-          element: "Spectro",
-          text: "Takes 25% less damage overall. Echo Skill hits stack Off Course on it: 10% more damage taken per stack, up to 5, and another 30% at full stacks. Echoes with the same name only count once.",
+          lead: "Suhsin the Inevitable",
+          tag: "Resists Electro",
+          element: "Electro",
+          text: "Fourth boss. Unison answers it well, so Hsin with Suoming belongs here. Leave Electro teams for earlier bosses.",
         },
         {
           lead: "Matrix Mimic",
           tag: "Resists none",
-          text: "Singularity Expansion only, and equal to every element. Damage to it scores 1.1× points, beating it pays 1,000 more, and a kill makes your team immune to damage and interruption for 15s.",
+          text: "Singularity Expansion only, closing each round, with no resistance listed. Keep one strong team for it, because it comes last when most of your roster is out of Vigor.",
         },
       ],
-      note: "Phase IV tasks include scoring 15,000 points in Singularity Expansion with Lily on a team and defeating Denia three times.",
+      note: "Board checked December 28 against GachaFans and GachaCalculator, which agree on the order and resistances. Boss mechanics beyond resistances are not published yet and get checked live after December 29.",
     },
     {
       id: "teams",
       chip: "Teams",
-      title: "Teams for Phase IV",
-      intro: "Recommended teams for Phase IV, grouped by circuit. Each Resonator fights once (healers and supports twice), so swap out anyone you've already used. Shorekeeper is the default stand-in support.",
+      title: "Teams for Phase I",
+      intro: "Ten teams without repeats from GachaFans' December 28 guide, grouped by circuit. Shorekeeper, Verina and Mornye appear twice because they have 2 Vigor. You do not need ten: three good teams clear Stability Accords, and five or six take most of the stage rewards.",
       kind: "teams",
       groups: [
         {
           head: "General Enhancement",
           rows: [
-            team(["iuno", "lynae", "shorekeeper"]),
-            team(["xiangli-yao", "yinlin", "shorekeeper"]),
-            team(["calcharo", "yinlin", "shorekeeper"]),
-            team(["carlotta", "zhezhi", "buling"]),
-            team(["jinhsi", "zhezhi", "shorekeeper"]),
-            team(["changli", "brant", "lupa"]),
-            team(["lingyang", "zhezhi", "shorekeeper"]),
-            team(["camellya", "roccia", "shorekeeper"]),
+            team(["jingran", "lupa", "mornye"]),
+            team(["carlotta", "zhezhi", "shorekeeper"]),
+            team(["jinhsi", "yinlin", "verina"], "Any boss but Hyvatia."),
+            team(["camellya", "sanhua", "verina"], "Any boss but Impermanence Heron."),
           ],
         },
         {
           head: "Enhancement: Negative Status",
           rows: [
-            team(["hiyuki", "lucilla", "chisa"], "Game8's top pick, built for Glacio Chafe."),
-            team(["hsin", "electro-rover", "suisui"], "Built for Electro Flare."),
-            team(["yangyang-xuanling", "chisa", "suisui"]),
             team(["aemeath", "denia", "chisa"]),
-            team(["zani", "phoebe", "shorekeeper"]),
-            team(["phoebe", "spectro-rover", "shorekeeper"]),
-            team(["cartethyia", "ciaccona", "chisa"]),
+            team(["hiyuki", "lucilla", "suisui"]),
+            team(["cartethyia", "ciaccona", "aero-rover"], "Any boss but Feilian Beringal."),
           ],
         },
         {
           head: "Basic DMG Enhancement",
           rows: [
-            team(["hsin", "suoming", "lily"], "The Unison team."),
-            team(["jingran", "iuno", "shorekeeper"]),
-            team(["augusta", "iuno", "shorekeeper"]),
-            team(["sigrika", "qiuyuan", "lily"]),
-            team(["phrolova", "cantarella", "qiuyuan"]),
-            team(["galbrena", "qiuyuan", "lily"]),
+            team(["hsin", "suoming", "lily"], "Send it to the first three bosses."),
+            team(["sigrika", "qiuyuan", "shorekeeper"], "Any boss but Feilian Beringal."),
           ],
         },
         {
           head: "Enhancement: Tune Break",
-          rows: [
-            team(["aemeath", "lynae", "mornye"], "Game8's pick for Tune Rupture."),
-            team(["qingxiao", "denia", "mornye"]),
-            team(["luuk-herssen", "denia", "mornye"]),
-            team(["lucy", "rebecca", "mornye"], "Existing owners only this phase; their final rerun is live in Version 4.0."),
-          ],
+          rows: [team(["luuk-herssen", "lynae", "mornye"], "Any boss but Hyvatia.")],
         },
       ],
-      note: "A recorded Phase III full clear (137,809 points, 9 teams, healers spread across them) used the same shape as these lists: Phrolova, Cantarella and Buling; Galbrena, Lupa and Shorekeeper; Hiyuki, Lucilla and Suisui; Luuk, Lynae and Verina; Jingran, Mortefi and Verina; Aemeath, Lynae and Mornye; Qingxiao, Denia and Mornye; Yangyang Xuanling, Chisa and Suisui; Hsin, Suoming and Shorekeeper. The shape still holds for Phase IV. [Watch the clear](https://www.youtube.com/watch?v=RIq__HS370k)",
+      note: "Team picks are one guide's pre-opening list, not live results. They get rechecked after Phase I opens on December 29.",
     },
     {
       id: "bonuses",
       chip: "Bonuses",
       title: "Cycle bonuses",
-      intro: "These run for the whole Adversity Vanguard cycle, on top of each stage's circuit.",
+      intro: "Older Resonators are enhanced for the whole Nightmare's End cycle, on top of each stage's circuit. The list below is GachaFans' December 28 reading; GachaCalculator names the same thirteen.",
       kind: "rows",
       rows: [
         {
-          lead: "12 enhanced Resonators",
-          text: "Twelve Resonators carry a bonus for the whole cycle. Most deal 20 to 25% more total damage inside the Matrix, and a few add team element buffs on their Liberation: Jiyan, Xiangli Yao, Jinhsi, Changli, Yinlin, Zhezhi, Camellya, Carlotta, Roccia, Phoebe, Brant and Cantarella.",
+          lead: "13 enhanced Resonators",
+          text: "Carlotta, Changli, Brant, Jinhsi, Xiangli Yao, Jiyan, Camellya and Cantarella deal 25% more total damage inside the Matrix. Zhezhi, Yinlin, Phoebe and Roccia deal 20% more and add a team buff after their Liberation. Rebecca is the thirteenth, with extra Vigor in Phase I.",
         },
         {
           lead: "The Emergency Resonator",
-          text: "The seat with 1 more Vigor changes each phase: Chisa in Phase I, Denia in Phase II, Lynae in Phase III. Phase IV's is Lucilla. Her Memory Palace enhancement gives the extra Vigor, and it works this phase only.",
+          text: "Phase I's extra-Vigor seat is Rebecca, per GachaFans. She is also on her final collab rerun for the whole of Version 4.0, so owners get two fights from her this phase.",
         },
       ],
     },
   ],
   sources:
-    "Sources: Game8's Endstate Matrix guides (mode, rewards and stage pages), SenseOS's cycle guide, and Kuro's Version 3.8 patch notes for the end date. Checked Nov 29, 2026: Phase IV's stages, circuits and teams against Game8's stage guide, updated Nov 19. Times are server time (UTC+8).",
+    "Sources: Kuro's Nightmare's End notice as reported Dec 19 to 21, 2026 (dates, unlock, Computational Support, wave rewards, 56,000-point skip); GachaFans' Endstate Matrix guide updated Dec 28, 2026 (bosses, circuits, teams, wave table, Rebecca extra Vigor); GachaCalculator's 4.0 endgame guide (boss order, enhanced list, 400 Astrite). Checked Dec 28, 2026, before the Dec 29 opening. Times are server time (UTC+8).",
 };

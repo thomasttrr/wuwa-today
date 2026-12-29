@@ -81,22 +81,24 @@ describe("the Endstate Matrix guide", () => {
 
   it("pays 400 Astrite a phase, as its first fact says", () => {
     const rewards = section(matrix, "rewards", "rewards");
-    expect(rewards.groups.map(groupAstrite)).toEqual([150, 250, 0]);
-    expect((150 + 250).toLocaleString("en-US")).toBe(matrix.facts[0].value);
-    expect(groupSub(rewards.groups[2])).toBe(`Wiped ${formatServerDay(eventById("endstate-matrix-adversity-vanguard").endsAt!)}`);
+    // Wave table rows are the Singularity tasks; the 400 total includes
+    // Stability Accords, whose split guides had not settled on Dec 28.
+    expect(rewards.groups.map(groupAstrite)).toEqual([150, 0]);
+    expect(matrix.facts[0].value).toBe("400");
+    expect(groupSub(rewards.groups[1])).toBe("Wiped when the cycle ends");
   });
 
-  it("lists Phase IV's bosses in order", () => {
+  it("lists Phase I's bosses in order", () => {
     expect(section(matrix, "bosses", "list").rows.map((r) => r.lead)).toEqual([
+      "Impermanence Heron",
+      "Hyvatia",
       "Feilian Beringal",
-      "Denia",
-      "Crownless",
-      "Sigillum",
+      "Suhsin the Inevitable",
       "Matrix Mimic",
     ]);
   });
 
-  it("has every Game8 team, by circuit", () => {
+  it("has the Phase I teams, by circuit", () => {
     const teams = section(matrix, "teams", "teams");
     expect(teams.groups.map((g) => g.head)).toEqual([
       "General Enhancement",
@@ -104,7 +106,7 @@ describe("the Endstate Matrix guide", () => {
       "Basic DMG Enhancement",
       "Enhancement: Tune Break",
     ]);
-    expect(teams.groups.map((g) => g.rows.length)).toEqual([8, 7, 6, 4]);
+    expect(teams.groups.map((g) => g.rows.length)).toEqual([4, 3, 2, 1]);
   });
 
   it("ticks the Matrix's own event, by phase", () => {
