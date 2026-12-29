@@ -271,8 +271,8 @@ const CAST: GuideClaim[] = [
   },
   {
     tag: "Official",
-    lead: "Kuro's silhouette teaser: “The beginning is ▋▋.”",
-    text: "Kuro's official account posted an unnamed silhouette teaser on December 27: a pale long-haired figure in profile with a blue and red infinity-loop ribbon, captioned “The beginning is ▋▋.” No name, version or element is official yet. WuWa Universe identified the silhouette as Amethyst minutes later; that identification is a tracker claim, not Kuro confirmation. The image is not hosted here. Sources: [Wuthering Waves on X](https://x.com/Wuthering_Waves/status/2137383059292860713), [WuWa Universe on X](https://x.com/WuWa_Verse1/status/2137384197274612168).",
+    lead: "Amethyst is official: Kuro's drip reveal.",
+    text: "Kuro's official account named Amethyst on December 28, a day after its unnamed silhouette teaser (“The beginning is ▋▋.”, December 27): official splash art with a light-blue-haired form in front and a dark glowing-chest form behind her, then an animated teaser minutes later. Identity is confirmed; no rarity, element, weapon or version is official yet, so the Glacio Broadblade and clone kit claims above stay leak-grade. The art is not hosted here. Sources: [Wuthering Waves on X](https://x.com/Wuthering_Waves/status/2137745428397384088), [animated teaser](https://x.com/Wuthering_Waves/status/2137746680133083606), [silhouette teaser](https://x.com/Wuthering_Waves/status/2137383059292860713).",
     when: "4.1?",
   },
 ];
@@ -413,7 +413,7 @@ export const guide: Guide = {
       id: "wider-cast",
       chip: "Wider cast",
       title: "The wider 4.x cast",
-      intro: "Kuro revealed seven of these characters on November 17; Amethyst was not among them, so her card is a plain one. Tap a card for that Resonator's claims.",
+      intro: "Kuro revealed seven of these characters on November 17; Amethyst joined them with her official drip on December 28, but no official card art is filed here yet, so her card is a plain one. Tap a card for that Resonator's claims.",
       kind: "cards",
       cards: CARDS,
     },
@@ -429,7 +429,7 @@ export const guide: Guide = {
       id: "sources",
       chip: "Sources",
       title: "Sources and how this page is kept",
-      intro: "Last updated December 28, 2026, with Kuro's December 27 silhouette teaser. Overlapping claims are merged so every fact stays in one place.",
+      intro: "Last updated December 28, 2026, with Kuro's official Amethyst drip reveal. Overlapping claims are merged so every fact stays in one place.",
       kind: "rows",
       rows: SOURCES,
     },

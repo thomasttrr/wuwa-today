@@ -1854,3 +1854,6 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   https://www.yoveya.com/blog/en/posts/wuwa-endstate-matrix-nightmares-end-december-2026
 - 2026-12-28: Tactical Hologram: Shadow Reel (Thousand-Puppet Pavilion: Abyssal Wails) added to /version What changed notes. Kuro official 4.0 patch notes: new Shadow Reel challenge, Tactical Hologram moved Guidebook > Path of Growth to Guidebook > Recurring Challenges. No new page (feature, Tom call).
   https://wuwa.wiki/en/notices/50693
+- 2026-12-28: Amethyst official drip published to /leaks (Official) + news reveal on Tom's approval Dec 28: Kuro EN Dec 28, 2026 22:00 ET splash art naming Amethyst (light-blue-haired form in front, dark glowing-chest form behind), animated teaser 22:05 ET. Confirms Dec 27 silhouette identity. No rarity/element/weapon/version official; Glacio Broadblade/clone kit stays leak-grade. Art not hosted (no verified official image file fetched; tracker crops not hosted; leaks page keeps 3 hosted images).
+  https://x.com/Wuthering_Waves/status/2137745428397384088
+  https://x.com/Wuthering_Waves/status/2137746680133083606

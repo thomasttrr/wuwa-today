@@ -1,9 +1,30 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-28T16:37:00-05:00",
+    "updatedAt": "2026-12-28T22:00:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-28-amethyst-official-drip",
+      "kind": "reveal",
+      "tag": "Official",
+      "publishedAt": "2026-12-28T22:00:00-05:00",
+      "timeKnown": true,
+      "headline": "Amethyst is official: Kuro posts her drip reveal",
+      "body": "Kuro named Amethyst on December 28, a day after the unnamed silhouette teaser: splash art, light-blue-haired form in front, dark glowing-chest form behind her, then an animated teaser. No rarity, element, weapon or version is official yet; kit claims stay leak-grade. On the leaks page.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Wuthering Waves official on X",
+          "url": "https://x.com/Wuthering_Waves/status/2137745428397384088"
+        },
+        {
+          "name": "Wuthering Waves animated teaser on X",
+          "url": "https://x.com/Wuthering_Waves/status/2137746680133083606"
+        }
+      ],
+      "link": "/leaks"
+    },
     {
       "id": "2026-12-28-discord-sign-in-event",
       "kind": "notice",
