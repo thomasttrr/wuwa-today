@@ -1,9 +1,30 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-30T09:41:00-05:00",
+    "updatedAt": "2026-12-30T18:35:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-30-exploration-guides",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-12-30T18:35:00-05:00",
+      "timeKnown": true,
+      "headline": "New guides: Sierra Buffalo exploration to 100 percent",
+      "body": "Four new exploration guides cover Saltcoral Springs, the Lawless Zone, Dust Plains and Sunken Deep: every objective that counts for 100 percent, the Mechsuit and Gift Pass blockers, and chest counts labelled where only one source publishes them.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "WuWaBuild 100% exploration guides",
+          "url": "https://www.wuwabuild.com/news/saltcoral-springs-100-exploration-guide"
+        },
+        {
+          "name": "GachaCalculator Sierra Buffalo checklist",
+          "url": "https://gachacalculator.com/games/wuthering-waves/guides/sierra-buffalo-exploration-checklist"
+        }
+      ],
+      "link": "/exploration"
+    },
     {
       "id": "2026-12-30-denia-pull-guide",
       "kind": "notice",

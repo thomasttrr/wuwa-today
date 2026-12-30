@@ -11,6 +11,7 @@ import {
   type ClaimMedia,
   type GuideClaim,
   type GuideRow,
+  type BarRow,
   type GuideSection,
   type RewardGroup,
   type SetBuild,
@@ -78,6 +79,34 @@ function Rewards({ groups }: { groups: RewardGroup[] }) {
       </div>
     );
   });
+}
+
+/** A visual breakdown: one flat bar per row, filled in the page's element
+ *  colour to value of max, with the count at the right. */
+function Bars({ rows }: { rows: BarRow[] }) {
+  return (
+    <div className="gd-bars">
+      {rows.map((r) => (
+        <div key={r.label} className="gd-bar">
+          <div className="gd-bar-top">
+            <b>{r.label}</b>
+            <span className="gd-bar-v">
+              {r.value} / {r.max}
+              {r.unit ? ` ${r.unit}` : ""}
+            </span>
+          </div>
+          <div className="gd-bar-track" role="img" aria-label={`${r.label}: ${r.value} of ${r.max}`}>
+            <span style={{ width: `${Math.round((r.value / r.max) * 100)}%` }} />
+          </div>
+          {r.text && (
+            <p className="gd-bar-t">
+              <RichText text={r.text} />
+            </p>
+          )}
+        </div>
+      ))}
+    </div>
+  );
 }
 
 function Teams({ groups, faces }: { groups: TeamGroup[]; faces: Record<string, Face> }) {
@@ -320,6 +349,8 @@ function Body({ s, faces }: { s: GuideSection; faces: Record<string, Face> }) {
       );
     case "rewards":
       return <Rewards groups={s.groups} />;
+    case "bars":
+      return <Bars rows={s.rows} />;
     case "teams":
       return <Teams groups={s.groups} faces={faces} />;
     case "sets":

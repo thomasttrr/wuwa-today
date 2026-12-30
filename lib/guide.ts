@@ -27,6 +27,16 @@ export interface GuideRow {
   icon?: string;
 }
 
+/** One bar of a visual breakdown: a label, a value and the scale it is
+ *  read against ("5 of 5 beacons"). `text` runs under the bar. */
+export interface BarRow {
+  label: string;
+  value: number;
+  max: number;
+  unit?: string;
+  text?: string;
+}
+
 /** A reward line: "4,800 points" on the left, Astrite first on the right. */
 export interface RewardRow {
   value: string;
@@ -165,6 +175,7 @@ export type GuideSection =
   | (SectionBase & { kind: "rows"; rows: GuideRow[] })
   | (SectionBase & { kind: "list"; rows: GuideRow[] })
   | (SectionBase & { kind: "rewards"; groups: RewardGroup[] })
+  | (SectionBase & { kind: "bars"; rows: BarRow[] })
   | (SectionBase & { kind: "teams"; groups: TeamGroup[] })
   | (SectionBase & { kind: "sets"; sets: SetCard[] })
   | (SectionBase & { kind: "switch"; options: SwitchOption[] })
@@ -366,6 +377,13 @@ export function checkGuide(
       if (!ID.test(id)) errors.push(`section id "${id}" must be lowercase letters, digits and dashes`);
     }
     if (s.chip.length > CHIP_MAX) errors.push(`chip "${s.chip}" is over ${CHIP_MAX} characters`);
+    if (s.kind === "bars") {
+      for (const r of s.rows) {
+        if (!r.label.trim()) errors.push(`a bar in ${s.title} has no label`);
+        if (r.max <= 0) errors.push(`the bar "${r.label}" has a max of ${r.max}; it needs a positive scale`);
+        if (r.value < 0 || r.value > r.max) errors.push(`the bar "${r.label}" reads ${r.value} of ${r.max}`);
+      }
+    }
     if (s.kind === "switch") {
       const n = s.options.length;
       if (n < 2 || n > 4) errors.push(`the switch in ${s.title} has ${n} option${n === 1 ? "" : "s"}; it needs 2 to 4`);

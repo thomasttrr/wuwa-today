@@ -408,3 +408,25 @@ describe("facts kept from the old pages", () => {
     expect(wastesDescription).toContain(`(${formatServerDay(w.resetStart)} to ${formatServerDate(w.resetEnd)})`);
   });
 });
+
+describe("the exploration guides", () => {
+  it("draw their objective bars to the totals their facts state", () => {
+    const totals: Record<string, number> = {
+      "/exploration-saltcoral-springs": 20,
+      "/exploration-lawless-zone": 17,
+      "/exploration-dust-plains": 22,
+      "/exploration-sunken-deep": 11,
+    };
+    for (const [route, total] of Object.entries(totals)) {
+      const g = GUIDES[route];
+      const bars = section(g, "at-a-glance", "bars");
+      expect(bars.rows.reduce((n, r) => n + r.value, 0), route).toBe(total);
+      for (const r of bars.rows) expect(r.max, route).toBe(total);
+    }
+  });
+
+  it("the hub compares all seven areas on one scale", () => {
+    const bars = section(GUIDES["/exploration"], "at-a-glance", "bars");
+    expect(bars.rows.map((r) => r.value)).toEqual([28, 27, 27, 13, 11, 7, 5]);
+  });
+});

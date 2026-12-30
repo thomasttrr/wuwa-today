@@ -38,6 +38,12 @@
         "tag": "Endgame",
         "title": "Tactical Hologram: Shadow Reel",
         "text": "Version 4.0 adds the Shadow Reel challenge Thousand-Puppet Pavilion: Abyssal Wails. Tactical Hologram moved in the menus: find it under Guidebook, then Recurring Challenges, not Path of Growth."
+      },
+      {
+        "tag": "Exploration",
+        "title": "Sierra Buffalo: four areas to 100 percent",
+        "text": "The New Federation region Sierra Buffalo has seven areas, each with its own exploration bar and a Lustrous Tide at 100 percent. Guides for Saltcoral Springs, the Lawless Zone, Dust Plains and Sunken Deep cover every objective kind, what blocks you, and the counts that are still single-source.",
+        "href": "/exploration"
       }
     ]
   }

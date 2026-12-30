@@ -208,6 +208,16 @@ body.rs .gd-link { color: inherit; text-decoration: underline; text-decoration-t
 .gd-rew-t { font-size: 14px; font-weight: 500; line-height: 1.45; color: var(--grey-90); }
 .gd-rew-t b { font-weight: 900; color: var(--el); }
 
+/* Visual breakdowns: flat bars, label and count above the track. */
+.gd-bars { border-top: 1.5px solid var(--grey-18); }
+.gd-bar { padding: 12px 0 14px; border-bottom: 1.5px solid var(--grey-18); }
+.gd-bar-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.gd-bar-top b { font-size: 15px; font-weight: 900; }
+.gd-bar-v { font-size: 13px; font-weight: 700; color: var(--grey-64); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gd-bar-track { margin-top: 8px; height: 10px; background: var(--grey-18); }
+.gd-bar-track span { display: block; height: 100%; background: var(--el); }
+.gd-bar-t { margin: 8px 0 0; font-size: 14px; font-weight: 500; line-height: 1.45; color: var(--grey-90); }
+
 /* Teams: three face tiles that open the character. */
 .gd-team-head { margin: 0; padding: 22px 0 2px; font-size: 16px; font-weight: 900; }
 .gd-teams { margin: 0; padding: 0; list-style: none; }
