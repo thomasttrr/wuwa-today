@@ -1866,3 +1866,6 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   https://gachafans.com/wuwa/guides/anna-build-and-teams
   https://gachacalculator.com/games/wuthering-waves/guides/tune-concord
   https://wuwaguide.kurogames.com/en/?role_id=1213&strategy_id=14141
+- 2026-12-29: Cairn official Archive drip published to /leaks (Official) + news reveal, and I.YA/Gordia next-drip speculation published (Speculation), on Tom's Approve all Dec 29 23:17 ET. Kuro EN Dec 29, 2026 22:00 ET Archive post: full splash art, masked hunter on the fringes of the New Federation, Forte: Ground Terror animation followed about 22:05 ET (mirrors; second official post URL unverified, not linked). No rarity/element/weapon/version official; Aero/Gauntlets/5-star stays leak-grade. Art not hosted (no verified official image file fetched; leaks page keeps 3 hosted images). WuWa Universe about 22:20 ET claims I.YA and Gordia are the next drip pair, no date/version/source credited.
+  https://x.com/Wuthering_Waves/status/2138107834902405476
+  https://x.com/WuWa_Verse1/status/2138112781039657270

@@ -275,13 +275,25 @@ const CAST: GuideClaim[] = [
     text: "Kuro's official account named Amethyst on December 28, a day after its unnamed silhouette teaser (“The beginning is ▋▋.”, December 27): official splash art with a light-blue-haired form in front and a dark glowing-chest form behind her, then an animated teaser minutes later. Identity is confirmed; no rarity, element, weapon or version is official yet, so the Glacio Broadblade and clone kit claims above stay leak-grade. The art is not hosted here. Sources: [Wuthering Waves on X](https://x.com/Wuthering_Waves/status/2137745428397384088), [animated teaser](https://x.com/Wuthering_Waves/status/2137746680133083606), [silhouette teaser](https://x.com/Wuthering_Waves/status/2137383059292860713).",
     when: "4.1?",
   },
+  {
+    tag: "Official",
+    lead: "Cairn is official: Kuro's Archive drip.",
+    text: "Kuro's official account posted Cairn's Archive entry on December 29: full splash art of the masked hunter from the fringes of the New Federation, with a Forte: Ground Terror ability animation following minutes later. Identity and art are confirmed; no rarity, element, weapon or version is official yet, so the Aero Gauntlets and 5-star claims stay leak-grade. The art is not hosted here. Source: [Wuthering Waves on X](https://x.com/Wuthering_Waves/status/2138107834902405476).",
+    when: "4.1?",
+  },
+  {
+    tag: "Speculation",
+    lead: "Iya (I.YA) and Gordia claimed as the next drip pair.",
+    text: "A December 29 post (WuWa Universe, @WuWa_Verse1) claims Iya and Gordia are the next drip marketing pair, showing the blue-haired Iya beside the black and red military-styled Gordia. No version, date, element or weapon came with it and no leaker source is credited, so the pairing claim alone is the new part. Source: [@WuWa_Verse1 on X](https://x.com/WuWa_Verse1/status/2138112781039657270).",
+    when: "4.x?",
+  },
 ];
 
 const TIMELINE: GuideRow[] = [
   { lead: "Dec 21, 2026", tag: "Live", text: "Version 4.0 opens early (US Eastern): Anna's Phase 1 banner and the New Federation." },
   { lead: "Jan 14, 2027", text: "Phase 2 opens: Lucielle's banner, with Qingxiao and Denia rerunning." },
   { lead: "Feb 1, 2027", text: "Version 4.0 ends, and the Cyberpunk collab's final rerun (Lucy and Rebecca) ends with it." },
-  { lead: "Early Feb 2027", text: "Version 4.1 on the 42-day cycle, Amethyst's rumored slot." },
+  { lead: "Early Feb 2027", text: "Version 4.1 on the 42-day cycle, Amethyst and Cairn's rumored slot." },
 ];
 
 const ANNA_ART: ClaimMedia = {
@@ -372,7 +384,7 @@ export const guide: Guide = {
     { value: "Jan 14", text: "Lucielle's Phase 2 banner opens." },
     { value: "Feb 1", text: "Version 4.0 and the collab final rerun end." },
     { value: `${ALL.length}`, text: "claims still open, each tagged by how solid its evidence is." },
-    { value: "4.1", text: "Amethyst's rumored slot, early February." },
+    { value: "4.1", text: "Amethyst and Cairn's rumored slot, early February." },
   ],
   sections: [
     {
@@ -429,7 +441,7 @@ export const guide: Guide = {
       id: "sources",
       chip: "Sources",
       title: "Sources and how this page is kept",
-      intro: "Last updated December 28, 2026, with Kuro's official Amethyst drip reveal. Overlapping claims are merged so every fact stays in one place.",
+      intro: "Last updated December 29, 2026, with Kuro's official Cairn Archive drip and the Iya and Gordia next-drip speculation. Overlapping claims are merged so every fact stays in one place.",
       kind: "rows",
       rows: SOURCES,
     },

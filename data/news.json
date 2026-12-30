@@ -1,9 +1,26 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-29T20:40:00-05:00",
+    "updatedAt": "2026-12-29T23:17:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-29-cairn-official-drip",
+      "kind": "reveal",
+      "tag": "Official",
+      "publishedAt": "2026-12-29T22:00:00-05:00",
+      "timeKnown": true,
+      "headline": "Cairn is official: Kuro posts his Archive drip",
+      "body": "Kuro posted Cairn's Archive entry on December 29: full splash art of the masked hunter from the fringes of the New Federation, then a Forte: Ground Terror animation. No rarity, element, weapon or version is official yet; Aero Gauntlets stays leak-grade. On the leaks page.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Wuthering Waves official on X",
+          "url": "https://x.com/Wuthering_Waves/status/2138107834902405476"
+        }
+      ],
+      "link": "/leaks"
+    },
     {
       "id": "2026-12-29-tune-concord-guide",
       "kind": "notice",
