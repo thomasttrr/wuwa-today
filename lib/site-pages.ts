@@ -19,6 +19,7 @@ export const GUIDE_PAGES: SitePage[] = [
   { href: "/calamity-effigy", label: "Calamity Effigy", hint: "Tactical Hologram: Sparring. Unlock, rewards, teams", keywords: "endgame mode" },
   { href: "/endstate-matrix", label: "Endstate Matrix", hint: "Nightmare's End from Dec 29, rewards, teams", keywords: "endgame mode" },
   { href: "/tune-concord", label: "Tune Concord", hint: "Anna modes, Thorns vs Pact, Concord or Rupture pick rule", keywords: "tune rupture shifting interfered anna lucielle mechanic" },
+  { href: "/is-denia-worth-pulling", label: "Is Denia worth pulling?", hint: "Phase 2 rerun pull guide: Aemeath, Tune Strain, S0 or S2", keywords: "denia rerun pull guide phase 2 fusion burst tune strain" },
   { href: "/tower-of-adversity", label: "Tower of Adversity", hint: "Current cycle, tower effects, best teams", keywords: "endgame mode" },
   { href: "/whimpering-wastes", label: "Whimpering Wastes", hint: "Current cycle, Golden Tokens, best teams", keywords: "endgame mode" },
   { href: "/solaris-endings", label: "Second Coming of Solaris", hint: "All 12 endings and routes", keywords: "unwritten dreams event story" },

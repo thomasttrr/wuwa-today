@@ -1,9 +1,26 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-29T23:17:00-05:00",
+    "updatedAt": "2026-12-30T09:41:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-30-denia-pull-guide",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-12-30T09:41:00-05:00",
+      "timeKnown": true,
+      "headline": "New guide: Is Denia worth pulling in Phase 2?",
+      "body": "Denia reruns January 14 to February 1. The new pull guide covers who she is near must-pull for (Aemeath, or Qingxiao and Luuk Herssen with Mornye), who should skip, S0 and S2 stops, and the Echo set and Energy Regen points guides still split on.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "GachaFans Denia guide",
+          "url": "https://gachafans.com/wuwa/guides/denia-build-and-teams"
+        }
+      ],
+      "link": "/is-denia-worth-pulling"
+    },
     {
       "id": "2026-12-29-cairn-official-drip",
       "kind": "reveal",

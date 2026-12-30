@@ -78,6 +78,7 @@ const BAND_PAGES = [
   "/events",
   "/endstate-matrix",
   "/tune-concord",
+  "/is-denia-worth-pulling",
   "/lahai-roi-blocks",
   "/solaris-endings",
   "/calamity-effigy",

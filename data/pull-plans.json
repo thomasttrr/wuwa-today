@@ -9,6 +9,12 @@
     "linkLabel": "See the labelled claims on the Leaks page",
     "href": "/leaks"
   },
+  "phase2Guide": {
+    "label": "Phase 2 pull guide",
+    "text": "Denia reruns January 14. Near must-pull with Aemeath or a Tune Strain carry plus Mornye, easy skip without them.",
+    "linkLabel": "Is Denia worth pulling?",
+    "href": "/is-denia-worth-pulling"
+  },
   "accounts": [
     {
       "id": "new",

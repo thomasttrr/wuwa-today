@@ -227,7 +227,7 @@ export interface SaveForNext {
   href: string;
 }
 
-export const PULL_PLANS = plansJson as { version: string; accounts: AccountPlan[]; saveForNext?: SaveForNext };
+export const PULL_PLANS = plansJson as { version: string; accounts: AccountPlan[]; saveForNext?: SaveForNext; phase2Guide?: SaveForNext };
 export const DEFAULT_ACCOUNT: AccountId = "f2p";
 
 /** The chip under a pick: "Phase 1, ends Thu Dec 3". */

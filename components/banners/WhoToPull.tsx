@@ -76,6 +76,15 @@ export default function WhoToPull({
           <b>Or:</b> {plan.alt}
         </p>
       </div>
+      {!stale && PULL_PLANS.phase2Guide && (
+        <p className="bn-save-next">
+          <b>{PULL_PLANS.phase2Guide.label}:</b> {PULL_PLANS.phase2Guide.text}{" "}
+          <Link href={PULL_PLANS.phase2Guide.href} className="bn-focus">
+            {PULL_PLANS.phase2Guide.linkLabel}
+          </Link>
+          .
+        </p>
+      )}
       {!stale && PULL_PLANS.saveForNext && (
         <p className="bn-save-next">
           <b>{PULL_PLANS.saveForNext.label}:</b> {PULL_PLANS.saveForNext.text}{" "}
