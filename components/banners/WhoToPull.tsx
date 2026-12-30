@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { DEFAULT_ACCOUNT, planWhen, PULL_PLANS, type AccountId } from "@/lib/banners-page";
 import type { HeroChar, HeroPhase } from "@/lib/hero";
@@ -75,6 +76,15 @@ export default function WhoToPull({
           <b>Or:</b> {plan.alt}
         </p>
       </div>
+      {!stale && PULL_PLANS.saveForNext && (
+        <p className="bn-save-next">
+          <b>{PULL_PLANS.saveForNext.label}:</b> {PULL_PLANS.saveForNext.text}{" "}
+          <Link href={PULL_PLANS.saveForNext.href} className="bn-focus">
+            {PULL_PLANS.saveForNext.linkLabel}
+          </Link>
+          .
+        </p>
+      )}
     </section>
   );
 }

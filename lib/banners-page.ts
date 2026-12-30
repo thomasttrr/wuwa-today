@@ -218,7 +218,16 @@ export interface AccountPlan {
   alt: string;
 }
 
-export const PULL_PLANS = plansJson as { version: string; accounts: AccountPlan[] };
+/** The labelled save-for-next-version note under Who to pull, when the
+ *  plans carry one. It retires with the plans it was written for. */
+export interface SaveForNext {
+  label: string;
+  text: string;
+  linkLabel: string;
+  href: string;
+}
+
+export const PULL_PLANS = plansJson as { version: string; accounts: AccountPlan[]; saveForNext?: SaveForNext };
 export const DEFAULT_ACCOUNT: AccountId = "f2p";
 
 /** The chip under a pick: "Phase 1, ends Thu Dec 3". */

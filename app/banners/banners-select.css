@@ -327,6 +327,24 @@ body.rs .bn-sec h2 {
   color: var(--grey-64);
 }
 .bn-card-alt b { color: var(--paper); font-weight: 900; }
+.bn-save-next {
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  border: 1.5px dashed var(--grey-18);
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--grey-64);
+}
+.bn-save-next b { color: var(--paper); font-weight: 900; }
+.bn-save-next a {
+  color: var(--paper);
+  font-weight: 900;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
 
 .bn-targets {
   display: flex;
