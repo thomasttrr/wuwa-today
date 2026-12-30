@@ -1,9 +1,30 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-28T22:00:00-05:00",
+    "updatedAt": "2026-12-29T20:40:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-29-tune-concord-guide",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2026-12-29T20:40:00-05:00",
+      "timeKnown": true,
+      "headline": "New guide: Tune Concord, Anna's two modes",
+      "body": "Tune Concord now has its own guide: Shifting and Interfered, DEF-ignoring ticks, Anna's Thorns of Ambition Concord set against her Pact of Neonlight Leap Rupture set, and the short pick rule. Lucielle answers both modes from January 14.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Kuro 4.0 patch notes via Wuwa Wiki",
+          "url": "https://wuwa.wiki/en/notices/50693"
+        },
+        {
+          "name": "GachaCalculator Tune Concord guide",
+          "url": "https://gachacalculator.com/games/wuthering-waves/guides/tune-concord"
+        }
+      ],
+      "link": "/tune-concord"
+    },
     {
       "id": "2026-12-28-amethyst-official-drip",
       "kind": "reveal",

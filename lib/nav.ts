@@ -77,6 +77,7 @@ const BAND_PAGES = [
   "/leaks",
   "/events",
   "/endstate-matrix",
+  "/tune-concord",
   "/lahai-roi-blocks",
   "/solaris-endings",
   "/calamity-effigy",

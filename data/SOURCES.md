@@ -1861,3 +1861,8 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   https://slyraf.com/en/wuthering-waves/matrix-planner/
   https://gachacalculator.com/games/wuthering-waves/guides/endgame-modes
   https://gachafans.com/wuwa/guides/endstate-matrix-guide
+- 2026-12-29: Tune Concord guide page built (Tom approved). Official rule/roles from Kuro 4.0 patch notes; Anna mode mapping Thorns of Ambition=Polemos Concord, Pact of Neonlight Leap=Hyvatia Rupture and pick rule (Rupture only with a Rupture-Shifting carry, else Concord) agree across GachaFans Anna guide Dec 29, GachaCalculator Tune Concord guide Dec 28, Kuro official Anna guide. Lucielle Jan 14 Concord/Rupture Response official Combat Roles. Mornye Syntony Field +50% Off-Tune Buildup Rate single competitor source (GachaCalculator), stated as such in guide sources.
+  https://wuwa.wiki/en/notices/50693
+  https://gachafans.com/wuwa/guides/anna-build-and-teams
+  https://gachacalculator.com/games/wuthering-waves/guides/tune-concord
+  https://wuwaguide.kurogames.com/en/?role_id=1213&strategy_id=14141

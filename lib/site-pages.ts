@@ -18,6 +18,7 @@ export const GUIDE_PAGES: SitePage[] = [
   { href: "/version#4-0", label: "Version 4.0", hint: "Homebound, Into Twilight, Scars and All: banners, events, Resonators", keywords: "4.0 live current version" },
   { href: "/calamity-effigy", label: "Calamity Effigy", hint: "Tactical Hologram: Sparring. Unlock, rewards, teams", keywords: "endgame mode" },
   { href: "/endstate-matrix", label: "Endstate Matrix", hint: "Nightmare's End from Dec 29, rewards, teams", keywords: "endgame mode" },
+  { href: "/tune-concord", label: "Tune Concord", hint: "Anna modes, Thorns vs Pact, Concord or Rupture pick rule", keywords: "tune rupture shifting interfered anna lucielle mechanic" },
   { href: "/tower-of-adversity", label: "Tower of Adversity", hint: "Current cycle, tower effects, best teams", keywords: "endgame mode" },
   { href: "/whimpering-wastes", label: "Whimpering Wastes", hint: "Current cycle, Golden Tokens, best teams", keywords: "endgame mode" },
   { href: "/solaris-endings", label: "Second Coming of Solaris", hint: "All 12 endings and routes", keywords: "unwritten dreams event story" },
