@@ -305,6 +305,12 @@ const CAST: GuideClaim[] = [
     text: "A December 29 post (WuWa Universe, @WuWa_Verse1) claims Iya and Gordia are the next drip marketing pair, showing the blue-haired Iya beside the black and red military-styled Gordia. No version, date, element or weapon came with it and no leaker source is credited, so the pairing claim alone is the new part. Source: [@WuWa_Verse1 on X](https://x.com/WuWa_Verse1/status/2138112781039657270).",
     when: "4.x?",
   },
+  {
+    tag: "Single leak",
+    lead: "Rover may get new animations for every attribute variant.",
+    text: "Team Gemberry78 (via the WuWa News channel, December 31) claims new combat animations and effects are coming for all attribute variants of Rover. The post gives no version, no timing and no size for the change, and no second source backs it yet. Text only; no image or video came with it. Source: [WuWa News channel](https://t.me/waves_wuthering/14088).",
+    when: "4.x?",
+  },
 ];
 
 const TIMELINE: GuideRow[] = [
@@ -459,7 +465,7 @@ export const guide: Guide = {
       id: "sources",
       chip: "Sources",
       title: "Sources and how this page is kept",
-      intro: "Last updated December 30, 2026, with Amethyst's official gameplay preview, Cairn's official Resonator Preview card, and a single-leak note that Amethyst's demo hid part of her kit. Overlapping claims are merged so every fact stays in one place.",
+      intro: "Last updated December 31, 2026, with Amethyst's official gameplay preview, Cairn's official Resonator Preview card, a single-leak note that Amethyst's demo hid part of her kit, and a single-leak claim of new animations for Rover's attribute variants. Overlapping claims are merged so every fact stays in one place.",
       kind: "rows",
       rows: SOURCES,
     },

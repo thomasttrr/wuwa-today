@@ -1883,3 +1883,5 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   https://gachafans.com/wuwa/news/amethyst-and-cairn-next-resonators
 - 2026-12-31: Amethyst hidden demo content note published to /leaks (Single leak), on Tom's approval Dec 31 00:23 ET. Team Gemberry78 via WuWa News aggregator Dec 30 11:25 PM ET: the official gameplay demo omitted at least one special execution and a completely new playable mechanic for Amethyst. No details, no image, no second source; graded Single leak, not fact.
   https://t.me/waves_wuthering/14087
+- 2026-12-31: Rover attribute-variant animations claim published to /leaks (Single leak), on Tom's approval Dec 31 10:44 ET. Team Gemberry78 via WuWa News aggregator Dec 31 06:31 ET: new combat animations and effects claimed for all attribute variants of Rover. No version, timing, size detail, image or second source; graded Single leak, not fact.
+  https://t.me/waves_wuthering/14088
