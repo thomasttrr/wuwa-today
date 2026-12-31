@@ -1877,3 +1877,7 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   https://www.wuwabuild.com/news/dust-plains-100-exploration-guide
   https://www.wuwabuild.com/news/sunken-deep-100-exploration-guide
   https://gachacalculator.com/games/wuthering-waves/guides/sierra-buffalo-exploration-checklist
+- 2026-12-30: Amethyst official gameplay preview + Cairn Resonator Preview card published to /leaks (Official) + news reveals, on Tom's approval Dec 31 00:13 ET. Amethyst: Kuro/IGN CN Dec 30 22:39 ET, ~41s in-development build preview; card confirms Glacio + Broadblade (upgrades Repeated leak to Official); double/clone, mid-rotation transformation, gold Tacet mark down back. Cairn: Kuro preview card Dec 30 23:00 ET confirms 5-star Aero Gauntlets (settles Havoc disagreement); coverage GachaFans (Kuro post URL not captured directly). Save-for-4.1 banners note updated: elements/weapons now confirmed for both, kits still unconfirmed, 4.1 slot still rumored. Art/video not hosted (no verified official file; leaks page keeps 3 hosted images).
+  https://t.me/waves_wuthering/14084
+  https://butwhytho.net/2026/12/wuthering-waves-4-1-resonator-amethyst/
+  https://gachafans.com/wuwa/news/amethyst-and-cairn-next-resonators

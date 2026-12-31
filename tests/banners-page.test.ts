@@ -224,13 +224,14 @@ describe("pull plans", () => {
     expect(DEFAULT_ACCOUNT).toBe("f2p");
     expect(PULL_PLANS.accounts.find((a) => a.id === "low")?.picks).toEqual(["anna", "aemeath"]);
   });
-  it("labels the save-for-4.1 note: official identities, rumored slot, nothing else confirmed", () => {
+  it("labels the save-for-4.1 note: official identities, rumored slot, kits unconfirmed", () => {
     const save = PULL_PLANS.saveForNext;
     expect(save?.label).toBe("Or save for 4.1");
     expect(save?.href).toBe("/leaks");
     expect(save?.text).toContain("officially revealed Amethyst on December 28 and Cairn on December 29");
+    expect(save?.text).toContain("Amethyst as Glacio Broadblade and Cairn as 5-star Aero Gauntlets");
     expect(save?.text).toContain("rumored and leak-grade, not official");
-    expect(save?.text).toContain("no element, weapon or kit is confirmed");
+    expect(save?.text).toContain("no kit is confirmed for either");
   });
 });
 

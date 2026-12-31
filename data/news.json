@@ -1,9 +1,47 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-30T18:35:00-05:00",
+    "updatedAt": "2026-12-30T23:00:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2026-12-30-cairn-preview-card",
+      "kind": "reveal",
+      "tag": "Official",
+      "publishedAt": "2026-12-30T23:00:00-05:00",
+      "timeKnown": true,
+      "headline": "Cairn's preview card: 5-star Aero Gauntlets",
+      "body": "Kuro posted Cairn's Resonator Preview card on December 30, an hour after Amethyst's: 5-star, Aero, Gauntlets, all official now. That settles the older leak disagreement that had some saying Havoc. No version, banner date or kit on the card. On the leaks page.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "GachaFans coverage of the preview cards",
+          "url": "https://gachafans.com/wuwa/news/amethyst-and-cairn-next-resonators"
+        }
+      ],
+      "link": "/leaks"
+    },
+    {
+      "id": "2026-12-30-amethyst-gameplay-preview",
+      "kind": "reveal",
+      "tag": "Official",
+      "publishedAt": "2026-12-30T22:39:00-05:00",
+      "timeKnown": true,
+      "headline": "Amethyst gameplay is official: Glacio Broadblade",
+      "body": "Kuro's first official Amethyst gameplay landed December 30 via IGN CN: a 41-second preview from an in-development build. Her card confirms Glacio and Broadblade, and the footage shows a double she splits into, a mid-rotation transformation and a gold Tacet mark down her back. On the leaks page.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "WuWa News channel relay",
+          "url": "https://t.me/waves_wuthering/14084"
+        },
+        {
+          "name": "But Why Tho coverage",
+          "url": "https://butwhytho.net/2026/12/wuthering-waves-4-1-resonator-amethyst/"
+        }
+      ],
+      "link": "/leaks"
+    },
     {
       "id": "2026-12-30-exploration-guides",
       "kind": "notice",

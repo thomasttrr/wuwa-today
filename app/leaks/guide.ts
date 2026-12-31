@@ -260,7 +260,7 @@ const CAST: GuideClaim[] = [
   {
     tag: "Repeated leak",
     lead: "Amethyst: Glacio Broadblade, two sources.",
-    text: "Seele claimed Amethyst is a Glacio Broadblade user on December 19, marked highly subject to change; Sleep repeated the same claim on December 20 (@wuwaguy, X). Two named sources now, still pre-release and changeable. Source: [@wuwaguy on X](https://x.com/wuwaguy/status/2134839683532423534).",
+    text: "Seele claimed Amethyst is a Glacio Broadblade user on December 19, marked highly subject to change; Sleep repeated the same claim on December 20 (@wuwaguy, X). Two named sources then; Kuro's official preview on December 30 confirmed both, in the Official claim below. Source: [@wuwaguy on X](https://x.com/wuwaguy/status/2134839683532423534).",
     when: "4.1?",
   },
   {
@@ -272,13 +272,25 @@ const CAST: GuideClaim[] = [
   {
     tag: "Official",
     lead: "Amethyst is official: Kuro's drip reveal.",
-    text: "Kuro's official account named Amethyst on December 28, a day after its unnamed silhouette teaser (“The beginning is ▋▋.”, December 27): official splash art with a light-blue-haired form in front and a dark glowing-chest form behind her, then an animated teaser minutes later. Identity is confirmed; no rarity, element, weapon or version is official yet, so the Glacio Broadblade and clone kit claims above stay leak-grade. The art is not hosted here. Sources: [Wuthering Waves on X](https://x.com/Wuthering_Waves/status/2137745428397384088), [animated teaser](https://x.com/Wuthering_Waves/status/2137746680133083606), [silhouette teaser](https://x.com/Wuthering_Waves/status/2137383059292860713).",
+    text: "Kuro's official account named Amethyst on December 28, a day after its unnamed silhouette teaser (“The beginning is ▋▋.”, December 27): official splash art with a light-blue-haired form in front and a dark glowing-chest form behind her, then an animated teaser minutes later. Identity is confirmed. At this post no rarity, element, weapon or version was official; Glacio and Broadblade were confirmed two days later by her official preview, in the claim below. The clone kit claims above stay leak-grade. The art is not hosted here. Sources: [Wuthering Waves on X](https://x.com/Wuthering_Waves/status/2137745428397384088), [animated teaser](https://x.com/Wuthering_Waves/status/2137746680133083606), [silhouette teaser](https://x.com/Wuthering_Waves/status/2137383059292860713).",
+    when: "4.1?",
+  },
+  {
+    tag: "Official",
+    lead: "Amethyst's gameplay preview: Glacio Broadblade confirmed.",
+    text: "Kuro's first official gameplay for Amethyst landed on December 30 (IGN CN exclusive, relayed by the WuWa News channel): a roughly 41-second Resonator Preview from an in-development build, not final. Its preview card confirms Glacio and Broadblade, upgrading the repeated leak above to official. The footage shows her splitting into a double for big attacks, a mid-rotation transformation, infinity-symbol motifs, and a gold Tacet mark running down her back. No kit numbers, rarity or banner date came with it, and her version stays unconfirmed. The video is not hosted here. Sources: [WuWa News channel](https://t.me/waves_wuthering/14084), [But Why Tho coverage](https://butwhytho.net/2026/12/wuthering-waves-4-1-resonator-amethyst/).",
     when: "4.1?",
   },
   {
     tag: "Official",
     lead: "Cairn is official: Kuro's Archive drip.",
-    text: "Kuro's official account posted Cairn's Archive entry on December 29: full splash art of the masked hunter from the fringes of the New Federation, with a Forte: Ground Terror ability animation following minutes later. Identity and art are confirmed; no rarity, element, weapon or version is official yet, so the Aero Gauntlets and 5-star claims stay leak-grade. The art is not hosted here. Source: [Wuthering Waves on X](https://x.com/Wuthering_Waves/status/2138107834902405476).",
+    text: "Kuro's official account posted Cairn's Archive entry on December 29: full splash art of the masked hunter from the fringes of the New Federation, with a Forte: Ground Terror ability animation following minutes later. Identity and art are confirmed. At this post no rarity, element, weapon or version was official; 5-star, Aero and Gauntlets were confirmed the next day by his Resonator Preview card, in the claim below. The art is not hosted here. Source: [Wuthering Waves on X](https://x.com/Wuthering_Waves/status/2138107834902405476).",
+    when: "4.1?",
+  },
+  {
+    tag: "Official",
+    lead: "Cairn's preview card: 5-star Aero Gauntlets confirmed.",
+    text: "Kuro posted Cairn's Resonator Preview card on December 30, an hour after Amethyst's: it confirms 5-star, Aero and Gauntlets, upgrading the leak-grade claims to official and settling the older disagreement, where some leaks had said Havoc. No version, banner date, skills or role came on the card. The card image is not hosted here. Source: [GachaFans coverage](https://gachafans.com/wuwa/news/amethyst-and-cairn-next-resonators).",
     when: "4.1?",
   },
   {
@@ -441,7 +453,7 @@ export const guide: Guide = {
       id: "sources",
       chip: "Sources",
       title: "Sources and how this page is kept",
-      intro: "Last updated December 29, 2026, with Kuro's official Cairn Archive drip and the Iya and Gordia next-drip speculation. Overlapping claims are merged so every fact stays in one place.",
+      intro: "Last updated December 30, 2026, with Amethyst's official gameplay preview and Cairn's official Resonator Preview card. Overlapping claims are merged so every fact stays in one place.",
       kind: "rows",
       rows: SOURCES,
     },
