@@ -282,6 +282,12 @@ const CAST: GuideClaim[] = [
     when: "4.1?",
   },
   {
+    tag: "Single leak",
+    lead: "The official demo hid some of Amethyst's kit.",
+    text: "Team Gemberry78 (via the WuWa News channel, December 30) says the official gameplay demo above left things out: at least one special execution and a completely new playable mechanic for Amethyst are missing from it. No detail on what either one is came with the claim, and no second source backs it yet. Source: [WuWa News channel](https://t.me/waves_wuthering/14087).",
+    when: "4.1?",
+  },
+  {
     tag: "Official",
     lead: "Cairn is official: Kuro's Archive drip.",
     text: "Kuro's official account posted Cairn's Archive entry on December 29: full splash art of the masked hunter from the fringes of the New Federation, with a Forte: Ground Terror ability animation following minutes later. Identity and art are confirmed. At this post no rarity, element, weapon or version was official; 5-star, Aero and Gauntlets were confirmed the next day by his Resonator Preview card, in the claim below. The art is not hosted here. Source: [Wuthering Waves on X](https://x.com/Wuthering_Waves/status/2138107834902405476).",
@@ -453,7 +459,7 @@ export const guide: Guide = {
       id: "sources",
       chip: "Sources",
       title: "Sources and how this page is kept",
-      intro: "Last updated December 30, 2026, with Amethyst's official gameplay preview and Cairn's official Resonator Preview card. Overlapping claims are merged so every fact stays in one place.",
+      intro: "Last updated December 30, 2026, with Amethyst's official gameplay preview, Cairn's official Resonator Preview card, and a single-leak note that Amethyst's demo hid part of her kit. Overlapping claims are merged so every fact stays in one place.",
       kind: "rows",
       rows: SOURCES,
     },

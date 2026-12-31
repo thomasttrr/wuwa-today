@@ -1881,3 +1881,5 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   https://t.me/waves_wuthering/14084
   https://butwhytho.net/2026/12/wuthering-waves-4-1-resonator-amethyst/
   https://gachafans.com/wuwa/news/amethyst-and-cairn-next-resonators
+- 2026-12-31: Amethyst hidden demo content note published to /leaks (Single leak), on Tom's approval Dec 31 00:23 ET. Team Gemberry78 via WuWa News aggregator Dec 30 11:25 PM ET: the official gameplay demo omitted at least one special execution and a completely new playable mechanic for Amethyst. No details, no image, no second source; graded Single leak, not fact.
+  https://t.me/waves_wuthering/14087
