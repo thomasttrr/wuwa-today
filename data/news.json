@@ -1,9 +1,34 @@
 {
   "_meta": {
-    "updatedAt": "2026-12-30T23:00:00-05:00",
+    "updatedAt": "2027-01-01T12:00:00-05:00",
     "note": "Written by Muse; field rules in docs/superpowers/specs/2026-11-30-muse-news-prompt.md. Seeded Dec 1, 2026 from the Option A branch seed; maintained from the wuwa-updates chat."
   },
   "items": [
+    {
+      "id": "2027-01-01-birthday-gift",
+      "kind": "notice",
+      "tag": "Official",
+      "publishedAt": "2027-01-01T12:00:00-05:00",
+      "timeKnown": false,
+      "headline": "2027 birthday gift is live: A Wish Set in Starlight",
+      "body": "The 2027 Birthday Blessing took effect on January 1. Set your birthday under Terminal, Profile, then log in on the day or within 7 days after to claim the A Wish Set in Starlight accessory. Miss the window and the gift still arrives via WavesLine, where it stays permanently.",
+      "spoiler": false,
+      "sources": [
+        {
+          "name": "Kuro Games Version 4.0 patch notes (Steam)",
+          "url": "https://store.steampowered.com/news/app/3513350/view/690901838557349891"
+        },
+        {
+          "name": "WuWa Wiki mirror of the official 4.0 patch notes",
+          "url": "https://wuwa.wiki/en/notices/50693"
+        },
+        {
+          "name": "allthings.how 2027 birthday gift guide",
+          "url": "https://allthings.how/wuwa-birthday-gift/"
+        }
+      ],
+      "link": "/events"
+    },
     {
       "id": "2026-12-30-cairn-preview-card",
       "kind": "reveal",

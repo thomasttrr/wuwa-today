@@ -1887,3 +1887,6 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   https://t.me/waves_wuthering/14088
 - 2027-01-01: 4.1 beta Batch Enhancement for Echoes published to /leaks (Single leak), on Tom's approval Jan 1 19:31 ET. Team Gemberry78 via WuWa News aggregator Jan 1 ~04:47 ET: the 4.1 beta test build (STC) adds Batch Enhancement, enhancing and tuning up to 8 Echoes at once to a target level, with automatic material calculation, excess EXP refunded, and recommended attributes highlighted. Text claim only, no image, no second source; graded Single leak, not fact.
   https://t.me/s/waves_wuthering?after=14094
+- 2027-01-02: 2027 birthday gift note published to News (Official notice), on Tom's approval Jan 2 05:34 ET. Kuro's Version 4.0 patch notes: the updated Birthday Blessing took effect January 1, 2027 and added the 2027 birthday gift, the accessory A Wish Set in Starlight (exclusive to the 2027 birthday feature); if you do not log in within a week of your birthday, the gift is sent via WavesLine and stays available permanently. Confirmed in the official patch notes (Steam news post and the wuwa.wiki notice mirror) plus allthings.how's how-to guide.
+  https://store.steampowered.com/news/app/3513350/view/690901838557349891
+  https://wuwa.wiki/en/notices/50693
