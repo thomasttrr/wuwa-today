@@ -140,6 +140,11 @@ const REGION: GuideClaim[] = [
     lead: "A Nightreign-style co-op mode rumored for 4.2.",
     text: "A December 20 post (Fractured Shores via Reddit) claims a Dark Tide co-op mode in the style of Elden Ring Nightreign is coming in Version 4.2. The post itself is marked questionable and subject to change. Source: [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1ypj165/nightreign_type_coop_rumored_in_42stc_by/).",
   },
+  {
+    tag: "Single leak",
+    lead: "4.1 beta adds Batch Enhancement for Echoes.",
+    text: "Team Gemberry78 (via the WuWa News channel, January 1) says the 4.1 beta test build (STC, subject to change) adds a Batch Enhancement option: pick up to 8 Echoes at once and enhance and tune them together to a target level. The system works out the materials needed, refunds any excess EXP, and highlights recommended attributes. One source so far, and beta features can change or be cut before release. Source: [WuWa News channel](https://t.me/s/waves_wuthering?after=14094).",
+  },
 ];
 
 const CAST: GuideClaim[] = [
@@ -441,7 +446,7 @@ export const guide: Guide = {
       id: "region",
       chip: "Ahead",
       title: "Still ahead",
-      intro: "The 4.0 and 4.x claims launch has not answered yet: a Matrix season, Tower buffs, rumored 4.1 skins and a rumored 4.2 mode.",
+      intro: "The 4.0 and 4.x claims launch has not answered yet: a Matrix season, Tower buffs, a 4.1 beta Echo batch-enhance option, rumored 4.1 skins and a rumored 4.2 mode.",
       kind: "claims",
       claims: REGION,
     },
@@ -465,7 +470,7 @@ export const guide: Guide = {
       id: "sources",
       chip: "Sources",
       title: "Sources and how this page is kept",
-      intro: "Last updated December 31, 2026, with Amethyst's official gameplay preview, Cairn's official Resonator Preview card, a single-leak note that Amethyst's demo hid part of her kit, and a single-leak claim of new animations for Rover's attribute variants. Overlapping claims are merged so every fact stays in one place.",
+      intro: "Last updated January 1, 2027, with a single-leak 4.1 beta Batch Enhancement claim for Echoes, Amethyst's official gameplay preview, Cairn's official Resonator Preview card, a single-leak note that Amethyst's demo hid part of her kit, and a single-leak claim of new animations for Rover's attribute variants. Overlapping claims are merged so every fact stays in one place.",
       kind: "rows",
       rows: SOURCES,
     },

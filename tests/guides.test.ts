@@ -239,10 +239,10 @@ describe("the Leaks guide", () => {
       ["sources", "rows"],
     ]);
   });
-  it("keeps only the claims launch did not settle: 24 section claims and 28 cast rows", () => {
+  it("keeps only the claims launch did not settle: 25 section claims and 28 cast rows", () => {
     const n = (id: string) => section(leaks, id, "claims").claims.length;
-    expect([n("anna"), n("lucielle"), n("region")]).toEqual([1, 18, 5]);
-    expect(n("anna") + n("lucielle") + n("region")).toBe(24);
+    expect([n("anna"), n("lucielle"), n("region")]).toEqual([1, 18, 6]);
+    expect(n("anna") + n("lucielle") + n("region")).toBe(25);
     expect(n("cast-claims")).toBe(28);
   });
   it("keeps the fan illustration behind its spoiler cover and the official art uncovered", () => {

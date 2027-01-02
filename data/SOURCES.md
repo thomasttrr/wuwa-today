@@ -1885,3 +1885,5 @@ Lily client verification Nov 11, 2026: role, skill, sequence and weapon text che
   https://t.me/waves_wuthering/14087
 - 2026-12-31: Rover attribute-variant animations claim published to /leaks (Single leak), on Tom's approval Dec 31 10:44 ET. Team Gemberry78 via WuWa News aggregator Dec 31 06:31 ET: new combat animations and effects claimed for all attribute variants of Rover. No version, timing, size detail, image or second source; graded Single leak, not fact.
   https://t.me/waves_wuthering/14088
+- 2027-01-01: 4.1 beta Batch Enhancement for Echoes published to /leaks (Single leak), on Tom's approval Jan 1 19:31 ET. Team Gemberry78 via WuWa News aggregator Jan 1 ~04:47 ET: the 4.1 beta test build (STC) adds Batch Enhancement, enhancing and tuning up to 8 Echoes at once to a target level, with automatic material calculation, excess EXP refunded, and recommended attributes highlighted. Text claim only, no image, no second source; graded Single leak, not fact.
+  https://t.me/s/waves_wuthering?after=14094
